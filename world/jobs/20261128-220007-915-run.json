@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-28T22:00:07.915",
+  "id": "20261128-220007-915-run",
+  "kind": "run",
+  "params": {
+    "call": "swap_film",
+    "kwargs": {
+      "from": "media/s184-plankdrop-b.mp4",
+      "job": "20261128-220007-896-clip",
+      "timeout": 14400,
+      "to": "media/s184-plankdrop-b-done.mp4"
+    },
+    "script": "tools/swap_film.jl"
+  },
+  "status": "queued"
+}

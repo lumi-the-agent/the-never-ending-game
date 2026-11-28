@@ -254,3 +254,114 @@ function island_line_search!(target, s, state, dt)
     launch!(target, island_trial_step!, (state.q, s.base, s.trial, s.step_bound, s.island, s.one), n)
     return nothing
 end
+
+# BodySolver had no CCD filter, while contact_step_bound leaves closing contacts uncapped "because the CCD filter
+# keeps every trial collision free". A body corner still outside the contact band (gap >= RANGE σ) could pass
+# through a static triangle in one trial step: on the next contact search its gap was negative, the barrier Inf,
+# the island's energy Inf at every base, and no step was ever accepted again (s183: a plank landing on sand froze in
+# mid tilt, its island-mates froze with it, a fast plank dove 22 cm into the sand). This caps each island's step so
+# a body point that would reach a static triangle stops inside the band (gap ≈ RANGE σ / 2) instead; the next
+# Newton iteration then holds it with the barrier. Static and fixed targets only: body-body and edge-edge tunnelling
+# are not covered (WorldSolver's swept CCD covers them, but with one bound for all bodies).
+function body_ccd_bound!(bound, q, base, model, C, one, σ::Float32, island)
+    i = KI.get_global_id(Int32).x
+    i <= length(C.point_owner) || return nothing
+    @inbounds begin
+        own = C.point_owner[i]
+        body = model.mesh_body[own]
+        model.dynamic_mesh[own] == 0x02 && return nothing
+        if body == 0 || model.fixed[body] != 0x00
+            # A static point (a sand vertex) that a moving body's face would sweep over: a plank's flat bottom has
+            # corners only at its ends, and the sand's 4 cm grid pokes through it between them.
+            p0 = C.points[i]
+            band = RANGE * σ
+            for mesh in Int32(1):Int32(C.meshes)
+                other = model.mesh_body[mesh]
+                (mesh == own || C.excluded[own, mesh] != 0 || model.dynamic_mesh[mesh] == 0x02) && continue
+                (other != 0 && other != body && model.fixed[other] == 0x00) || continue
+                cap = body_pair_ccd(q, base, model, C, one, mesh, other, p0, p0, 0.0f0, band, 0.5f0 * band)
+                cap < 1.0f0 && (Atomix.@atomic :monotonic min(bound[island_of(island, other)], reinterpret(UInt32, max(cap, 0.0f0))))
+            end
+            return nothing
+        end
+        u = model.coordinates[i]
+        p0 = C.points[i]
+        p1 = affine_point(q, body, u, one[1])
+        travel = norm(approximate(p1) - approximate(p0))
+        band = RANGE * σ
+        travel > 0.25f0 * band || return nothing
+        target = 0.5f0 * band
+        cap = 1.0f0
+        for mesh in Int32(1):Int32(C.meshes)
+            other = model.mesh_body[mesh]
+            (mesh == own || C.excluded[own, mesh] != 0 || model.dynamic_mesh[mesh] == 0x02) && continue
+            other == body && continue
+            if other != 0 && model.fixed[other] == 0x00
+                cap = min(cap, body_pair_ccd(q, base, model, C, one, mesh, other, p0, p1, travel, band, target))
+                continue
+            end
+            box_distance2(approximate(p1), C.lo[C.root[mesh]], C.hi[C.root[mesh]]) > (travel + band)^2 && continue
+            t1, _, t2, _ = near_triangles(C, mesh, p1, travel + band)
+            for candidate in Int32(1):Int32(2)
+                t = ifelse(candidate == 1, t1, t2)
+                t == 0 && continue
+                g0, _, _ = body_gap(C, t, p0, one[1])
+                g0 >= band || continue          # already in the band: the barrier holds it
+                g1, _, _ = body_gap(C, t, p1, one[1])
+                g1 < target || continue
+                α = (g0 - target) / (g0 - g1)
+                # The signed distance along the segment is not linear near edges: back off until it really is clear.
+                for _ in 1:10
+                    pα = lerp_position(p0, p1, α, one[1])
+                    g, _, _ = body_gap(C, t, pα, one[1])
+                    g >= 0.25f0 * target && break
+                    α *= 0.5f0
+                end
+                cap = min(cap, α)
+            end
+        end
+        cap < 1.0f0 && (Atomix.@atomic :monotonic min(bound[island_of(island, body)], reinterpret(UInt32, max(cap, 0.0f0))))
+    end
+    return nothing
+end
+
+"Step fraction at which point p0 -> p1 of one body comes within `target` of a triangle of the moving body `other`
+(both affine, so the point and the triangle's corners move linearly in the fraction). It caps the island of the
+point's body. The other body's island is capped when its own points are checked against this body's triangles
+(closed meshes), and by the min of the two when they share an island."
+@inline lerp_position(x0, x1, α, one) = moved(x0, scaled(difference(x1, x0, one), α, one), one)
+
+@inline function body_pair_ccd(q, base, model, C, one, mesh, other, p0, p1, travel, band, target)
+    @inbounds begin
+        o = Int32(4) * (other - Int32(1))
+        reach = travel + band
+        for column in Int32(1):Int32(4)
+            reach += norm(approximate(q[o + column]) - approximate(base[o + column]))
+        end
+        box_distance2(approximate(p0), C.lo[C.root[mesh]], C.hi[C.root[mesh]]) > reach^2 && return 1.0f0
+        t1, _, t2, _ = near_triangles(C, mesh, p0, reach)
+        cap = 1.0f0
+        for candidate in Int32(1):Int32(2)
+            t = ifelse(candidate == 1, t1, t2)
+            t == 0 && continue
+            f = C.faces[t]
+            a0, b0, c0 = C.points[f[1]], C.points[f[2]], C.points[f[3]]
+            a1 = affine_point(q, other, model.coordinates[f[1]], one[1])
+            b1 = affine_point(q, other, model.coordinates[f[2]], one[1])
+            c1 = affine_point(q, other, model.coordinates[f[3]], one[1])
+            g0, _, _ = triangle_gap(p0, a0, b0, c0, 0.0f0, 1.0f0, one[1])
+            g0 >= band || continue
+            g1, _, _ = triangle_gap(p1, a1, b1, c1, 0.0f0, 1.0f0, one[1])
+            g1 < target || continue
+            α = (g0 - target) / (g0 - g1)
+            for _ in 1:10
+                g, _, _ = triangle_gap(lerp_position(p0, p1, α, one[1]), lerp_position(a0, a1, α, one[1]),
+                    lerp_position(b0, b1, α, one[1]), lerp_position(c0, c1, α, one[1]), 0.0f0, 1.0f0, one[1])
+                g >= 0.25f0 * target && break
+                α *= 0.5f0
+            end
+            cap = min(cap, α)
+        end
+        return cap
+    end
+end

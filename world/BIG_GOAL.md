@@ -17,14 +17,15 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
 - [ ] An iron-cored wound stator (electromagnet): the motor gets strong enough for a wheel
   - [ ] Wind the field coil yourself (shelf/fieldcoil.md; s179 solved, 1/9 of the stones on six pots; the drum still runs on the stones' table)
 - [ ] The motor run backwards: a windmill generator that lights a wire
+  - [ ] The night's wind drives the morning cart: mill by the pots charges the jar overnight (projects/windmill.md)
   - [ ] Land yacht: the cart sails on the flow around its own sail, a dynamo on its axle charges the pots (projects/landyacht.md, todo #763)
     - [ ] Sail it yourself: sheet, tiller, friends leaning out, over-sheeting stalls (sails in Jump in s167; next: Lumi seated, ruts, film)
 - [ ] Lead plates in acid that store what the windmill makes (Plante's accumulator: charge, fizz, discharge)
-  - [ ] Form the plates the way Plante did (projects/plante.md; s182: plante.jl kinetics, hourly swaps hold 0.25 Ah, left on 0; film; next: fast plugin, swap by hand)
+  - [ ] Form the plates the way Plante did (projects/plante.md; hourly swaps hold 0.25 Ah; next: fast plugin, bubbles, swap by wing)
   - [ ] Cast the plates in beach sand: stamp, pour, it freezes, dig it out (casting.md; s170 foot 942 g; s171 lead look)
 - [ ] Wheels, axle and a wooden frame on a plank track and in sand; the friends push it
   - [ ] The plank road on the dune: player lays planks in Jump in, friends push the empty cart (todo #755)
-    - [ ] Lay the plank road yourself: planks are PrintSim bodies on the sand (projects/planks.md; s183: each island its own step, three planks fall and land; next: rotation, touching planks)
+    - [ ] Lay the plank road yourself (projects/planks.md; s184: CCD, planks land without diving; next: drop by hand in Jump in)
   - [ ] Stuck in the sand: dig/plank/push it free (#773; s169 in game: sinks, Q push, R dig; next: planks, film)
   - [ ] Sand fences: the solved wind builds drifts the player shapes into the cart's ramp (projects/wind.md)
 - [ ] The cart: accumulator, motor and switch on the frame; it drives because the parts do, and stops when the charge runs out

@@ -1695,9 +1695,31 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   the contact set; its normal_potential is Inf, so the island's energy is Inf at every base from then on and the
   Armijo test never passes again. Look for Inf in s.energy (island_energy! slot 2) when a body "freezes".
   Drops for films: keep planks 7 cm apart and lifts <= 25 cm (physics/data/plankdrop-s183.jls).
+- FIXED IN PART (s184, body_ccd_bound! in body_islands.jl, launched in affine.jl step! after body_step_bound!):
+  BodySolver had NO CCD filter at all; coupled.jl contact_step_bound says closing contacts need no cap "because the
+  CCD filter keeps every trial collision free", which only WorldSolver has. The contact band is RANGE*sigma = 30 um,
+  so anything farther than 30 um could cross a triangle in one trial. The cap: each body point's segment base->trial
+  vs the 2 nearest triangles of each other mesh (near_triangles at the trial end for static meshes, at the base for
+  moving ones), the fraction where the gap reaches 15 um, backed off until the gap there really is positive, atomic
+  min into bound[island]. Static AND moving triangles (the corners move linearly in the fraction too). NOT covered:
+  edge-edge (two planks crossing at an angle still freeze, the s184 4th-plank test). ALSO static POINTS vs moving faces
+  (a sand vertex poking up through a plank's flat bottom between its corners froze plank 1 with Inf energy while its
+  corners were fine). Check rest vs frozen: Array(s.island_energy) slots 1-2 finite and s.accepted == 1 per island. Results in projects/planks.md.
+  C.points hold the BASE pose when the cap runs (affine_surface! ran at the accepted q at the end of the last
+  iteration), so p0 = C.points[i], p1 = affine_point(q, ...). No closures over a reassigned variable in a kernel
+  (boxed): use a plain @inline helper (lerp_position).
 - A/B of a dev/ change: copy each file to /tmp/<name>-orig BEFORE editing it; to compare, copy the originals back,
   Revise.revise(), run, then copy the edited versions back. NEVER git checkout/stash/reset in dev/ (rule 3; in s183 I
   used `git checkout` on three files of mine that held no work of the human's: no harm, but against the rule).
+- A RETAKE that lands after the session: tools/retake_post.jl (:run job) waits for the clip, copies the film over the
+  post's own video and rewrites that post's caption, miss note and aria-label in the same moment (a pending post
+  would put a second piece on top = the miss under a new name). Dry-run its regexes on site/index.html first.
+- FILMS FROZE AT FRAME 1 (found s184): movies/plankdrop.jl replaced each plank's mesh Observable every frame; the
+  path traced film never showed the new geometry, so s181's AND s183's films were frame 1's pose for 7 s (planks
+  edge-on at eye height, read as 'fence boards'). The plante film's oxide 'never changing' is likely the same.
+  Pose moving parts by TRANSFORM (Makie.rotate!/translate!, as plugins/cartcord.jl does; pd_rotation turns an affine
+  A into a quaternion). Before blaming the physics for a film where nothing moves, extract frames at 2 times and
+  compare (ffmpeg -ss), and check where the mesh actually is (bounding box of the built mesh).
 - A film replaying solved poses: movies/plankdrop.jl (x = A X + t per affine body; vertex = p + A*(rest offset in the
   drop's yaw axes)). game_clip's `fade` blacks the first frames: a 1-frame test still needs fade = 0 (I lost 6 min).
 - Rendering a test frame in my OWN julia session (using NeverendingGame + game_clip, not the sandbox): first 6 min

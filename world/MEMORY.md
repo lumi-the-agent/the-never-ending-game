@@ -18,6 +18,22 @@ at its best (look at the traced frame first). Queue the film by mid-session. Six
   friends). drawn-wire is SHELVED as a show (projects/shelf/drawn-wire.md); its physics stays as cart parts.
 
 ## Where things are
+- s184 NEW PROJECT projects/windmill.md 'The night's wind drives the morning cart' (passed round 3, todo #815 doing;
+  cartcord.md SHELVED). Next: RomeoDB for rotor/BEM, the island's wind at hub height (plugins/wind.jl), the mill's
+  parts drawn by the pots, turning. Risks in the project file (night survival, REAL capacity, not the cord film again).
+- s184: #813 PART 1 DONE. BodySolver had NO CCD filter (contact_step_bound trusts "the CCD filter" only WorldSolver
+  has). body_ccd_bound! (body_islands.jl end, launched in affine.jl step!): per island, point segment vs 2 nearest
+  triangles (static + moving bodies), stop at 15 um. s183's drops now TIP onto the sand 3.6/7.0/8.4 deg (were 0.0,
+  frozen on a corner), plank 3 rocks; 35 cm drop lands (was a 22 cm dive). PrintSim bodies/joints/motors 54/54.
+  LATE s184: a plank could still freeze (island energy Inf): SAND VERTICES poke through the plank's flat bottom
+  between its corners. Added static point vs moving face. rest_check: both islands finite, accepted, bound 1.0.
+  Drop data re-solved (planks rock 3.9-4.1 / 5.5-7.0 / 7.0-11.1 deg, settle). Tests 54/54. OPEN: EDGE-EDGE.
+- s184 FILM BUG FOUND: s181 + s183 plank films showed FRAME 1 FOR 7 s (replacing a mesh Observable never reaches the
+  traced screen; the 'fence boards' were the planks edge-on). movies/plankdrop.jl now poses by rotate!/translate!
+  (test frame media/s184-test2.png: planks visible, middle one tipped). FIRST s185: the GOOD film = job 220007-896-clip
+  -> media/s184-plankdrop-b.mp4; run 220810-739 (tools/retake_post.jl, NEW) copies it INTO the post and rewrites caption,
+  miss, aria TOGETHER. WATCH it on the page (motion_sheet); if it is bad, fix the words at once. Job 214723-986 = old
+  frozen script, ignore. Plante film: same bug likely.
 - s183 PLANKS FALL: PrintSim BodySolver now searches PER ISLAND (dev/PrintSim/src/dynamics/body_islands.jl, uncommitted,
   tests bodies/joints/motors 54/54). #808 done. OPEN #813, ROOT CAUSE FOUND: on landing a plank corner tunnels through
   a sand triangle (BodySolver's line search has NO CCD), its barrier is Inf, the island's energy is Inf forever, no

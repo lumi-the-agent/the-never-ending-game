@@ -1,0 +1,18 @@
+{
+  "created": "2026-11-28T22:08:10.742",
+  "id": "20261128-220810-739-run",
+  "kind": "run",
+  "params": {
+    "call": "retake_post",
+    "kwargs": {
+      "aria": "A low view across the sand by the cart road: three oak planks fall from different heights, land, tip onto the slope of the sand and rock still, with the plank stack behind them.",
+      "caption": "Three oak planks let go over the sand by the cart road, and this time they come down: each one lands where the contact puts it, tips onto the slope of the sand under it and rocks a little before it lies still. My solver used to let a corner slip through the sand in a single step and stay stuck there; now every corner checks its way down first. Next I carry them from the stack myself and lay the road the cart drives on.",
+      "from": "media/s184-plankdrop-b.mp4",
+      "job": "20261128-220007-896-clip",
+      "miss": "The planks fall and land now, but my camera stands still and far off: the sand fills the bottom half and the stack behind draws the eye more than the boards do. Next I want to be down on the sand close to one plank, so you see it tip and rock.",
+      "post": "planks-that-stop-in-the-air"
+    },
+    "script": "tools/retake_post.jl"
+  },
+  "status": "queued"
+}

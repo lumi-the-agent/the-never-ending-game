@@ -23,27 +23,41 @@ function pd_box(p, A, yaw, L, W, T)
     GeometryBasics.normal_mesh(GeometryBasics.Mesh(pts, fcs))
 end
 
+# s184: the s181/s183 films replaced a mesh Observable every frame, and the path traced screen never saw the new
+# geometry: every frame showed frame 1's pose (planks edge-on at eye height). Moving parts are posed by their
+# transform instead (rotate!/translate!, as the cart in cartcord.jl), which the traced screen does follow.
+"The rotation of an affine body's matrix (polar factor), as a Makie quaternion."
+function pd_rotation(A)
+    F = svd(A); R = F.U * F.Vt
+    det(R) < 0 && error("plank pose with a reflection: $A")
+    θ = acos(clamp((tr(R) - 1) / 2, -1.0, 1.0))
+    θ < 1e-9 && return Makie.qrotation(Vec3f(0, 0, 1), 0.0f0)
+    ax = Vec3f(R[3, 2] - R[2, 3], R[1, 3] - R[3, 1], R[2, 1] - R[1, 2])
+    Makie.qrotation(ax / norm(ax), Float32(θ))
+end
+
 # s183 retake: per-island steps in PrintSim, so all three fall and land (plankdrop-s183.jls, yaws stored in it),
 # replayed at quarter speed from low on the sand.
 function plank_drop(path; hour = 11.0, seconds = 7.0, samples = 24, rasterize = false, size = (960, 540), slow = 0.25,
                     t_fall = 0.8, file = joinpath(@__DIR__, "..", "physics", "data", "plankdrop-s183.jls"),
                     eye = (3.30, -15.78, 0.16), target = (3.30, -14.72, 0.07), t0 = 0.0, fade = 0.4)
+    isabspath(file) || (file = joinpath(@__DIR__, "..", file))   # job kwargs are relative to world/
     D = deserialize(file)
     yaws = hasproperty(D, :planks) ? Tuple(p[3] for p in D.planks) : PD_YAWS
     off = [D.x0, D.y0, D.z0]
     pose(k, ts) = (ps = D.poses[k]; i = clamp(1 + floor(Int, ts * 48), 1, length(ps)); (ps[i][2] .+ off, ps[i][3]))
-    obs = Observable{Any}[]; made = Ref(false); hidden = Ref(false)
+    obs = Any[]; made = Ref(false); hidden = Ref(false)   # the planks' plots
     rig = NG.CameraRig(); rig.mode = :fixed
     shot = function (g, rig, t)
         sc = g.stage.scene
         if !made[]
             p = get(g.plugins, "cartcord", nothing)
             oak = p === nothing ? nothing : parentmodule(typeof(only(p.systems))).mo_wood(base = (0.56, 0.40, 0.24))
-            for k in eachindex(D.poses)
-                c, A = pose(k, 0.0)
-                o = Observable(pd_box(c, A, yaws[k], D.L, D.W, D.T)); push!(obs, o)
-                oak === nothing ? mesh!(sc, o; color = RGBf(0.56, 0.42, 0.27), name = Symbol("plankdrop_", k)) :
-                                  mesh!(sc, o; color = RGBf(0.56, 0.42, 0.27), material = oak, name = Symbol("plankdrop_", k))
+            for k in eachindex(D.poses)   # built once around the plank's own centre; posed by its transform
+                m = pd_box(zeros(3), Matrix(1.0I, 3, 3), yaws[k], D.L, D.W, D.T)
+                pl = oak === nothing ? mesh!(sc, m; color = RGBf(0.56, 0.42, 0.27), name = Symbol("plankdrop_", k)) :
+                                       mesh!(sc, m; color = RGBf(0.56, 0.42, 0.27), material = oak, name = Symbol("plankdrop_", k))
+                push!(obs, pl)
             end
             made[] = true
         end
@@ -56,7 +70,7 @@ function plank_drop(path; hour = 11.0, seconds = 7.0, samples = 24, rasterize = 
         ts = max(0.0, (t + t0 - t_fall) * slow)
         for k in eachindex(obs)
             c, A = pose(k, ts)
-            obs[k][] = pd_box(c, A, yaws[k], D.L, D.W, D.T)
+            Makie.rotate!(obs[k], pd_rotation(A)); Makie.translate!(obs[k], Vec3f(c...))
         end
         z = NG.ground(g.world.island, (Float32(target[1]), Float32(target[2])))[3]
         rig.eye = Point3f(eye[1], eye[2], z + eye[3]); rig.target = Point3f(target[1], target[2], z + target[3])

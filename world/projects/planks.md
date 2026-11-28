@@ -1,6 +1,6 @@
 # Lay the plank road yourself
 Goal: (passed s181, round 2: surprise 7 fun 7 real 7 toward 8) The player carries oak planks from a stack and drops them where they want the road; each lands on the island's sand by contact and rests where it settles (rocking on a hump, bridging a hollow, one end up on another plank). Then the cart drives over THEIR road: smooth where it is laid well, a thump at a gap, a see-saw where a plank rests on another, a stall at a step. Laying a good road is the skill; the cart (and later the dune crest) is the judge. s183 idea 'A plank road the wheel can feel' (passed round 2: surprise 6 fun 7 real 7 toward 8): the cart's real oak wheel, a PrintSim body on a revolute joint (not a rail), rolls over the road the player laid; its speed loss at a gap and the see-saw plank come out of the contact impulses, never staged.
-Next: todo #813, per-island swept CCD in BodySolver: give BodySolver an optional SweptCollision (swept_ccd.jl, SweptCollision(backend, b)), and before island_line_search! run the capture/refit/queued_swept_collisions! sequence of world_ccd_filter! (swept_ccd.jl 651) with the time-of-impact atomic-min writing bound[island of the pair's moving body] instead of ccd.bound[1]; then island_trial_step! with that bound. Check: a lone plank at u 0.45 has finite energy at rest (no Inf in s.energy) and tilts onto the sand; planks end to end all land; a 40 cm drop stays above the sand. Then the wheel on a revolute joint across a laid road (good stretch, gap, see-saw), side-on traced film at wheel height. WATCH the s183 retake (job 20261128-210928-402-clip -> media/s183-plankdrop.mp4; NOT swapped into the post): if the planks fall and land, copy it to site/films/planks-that-stop-in-the-air.mp4 and rewrite the caption and miss note in the same edit.
+Next: FIRST watch job 20261128-220007-896-clip (media/s184-plankdrop-b.mp4, the film posed by transforms; the s181/s183 films were frozen at frame 1 by the renderer, NOTES) and swap it into 'Planks that stop in the air' with caption + miss rewritten together. todo #813 part 2: EDGE-EDGE and the rest of body-body in BodySolver's CCD cap (body_islands.jl body_ccd_bound!, s184). A plank dropped at yaw 0.6 across another plank's end freezes on top of it at 0 deg (16.7 mm, test 4 in s184 'CCD' below): crossing edges, which point-vs-face misses. Add segment-segment for edges of a body's mesh vs the near triangles' edges (or the swept CCD's tight_ccd EE kernel with per-island bound). Check: s.energy finite at rest; the 4-plank test lands all four. Then planks dropped by hand in Jump in (solver in its own process, like the sail server), then the cart on them.
 
 ## s181: the first drop (physics/plankdrop.jl, physics/data/plank-ground.csv, plankdrop-s181.jls)
 - The ground: NG.ground sampled under the road (x 2.3-4.3, y -15.0 to -14.44, 4 cm), meshed as triangles (1400), an
@@ -55,3 +55,17 @@ Next: todo #813, per-island swept CCD in BodySolver: give BodySolver an optional
   ccd_queue.jl 51, ccd_stream.jl 60 and 110 (overflow/failure -> 0), ccd_projection.jl 222. Each needs the pair's
   moving body -> island (point owner / triangle owner -> model.mesh_body -> moving_body -> island). A fail-closed 0
   for an overflow may stay global (rare, safe). Queue type: queued_swept_collisions!(target, world.ccd_pairs, ccd).
+
+
+## s184: a CCD cap of my own in BodySolver (todo #813 part 1)
+- Cause: contact_step_bound leaves closing contacts uncapped "because the CCD filter keeps every trial collision free";
+  only WorldSolver has that filter. Corners outside the 30 um band crossed sand triangles in one trial step.
+- body_ccd_bound! (dev/PrintSim/src/dynamics/body_islands.jl, launched in affine.jl step! after body_step_bound!):
+  each body point's segment base->trial vs the 2 nearest triangles of every other mesh (static: body_gap; moving bodies:
+  triangle_gap with the triangle's corners also moved, both linear in the step fraction); the fraction that leaves the
+  gap at RANGE sigma/2, backed off until the gap there is really positive; atomic min into bound[island].
+- Test (physics/plankdrop.jl, s183's three drops): tilts 3.6 / 7.0 / 8.4 deg onto the sand (s183: 0.0 0.0 0.0, frozen
+  on a corner); plank 3 rocks 10.2 -> 7.9 -> 7.1 -> 7.5 -> 8.4 and settles. Lone plank from 35 cm: lands at 0.3 s, 4.1 mm,
+  0.6 deg (was a 22 cm dive). 4th plank at yaw 0.6 over plank 1's end: still frozen at 0 deg (edge-edge).
+- Data for the film: physics/data/plankdrop-s184.jls (every 1/48 s, same format as s183).
+- LATE s184: plank 1 was still FROZEN (Inf energy): sand vertices poked through its flat bottom between corners. Static point vs moving face added to body_ccd_bound!. Both islands finite + accepted; re-solved data plankdrop-s184.jls: tilts 4.0 / 7.0 / 8.4 deg, each rocks before settling. PrintSim bodies/joints/motors 54/54.

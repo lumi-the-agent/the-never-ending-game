@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "Behind this film is a real Plant\u00e9 forming model (Tafel kinetics, PbO2 and spongy-lead layers, the source and the cell solved for one current), but on screen you get 7.5 s of a static brown block in a glass jar, and one copper wire that jumps from one lug to the other. The film never shows the browning, the greying or the fizzing the model computes, and none of the chemistry is in the game: it runs only inside the movie script.",
+ "real_change": "The session's plugins (plugins/plankstack.jl and its live copy) only add a static, merged mesh of a plank stack by the cart road, and that stack doesn't appear in this film. The post itself comes from movies/plante.jl, which calls physics/plante.jl (Plante.form) offline: it solves the current between the pots and the cell, splits each plate's current by Tafel kinetics into PbO2 formation or reduction against O2/H2 gas, and tracks each plate's layer depth and oxide share. The film maps those numbers onto brown and grey patch meshes and spawns bubbles at the solved gas rates. No plugin includes physics/plante.jl, so nothing in the game reacts. The swap is a cord mesh redrawn with its ends exchanged when the schedule's polarity flips, and the cords stay purely drawn.",
+ "surprise": 4,
+ "surprise_why": "Electrochemistry with real kinetics would be new for the island, but what the film shows is another jar beside the clay pots with a wire that changes place, the same battery and motor bench the last dozen posts came from.",
+ "fun": 2,
+ "fun_why": "On screen nothing changes except one wire popping across, so there is nothing to watch twice, and the player can't charge, swap or test the plates.",
+ "real": 4,
+ "real_why": "The kinetics model is honest and general (Tafel splits, passivating film, formed depth), but it runs only for one fixed film schedule in a movie script, and what the viewer gets is a cord swap and patches with no visible change.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The copper lead doesn't move from one sheet to the other. It vanishes from the right lug and appears on the left lug between two frames. No beak or hand makes the swap, and the cords don't cross as the script's comment says they do.",
+   "where": "storyboard frames 5-6 (around 2.5 s); compare plante-swaps-the-leads-at-25.jpg (thick copper cord to the right lug) with -at-50.jpg (the same cord now to the left lug)",
+   "evidence": "movies/plante.jl:126-127 swaps the cords' end points in a single frame when S.pol flips (`sw != obs[:swapped]` \u2192 rebuild both tubes). In the film, the cord's path jumps between consecutive frames.",
+   "suggestion": "Have Lumi lift one clip off a lug and carry it in its beak to the other, or at least animate the cord ends along a path, so the swap is something someone does."
+  },
+  {
+   "severity": "high",
+   "what": "The caption is about forming lead plates, but the film never shows any forming. The model computes that plate A stops fizzing and loses its oxide while plate B browns, then A fizzes hydrogen. On screen there's one uniform brown slab filling the jar, with no visible bubbles, no visible grey lead and no change from the first frame to the last.",
+   "where": "all 16 storyboard frames; at-25 / at-50 / at-75 are pixel-for-pixel alike apart from the cord",
+   "evidence": "movies/plante.jl:116-125 updates the ox/sp patch meshes and :bub from the solved series, but the frames show a single opaque brown box with a dim interior. The 1.5 mm bubbles (PF_BUB) are invisible at this camera distance, and the two separate sheets can't be told apart.",
+   "suggestion": "Frame the plates side by side, close and lit (camera across the jar's axis, the acid less murky), speed up the chemistry clock so the brown visibly moves from A to B, and make the bubbles big or dense enough to read as fizz. A caption that names what changes would help too."
+  },
+  {
+   "severity": "medium",
+   "what": "The changed plugins aren't what makes the post. The plank stack added this session doesn't appear in the film, and the Plant\u00e9 chemistry the post is about isn't in any plugin, so the game has no lead cell anyone can charge or swap.",
+   "where": "plugins/plankstack.jl (static meshes only); physics/plante.jl is included only by movies/plante.jl",
+   "evidence": "grep finds no plugin that loads physics/plante.jl. PlankStackSys.step! only builds three merged meshes once.",
+   "suggestion": "Turn the Plant\u00e9 cell into a plugin wired to the existing pots, with a lead the player can swap and plates whose state lasts, so it can later replace the clay pots as the motor's battery."
+  }
+ ],
+ "addressed": true,
+ "response": "All three stand. The miss note on swap-the-leads already says what the retake needs: bubbles from the model's gas current that stop when the lead stops gassing, plate colour from the oxide/sponge layers, and the clip carried across by Lumi's wing, the whole jar with its cords to the pots in frame. That retake waits on the jar as a real plugin (the draft costs 430 ms a frame, todo #812), so the chemistry is in the game and not only in the movie script. s184 went to the planks first: their landing bug (no CCD in PrintSim's BodySolver) was the root cause of 'Planks that stop in the air'."
+}
