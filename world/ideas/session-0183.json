@@ -1,0 +1,17 @@
+{"ideas": [
+ {"title": "A plank road the wheel can feel",
+  "goal": "The player lays planks however they like, then rolls the cart's real wheel (a PrintSim body on an axle joint, not a rail) over them: it runs smooth over a well-laid run, thumps and loses speed at a gap, tips a plank that rests on another into a see-saw, and stalls against a step. Laying a road the wheel likes is the skill, and you see why it failed.",
+  "toward": "Road steps 'plank road' and 'wheels, axle and frame on a plank track': the cart's own wheels on the player's own road, judged by contact, which is what the dune run in the big moment needs.",
+  "idea": "s183 found the root cause of the frozen and level planks: on landing a corner tunnels through a sand triangle, its barrier goes infinite and the island never moves again. A swept-CCD step cap per island (PrintSim's swept_ccd kernels, as IPC does) lets planks rock onto the sand and rest on each other; then an oak wheel on a revolute joint with real mass rolls across them, and its speed loss at each gap comes out of the contact impulses.",
+  "form": "PrintSim engine work (CCD in the body solver), then a traced side-on film at wheel height of the wheel crossing a road that has one good stretch, one gap and one see-saw plank."},
+ {"title": "Brake down the dune, fizz in the jar",
+  "goal": "Driving the cart down the far side of the dune, the player holds the brake lever: the drum motor turns into a dynamo, the cart slows, and the jar on the cart fizzes as the plates take charge back; brake too hard and the wheels lock and skid in the sand, too soft and the cart runs away.",
+  "toward": "Road step 'braking that charges the plates', joining three existing solved parts (motor table, circuit with sagging cells, Plante kinetics) into one loop on the cart.",
+  "idea": "Back-EMF from the drum motor's solved torque table at the wheel's speed, the circuit solver closing through the Plante jar's two plates (their Tafel split decides how much goes into lead and how much into gas), and the braking torque on the axle from the current; the wheel slips when the torque passes friction times load. Someone watching sees the cart slow on the slope while bubbles stream up in the jar.",
+  "form": "A cart mode in Jump in with a brake key, and a film riding beside the cart down the slope with the jar in frame."},
+ {"title": "How far does tonight's charge go",
+  "goal": "The player forms as many plate pairs as they have lead for and charge for, puts them on the cart and switches on at dusk: the cart runs along the plank road until the plates sag and it stops, and the plank it stops at moves with every choice (more plates, better road, fewer friends aboard).",
+  "toward": "The big goal's core loop, 'stops where the numbers say it will': capacity from Plante.capacity, the motor's efficiency from its table, rolling resistance from the planks the player laid.",
+  "idea": "Each plate pair's charge from the plante.jl forming history (swapped hourly holds 0.25 Ah, left on holds nothing); the circuit sags as the plates' potential drops; the motor torque from the wound or stone field table; the cart's speed from the solved resistance. The stop point is not set anywhere: it is where the current can no longer beat the road.",
+  "form": "A Jump in run with the plates on the cart, and a dusk film from the start of the road to the plank where it stops."}
+]}

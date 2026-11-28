@@ -366,7 +366,7 @@ function bounded_step!(x, base, bound, one)
     return nothing
 end
 
-function body_step_bound!(bound, q, base, anchor, model, T, C, one, σ::Float32)
+function body_step_bound!(bound, q, base, anchor, model, T, C, one, σ::Float32, island = OneIsland())
     i = KI.get_global_id(Int32).x
     i <= length(C.point_owner) || return nothing
     @inbounds for slot in 1:SLOTS
@@ -393,7 +393,9 @@ function body_step_bound!(bound, q, base, anchor, model, T, C, one, σ::Float32)
             friction = min(C.grip[1, own], C.grip[1, mesh]) > 0 || min(C.grip[2, own], C.grip[2, mesh]) > 0
             stretch = friction && T.lagged[slot, i] > 0 ? Pt * (T.spring[slot, i] + slip) : zero(Vec3f)
             cap = contact_step_bound(gap, normal, stretch, delta, σ)
-            Atomix.@atomic :monotonic min(bound[1], reinterpret(UInt32, cap))
+            k = contact_island(island, model, source, target)
+            k == 0 && continue
+            Atomix.@atomic :monotonic min(bound[k], reinterpret(UInt32, cap))
         end
     end
     return nothing

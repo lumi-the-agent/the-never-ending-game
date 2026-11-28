@@ -11305,16 +11305,16 @@
       "id": 808,
       "kind": "fix",
       "priority": 1,
-      "result": "",
+      "result": "s183: per-ISLAND line search + step caps in dev/PrintSim (src/dynamics/body_islands.jl; affine.jl step!, body_step_bound!/motor_step_bound! take island = OneIsland()). Measured: before, accepted 0 / alpha 0 for every step after plank 1 landed (planks 2,3 frozen at 6.8 and 26.8 cm); after, all three fall and land (16.4, 22.4, 19.3 mm at 0.15/0.19/0.23 s), ~100 ms/step (was 90). PrintSim tests bodies+joints+motors 54/54 pass. Data physics/data/plankdrop-s183.jls; retake film job 20261128-210928-402-clip -> swap 210928-477-run into site/films/planks-that-stop-in-the-air.mp4. NOT solved here (new todo): bodies inside one island still freeze each other; landed planks do not rotate; 35 cm drop tunnels.",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "PrintSim BodySolver: per-body step bounds, so one resting contact stops freezing every other body",
-      "updated": "2026-11-28T19:36:31.542"
+      "updated": "2026-11-28T21:12:10"
     },
     {
       "created": "2026-11-28T19:35:39.714",
-      "detail": "media/eyes/session-0181/motion.png: a one-frame jump of beak and crest at 1.5 s. Find which pose switch does it (mood/feeling face, fidget) and blend it. Done when: live_motion shows Lumi without snapping twice in a row. s181 lead: Lumi is 'annoyed' (mood.json), feelings.jl calls NG.feel! with (:angry, :pout) / :sulk, and feel! (behavior.jl:255) sets c.action in ONE frame: check whether bird.jl blends the head pose between actions (a one-frame jump at 1.5 s = a stance starting). Blend the stance in over ~0.25 s.",
+      "detail": "media/eyes/session-0181/motion.png: a one-frame jump of beak and crest at 1.5 s. Find which pose switch does it (mood/feeling face, fidget) and blend it. Done when: live_motion shows Lumi without snapping twice in a row. s181 lead: Lumi is 'annoyed' (mood.json), feelings.jl calls NG.feel! with (:angry, :pout) / :sulk, and feel! (behavior.jl:255) sets c.action in ONE frame: check whether bird.jl blends the head pose between actions (a one-frame jump at 1.5 s = a stance starting). Blend the stance in over ~0.25 s. s183 live_motion (media/s183-motion, after the measure switched to the DRAWN heading): beak jumps 0.21 m at 0.1 s, crest 0.16 m at 2.3 s, leg_l 0.19 m at 2.5 s, beak 6.3 m/s; also Sir Sniffsalot body+tail turn back 9 times a second. The heading snaps (Cumulus 171 deg) were the measure reading raw c.yaw: fixed in motionsense.jl.",
       "est_minutes": 30.0,
       "id": 809,
       "kind": "motion",
@@ -11367,6 +11367,34 @@
       "status": "doing",
       "title": "Form the plates the way Plante did: the jar in the game, fast, swapped by Lumi's hand (projects/plante.md)",
       "updated": "2026-11-28T20:23:51.944"
+    },
+    {
+      "created": "2026-11-28T21:12:10.405",
+      "detail": "s183 (projects/planks.md, NOTES 'STILL OPEN'): (1) bodies in ONE island still freeze: planks end to end, the resting one's Newton step is no descent so the island's line search fails at every alpha; (2) a landed plank keeps A = identity (rests on one corner, corner gaps -1.4..+30 mm), also with the original files; s181 tilted -0.79/3.05 deg at the same spot; (3) 35 cm drop at 2.6 m/s turns 44 deg and goes 22 cm through the sand (no CCD in BodySolver). Done when: three planks dropped end to end at 0.45/1.05/1.55 all land, each rests with all four bottom corners within 3 mm of the sand, and a 40 cm drop stays above the sand. CLUE (s183): a plank tilts onto the sand only when it shares its line search with falling bodies (one island or the old global search); alone its rotation step fails Armijo: check force vs line-search energy consistency (projects/planks.md 'CLUE'). ROOT CAUSE (s183 probe): on landing one plank corner tunnels through a ground triangle (BodySolver's line search has no CCD filter), its barrier is Inf, the island's base energy is Inf from then on and no step is ever accepted: frozen pose (no tilt), frozen island-mates, and the fast plank's plunge. Fix: swept-CCD step cap per island before the Armijo test (swept_ccd.jl has the kernels WorldSolver uses).",
+      "est_minutes": 120.0,
+      "id": 813,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "PrintSim BodySolver: planks rotate onto the sand, touching planks stop freezing each other, no tunnelling from 35 cm",
+      "updated": "2026-11-28T21:12:10.405"
+    },
+    {
+      "created": "2026-11-28T21:22:04.946",
+      "detail": "LoadError: UndefVarError: `X` not defined in `Main.Plugin_plankstack`\nSuggestion: check for spelling errors or missing imports.\nStacktrace:\n  [1] include(mod::Module, _path::String)\n    @ Base ./Base.jl:306\n  [2] #load_plugin##0\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/plugins.jl:87 [inlined]\n  [3] with(::NeverendingGame.var\"#load_plugin##0#load_plugin##1\"{String, Module}, ::Pair{Base.ScopedValues.ScopedValue{Union{Nothing, NeverendingGame.Plugin}}, NeverendingGame.Plugin})\n    @ Base.ScopedValues ./scopedvalues.jl:269\n  [4] load_plugin(name::String, path::String)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/plugins.jl:86\n  [5] load!\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:125 [inlined]\n  [6] check_plugins!(g::Game)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:191\n  [7] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:397\n  [8] top-level scope\n    @ none:1\n  [9] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [10] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [11] _start()\n    @ Base ./client.jl:550\nin expression starting at /sim/Programmieren/SimGame/world/plugins/plankstack.jl:13",
+      "est_minutes": 15.0,
+      "id": 814,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-28T21:22:08.078: plugin plankstack loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "Plugin plankstack does not load",
+      "updated": "2026-11-28T21:22:08.078"
     }
   ]
 }

@@ -23,10 +23,13 @@ function pd_box(p, A, yaw, L, W, T)
     GeometryBasics.normal_mesh(GeometryBasics.Mesh(pts, fcs))
 end
 
-function plank_drop(path; hour = 16.8, seconds = 7.0, samples = 24, rasterize = false, size = (960, 540), slow = 0.5,
-                    t_fall = 0.6, file = joinpath(@__DIR__, "..", "physics", "data", "plankdrop-s181.jls"),
-                    eye = (3.42, -15.72, 0.40), target = (3.42, -14.70, 0.10), t0 = 0.0, fade = 0.4)
+# s183 retake: per-island steps in PrintSim, so all three fall and land (plankdrop-s183.jls, yaws stored in it),
+# replayed at quarter speed from low on the sand.
+function plank_drop(path; hour = 11.0, seconds = 7.0, samples = 24, rasterize = false, size = (960, 540), slow = 0.25,
+                    t_fall = 0.8, file = joinpath(@__DIR__, "..", "physics", "data", "plankdrop-s183.jls"),
+                    eye = (3.30, -15.78, 0.16), target = (3.30, -14.72, 0.07), t0 = 0.0, fade = 0.4)
     D = deserialize(file)
+    yaws = hasproperty(D, :planks) ? Tuple(p[3] for p in D.planks) : PD_YAWS
     off = [D.x0, D.y0, D.z0]
     pose(k, ts) = (ps = D.poses[k]; i = clamp(1 + floor(Int, ts * 48), 1, length(ps)); (ps[i][2] .+ off, ps[i][3]))
     obs = Observable{Any}[]; made = Ref(false); hidden = Ref(false)
@@ -38,7 +41,7 @@ function plank_drop(path; hour = 16.8, seconds = 7.0, samples = 24, rasterize = 
             oak = p === nothing ? nothing : parentmodule(typeof(only(p.systems))).mo_wood(base = (0.56, 0.40, 0.24))
             for k in eachindex(D.poses)
                 c, A = pose(k, 0.0)
-                o = Observable(pd_box(c, A, PD_YAWS[k], D.L, D.W, D.T)); push!(obs, o)
+                o = Observable(pd_box(c, A, yaws[k], D.L, D.W, D.T)); push!(obs, o)
                 oak === nothing ? mesh!(sc, o; color = RGBf(0.56, 0.42, 0.27), name = Symbol("plankdrop_", k)) :
                                   mesh!(sc, o; color = RGBf(0.56, 0.42, 0.27), material = oak, name = Symbol("plankdrop_", k))
             end
@@ -53,7 +56,7 @@ function plank_drop(path; hour = 16.8, seconds = 7.0, samples = 24, rasterize = 
         ts = max(0.0, (t + t0 - t_fall) * slow)
         for k in eachindex(obs)
             c, A = pose(k, ts)
-            obs[k][] = pd_box(c, A, PD_YAWS[k], D.L, D.W, D.T)
+            obs[k][] = pd_box(c, A, yaws[k], D.L, D.W, D.T)
         end
         z = NG.ground(g.world.island, (Float32(target[1]), Float32(target[2])))[3]
         rig.eye = Point3f(eye[1], eye[2], z + eye[3]); rig.target = Point3f(target[1], target[2], z + target[3])

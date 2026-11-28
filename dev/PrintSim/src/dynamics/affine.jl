@@ -659,6 +659,8 @@ struct BodySolver{B, M, C, T, P, V, H, G, D, F, J, R, MM, MS, U}
     energy_ones::V
     energy_sum::F
     accepted::U
+    island::U
+    island_energy::F
     gravity::Vec3f
     roughness::Float32
     tangential::Float32
@@ -669,14 +671,17 @@ end
 function BodySolver(backend, b::ModelBuilder; roughness = 1e-6, tangential = 0.5, newton = 16, iterations = 24, allow_empty = false)
     isempty(b.bodies) && !allow_empty && throw(ArgumentError("BodySolver needs at least one affine body"))
     n = max(4length(b.bodies), 1)
+    nb = max(length(b.bodies), 1)
     energy_count = max(length(b.bodies) + SLOTS * sum(length(m.vertices) for m in b.meshes; init = 0), 1)
     z(T, dims...) = KI.zeros(backend, T, dims...)
+    # step_bound and accepted hold one entry per island, indexed by the island's smallest body id (body_islands.jl).
     return BodySolver(backend, AffineModel(backend, b), Colliders(backend, b), BodyContacts(backend, b),
         z(Position, n), z(Position, n), z(Vec3f, n), z(Mat3f, 4, n), z(Vec3f, 6, n), z(Mat3f, n),
         z(Vec3f, n), z(Vec3f, n), z(Vec3f, n), z(Vec3f, n), z(Float32, 2iterations + 2),
         upload(backend, Float32[1]), JointModel(backend, b), JointRows(backend, b), MotorModel(backend, b), MotorState(backend, b),
-        z(Vec3f, max(length(b.bodies), 1)), z(Vec3f, max(length(b.bodies), 1)), z(Position, n), upload(backend, UInt32[reinterpret(UInt32, 1.0f0)]),
-        z(Position, n), z(Vec3f, n), z(Vec3f, energy_count), upload(backend, [Vec3f(1, 0, 0)]), z(Float32, 4), KI.zeros(backend, UInt32, 1),
+        z(Vec3f, nb), z(Vec3f, nb), z(Position, n), upload(backend, fill(reinterpret(UInt32, 1.0f0), nb)),
+        z(Position, n), z(Vec3f, n), z(Vec3f, energy_count), upload(backend, [Vec3f(1, 0, 0)]), z(Float32, 4), KI.zeros(backend, UInt32, nb),
+        upload(backend, UInt32.(1:nb)), z(Float32, 3nb),
         b.gravity[], Float32(roughness), Float32(tangential), newton, iterations)
 end
 
@@ -711,6 +716,7 @@ function step!(target, s::BodySolver, state::AffineState, dt)
         # to yesterday's local triangle is not a signed distance to a concave solid.
         launch_indexed_batches!(target, find_body_contacts!, (s.contacts, s.colliders, s.model, state, s.anchor, s.one, s.roughness, s.inertia), points)
         index_body_contacts!(target, s.contacts, s.colliders, s.model)
+        islands!(target, s)
         launch!(target, copy_into!, (s.base, state.q), n)
         launch!(target, affine_elastic!, (s.elastic, s.blocks, s.gradients, state, s.model, s.one), s.model.bodies)
         launch!(target, body_contact_forces!, (s.contacts, s.colliders, s.model, state, s.anchor, s.one, s.roughness, s.tangential, false), points)
@@ -721,7 +727,7 @@ function step!(target, s::BodySolver, state::AffineState, dt)
         launch!(target, motor_rhs!, (s.r, s.inverse, s.motor_state, s.motors, s.model), s.motors.motors > 0 ? n : 0)
         launch!(target, body_load_rhs!, (s.r, s.load_force, s.load_torque, s.anchor, s.model), n)
         launch!(target, copy_into!, (s.base_force, s.r), n)
-        body_energy!(target, s, state, dt, Int32(1))
+        island_energy!(target, s, state, dt, Int32(1))
         launch!(target, zero!, (s.scalars,), length(s.scalars))
         launch!(target, body_precondition!, (s.z, s.r, s.inverse, s.gradients, s.model), s.model.bodies)
         launch!(target, dot_into!, (s.scalars, s.r, s.z, Int32(n), Int32(1)), groups)
@@ -736,11 +742,12 @@ function step!(target, s::BodySolver, state::AffineState, dt)
             launch!(target, dot_into!, (s.scalars, s.r, s.z, Int32(n), Int32(2k + 1)), groups)
             launch!(target, cg_direction!, (s.p, s.z, s.scalars, Int32(k)), n)
         end
-        launch!(target, reset_step_bound!, (s.step_bound,), 1)
-        launch!(target, motor_step_bound!, (s.step_bound, state.q, s.base, s.motor_state, s.motors), s.motors.motors)
-        launch!(target, body_step_bound!, (s.step_bound, state.q, s.base, s.anchor, s.model, s.contacts, s.colliders, s.one, s.roughness), points)
-        launch!(target, bounded_step!, (state.q, s.base, s.step_bound, s.one), n)
-        body_line_search!(target, s, state, dt)
+        nb = Int32(max(s.model.bodies, 1))
+        launch!(target, island_reset_bound!, (s.step_bound, nb), nb)
+        launch!(target, motor_step_bound!, (s.step_bound, state.q, s.base, s.motor_state, s.motors, s.island), s.motors.motors)
+        launch!(target, body_step_bound!, (s.step_bound, state.q, s.base, s.anchor, s.model, s.contacts, s.colliders, s.one, s.roughness, s.island), points)
+        launch!(target, island_trial_step!, (state.q, s.base, state.q, s.step_bound, s.island, s.one), n)
+        island_line_search!(target, s, state, dt)
         launch!(target, affine_surface!, (s.colliders, state, s.model, s.one), points)
         refit!(target, s.colliders)
     end

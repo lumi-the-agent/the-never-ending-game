@@ -18,6 +18,13 @@ at its best (look at the traced frame first). Queue the film by mid-session. Six
   friends). drawn-wire is SHELVED as a show (projects/shelf/drawn-wire.md); its physics stays as cart parts.
 
 ## Where things are
+- s183 PLANKS FALL: PrintSim BodySolver now searches PER ISLAND (dev/PrintSim/src/dynamics/body_islands.jl, uncommitted,
+  tests bodies/joints/motors 54/54). #808 done. OPEN #813, ROOT CAUSE FOUND: on landing a plank corner tunnels through
+  a sand triangle (BodySolver's line search has NO CCD), its barrier is Inf, the island's energy is Inf forever, no
+  step accepted: no tilt, island-mates frozen, fast plank dives. NEXT: swept-CCD cap per island (swept_ccd.jl). Retake of 'Planks that
+  stop in the air' renders to media/s183-plankdrop.mp4 (402-clip; 477-run only copies it to media/, NOT
+  into the post): WATCH it, then cp to site/films/planks-that-stop-in-the-air.mp4 AND rewrite caption+miss together.
+  LESSON s183: never change a caption before its film is on the page (the critic judged the old film under it). Never git checkout in dev/ (I did once in s183).
 - s182 NEW PROJECT projects/plante.md 'Form the plates the way Plante did' (passed, todo #812; fieldcoil.md SHELVED).
   physics/plante.jl: Tafel split solid vs gas per plate; 6 h from the pots: left on 0 Ah, swapped hourly 0.25 Ah.
   Film movies/plante.jl (jar beside the pots, swap at 2.5 s, quiet while the lead drinks the current). Post

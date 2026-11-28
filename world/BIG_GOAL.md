@@ -24,7 +24,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
   - [ ] Cast the plates in beach sand: stamp, pour, it freezes, dig it out (casting.md; s170 foot 942 g; s171 lead look)
 - [ ] Wheels, axle and a wooden frame on a plank track and in sand; the friends push it
   - [ ] The plank road on the dune: player lays planks in Jump in, friends push the empty cart (todo #755)
-    - [ ] Lay the plank road yourself: planks are PrintSim bodies on the sand (projects/planks.md; s181 first drop, global step bound freezes falling planks)
+    - [ ] Lay the plank road yourself: planks are PrintSim bodies on the sand (projects/planks.md; s183: each island its own step, three planks fall and land; next: rotation, touching planks)
   - [ ] Stuck in the sand: dig/plank/push it free (#773; s169 in game: sinks, Q push, R dig; next: planks, film)
   - [ ] Sand fences: the solved wind builds drifts the player shapes into the cart's ramp (projects/wind.md)
 - [ ] The cart: accumulator, motor and switch on the frame; it drives because the parts do, and stops when the charge runs out

@@ -212,7 +212,7 @@ function set_load!(s::BodySolver, body::Integer; force = Vec3f(0), torque = Vec3
     return s
 end
 
-function motor_step_bound!(bound, q, base, output, motors)
+function motor_step_bound!(bound, q, base, output, motors, island = OneIsland())
     i = KI.get_global_id(Int32).x
     i <= motors.motors || return nothing
     @inbounds begin
@@ -229,7 +229,7 @@ function motor_step_bound!(bound, q, base, output, motors)
         # Resolve the magnetic wells even when inertia alone would cross several of them.
         limit = Float32(π) / Float32(motors.steps[i])
         cap = min(1.0f0, limit / max(abs(delta), 1.0f-30))
-        Atomix.@atomic :monotonic min(bound[1], reinterpret(UInt32, cap))
+        Atomix.@atomic :monotonic min(bound[island_of(island, a)], reinterpret(UInt32, cap))
     end
     return nothing
 end

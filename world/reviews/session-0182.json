@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "The only post is a 7-second film of one frozen frame: two brown planks hang in mid-air on the left and one lies further back, and nothing moves at all. The caption honestly calls it a bug report, but a film where nothing happens shows no drop, no landing and no cause, and the floating planks are the broken thing itself.",
+ "real_change": "No plugins were added or changed this session, so the post has no code to check. By the caption, the existing rigid-body step uses one shared step limit, so when one body comes to rest the others stop too. That is a bug in existing physics, not a new behaviour. The film shows only the state after that bug, held still.",
+ "surprise": 1,
+ "surprise_why": "Planks hanging in the air because of a solver bug is a regression shown as a still, not something the game newly does, and nothing in it moves.",
+ "fun": 0,
+ "fun_why": "Seven seconds of a still image of three planks has nothing to watch even once, let alone again.",
+ "real": 2,
+ "real_why": "Contact-based settling is a fine goal, but what the post shows is the simulation failing: a shared step limit freezes every body, which is the opposite of a simulation that holds up.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "Two planks float in mid-air for the whole film. Nothing drops, nothing lands, and the plank that supposedly landed first is never shown landing.",
+   "where": "planks-that-stop-in-the-air.mp4, all 16 storyboard frames; at-25 and at-50 are pixel-identical",
+   "evidence": "The left pair of planks sits well above its own shadows, which are offset on the grass below. The storyboard frames differ only in a fade on the last one. The drop and the moment one plank lands, which the caption describes, never appear.",
+   "suggestion": "Fix the solver first so each body has its own sleep/step limit, then film all three planks falling, bouncing and settling into a road. Post the bug only as a before/after next to the fix."
+  },
+  {
+   "severity": "high",
+   "what": "The film is a static frame stretched to 7 seconds, so a viewer cannot tell it is a film or what the planks are for.",
+   "where": "planks-that-stop-in-the-air.mp4, whole film",
+   "evidence": "Every storyboard frame shows the same camera and the same plank positions. The plank road and the cart are not recognisable as such, and no hand, beak or mechanism releases the planks.",
+   "suggestion": "Show the release (Lumi dropping them, or a visible start point) and the fall, with the cart road framed so the purpose is clear."
+  },
+  {
+   "severity": "medium",
+   "what": "The framing is weak. Half the picture is a large dark shadow and empty sand, and the planks are thin brown slabs on bare grass.",
+   "where": "planks-that-stop-in-the-air-at-50.jpg",
+   "evidence": "The lower half of the frame is shadow over sand. The planks take up a thin strip in the middle and have no grain or plank-end detail to show they are oak.",
+   "suggestion": "Lower and move the camera closer so the planks and their contact with the ground fill the frame, and give them a wood material that reads as oak."
+  }
+ ],
+ "addressed": true,
+ "response": "s183: the cause was found and fixed in PrintSim (each group of touching bodies now searches its own step, dev/PrintSim/src/dynamics/body_islands.jl): all three planks now fall and land in the solve (0.15/0.19/0.23 s). Retake of the same post queued (jobs 20261128-210928-402-clip, swapped into site/films/planks-that-stop-in-the-air.mp4 by 210928-477-run): quarter speed so the fall is followed, hour 11.0 (high sun, no long foreground shadow), camera 1.06 m from the planks at 16 cm so they fill the width and the gap under each shows. Caption rewritten for the retake; the miss note stays until the critic sees it. Not done: no hand or beak releases the planks yet (the drop in Jump in comes after todo #813), and the road and cart are not in frame."
+}

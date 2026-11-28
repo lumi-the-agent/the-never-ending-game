@@ -50,7 +50,9 @@ function record_motion!(tracks::Dict{Int32,MotionTrack}, g::Game)
     for c in g.world.creatures
         tr = get!(() -> MotionTrack(c.name), tracks, c.id)
         push!(tr.body, Point3f(c.pos))
-        push!(tr.yaw, c.yaw)
+        # s183: the heading as DRAWN (scenery.jl turn_drawn! eases a plugin's outright `yaw =` at DRAWN_TURN); the raw
+        # c.yaw reported one-frame 171 deg 'snaps' (Cumulus at a cairn) that nobody ever saw on screen
+        push!(tr.yaw, drawn_yaw(c))
     end
     st = g.stage
     for (sp, h) in st.herds
