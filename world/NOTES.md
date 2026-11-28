@@ -1756,3 +1756,20 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   eased at 4.5 rad/s), so a plugin's outright `yaw =` (cairns.jl 178, 290; beach, hideseek, berry_race...) was
   reported as a one-frame 171 deg snap nobody saw. Now it records drawn_yaw(c). Part positions were always the drawn
   ones: Lumi's beak/crest/leg jumps of ~0.2 m a frame (s183 live_motion) are REAL and still open.
+
+## The island's weather (s185, physics/weather.jl, plugins/wind.jl, project windmill)
+- Everything is a PURE function of the island clock: Weather.mean_wind(days) (10-min mean at 10 m + heading it blows
+  TOWARD), Weather.wind(days, t, z; x, y) (+ gusts), days = w.t / w.day_length (day_length 18000 s), t = w.t seconds.
+  Films, the human's game and any precomputed night agree because nothing has state.
+- Gusts are ONE field: never give a second consumer its own gust time series (the critic's trap: a tint over the grass
+  while the mill reads something else). Use GustField(U_at_z, z; Uc = Weather.convection(U10)) and gust(F, t, s, n),
+  s/n = along/across-wind coordinates of the point. The same Uc for every height, or heights become different fields.
+- Cost: the per-plant sum is 96 cos; precompute GustField once per update (the Kaimal pow per plant cost 2.2 ms).
+- No SpecialFunctions in the game env: Weather.Φ is A&S 26.2.17.
+- game_clip(setup = g -> g.world.t += g.world.day_length) films a later island day (skip_to_hour! only moves to
+  the next occurrence of the hour). Island day 31 afternoon is a gale (7.7 m/s at 1 m), night 33 dead calm.
+- THE ISLAND'S HOUR (s185 bug): the game's day phase is mod(w.t/day_length + 0.3, 1), and the shown hour is WARPED
+  (warp_day, longer daylight). Weather must use island_days(t) = t/dl + 0.3 and hour = 24 warp_day(mod(days,1))
+  (plugins/wind.jl); my first version put the sea breeze and the calm nights 7 h off the sun.
+- Rain rides the wind (plugins/showers.jl s185): a drop h above ground sits vx*h/6.3 upwind, streaks tilted along
+  (vx, vy, -6.3). In the day-31 gale (10 m/s at 3 m) it slants ~58 deg (media/s185-rain-gale.png).

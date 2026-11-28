@@ -5,72 +5,65 @@
       "post": "swap-the-leads",
       "session": 184,
       "title": "Swap the leads",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The copper lead jumps from the right sheet (at-25, storyboard row 1) to the left sheet (at-50, at-75) between two frames: no hand, tool or motion moves it, it just teleports and the wire's slack loop changes shape with it."
     },
     {
       "post": "planks-that-stop-in-the-air",
       "session": 184,
       "title": "Planks that stop in the air",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "All 16 storyboard frames and at-25/50/75 are pixel-for-pixel the same: seven seconds of a frozen picture, so there is no 'moment one plank came to rest' to see, and no way to tell which plank that was."
     },
     {
       "post": "",
       "session": 183,
       "title": "storyboard frames 5-6 (around 2.5 s); compare plante-swaps-the-leads-at-25.jpg (thick copper cord to the right lug) with -at-50.jpg (the same cord now to the left lug)",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The copper lead doesn't move from one sheet to the other. It vanishes from the right lug and appears on the left lug between two frames. No beak or hand makes the swap, and the cords don't cross as the script's comment says they do."
     },
     {
       "post": "",
       "session": 183,
       "title": "all 16 storyboard frames; at-25 / at-50 / at-75 are pixel-for-pixel alike apart from the cord",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The caption is about forming lead plates, but the film never shows any forming. The model computes that plate A stops fizzing and loses its oxide while plate B browns, then A fizzes hydrogen. On screen there's one uniform brown slab filling the jar, with no visible bubbles, no visible grey lead and no change from the first frame to the last."
     },
     {
       "post": "copper-on-iron",
       "session": 182,
       "title": "Copper on iron",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The coils the caption is about are mostly hidden. The black arch covers them from above and you see them only through a dark gap, as orange blobs with a few loose copper loops. You can't make out 'two hundred turns a side, every one laid in the place it would really take'."
     },
     {
       "post": "the-cart-on-a-cord",
       "session": 182,
       "title": "The cart on a cord",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Storyboard frames 10-12: a pink-and-green flower blob slides into the bottom-right foreground and covers part of the frame next to the cart. The camera passes through scenery."
     },
     {
       "post": "",
       "session": 182,
       "title": "planks-that-stop-in-the-air.mp4, all 16 storyboard frames; at-25 and at-50 are pixel-identical",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Two planks float in mid-air for the whole film. Nothing drops, nothing lands, and the plank that supposedly landed first is never shown landing."
     },
     {
       "post": "",
       "session": 182,
       "title": "planks-that-stop-in-the-air.mp4, whole film",
-      "weight": 0.36,
-      "what": "The film is a static frame stretched to 7 seconds, so a viewer cannot tell it is a film or what the planks are for."
-    },
-    {
-      "post": "",
-      "session": 181,
-      "title": "plugins/irondrum.jl:234, :322, :370; physics/fieldcoil.jl stall()",
       "weight": 0.216,
-      "what": "The caption says 'this coil makes about a ninth of the stones' pull', but the motor in the game still runs on the stones' field. With the wound field drawn, a switched-on drum would turn exactly as strongly as it did with the lodestones."
+      "what": "The film is a static frame stretched to 7 seconds, so a viewer cannot tell it is a film or what the planks are for."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-28T22:12:44",
+  "ended": "2026-11-28T23:18:11",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.63,
-    "picture": 0.28,
+    "feature": 0.38,
+    "picture": 0.17,
     "self": 0.01,
     "sound": 0.01
   },
@@ -389,7 +382,7 @@
     "pots_sagged",
     "plank_stack_stood"
   ],
-  "joy": 0.0,
+  "joy": 0.32,
   "judged_posts": [
     {
       "form": "Change to how the island is lit: a quiet still of new light",
@@ -847,8 +840,8 @@
     "session": 183,
     "why": "Electrochemistry with real kinetics would be new for the island, but what the film shows is another jar beside the clay pots with a wire that changes place, the same battery and motor bench the last dozen posts came from."
   },
-  "loneliness": 0.73,
-  "perceived_until": "2026-11-28T21:26:28",
+  "loneliness": 0.81,
+  "perceived_until": "2026-11-28T22:29:35",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -862,44 +855,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "polish"
-      ],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 0.2,
-      "repeat_factor": 0.2154434690031884,
-      "repetition": {
-        "form": "New crafted prop shown still, nothing happens",
-        "form_count": 0,
-        "nearest": "My first glazed jar",
-        "post": "My land yacht",
-        "score": 6,
-        "shared": "a newly crafted prop placed on the island and shown quietly in a still, nothing happens",
-        "similarity": 6
-      },
-      "session": 165,
-      "touched": [
-        "landyacht.jl"
-      ],
-      "values": {
-        "polish": 1.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1613,6 +1568,39 @@
       "touched": [],
       "values": {},
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "film",
+        "polish"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/a-gust-crosses-the-meadow.mp4"
+      ],
+      "new_plugins": [],
+      "points": 8.0,
+      "session": 185,
+      "touched": [
+        "showers.jl",
+        "wind.jl"
+      ],
+      "values": {
+        "film": 6.0,
+        "polish": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -2014,7 +2002,7 @@
     "self": "1523826980317287528",
     "wishes": 23
   },
-  "started": "2026-11-28T21:32:43",
+  "started": "2026-11-28T22:35:36",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2210,7 +2198,9 @@
       "Peridynamics.trunc_pyramid",
       "MakieControlPlots.install_examples",
       "StochasticGroundMotionSimulation.Oscillator",
-      "MeshArrays.GridLoadVar"
+      "MeshArrays.GridLoadVar",
+      "BloqadeWaveforms.sample_clock",
+      "ImplicitBVH.traverse_rays"
     ],
     "games": [
       "Super Mario 64",
@@ -2389,7 +2379,10 @@
       "Civilization (video game)",
       "Prince of Persia: The Sands of Time",
       "Red Dead",
-      "Pong"
+      "Pong",
+      "Zaxxon",
+      "Thief II: The Metal Age",
+      "Tekken 3"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2865,7 +2858,10 @@
       "MCMCChain",
       "SeisIO",
       "EcoSISTEM",
-      "WaspNet"
+      "WaspNet",
+      "MPISphericalHarmonics",
+      "SimulationBasedInference",
+      "GAlgebra"
     ],
     "vision": [
       "ProPainterRunner",
@@ -2875,7 +2871,9 @@
       "ZImageRunner",
       "MatAnyoneRunner",
       "PPDocLayoutRunner",
-      "NeuralLUTRunner"
+      "NeuralLUTRunner",
+      "SAM2Runner",
+      "Hunyuan3DRunner"
     ]
   },
   "surprise_seen": 183

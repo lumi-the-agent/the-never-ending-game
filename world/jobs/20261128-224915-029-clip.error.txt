@@ -1,0 +1,23 @@
+UndefVarError: `Point3f` not defined in `Main.ClipScript`
+Suggestion: check for spelling errors or missing imports.
+Hint: a global variable of this name also exists in GeometryBasics.
+    - Also exported by Makie (loaded but not imported in Main).
+    - Also exported by RayMakie (loaded but not imported in Main).
+    - Also exported by WGLMakie (loaded but not imported in Main).
+Stacktrace:
+ [1] gust_film(path::String; hour::Float64, days_ahead::Int64, seconds::Float64, samples::Int64, rasterize::Bool, size::Tuple{Int64, Int64}, eye::Tuple{Float64, Float64, Float64}, target::Tuple{Float64, Float64, Float64}, warmup::Int64, fade::Float64)
+   @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/gust.jl:11
+ [2] invokelatest
+   @ ./Base_compiler.jl:250 [inlined]
+ [3] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:210
+ [4] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:378
+ [5] top-level scope
+   @ none:1
+ [6] eval(m::Module, e::Any)
+   @ Core ./boot.jl:489
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:283
+ [8] _start()
+   @ Base ./client.jl:550

@@ -2331,12 +2331,12 @@
       "id": 167,
       "kind": "fix",
       "priority": 1,
-      "result": "Fixed s34: media/s34/traced-night-live.png (live path tracing at 02:13, 20 s on) then media/s34/raster-after-trace.png (switched off, screenshot works). Cause: moving emissive meshscatters (nightglow 858 motes) re-pushed as Hikari area lights every frame, never freed -> 549 MB light array OOM; setrasterize! then failed half way and returned early forever. Fix: NG.path_traced(game) holds glowing plots still (nightglow, clouds, firefly home); set_path_tracing!(g,false) forces the full rebuild. Patch for the human: patches/raymakie-emissive-meshscatter-leak.md.\nHappened again at 2026-11-23T20:17:07.397.\nperfectionist-0049: Duplicate of #175: the screenshot fails only after night path tracing runs out of memory. Daytime trace on/off and screenshots worked in this review.\nHappened again at 2026-11-24T08:38:04.812.\nperfectionist-0058: Duplicate of #175 (path tracing out of GPU memory makes screenshots fail).\nHappened again at 2026-11-25T22:28:50.481.\nperfectionist-0100: Screenshots work: about 20 sandbox screenshots this review, plus a live path-traced one.\nHappened again at 2026-11-26T11:18:38.986.\nperfectionist-0118: live_screenshot worked over a dozen times this review, including with path tracing on.\nHappened again at 2026-11-26T18:46:53.726.\nperfectionist-0124: live_screenshot worked eight times this review.\nHappened again at 2026-11-26T21:05:15.107.\nperfectionist-0127: live_screenshot worked eight times in this review.\nHappened again at 2026-11-27T08:44:28.921.\nSame cause as #166/#673: plugins/dayfall.jl draw!: the empty-line update now resets markersize to one Vec3f together with arg1/rotation/color (it kept the old per-tile vector, RayMakie meshscatter threw DimensionMismatch). Sandbox s140: Jump in walked 6 s (10 tiles), then the line reset (DAYFALL base emptied, markersize length 1), Path tracing on, screenshot media/s140-dayfall-trace2.png (green grass, blue sea), Path tracing off, screenshot media/s140-dayfall-raster2.png: no error. Published s140.\nHappened again at 2026-11-27T17:57:06.119.\nperfectionist-0151: Fixed in s34; live screenshots worked throughout this review, including after path tracing\nHappened again at 2026-11-27T21:47:45.394.\nperfectionist-0157: Fixed s34; screenshots work, several taken this review.\nHappened again at 2026-11-28T13:17:20.205.\nperfectionist-0175: live_screenshot works repeatedly this review\nHappened again at 2026-11-28T20:17:45.544.",
+      "result": "Fixed s34: media/s34/traced-night-live.png (live path tracing at 02:13, 20 s on) then media/s34/raster-after-trace.png (switched off, screenshot works). Cause: moving emissive meshscatters (nightglow 858 motes) re-pushed as Hikari area lights every frame, never freed -> 549 MB light array OOM; setrasterize! then failed half way and returned early forever. Fix: NG.path_traced(game) holds glowing plots still (nightglow, clouds, firefly home); set_path_tracing!(g,false) forces the full rebuild. Patch for the human: patches/raymakie-emissive-meshscatter-leak.md.\nHappened again at 2026-11-23T20:17:07.397.\nperfectionist-0049: Duplicate of #175: the screenshot fails only after night path tracing runs out of memory. Daytime trace on/off and screenshots worked in this review.\nHappened again at 2026-11-24T08:38:04.812.\nperfectionist-0058: Duplicate of #175 (path tracing out of GPU memory makes screenshots fail).\nHappened again at 2026-11-25T22:28:50.481.\nperfectionist-0100: Screenshots work: about 20 sandbox screenshots this review, plus a live path-traced one.\nHappened again at 2026-11-26T11:18:38.986.\nperfectionist-0118: live_screenshot worked over a dozen times this review, including with path tracing on.\nHappened again at 2026-11-26T18:46:53.726.\nperfectionist-0124: live_screenshot worked eight times this review.\nHappened again at 2026-11-26T21:05:15.107.\nperfectionist-0127: live_screenshot worked eight times in this review.\nHappened again at 2026-11-27T08:44:28.921.\nSame cause as #166/#673: plugins/dayfall.jl draw!: the empty-line update now resets markersize to one Vec3f together with arg1/rotation/color (it kept the old per-tile vector, RayMakie meshscatter threw DimensionMismatch). Sandbox s140: Jump in walked 6 s (10 tiles), then the line reset (DAYFALL base emptied, markersize length 1), Path tracing on, screenshot media/s140-dayfall-trace2.png (green grass, blue sea), Path tracing off, screenshot media/s140-dayfall-raster2.png: no error. Published s140.\nHappened again at 2026-11-27T17:57:06.119.\nperfectionist-0151: Fixed in s34; live screenshots worked throughout this review, including after path tracing\nHappened again at 2026-11-27T21:47:45.394.\nperfectionist-0157: Fixed s34; screenshots work, several taken this review.\nHappened again at 2026-11-28T13:17:20.205.\nperfectionist-0175: live_screenshot works repeatedly this review\nHappened again at 2026-11-28T20:17:45.544.\nperfectionist-0184: live_screenshot worked repeatedly this review",
       "source": "system",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Live command screenshot failed",
-      "updated": "2026-11-28T20:17:45.544"
+      "updated": "2026-11-28T22:29:14.543"
     },
     {
       "created": "2026-11-23T08:54:31.486",
@@ -8990,7 +8990,7 @@
     },
     {
       "created": "2026-11-27T03:41:34.424",
-      "detail": "perfectionist-0181 [fun, high]: Ten sessions built pots, a drum motor, a winch, a gear and a cart, and the player can do nothing with any of it. Seven posts in a row show it from outside. Meanwhile the s177 cull took flight, sneeze, giant and kite out of Jump in, so the player now has fewer verbs than before.\nWhere: plugins/irondrum.jl, cartcord.jl, motorbench.jl; Jump in\nSuggestion: Make it a toy with a programmer's joke in it: Lumi walks to the pots and pulls a plug out of the brine (the cart stops, the volts on a little dial drop), throws the knife switch, puts a stone in the cart and watches it stall on the rise, or swaps stones for the wound field and sees it crawl at 1/9 the pull. Each action changes the real circuit, and the failure is the punchline.\nDone when: A FakeInteraction test in Jump in: walk to the switch, press E, the cart moves (position changes > 0.5 m within 10 s); add a load, it stalls. A screenshot shows Lumi's beak on the switch.\nEvidence: NG.live_tests(\"jump\"): 7 of 24 fail (KITE, SNEEZE, GIANT, FLIGHT, STRANGER undefined; 'T did not start a storm'); site posts s174-s181 all drum motor",
+      "detail": "perfectionist-0184 [fun, high]: I played Jump in for 80 s. Twenty-plus verbs (X sneeze, J swallow, T storm, Z rewind...) are on the key card, but none of them reaches the motor, cart, pots, jar or coil that about 20 sessions and every recent post were about. The other three mini games share one template (collect N in 60 s, then 'Press R to play again') with no unlock and no reason to play twice.\nWhere: Jump in; plugins firefly_catch, hideseek, berry_race\nSuggestion: Give Jump in one machine verb chain: walk to the pot row, press a key to add a pot (the voltage rises on a meter), throw the cart's switch and ride it, and drop planks that the BodySolver lands. Make the finished road a high score: how far the cart got today. Then the mini games have something to win toward.\nDone when: A FakeInteraction run in Jump in flips the cart's switch and the cart moves at least 1 m, a key places a plank that lands on the sand, and both appear in 'Things to try'.\nEvidence: reviews/p184/play/g1_0_start.png, g2_4.png, g4_4.png, play/log.txt",
       "est_minutes": 60.0,
       "id": 643,
       "kind": "review",
@@ -9000,7 +9000,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Hand the machine to the player: crank, switch, load the cart in Jump in",
-      "updated": "2026-11-28T20:01:33.962"
+      "updated": "2026-11-28T22:29:14.543"
     },
     {
       "created": "2026-11-27T03:43:20.946",
@@ -10390,7 +10390,7 @@
     },
     {
       "created": "2026-11-27T23:15:34.123",
-      "detail": "perfectionist-0181 [props, high]: Seventh review in a row: the drum motor stands on a fat brown-sand cylinder, the new 'cast iron' arch is a flat black box, the stones are black cubes. In every post this lump is the hero.\nWhere: plugins/irondrum.jl (block, yoke, stones)\nSuggestion: Build the block as what a millwright would: a squared oak bed with bolted cheeks, the arch as a cast-iron frame with a fillet, a parting line and a rough sand-cast surface (Hikari conductor with roughness map plus a rust-brown mix at the edges), lodestones as rough faceted magnetite with metallic glints.\nDone when: A traced close still at 64+ spp in which a stranger would name the block 'oak' and the arch 'cast iron' without being told; no surface in frame is a primitive with a single flat colour.\nEvidence: site/img/copper-on-iron.png; reviews/motion/perfectionist-0181/drum-sparks-overview.jpg; reviews/p181/drum-raster.png",
+      "detail": "perfectionist-0184 [materials, high]: Traced at noon, the six pots are uniform matte red-brown cylinders and the plank road and cart are one flat brown. In the Plante jar the electrolyte is an opaque brown fill and the lead plates are grey bars. Copper, iron, lead and wet clay should be the showcase of a path tracer, and none of them reads as itself.\nWhere: plugins/irondrum.jl pots, plugins/cartcord.jl, the Plante jar\nSuggestion: Give the pots glazed rims with a coat, wet dark clay where the brine seeps, and blue copper sulphate with transmission and a meniscus. Use metallic copper strips with tarnish noise and wood-grain textures on the planks. Make the jar's acid a clear transmissive volume so the plates show through, with PbO2 as dark brown rough metal against grey lead.\nDone when: A traced still at 64 spp of the pot row shows specular copper, glazed rims and translucent liquid in the jar, and you can tell each material without the caption.\nEvidence: reviews/p184/traced_machine.png, reviews/motion/perfectionist-0184/plante-swaps-the-leads-overview.jpg",
       "est_minutes": 15.0,
       "id": 743,
       "kind": "review",
@@ -10399,8 +10399,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Winch block, stones and drum still a sand-textured cylinder and black boxes",
-      "updated": "2026-11-28T20:01:33.962"
+      "title": "Machine row in plain matte: clay pots, brown boards, lead as grey sticks",
+      "updated": "2026-11-28T22:29:14.543"
     },
     {
       "created": "2026-11-27T23:41:03.582",
@@ -10460,17 +10460,17 @@
     },
     {
       "created": "2026-11-28T00:18:30.351",
-      "detail": "perfectionist-0181 [fun, low]: After the human removed 50 plugins in s177, the tests for kite, flight, sneeze, giant and stranger still run and fail, and T is still in the tests but no storm comes. The suite's failures are noise that hides real breakage.\nWhere: world/tests/minigames.jl:1477-1533, kite_play.jl, s58_play.jl\nSuggestion: Retire the tests of removed plugins with them, and check that every key named on the Jump in card does something.\nDone when: live_tests(\"jump\") passes everything that remains; every key on the Jump in card changes the game state within 2 s in a test.\nEvidence: NG.live_tests(\"jump\"): 7 of 24 fail, 5 of them UndefVarError on removed plugins",
+      "detail": "perfectionist-0184 [ui, medium]: When Jump in starts, a dark card with eight lines of key bindings covers the lower third of the 3D view. Lines are cut at both edges ('splashes)', 'L knocks or'), and it names verbs that do nothing visible near Lumi.\nWhere: Jump in HUD\nSuggestion: Show five core keys as small keycaps, like the other mini games do. Show the place-bound verbs only when Lumi stands at that place, with a world-space prompt there.\nDone when: The Jump in start screenshot shows no text cut off and no HUD over more than 15% of the 3D view.\nEvidence: reviews/p184/play/g1_0_start.png",
       "est_minutes": 30.0,
       "id": 748,
       "kind": "review",
-      "priority": 3,
+      "priority": 2,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Jump in: tests and the key card still name the culled plugins",
-      "updated": "2026-11-28T20:01:33.962"
+      "title": "Jump in key card: 8 lines of shortcuts cover the view, cut off at the edges",
+      "updated": "2026-11-28T22:29:14.543"
     },
     {
       "created": "2026-11-28T00:18:30.351",
@@ -10927,12 +10927,12 @@
       "id": 781,
       "kind": "feature",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0184: duplicate of #812: Planté forming is the accumulator",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Planté's lead accumulator: the only way the LOADED cart moves (after the winch)",
-      "updated": "2026-11-28T12:16:13.248"
+      "updated": "2026-11-28T22:29:14.543"
     },
     {
       "created": "2026-11-28T12:43:09.999",
@@ -11006,17 +11006,17 @@
     },
     {
       "created": "2026-11-28T13:55:51.807",
-      "detail": "perfectionist-0181 [camera, medium]: winch-first-haul.mp4 is 10 s of a flat green lawn and a log crawling towards a motor that is a speck at the horizon. The cart film is better (the camera rides along), but every film starts with a camera pop (0.09 change at 0.04 s).\nWhere: movies/ (winch, cart, drum films)\nSuggestion: Shoot it like a machine film: a low close start on the drum as the rope winds, a pull focus down the taut rope to the log, a cut to the log's end at grass height. Drop the first frame of each render.\nDone when: In the overview sheet the motor or the log fills at least a quarter of the frame in 10 of 12 frames; motion_sheet shows no jump above 4x typical in the first 0.5 s.\nEvidence: reviews/motion/perfectionist-0181/winch-first-haul-overview.jpg; jumps at 0.04 s in all three films",
+      "detail": "perfectionist-0184 [wow, high]: 'Planks that stop in the air' was posted although the author knew nothing moves in it: 7 s of boards hanging still, with a black shadow over half the frame. In 'Swap the leads' the jar never visibly changes over 7.5 s (typical frame change 0.0000), and the lead swap the caption promises can't be seen. Both films are the weakest things on Lumi's pages.\nWhere: world/site posts plante-swaps-the-leads, planks-that-stop-in-the-air\nSuggestion: Replace the planks film with the fixed drop: three boards falling, tipping, rocking and settling, filmed low and side-on with a slow-motion beat on the first contact. For Plante, show the plates change: gas bubbling off one plate, the brown PbO2 film growing, Lumi's beak moving the lead, with a time-lapse counter. Don't post a film where nothing moves.\nDone when: Both posts' films have a typical frame change above 0.002 over their middle 80%, and a strip shows the planks landing and the plate visibly changing colour.\nEvidence: reviews/motion/perfectionist-0184/planks-that-stop-in-the-air-overview.jpg, plante-swaps-the-leads-overview.jpg",
       "est_minutes": 15.0,
       "id": 787,
       "kind": "review",
-      "priority": 2,
+      "priority": 1,
       "result": "s175: swap landed 14:29 (site/films/drum-sparks.mp4 = media/s174-drumsparks-traced.mp4, 1.57 MB, 7 s 24 fps). motion_sheet (site/films/drum-sparks-overview.jpg, -strip.jpg): no cuts, typical change 0.003; pots, cords, motor on its block and the lamp all read; ends close on the coils. NOT met: the drum's turn is hard to read at 4.8 rev/s on 24 fps, the lamp is the brightest thing in every frame, sparks are small WHITE flicks (not blue). Caption rewritten to what it shows. Next retake: lamp Emission down, a lower eye at the commutator height, shutter-length frames or a 120 fps slow-motion piece (RIFE) so the turn and the flicks read. Later s175: the spark drew WHITE in every traced frame (strength 6 clips). ID_SPARK -> (0.10, 0.07, 1.0) x 3, published (live reads it); worker jobs load the PUBLISHED plugins, so the earlier colour tests showed the old one (NOTES). FIXED the colour: the traced spark takes the mesh's PLOT colour (0.8, 0.88, 1 = the white); plot + Emission now blue-violet (0.18, 0.14, 1) x 1.5, published; media/s175-brushes-blue4.png shows a blue-violet spark at the lower brush (still a round bead, not an arc). Sandbox frame 4.9 ms median / 9.3 p95. The film itself still needs a retake (turn, lamp). POST CRITIC s175: all three drum posts REDO (sparks-at-dusk, a-lamp-to-work-by, where-the-brushes-let-go), marked as misses with honest captions. To fix in ONE retake: spark = a thin bright arc at the brush's trailing edge (not a sphere: reads as a button), brush blocks sitting ON the segments, a real flame in a clay bowl (not an emissive puck), drum/windings lit (fill light at the commutator side), all six pots and their cords reaching the block in the wide shot, camera low at the commutator with the turn slowed (RIFE) so the rotation reads. Second critic look: hard direct-sun shadows contradict 'dusk' (hour 19.45 still has sun: go past sunset, sky light only + the lamp), and the iron drum is a featureless black void (give the iron a metallic sheen and a rim/fill light).",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Machine films: shot from the grass with the motor a speck",
-      "updated": "2026-11-28T20:01:33.962"
+      "title": "Posts show nothing happening: frozen planks and a static jar went out as films",
+      "updated": "2026-11-28T22:29:14.543"
     },
     {
       "created": "2026-11-28T13:55:52.049",
@@ -11123,16 +11123,16 @@
       "id": 795,
       "kind": "motion",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0184: duplicate of #809 (Lumi's crest/beak snaps), kept in finding",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Lumi's crest/wings jump 0.3 m in one frame once, 0.1-0.2 s into every motion measure",
-      "updated": "2026-11-28T17:14:37.489"
+      "updated": "2026-11-28T22:29:14.543"
     },
     {
       "created": "2026-11-28T17:39:23.559",
-      "detail": "perfectionist-0178 [fun, medium]: The mini game menu offers Firefly catch at any hour. At 12:45 not one firefly was visible in any of six screenshots over 60 s, even when the HUD said 'nearest 5 m to your right'. I caught 1 of 8 by luck.\nWhere: plugins firefly_catch; reviews/p178/firefly-*.png\nSuggestion: Make it a game that belongs to the time of day: offered only from dusk on, and in daylight swapped for a day game. Better still, make the day game a physics toy, such as 'Haul' at the winch. Or let the light beams the start card promises show in daylight too.\nDone when: At noon, either Firefly catch is not in the menu, or a screenshot during play shows at least one firefly or its beam within 5 m clearly visible\nEvidence: reviews/p178/sheet-jump-fire.jpg (middle and bottom rows); play-log.txt: score 1 after 60 s",
+      "detail": "perfectionist-0184 [fun, medium]: I played it at 12:29: 2 of 8 caught in 60 s, no firefly visible in any shot. The only feedback is the HUD's 'nearest 8 m to your left'.\nWhere: plugins/firefly_catch.jl\nSuggestion: Make the fireflies glowing emissive bugs with a light trail that is visible by day too (or dim the meadow into a dusky glade for the game), with a burst of light and a chime on a catch.\nDone when: A screenshot at noon during the game shows at least 3 fireflies, each at least 6 px across.\nEvidence: reviews/p184/play/g2_2.png, g2_4.png",
       "est_minutes": 30.0,
       "id": 796,
       "kind": "review",
@@ -11142,7 +11142,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Firefly catch at noon: no firefly can be seen, the game is a blind walk",
-      "updated": "2026-11-28T17:39:23.559"
+      "updated": "2026-11-28T22:29:14.543"
     },
     {
       "created": "2026-11-28T17:39:23.559",
@@ -11151,12 +11151,12 @@
       "id": 797,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0184: live_motion now flags only Lumi; Truffle moves well",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Truffle vibrates: body turns back 9 times a second, tail 10",
-      "updated": "2026-11-28T17:39:23.559"
+      "updated": "2026-11-28T22:29:14.543"
     },
     {
       "created": "2026-11-28T18:01:47.544",
@@ -11314,17 +11314,17 @@
     },
     {
       "created": "2026-11-28T19:35:39.714",
-      "detail": "media/eyes/session-0181/motion.png: a one-frame jump of beak and crest at 1.5 s. Find which pose switch does it (mood/feeling face, fidget) and blend it. Done when: live_motion shows Lumi without snapping twice in a row. s181 lead: Lumi is 'annoyed' (mood.json), feelings.jl calls NG.feel! with (:angry, :pout) / :sulk, and feel! (behavior.jl:255) sets c.action in ONE frame: check whether bird.jl blends the head pose between actions (a one-frame jump at 1.5 s = a stance starting). Blend the stance in over ~0.25 s. s183 live_motion (media/s183-motion, after the measure switched to the DRAWN heading): beak jumps 0.21 m at 0.1 s, crest 0.16 m at 2.3 s, leg_l 0.19 m at 2.5 s, beak 6.3 m/s; also Sir Sniffsalot body+tail turn back 9 times a second. The heading snaps (Cumulus 171 deg) were the measure reading raw c.yaw: fixed in motionsense.jl.",
+      "detail": "perfectionist-0184 [animation, medium]: The live motion measure flags Lumi alone: its body, beak and face reverse direction 9 times a second. The main character shivers while every other creature moves well.\nWhere: plugins/birdbody.jl / gait.jl\nSuggestion: Find the competing writers of Lumi's heading and head pose (gait, emotes, look-at) and blend them through one critically damped spring.\nDone when: live_motion reports 10 of 10 moving well, and Lumi's crest and beak make no single-frame move over 5 cm.\nEvidence: live_motion: reviews/p184/motion (9 of 10 moving well; Lumi vibrating)",
       "est_minutes": 30.0,
       "id": 809,
-      "kind": "motion",
+      "kind": "review",
       "priority": 2,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Lumi's beak and crest snap 0.24 m in one frame and swing at 7 m/s (host motion measure s181)",
-      "updated": "2026-11-28T19:38:15.433"
+      "title": "Lumi vibrates: body, beak and face turn back 9 times a second",
+      "updated": "2026-11-28T22:29:14.543"
     },
     {
       "created": "2026-11-28T20:01:33.962",
@@ -11409,6 +11409,62 @@
       "status": "doing",
       "title": "The night's wind drives the morning cart: a windmill by the pots charges the jar overnight, the cart's dawn run shows how far (projects/windmill.md)",
       "updated": "2026-11-28T22:11:07.007"
+    },
+    {
+      "created": "2026-11-28T22:29:14.543",
+      "detail": "perfectionist-0184 [props, high]: The camera obscura on the south-west meadow is a plain brown Rect3f with a flat grey square on its face. From the overview it reads as a black-and-white cube on the shore, the most obviously placeholder object on the island.\nWhere: plugins/obscura.jl, around (-14.1, -10.5)\nSuggestion: Build it as a hut: plank walls with gaps sealed by tar, a thatched or shingled roof, a brass lens barrel, a curtained door. Inside, keep the white wall so the traced image still lands upside down. Or generate the shell as an asset and keep only the lens and the wall procedural.\nDone when: A screenshot from 6 m shows planks, a roof and a lens barrel with no flat untextured face. The overview no longer shows a black-and-white cube.\nEvidence: reviews/p184/obscura.png, reviews/p184/blackbox.png, reviews/p184/orbit_far.png",
+      "est_minutes": 30.0,
+      "id": 816,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Camera obscura is a bare 3 m box with a grey square for a lens",
+      "updated": "2026-11-28T22:29:14.543"
+    },
+    {
+      "created": "2026-11-28T22:29:14.543",
+      "detail": "perfectionist-0184 [lighting, medium]: At 12:19 and again at 12:36, rain streaks fall over the island and sea while the sky is clear blue, the sun casts hard shadows and the clouds are small white puffs; creatures 'sit in the rain, nose up' in full sunshine. In orbit and high views the sea stops at a hard flat grey-blue band below the sky, which reads as the edge of a plane.\nWhere: plugins/showers.jl / storm.jl with the sky and sun\nSuggestion: Tie the sun's intensity, shadow softness, cloud cover and fog to the rain. If a sun shower is meant, play it up with a rainbow and puddles that shine. Either way, make the weather a lighting state rather than particles over noon.\nDone when: A screenshot during rain shows a grey or overcast sky and soft or no shadows, or a visible rainbow when the sun is out. An orbit screenshot shows the sea meeting the sky with no visible band or step.\nEvidence: reviews/p184/cam_free_2.png, cam_orbit_1.png, blackbox.png, obscura.png",
+      "est_minutes": 30.0,
+      "id": 817,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Rain falls from a clear blue sky, and the sea ends at a grey band",
+      "updated": "2026-11-28T22:29:14.543"
+    },
+    {
+      "created": "2026-11-28T22:50:44.925",
+      "detail": "Passed s185 idea 'A gust you can watch cross the island and hit the mill', step 1 (the field). Done when: grass leans by the wind where it stands, the field travels downwind, published, frame under 33 ms.",
+      "est_minutes": 15.0,
+      "id": 818,
+      "kind": "feature",
+      "priority": 1,
+      "result": "physics/weather.jl + plugins/wind.jl, published s185. 120 days: mean 5.9 m/s at 10 m, calm<3 18%, gale>14 2.6%; nights at 4 m hub p10 1.8 / median 4.3 / p90 7.8 m/s; gust sd/U 0.195 vs TI 0.204. One field: shore grass gust reaches a mill 20 m downwind at 4 m 1.75 s later (20/Uc 1.77), cor 0.97; meadow lean 15..80 deg at one instant; cross-wind cor 0.26 at 5 m. wind system 1.9 ms per update (every 2nd frame), human's frame p95 10.1 ms. Traced framing media/s185-gust-traced.png; film job 20261128-224915-029-clip (site/films/a-gust-crosses-the-meadow.mp4).\nphysics/weather.jl + plugins/wind.jl, published s185. 120 days: mean 5.9 m/s at 10 m, calm<3 18%, gale>14 2.6%; nights at 4 m hub p10 1.8 / median 4.3 / p90 7.8 m/s; gust sd/U 0.195 vs TI 0.204. One field: shore grass gust reaches a mill 20 m downwind at 4 m 1.75 s later (20/Uc 1.77), cor 0.97; meadow lean 15..80 deg at one instant; cross-wind cor 0.26 at 5 m. wind system 1.9 ms per update (every 2nd frame), human's frame p95 10.1 ms. Traced framing media/s185-gust-traced.png; film job 20261128-225106-015-clip (site/films/a-gust-crosses-the-meadow.mp4; the first try 224915-029 failed on a missing import).",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "done",
+      "title": "The island's wind in m/s: weather days, night calm, sea breeze, one gust field the grass reads",
+      "updated": "2026-11-28T22:51:12.702"
+    },
+    {
+      "created": "2026-11-28T22:50:45.221",
+      "detail": "projects/windmill.md Next. Four canvas sails on lattice arms (chord, twist, reef), flat-plate canvas polars, hub wind Weather.wind at the mill's x,y (same field as the grass), rotor inertia, motor.jl EMF/back torque into circuit.jl + plante.jl Tafel current. Done when: in the sandbox the sails' torque jumps when the gust reaches the mill's place and the rotor speeds up over the next seconds (s185: J 61 kg m2, speed lags 3.7 s), too much load drops it into the stalled slow branch (s185 sim: 52 rpm vs 137 optimum) and easing it lets it climb back, a plate switch changes the rotor's settled speed, frame under 33 ms, published; a travelling-shot film following one gust from the sea to the sails.",
+      "est_minutes": 15.0,
+      "id": 819,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "The mill's rotor by blade element momentum (CCBlade.jl) in the same gust field, braked by the generator into the jar",
+      "updated": "2026-11-28T22:50:45.244"
     }
   ]
 }

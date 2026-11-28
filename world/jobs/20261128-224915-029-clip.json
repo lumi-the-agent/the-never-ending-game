@@ -1,0 +1,33 @@
+{
+  "cause": "UndefVarError: `Point3f` not defined in `Main.ClipScript`\nSuggestion: check for spelling errors or missing imports.\nHint: a global variable of this name also exists in GeometryBasics.\n    - Also exported by Makie (loaded but not imported in Main).\n    - Also exported by RayMakie (loaded but not imported in Main).\n    - Also exported by WGLMakie (loaded but not imported in Main).",
+  "created": "2026-11-28T22:49:15.092",
+  "error": "UndefVarError: `Point3f` not defined in `Main.ClipScript`\nSuggestion: check for spelling errors or missing imports.\nHint: a global variable of this name also exists in GeometryBasics.\n    - Also exported by Makie (loaded but not imported in Main).\n    - Also exported by RayMakie (loaded but not imported in Main).\n    - Also exported by WGLMakie (loaded but not imported in Main).\nStacktrace:\n [1] gust_film(path::String; hour::Float64, days_ahead::Int64, seconds::Float64, samples::Int64, rasterize::Bool, size::Tuple{Int64, Int64}, eye::Tuple{Float64, Float64, Float64}, target::Tuple{Float64, Float64, Float64}, warmup::Int64, fade::Float64)\n   @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/gust.jl:11\n [2] invokelatest\n   @ ./Base_compiler.jl:250 [inlined]\n [3] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:210\n [4] run_worker(; root::String, kinds::Nothing, skip::Vector{String})\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:378\n [5] top-level scope\n   @ none:1\n [6] eval(m::Module, e::Any)\n   @ Core ./boot.jl:489\n [7] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:283\n [8] _start()\n   @ Base ./client.jl:550",
+  "error_file": "/sim/Programmieren/SimGame/world/jobs/20261128-224915-029-clip.error.txt",
+  "finished": "2026-11-28T22:49:16.854",
+  "id": "20261128-224915-029-clip",
+  "kind": "clip",
+  "params": {
+    "call": "gust_film",
+    "kwargs": {
+      "days_ahead": 1,
+      "eye": [
+        -17.0,
+        -6.0,
+        2.9
+      ],
+      "hour": 17.0,
+      "samples": 24,
+      "seconds": 8.0,
+      "target": [
+        -4.0,
+        -6.0,
+        1.7
+      ]
+    },
+    "path": "site/films/a-gust-crosses-the-meadow.mp4",
+    "script": "movies/gust.jl"
+  },
+  "seconds": 0.5,
+  "started": "2026-11-28T22:49:16.314",
+  "status": "failed"
+}

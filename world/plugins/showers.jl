@@ -191,18 +191,24 @@ function show_rain!(s::Shower, game)
     c = game.rig.target; eye = game.rig.eye
     n = round(Int, NDROPS * fade)
     pos = Vector{Point3f}(undef, NDROPS)
+    # s185: the drops ride the island's wind (plugins/wind.jl, m/s at 3 m where the camera looks): falling at 6.3 m/s,
+    # a drop h above the ground is still h/6.3 s from landing, so it sits that far upwind; the streaks lean with it
+    wf = isdefined(Main, :WIND) ? get(Main.WIND, :ms, nothing) : nothing
+    U, θ = wf === nothing ? (0.0, 0.0) : Base.invokelatest(wf, w.t, 3.0; x = Float64(c[1]), y = Float64(c[2]))
+    vx = Float32(U * cos(θ)); vy = Float32(U * sin(θ))
     for (i, (u, v, ph)) in enumerate(SH[:seeds])
         if i > n
             pos[i] = Point3f(0, 0, -100)
             continue
         end
         r = RAIN_R * sqrt(u); a = 2f0pi * v
-        x = c[1] + r * cos(a); y = c[2] + r * sin(a)
+        x = c[1] + r * cos(a); y = c[2] + r * sin(a)                    # where it lands
         h = 7f0 * mod(ph - 0.9f0 * Float32(mod(w.t, 100.0)), 1f0)       # falls 6.3 m/s, then starts again at the top
-        p = Point3f(x, y, NG.terrain_height(w.island, x, y) + h)
+        p = Point3f(x - vx * h / 6.3f0, y - vy * h / 6.3f0, NG.terrain_height(w.island, x, y) + h)
         pos[i] = norm(p - eye) < 3f0 ? Point3f(0, 0, -100) : p     # no white blades across the lens
     end
-    Makie.update!(SH[:drops]; arg1 = pos)
+    tilt = Makie.rotation_between(Vec3f(0, 0, 1), normalize(Vec3f(vx, vy, -6.3f0) * -1f0))
+    Makie.update!(SH[:drops]; arg1 = pos, rotation = tilt)
     # high over the island, and no puff near the lens: at 15 m the follow camera rose into one and a
     # huge flat pale disc filled a corner of the picture (host, s38)
     top = s.center + Point3f(0, 0, CLOUD_Z)

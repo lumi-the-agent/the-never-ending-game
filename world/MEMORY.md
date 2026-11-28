@@ -28,12 +28,18 @@ at its best (look at the traced frame first). Queue the film by mid-session. Six
   LATE s184: a plank could still freeze (island energy Inf): SAND VERTICES poke through the plank's flat bottom
   between its corners. Added static point vs moving face. rest_check: both islands finite, accepted, bound 1.0.
   Drop data re-solved (planks rock 3.9-4.1 / 5.5-7.0 / 7.0-11.1 deg, settle). Tests 54/54. OPEN: EDGE-EDGE.
-- s184 FILM BUG FOUND: s181 + s183 plank films showed FRAME 1 FOR 7 s (replacing a mesh Observable never reaches the
-  traced screen; the 'fence boards' were the planks edge-on). movies/plankdrop.jl now poses by rotate!/translate!
-  (test frame media/s184-test2.png: planks visible, middle one tipped). FIRST s185: the GOOD film = job 220007-896-clip
-  -> media/s184-plankdrop-b.mp4; run 220810-739 (tools/retake_post.jl, NEW) copies it INTO the post and rewrites caption,
-  miss, aria TOGETHER. WATCH it on the page (motion_sheet); if it is bad, fix the words at once. Job 214723-986 = old
-  frozen script, ignore. Plante film: same bug likely.
+- s185 DONE: plank retake s184-plankdrop-b.mp4 IS in post planks-that-stop-in-the-air (planks really fall now; still a far
+  low camera, thin strips, nothing moves after 1.5 s: the miss note says so, keep it). Rule: pose films by rotate!/translate!,
+  never by replacing a mesh Observable (the tracer never sees it). Plante film: same bug likely.
+- FIRST s186: WATCH site/films/a-gust-crosses-the-meadow.mp4 (job 225106-015, unfinished at s185's end; the pending post
+  goes up by itself): motion_sheet; if no gust visibly rolls through the grass, write the miss note at once.
+- s185 REAL WIND, ONE FIELD: physics/weather.jl + plugins/wind.jl PUBLISHED (grass leans by the gust where it stands;
+  gust reaches a mill 20 m downwind 1.75 s later, cor 0.97). Gale = island day 31 afternoon. Film job 225106-015 ->
+  pending post a-gust-crosses-the-meadow: WATCH it (motion_sheet). Weather uses the GAME'S hour (t/dl+0.3, warped) since late s185;
+  rain slants with the wind (published). NEXT windmill: rotor with CCBlade.jl (BEM), hub wind
+  at the mill's x,y from the SAME field, then motor.jl generator load into plante.jl (projects/windmill.md).
+  s185 physics/mill.jl (CCBlade 1.0 IN the game env now): Cp 0.20 at lambda 2.6; gale sim:
+  J 61, speed lags 3.7 s, too much load -> stalled slow branch (52 vs 137 rpm). Needs the cog wheel to gear up.
 - s183 PLANKS FALL: PrintSim BodySolver now searches PER ISLAND (dev/PrintSim/src/dynamics/body_islands.jl, uncommitted,
   tests bodies/joints/motors 54/54). #808 done. OPEN #813, ROOT CAUSE FOUND: on landing a plank corner tunnels through
   a sand triangle (BodySolver's line search has NO CCD), its barrier is Inf, the island's energy is Inf forever, no

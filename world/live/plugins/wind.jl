@@ -23,31 +23,54 @@ function find_plots!(game)
     end
 end
 
-"Where the wind blows (unit, flat) and how hard (0.5 .. 1.3), both drifting slowly with the island clock."
+Base.include(@__MODULE__, joinpath(@__DIR__, "..", "physics", "weather.jl"))
+
+"""
+Where the wind blows (unit, flat) and how hard: the island's weather (physics/weather.jl, s185) at the grass tops
+(1 m), gusts included, as `strength` = speed / 4 m/s (a calm night stands the grass up, a gale lays it over).
+`wind_ms(t)` gives the same wind in m/s at any height for the mill and the kite.
+"""
 function wind_now(t)
-    a = Float32(0.6 + 0.35 * sin(t / 900))
-    strength = Float32(0.9 + 0.4 * sin(t / 170) * sin(t / 53))
-    return Vec2f(cos(a), sin(a)), strength
+    U, θ = wind_ms(t, 1.0)
+    return Vec2f(cos(θ), sin(θ)), Float32(clamp(U / 4, 0.05, 2.0))
 end
+
+# The island's own calendar: days since the start with the game's day phase (w.t / day_length + 0.3, world.jl) so the
+# weather's day turns at the game's midnight, and the hour as the game shows it (warped: longer daylight).
+island_days(t) = t / get(W, :day_length, Float64(NG.DAY_LENGTH)) + 0.3
+island_hour(days) = 24 * NG.warp_day(mod(days, 1.0))
+
+"The wind in m/s at height `z` and island position (`x`, `y`): the same gust field everywhere (weather.jl, s185)."
+wind_ms(t, z; z0 = Weather.Z0_GRASS, x = 0.0, y = 0.0) =
+    (d = island_days(t); Weather.wind(d, t, z; z0, x, y, hour = island_hour(d)))
+
+# A stem's lean saturates as it bends out of the flow (drag ~ U² on a stem that streamlines itself):
+# about 9 deg at 2 m/s, 33 at 4, 60 at 7, lying nearly flat in a gale.
+lean(U) = Float32(atan(0.04 * U^2))
 
 function NG.step!(::Wind, game, dt)
     game.stage === nothing && return
     w = game.world
     w.t - get(W, :last, -Inf) < RATE && return
     W[:last] = w.t
+    W[:day_length] = Float64(w.day_length)
     any(e -> e.plot.parent === nothing, values(get(W, :plots, Dict()))) && find_plots!(game)   # flora rebuilt its plots
     isempty(get(W, :plots, Dict())) && find_plots!(game)
-    d, strength = wind_now(w.t)
+    d, _ = wind_now(w.t)
     axis = Vec3f(-d[2], d[1], 0)          # tilting about it leans the tops downwind
     t = Float32(w.t)
+    dd = island_days(w.t)
+    U10, θ = Weather.mean_wind(dd; hour = island_hour(dd))
+    U1 = Weather.at_height(U10, 1.0)
+    c, sn = cos(θ), sin(θ)
+    F = Weather.GustField(U1, 1.0; Uc = Weather.convection(U10))
     for (name, e) in W[:plots]
         length(e.base) == length(e.pos) || continue
         rot = map(eachindex(e.pos)) do i
             p = e.pos[i]
-            # a gust is a wave rolling downwind; between gusts everything leans a little
-            g = 0.5f0 + 0.5f0 * sin(0.3f0 * (p[1] * d[1] + p[2] * d[2]) - 1.2f0 * t + 0.3f0 * sin(0.7f0 * p[1] - 0.5f0 * p[2]))
-            # s73: a gust bends a plant ~25-30 deg (was ~16): the review's still showed no wind at all
-            ang = strength * (0.06f0 + 0.42f0 * g^3) + 0.06f0 * sin(5f0 * t + 1.3f0 * i)
+            # s185: each plant leans by the wind where it stands: a gust rolls across the meadow as it travels
+            U = max(0.0, U1 + Weather.gust(F, w.t, p[1] * c + p[2] * sn, -p[1] * sn + p[2] * c))
+            ang = lean(U) * (1f0 + 0.08f0 * sin(5f0 * t + 1.3f0 * i))    # the stem's own flutter
             Makie.qrotation(axis, ang) * e.base[i]
         end
         Makie.update!(e.plot; rotation = rot)
@@ -56,6 +79,8 @@ end
 
 function NG.start!(::Wind, game)
     W[:now] = wind_now          # other plugins (the kite) ask the same wind: Base.invokelatest(Main.WIND[:now], t)
+    W[:ms] = wind_ms            # in m/s at a height: Base.invokelatest(Main.WIND[:ms], t, z)
+    W[:day_length] = Float64(game.world.day_length)
     game.stage === nothing || find_plots!(game)
     nothing
 end

@@ -1,0 +1,31 @@
+games: Jump in (WASD) | Firefly catch (WASD) | Hide and seek (WASD) | Berry race (WASD)
+
+== Jump in (WASD)
+started: NeverendingGame.JumpIn id=1
+t=25.3 NeverendingGame.JumpIn id=1
+t=43.7 NeverendingGame.JumpIn id=1
+t=61.0 NeverendingGame.JumpIn id=1
+t=80.0 NeverendingGame.JumpIn id=1
+
+== Firefly catch (WASD)
+started: Main.Plugin_firefly_catch.FireflyCatch state=:ready t=0.0 t_state=1.5000000000000013 score=0 lumi=1 spark_t=100.49999999999991 flash=0.0
+t=24.0 Main.Plugin_firefly_catch.FireflyCatch state=:playing t=15.699999999999955 t_state=15.699999999999955 score=1 lumi=1 spark_t=4.199999999999995 flash=0.0
+t=40.8 Main.Plugin_firefly_catch.FireflyCatch state=:playing t=31.300000000000715 t_state=31.300000000000715 score=2 lumi=1 spark_t=10.933333333333305 flash=0.0
+t=58.4 Main.Plugin_firefly_catch.FireflyCatch state=:playing t=46.8999999999999 t_state=46.8999999999999 score=2 lumi=1 spark_t=26.53333333333381 flash=0.0
+t=75.2 Main.Plugin_firefly_catch.FireflyCatch state=:over t=60.033333333332486 t_state=2.500000000000001 score=2 lumi=1 spark_t=42.166666666666835 flash=0.0
+
+== Hide and seek (WASD)
+started: Main.Plugin_hideseek.HideSeek lumi=1 last_giggle=0 state=:ready t=0.0 t_state=1.5000000000000013 flash=0.0
+t=23.7 Main.Plugin_hideseek.HideSeek lumi=1 last_giggle=1 state=:playing t=15.699999999999955 t_state=15.699999999999955 flash=0.0
+t=40.1 Main.Plugin_hideseek.HideSeek lumi=1 last_giggle=3 state=:playing t=31.300000000000715 t_state=31.300000000000715 flash=0.0
+t=57.1 Main.Plugin_hideseek.HideSeek lumi=1 last_giggle=3 state=:playing t=46.93333333333323 t_state=46.93333333333323 flash=0.0
+t=75.2 Main.Plugin_hideseek.HideSeek lumi=1 last_giggle=2 state=:playing t=62.533333333332344 t_state=62.533333333332344 flash=0.0
+
+== Berry race (WASD)
+started: Main.Plugin_berry_race.BerryRace state=:ready t=0.0 t_state=1.5000000000000013 score=0 lumi=1 pop_t=100.49999999999991 flash=0.0
+t=25.0 Main.Plugin_berry_race.BerryRace state=:playing t=15.699999999999955 t_state=15.699999999999955 score=0 lumi=1 pop_t=2.6000000000000005 flash=0.0
+t=41.8 Main.Plugin_berry_race.BerryRace state=:playing t=31.300000000000715 t_state=31.300000000000715 score=0 lumi=1 pop_t=14.39999999999996 flash=0.0
+t=58.2 Main.Plugin_berry_race.BerryRace state=:playing t=46.8999999999999 t_state=46.8999999999999 score=0 lumi=1 pop_t=15.199999999999957 flash=0.0
+t=74.5 Main.Plugin_berry_race.BerryRace state=:over t=60.033333333332486 t_state=2.4666666666666677 score=0 lumi=1 pop_t=30.80000000000069 flash=0.0
+
+DONE
