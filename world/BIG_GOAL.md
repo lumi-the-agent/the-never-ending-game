@@ -17,7 +17,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
 - [ ] An iron-cored wound stator (electromagnet): the motor gets strong enough for a wheel
   - [ ] Wind the field coil yourself (shelf/fieldcoil.md; s179 solved, 1/9 of the stones on six pots; the drum still runs on the stones' table)
 - [ ] The motor run backwards: a windmill generator that lights a wire
-  - [ ] The night's wind drives the morning cart (projects/windmill.md; s185: real wind in m/s, one gust field; next: CCBlade rotor)
+  - [ ] The night's wind drives the morning cart (projects/windmill.md; s186: the mill turns by the pots, BEM rotor; next: cog wheel to a generator)
   - [ ] Land yacht: the cart sails on the flow around its own sail, a dynamo on its axle charges the pots (projects/landyacht.md, todo #763)
     - [ ] Sail it yourself: sheet, tiller, friends leaning out, over-sheeting stalls (sails in Jump in s167; next: Lumi seated, ruts, film)
 - [ ] Lead plates in acid that store what the windmill makes (Plante's accumulator: charge, fizz, discharge)

@@ -11,6 +11,8 @@ const RATE = 1 / 15          # s between two updates (the browser gets every one
 struct Wind <: System end
 
 function find_plots!(game)
+    W[:stage] = game.stage          # s186: the cache belongs to ONE stage (a film is a second game in the same process)
+    W[:last] = -Inf
     W[:plots] = Dict{Symbol,Any}()
     for p in game.stage.scene.plots
         haskey(p.attributes, :name) || continue
@@ -51,11 +53,14 @@ lean(U) = Float32(atan(0.04 * U^2))
 function NG.step!(::Wind, game, dt)
     game.stage === nothing && return
     w = game.world
-    w.t - get(W, :last, -Inf) < RATE && return
-    W[:last] = w.t
-    W[:day_length] = Float64(w.day_length)
+    # s186: the gust film showed upright grass in a gale: the cache held the OTHER game's plots (and its clock in
+    # :last), so the film's own tufts were never touched. Re-find when the stage is not the one cached.
+    get(W, :stage, nothing) === game.stage || find_plots!(game)
     any(e -> e.plot.parent === nothing, values(get(W, :plots, Dict()))) && find_plots!(game)   # flora rebuilt its plots
     isempty(get(W, :plots, Dict())) && find_plots!(game)
+    0 <= w.t - get(W, :last, -Inf) < RATE && return     # a clock that went back (another game) updates at once
+    W[:last] = w.t
+    W[:day_length] = Float64(w.day_length)
     d, _ = wind_now(w.t)
     axis = Vec3f(-d[2], d[1], 0)          # tilting about it leans the tops downwind
     t = Float32(w.t)

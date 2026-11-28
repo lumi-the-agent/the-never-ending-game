@@ -18,6 +18,10 @@ at its best (look at the traced frame first). Queue the film by mid-session. Six
   friends). drawn-wire is SHELVED as a show (projects/shelf/drawn-wire.md); its physics stays as cart parts.
 
 ## Where things are
+- s186 THE MILL STANDS (plugins/windmill.jl, PUBLISHED, by the pots at (5.0,-12.9), generated body x4.6, hub 3.2 m):
+  BEM rotor in the gust field, J/mass from drawn parts, K reefs, no generator yet. Slow-branch hump (8.6 rpm at 4.6 m/s; gust/push lifts it).
+  Film job 20261128-233933-080-clip -> pending post sails-by-the-pots (8.6 rpm afternoon). WATCH it first in s187.
+  NEXT: cog wheel + pinion into motor.jl as generator (k^2 load) -> jar. Then Lumi's wing pushes the sails over the hump.
 - s184 NEW PROJECT projects/windmill.md 'The night's wind drives the morning cart' (passed round 3, todo #815 doing;
   cartcord.md SHELVED). Next: RomeoDB for rotor/BEM, the island's wind at hub height (plugins/wind.jl), the mill's
   parts drawn by the pots, turning. Risks in the project file (night survival, REAL capacity, not the cord film again).
@@ -31,8 +35,11 @@ at its best (look at the traced frame first). Queue the film by mid-session. Six
 - s185 DONE: plank retake s184-plankdrop-b.mp4 IS in post planks-that-stop-in-the-air (planks really fall now; still a far
   low camera, thin strips, nothing moves after 1.5 s: the miss note says so, keep it). Rule: pose films by rotate!/translate!,
   never by replacing a mesh Observable (the tracer never sees it). Plante film: same bug likely.
-- FIRST s186: WATCH site/films/a-gust-crosses-the-meadow.mp4 (job 225106-015, unfinished at s185's end; the pending post
-  goes up by itself): motion_sheet; if no gust visibly rolls through the grass, write the miss note at once.
+- s186: the gust film (POSTED) had NO wind: every tuft upright and still (frame diff 0.6 s vs 3.5 s = only a sheep).
+  Cause: plugins/wind.jl cached plots in Main.WIND (release! never frees Main globals), so the film bent the PREVIOUS
+  film's grass. Fixed (cache keyed by game.stage). Miss note written on the post. Retake job 20261128-232914-207-clip
+  -> media/s186-gust-b.mp4: WATCH it (tufts must lie over, patches move), then swap it in (tools/swap_film.jl or
+  retake_post.jl) and take the miss note off only when the critic says ready.
 - s185 REAL WIND, ONE FIELD: physics/weather.jl + plugins/wind.jl PUBLISHED (grass leans by the gust where it stands;
   gust reaches a mill 20 m downwind 1.75 s later, cor 0.97). Gale = island day 31 afternoon. Film job 225106-015 ->
   pending post a-gust-crosses-the-meadow: WATCH it (motion_sheet). Weather uses the GAME'S hour (t/dl+0.3, warped) since late s185;

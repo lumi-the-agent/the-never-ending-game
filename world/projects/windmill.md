@@ -1,6 +1,6 @@
 # The night's wind drives the morning cart
 Goal: (passed s184, round 3: surprise 7 fun 7 real 7 toward 9) At dusk the player sets the windmill by the pots (how much canvas, reefed or full) and leaves it on the jar; the mill turns all night in the island's real gusts; at dawn the player switches the cart onto that jar and it drives along the plank road exactly as far as the night's charge carries it, then slows and stops beside the plank that marks the record. Too much canvas: a gust over-speeds the mill and the sails flog; too little on a calm night: the cart barely leaves the pots. A choice today, answered by tonight's weather, played out by the cart tomorrow.
-Next: physics/mill.jl EXISTS (s185, CCBlade BEM, canvas flat-plate polar cd0 0.10 stall 15 deg: Cp 0.20 at lambda 2.6, self-starts 13.7 N m at 6 m/s, runaway lambda 3.9; ~330 W shaft at 6 m/s = FAR above the drum generator, so over-speed is real). CCBlade is in the game env (s185). Then a plugin: rotor inertia (oak arms + canvas masses), wind = WIND[:ms](t, 4.0; x, y) at the mill's place, motor.jl generator torque into circuit.jl/plante.jl, the mill's parts drawn by the pots (generated assets, oak + canvas materials), K reefs.
+Next: s186 the mill STANDS by the pots (plugins/windmill.jl, published): post mill of oak parts, 4 lattice sails + canvas, rotor J dOmega/dt = CCBlade torque at the hub's own gust-field wind - neck-bearing friction; J 92 kg m2 and mass 108 kg SUMMED from the drawn parts; K reefs (full/half/quarter/furled rebuilds the BEM rotor). NO generator yet: NEXT couple the oak cog wheel + pinion to motor.jl run as a generator (k^2 load, EMF into circuit.jl/plante.jl) so the load decides slow vs fast branch; then the jar overnight. Film job 20261128-233933-080-clip -> pending post sails-by-the-pots: WATCH it.
 
 ## Critic's risks (s184)
 - The WaterLily box at the rotor must survive a whole night in the human's game and stay fast (the land yacht's sail server: 6 ms/step, its own process).
@@ -43,3 +43,17 @@ Next: physics/mill.jl EXISTS (s185, CCBlade BEM, canvas flat-plate polar cd0 0.1
   through) to step up into a generator. Size the generator from motor.jl's ke at the geared speed.
 - s185 queued the mill BODY asset (post + cap + windshaft hub, no sails): job 20261128-225722-470-asset; the sails
   are built from parts (oak whips/lattice boxes + canvas planes) so they can turn and reef.
+
+
+## s186: the mill stands (plugins/windmill.jl)
+- Place WM_AT (5.0, -12.9): 1.7 m north of the pot row, no prop within 2.5 m. Hub 4 m, 0.95 m upwind of the post; the cap
+  follows the wind's direction slowly (the miller at the tail pole), +x of the mill frame = downwind.
+- Rotor posed ONLY by rotate!/translate! (qy * qrotation(x, -phi): anticlockwise seen from upwind). 0.22 ms per frame.
+- STALL HUMP (sim, 4.6 m/s steady): from rest it settles at 8.6 rpm on the SLOW branch (Q0 8.8 N m vs bearing 7.7 N m);
+  the fast branch (lambda 2.6, ~57 rpm, Q 25 N m) exists above a hump: a gust or a push gets it over. Sandbox with gusts:
+  13.9 rpm. => a play hook: push the sails (Lumi's wing) or reef to get it going. Spin-up ~4 min (film warmup 240 s).
+- Gale free-wheel ~200 rpm ALIASES at 24 fps (4 sails, 90 deg): film the gale only once the generator loads it.
+- Look: the BODY is the generated asset 20261128-225722-470-asset at scale 4.6 (stub at 0.70 of its height -> hub
+  3.2 m, WM_HUBX -1.50 clears stub -1.31 and eave -1.29); the drawn buck stays as the fallback for forks without it.
+  Path traced: media/s186-mill-asset-traced3.png (film eye (2.0,-22.5,2.1) -> (4.8,-12.9,2.9)). Asset has a dark gash
+  on its +y side (Trellis). The 8.6 rpm figure was simmed at a 4 m hub; at 3.2 m the wind is a little weaker.

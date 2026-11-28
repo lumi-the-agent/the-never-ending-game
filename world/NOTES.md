@@ -1714,6 +1714,17 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
 - A RETAKE that lands after the session: tools/retake_post.jl (:run job) waits for the clip, copies the film over the
   post's own video and rewrites that post's caption, miss note and aria-label in the same moment (a pending post
   would put a second piece on top = the miss under a new name). Dry-run its regexes on site/index.html first.
+- SANDBOX CAMERA for a screenshot (s186): Makie.update_cam! and rig.mode = :fixed do nothing while the dashboard's
+  camera menu says 'free'; set game.rig.mode = :free; game.rig.eye/target = Point3f(...) in live_eval, then sleep 2 s.
+  live_path_tracing(true) + 12-15 s sleep + live_screenshot gives a traced frame from the film's eye (3.5 min first time).
+- SANDBOX GPU OOM (s186): ~6 plugin reloads that rebuild textured plots + 4 live_path_tracing(true/false) toggles left
+  41.5 GB reserved in the sandbox's Mantle pool; the next traced frame failed (pool_alloc) and the sandbox stayed
+  stuck in tracing. live("shutdown") restarts it. Take at most 2 traced checks per sandbox life; reload less.
+- A PLUGIN'S CACHE IN Main OUTLIVES THE FILM (found s186): the film worker is one long process; each clip is a new
+  Game (plugins re-loaded) but release! never frees Main globals, and with_scratch_game only empties the root scene,
+  so an old plot's `parent` is NOT nothing. plugins/wind.jl kept Main.WIND[:plots] from the previous film and bent
+  THAT grass: the gust film showed a meadow standing still in a gale. Key any plot cache by `game.stage`
+  (W[:stage] === game.stage || refind) and reset per-game clocks with it. Check other Main-global plugins the same way.
 - FILMS FROZE AT FRAME 1 (found s184): movies/plankdrop.jl replaced each plank's mesh Observable every frame; the
   path traced film never showed the new geometry, so s181's AND s183's films were frame 1's pose for 7 s (planks
   edge-on at eye height, read as 'fence boards'). The plante film's oxide 'never changing' is likely the same.

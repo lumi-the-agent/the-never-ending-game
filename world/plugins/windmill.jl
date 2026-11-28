@@ -1,0 +1,285 @@
+# The windmill by the pots (s186, projects/windmill.md, idea 'The sails catch the gust the grass felt first'):
+# a post mill of oak with four common sails of canvas on lattice frames, standing 1.7 m north of the pot row. The
+# rotor is solved, not played: J dΩ/dt = Q_aero - Q_bearing - Q_load, where
+#   Q_aero    blade element momentum (CCBlade, physics/mill.jl) at the wind the island's ONE gust field gives at the
+#             hub's own x, y and height (WIND[:ms], the same field the grass leans in: a gust that bows the meadow
+#             upwind reaches the sails seconds later),
+#   J         summed from the parts drawn here (oak whips, sail bars, hemlaths, canvas by area), never typed in,
+#   Q_bearing the windshaft's weight on its greased oak/iron neck bearing (mu 0.12, journal radius 6 cm),
+#   Q_load    the generator: NOT CONNECTED YET (the mill's 50-140 rpm needs the cog wheel to gear up into the drum
+#             generator: the next step), so in a gale it free-wheels towards its runaway speed (lambda ~3.9).
+# K near the mill reefs the canvas: full -> half -> quarter -> furled, which changes the BEM rotor itself.
+# Posed only by transforms (rotate!/translate!): the path tracer never sees a replaced mesh (NOTES, s184).
+using GeometryBasics, Makie, LinearAlgebra
+isdefined(Main, :WINDMILL) || Core.eval(Main, :(const WINDMILL = Dict{Symbol,Any}()))
+const NG = NeverendingGame
+const WM = Main.WINDMILL
+isdefined(@__MODULE__, :mo_wood) || Base.include(@__MODULE__, joinpath(@__DIR__, "..", "physics", "motorlook.jl"))
+isdefined(@__MODULE__, :Mill) || Base.include(@__MODULE__, joinpath(@__DIR__, "..", "physics", "mill.jl"))
+
+struct WindmillSys <: System end
+
+const WM_AT = (5.0f0, -12.9f0)        # the post's foot: clear ground north of the pots (no prop within 2.5 m)
+const WM_POST = 2.5f0                 # the cap sits on the post's top
+const WM_HUBZ = 3.2                   # hub height above the ground: the body's stub (0.70 of 4.6 m); tips sweep to 1.2 m
+const WM_HUBX = -1.50f0               # the hub stands this far upwind of the post (the body's windshaft stub is at
+                                      # -1.31, its roof eave at -1.29: the sails turn clear in front of both)
+const WM_BODY = "20261128-225722-470-asset"   # the generated post mill body (trestle, boarded buck, shingles, stub)
+const WM_BODYS = 4.6f0                # its scale: the stub's centre (0.70 of its unit height) at the 3.2 m hub
+const WM_SAILS = Mill.Sails()         # R 2 m, heel 0.35 m, 4 sails, chord 0.45 m, weather 22 -> 6 deg
+const WM_REEFS = (1.0, 0.5, 0.25, 0.0)
+const WM_KEY = Makie.Keyboard.k
+const OAK = 680.0                     # kg/m3, seasoned oak
+const CANVAS = 0.45                   # kg/m2, heavy sailcloth with its ropes and rings
+const WM_W = 0.09f0                   # whip section (m)
+const WM_BAR = 0.035f0                # sail bars and hemlath section
+
+# A box from p to q with a square section t, as a mesh (any direction).
+function wm_bar(p, q, t)
+    p = Vec3f(p); q = Vec3f(q)
+    a = normalize(q - p)
+    u = normalize(abs(a[3]) < 0.9f0 ? cross(a, Vec3f(0, 0, 1)) : cross(a, Vec3f(1, 0, 0)))
+    v = cross(a, u)
+    h = t / 2
+    c = [p + h * (s1 * u + s2 * v) for (s1, s2) in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    pts = vcat(c, [x + (q - p) for x in c])
+    quads = ((1, 2, 3, 4), (8, 7, 6, 5), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 8, 4), (4, 8, 5, 1))
+    fcs = GLTriangleFace[]
+    for (i, j, k, l) in quads
+        push!(fcs, GLTriangleFace(i, k, j)); push!(fcs, GLTriangleFace(i, l, k))
+    end
+    return GeometryBasics.Mesh(Point3f.(pts), fcs)
+end
+
+function wm_merge(ms)
+    pts = Point3f[]; fcs = GLTriangleFace[]
+    for m in ms
+        o = length(pts); append!(pts, coordinates(m))
+        append!(fcs, [GLTriangleFace(f[1] + o, f[2] + o, f[3] + o) for f in faces(m)])
+    end
+    GeometryBasics.normal_mesh(GeometryBasics.Mesh(pts, fcs))
+end
+
+# The rotor in its own frame: the windshaft along +x (downwind), sails in the y-z plane, turning anticlockwise as
+# seen from upwind (the way most European mills turn). Arm k at angle α: radial e_r = (0, cos α, sin α); the sail
+# moves along m = (0, sin α, -cos α), and its canvas trails behind the whip (-m) and downwind (+x) by the weather β.
+wm_radial(α) = Vec3f(0, cos(α), sin(α))
+wm_trail(α, β) = Float32(cos(β)) * Vec3f(0, -sin(α), cos(α)) + Float32(sin(β)) * Vec3f(1, 0, 0)
+
+"The rotor's meshes at reef `f` and its inertia J (kg m2) summed from the very same parts."
+function wm_rotor(s::Mill.Sails, f)
+    whips = GeometryBasics.Mesh[]; bars = GeometryBasics.Mesh[]
+    canvas_pts = Point3f[]; canvas_f = GLTriangleFace[]
+    J = 0.0
+    nb = 7                                     # sail bars along the frame
+    β(r) = deg2rad(s.twist_heel + (s.twist_tip - s.twist_heel) * (r - s.Rh) / (s.R - s.Rh))
+    for k in 0:s.B-1
+        α = k * 2π / s.B
+        er = wm_radial(α)
+        # the whip: through the hub out to the tip (a rod from the axis: m L^2 / 3)
+        push!(whips, wm_bar(0.12f0 * er, Float32(s.R + 0.05) * er, WM_W))
+        mw = OAK * WM_W^2 * (s.R + 0.05 - 0.12)
+        J += mw * ((s.R + 0.05)^3 - 0.12^3) / (3 * (s.R + 0.05 - 0.12))
+        # sail bars across the frame and the hemlath along its trailing edge (full frame width: the frame stays
+        # when the canvas is reefed)
+        rs = range(s.Rh, s.R; length = nb)
+        edge = [Float32(r) * er + Float32(s.chord) * wm_trail(α, β(r)) for r in rs]
+        for (i, r) in enumerate(rs)
+            push!(bars, wm_bar(Float32(r) * er, edge[i], WM_BAR))
+            J += OAK * WM_BAR^2 * s.chord * r^2
+        end
+        for i in 1:nb-1
+            push!(bars, wm_bar(edge[i], edge[i+1], WM_BAR))
+            J += OAK * WM_BAR^2 * (rs[i+1] - rs[i]) * ((rs[i] + rs[i+1]) / 2)^2
+        end
+        # the canvas: a twisted strip from the whip to `f` of the chord, sagging a little between the bars
+        f > 0 || continue
+        n = 16
+        for (j, r) in enumerate(range(s.Rh, s.R; length = n))
+            sag = 0.025f0 * Float32(sin(π * mod((j - 1) / (n - 1) * (nb - 1), 1.0)))
+            a0 = Float32(r) * er + 0.05f0 * wm_trail(α, β(r))
+            a1 = Float32(r) * er + Float32(s.chord * f) * wm_trail(α, β(r))
+            mid = (a0 + a1) / 2 + sag * Vec3f(1, 0, 0)
+            o = length(canvas_pts)
+            push!(canvas_pts, a0, mid, a1)
+            if j > 1
+                for c in 0:1
+                    a, b = o - 3 + 1 + c, o + 1 + c
+                    push!(canvas_f, GLTriangleFace(a, b, a + 1)); push!(canvas_f, GLTriangleFace(a + 1, b, b + 1))
+                end
+            end
+            r < s.R && (J += CANVAS * s.chord * f * (s.R - s.Rh) / (n - 1) * r^2)
+        end
+    end
+    canvas = isempty(canvas_f) ? nothing : GeometryBasics.normal_mesh(GeometryBasics.Mesh(canvas_pts, canvas_f))
+    stock = GeometryBasics.normal_mesh(Cylinder(Point3f(-0.25, 0, 0), Point3f(0.95, 0, 0), 0.13f0))
+    J += 0.5 * (OAK * π * 0.13^2 * 1.2) * 0.13^2
+    mass = OAK * (s.B * WM_W^2 * s.R + π * 0.13^2 * 1.2) + s.B * (nb * 2) * OAK * WM_BAR^2 * s.chord
+    return (; whips = wm_merge(vcat(whips, [stock])), bars = wm_merge(bars), canvas, J, mass)
+end
+
+"The body in its own frame: post foot at the origin, the cap's front (upwind) towards -x."
+function wm_body()
+    oak = GeometryBasics.Mesh[]
+    # crosstrees on brick piers and four quarter bars up to the post (the trestle)
+    for d in (Vec3f(1, 0, 0), Vec3f(0, 1, 0))
+        push!(oak, wm_bar(-1.1f0 * d + Vec3f(0, 0, 0.12), 1.1f0 * d + Vec3f(0, 0, 0.12), 0.16f0))
+    end
+    for d in (Vec3f(1, 0, 0), Vec3f(-1, 0, 0), Vec3f(0, 1, 0), Vec3f(0, -1, 0))
+        push!(oak, wm_bar(0.95f0 * d + Vec3f(0, 0, 0.2), 0.08f0 * d + Vec3f(0, 0, 1.3), 0.11f0))
+    end
+    push!(oak, wm_bar(Vec3f(0, 0, 0), Vec3f(0, 0, WM_POST), 0.26f0))
+    # the buck (the body): a boarded box on the post, its floor 0.2 m below the post's top
+    cap = GeometryBasics.Mesh[]
+    lo = WM_POST - 0.2f0; hi = lo + 1.55f0
+    box = GeometryBasics.normal_mesh(Rect3f(Point3f(-0.73, -0.60, lo), Vec3f(1.51, 1.20, hi - lo)))   # the frame inside
+    # weatherboards: 18 cm boards overlapping, every other one standing 12 mm proud, so each lap casts its line
+    nbd = 10; bh = (hi - lo) / nbd
+    for k in 0:nbd-1
+        z0 = lo + k * bh; o = isodd(k) ? 0.012f0 : 0.0f0
+        push!(cap, GeometryBasics.normal_mesh(Rect3f(Point3f(-0.76 - o, -0.63 - o, z0), Vec3f(1.57 + 2o, 1.26 + 2o, bh * 1.04f0))))
+    end
+    # corner posts and the breast beam the windshaft rests on
+    for (x, y) in ((-0.77f0, -0.64f0), (-0.77f0, 0.64f0), (0.82f0, -0.64f0), (0.82f0, 0.64f0))
+        push!(cap, wm_bar(Vec3f(x, y, lo - 0.02), Vec3f(x, y, hi + 0.02), 0.07f0))
+    end
+    push!(cap, wm_bar(Vec3f(-0.80, -0.68, hi - 0.25), Vec3f(-0.80, 0.68, hi - 0.25), 0.14f0))
+    # pitched roof, ridge along the windshaft
+    rp = Point3f[(-0.85, -0.72, hi), (0.9, -0.72, hi), (0.9, 0.72, hi), (-0.85, 0.72, hi), (-0.85, 0, hi + 0.55), (0.9, 0, hi + 0.55)]
+    rf = GLTriangleFace[(1, 2, 6), (1, 6, 5), (4, 5, 6), (4, 6, 3), (1, 5, 4), (2, 3, 6)]
+    roof = GeometryBasics.normal_mesh(GeometryBasics.Mesh(rp, rf))
+    # the tail pole the miller turns the mill by, and a ladder of steps down to the ground at the back
+    push!(oak, wm_bar(Vec3f(0.8, 0, lo + 0.1), Vec3f(2.6, 0, 0.35), 0.10f0))
+    push!(oak, wm_bar(Vec3f(0.8, -0.3, lo), Vec3f(2.1, -0.3, 0.0), 0.07f0))
+    push!(oak, wm_bar(Vec3f(0.8, 0.3, lo), Vec3f(2.1, 0.3, 0.0), 0.07f0))
+    for k in 1:6
+        t = k / 7f0
+        a = Vec3f(0.8, -0.3, lo) + t * Vec3f(1.3, 0, -lo)
+        push!(oak, wm_bar(a, a + Vec3f(0, 0.6, 0), 0.05f0))
+    end
+    door = GeometryBasics.normal_mesh(Rect3f(Point3f(0.80, -0.27, lo + 0.05), Vec3f(0.04, 0.54, 1.05)))
+    return (; trestle = wm_merge(oak), buck = wm_merge(vcat([box], cap)), roof, door)
+end
+
+function wm_build!(game)
+    sc = game.stage.scene; w = game.world
+    for p in copy(sc.plots)
+        haskey(p.attributes, :name) && startswith(string(p.attributes[:name][]), "windmill_") && delete!(sc, p)
+    end
+    gz = NG.ground(w.island, WM_AT)[3]
+    WM[:gz] = gz
+    b = wm_body()
+    oak = mo_wood(base = (0.46, 0.34, 0.22))
+    TN = NG.Hikari.TextureNodes
+    # weathered boards: no varnish coat (mo_wood's coat caught the sky and read as corrugated iron), grain bands, rough
+    gb = TN.wave(TN.mapping(TN.xyz(); scale = (1, 1, 1)); type = :bands, direction = :x, scale = 30, distortion = 8, detail = 4).fac
+    boards = NG.Hikari.Principled(base_color = TN.color_ramp(gb, 0.0 => (0.50, 0.40, 0.29), 0.6 => (0.42, 0.33, 0.24), 1.0 => (0.30, 0.23, 0.17)),
+                                  roughness = 0.85, normal = TN.bump(gb; distance = 0.0008))
+    shingle = NG.Hikari.Principled(base_color = TN.color_ramp(TN.noise(TN.xyz(); scale = 30, detail = 3).fac,
+                                   0.0 => (0.22, 0.20, 0.18), 1.0 => (0.36, 0.33, 0.29)), roughness = 0.8)
+    body = if isfile(joinpath(game.paths.world, "assets", WM_BODY, "mesh.jls"))
+        a = NG.lifted_asset(game.paths, WM_BODY)
+        p = mesh!(sc, a.mesh; color = a.color, material = a.material, name = :windmill_body)
+        Makie.scale!(p, WM_BODYS, WM_BODYS, WM_BODYS)
+        [p]
+    else                                       # a fork without the asset: the body drawn from parts
+        [mesh!(sc, b.trestle; color = RGBf(0.46, 0.34, 0.22), material = oak, name = :windmill_trestle),
+         mesh!(sc, b.buck; color = RGBf(0.58, 0.47, 0.34), material = boards, name = :windmill_buck),
+         mesh!(sc, b.roof; color = RGBf(0.30, 0.27, 0.24), material = shingle, name = :windmill_roof),
+         mesh!(sc, b.door; color = RGBf(0.30, 0.21, 0.13), material = mo_wood(base = (0.30, 0.21, 0.13)), name = :windmill_door)]
+    end
+    WM[:body] = body
+    WM[:built] = sc
+    WM[:reef] = get(WM, :reef, 1)
+    wm_rotor_plots!(game)
+    WM[:Ω] = get(WM, :Ω, 0.0); WM[:φ] = get(WM, :φ, 0.0); WM[:yaw] = get(WM, :yaw, nothing)
+    NG.emit!(w, :windmill_stood; J = round(WM[:J]; digits = 1), reef = WM_REEFS[WM[:reef]])
+    return nothing
+end
+
+function wm_rotor_plots!(game)
+    sc = game.stage.scene
+    for p in get(WM, :rotor, [])
+        p.parent === nothing || delete!(sc, p)
+    end
+    f = WM_REEFS[WM[:reef]]
+    r = wm_rotor(WM_SAILS, f)
+    TN = NG.Hikari.TextureNodes
+    weave = TN.noise(TN.texture_coordinate().object; scale = 900, detail = 2).fac
+    cloth = NG.Hikari.Principled(base_color = (0.80, 0.73, 0.60), roughness = 0.92, normal = TN.bump(weave; distance = 0.0004))
+    ps = Any[mesh!(sc, r.whips; color = RGBf(0.44, 0.33, 0.22), material = mo_wood(moving = true, base = (0.44, 0.33, 0.22)), name = :windmill_whips),
+             mesh!(sc, r.bars; color = RGBf(0.55, 0.43, 0.30), material = mo_wood(moving = true, base = (0.55, 0.43, 0.30)), name = :windmill_bars)]
+    r.canvas === nothing || push!(ps, mesh!(sc, r.canvas; color = RGBf(0.80, 0.73, 0.60), material = cloth, name = :windmill_canvas))
+    WM[:rotor] = ps
+    WM[:J] = r.J; WM[:mass] = r.mass
+    WM[:bem] = f > 0 ? Mill.rotor(WM_SAILS; reef = f) : nothing
+    return nothing
+end
+
+"Wind direction (unit, where it blows to) and speed at the hub, from the island's one gust field."
+function wm_wind(t, hub)
+    d, _ = Base.invokelatest(Main.WIND[:now], t)
+    U, _ = Base.invokelatest(Main.WIND[:ms], t, WM_HUBZ; x = Float64(hub[1]), y = Float64(hub[2]))   # (m/s, direction)
+    return d, U
+end
+
+function wm_pose!(gz)
+    yaw = WM[:yaw]
+    qy = Makie.qrotation(Vec3f(0, 0, 1), Float32(yaw))
+    foot = Vec3f(WM_AT[1], WM_AT[2], gz)
+    for p in WM[:body]
+        Makie.rotate!(p, qy); Makie.translate!(p, foot)
+    end
+    hub = foot + qy * Vec3f(WM_HUBX, 0, Float32(WM_HUBZ))
+    q = qy * Makie.qrotation(Vec3f(1, 0, 0), -Float32(WM[:φ]))   # anticlockwise seen from upwind
+    for p in WM[:rotor]
+        Makie.rotate!(p, q); Makie.translate!(p, hub)
+    end
+    return hub
+end
+
+function NG.step!(::WindmillSys, game, dt)
+    game.stage === nothing && return
+    isdefined(Main, :WIND) && haskey(Main.WIND, :ms) || return
+    get(WM, :built, nothing) === game.stage.scene || wm_build!(game)
+    w = game.world
+    gz = WM[:gz]
+    # the miller keeps the sails into the wind by the tail pole: the cap follows the wind's mean direction slowly
+    yaw0 = WM[:yaw]
+    hubxy = Vec3f(WM_AT[1], WM_AT[2], 0)
+    d, U = wm_wind(w.t, hubxy)
+    target = atan(d[2], d[1])                  # +x of the mill frame points downwind
+    WM[:yaw] = yaw0 === nothing ? target : yaw0 + 0.02 * dt * (mod(target - yaw0 + π, 2π) - π)
+    # the rotor: J dΩ/dt = Q_aero - Q_bearing (generator not yet coupled), integrated in small steps
+    J = WM[:J]; Ω = WM[:Ω]
+    Qb = 0.12 * 0.06 * WM[:mass] * 9.81       # neck bearing: mu * journal radius * weight
+    h = dt / 4
+    for _ in 1:4
+        Q = WM[:bem] === nothing ? 0.0 : first(Mill.torque(WM[:bem]..., U, Ω))
+        Ω = max(0.0, Ω + h * (Q - Qb * (Ω > 1e-3 ? 1 : min(1.0, Q / Qb))) / J)
+    end
+    WM[:Ω] = Ω; WM[:U] = U
+    WM[:φ] = mod(WM[:φ] + Ω * dt, 2π)
+    wm_pose!(gz)
+    # K near the mill: reef (full -> half -> quarter -> furled -> full)
+    me = NG.creature(w, "Lumi")
+    near = me !== nothing && me.controlled && (game.minigame === nothing || game.minigame isa NG.JumpIn) &&
+           hypot(me.pos[1] - WM_AT[1], me.pos[2] - WM_AT[2]) < 4.0
+    down = WM_KEY in game.keys_down; was = get(WM, :key_was, false); WM[:key_was] = down
+    if near && down && !was
+        WM[:reef] = WM[:reef] % length(WM_REEFS) + 1
+        wm_rotor_plots!(game)
+        NG.emit!(w, :windmill_reefed; reef = WM_REEFS[WM[:reef]], rpm = round(Ω * 60 / 2π; digits = 1), wind = round(U; digits = 1))
+    end
+    return nothing
+end
+
+function NG.stop!(::WindmillSys, game)
+    game.stage === nothing && return
+    for p in copy(game.stage.scene.plots)
+        haskey(p.attributes, :name) && startswith(string(p.attributes[:name][]), "windmill_") && delete!(game.stage.scene, p)
+    end
+    delete!(WM, :built)
+end
+
+register!(WindmillSys())
