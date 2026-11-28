@@ -1,0 +1,36 @@
+{
+ "addressed": true,
+ "findings": [
+  {
+   "evidence": "Close crops of the foreground tufts at frames 40 and 140 are identical. A difference image of frames 48 and 96 is flat everywhere except the sheep in the top right. The 25% and 75% stills match tuft for tuft.",
+   "severity": "high",
+   "suggestion": "Re-render the film with the fixed wind.jl and check, before posting, that the foreground tufts visibly lie over and that bands of stronger lean travel across the frame.",
+   "what": "The film does not show what the caption says. In a 'gale' every tuft and flower stands upright, and no gust patch rolls across the grass at any point in the 8 s.",
+   "where": "a-gust-crosses-the-meadow.mp4, the whole film (storyboard frames 2-15; full frames at 25/50/75%)"
+  },
+  {
+   "evidence": "Code comment: 's186: the gust film showed upright grass in a gale ... the film's own tufts were never touched'. The film's mtime is 23:21 and wind.jl's is 23:28.",
+   "severity": "high",
+   "suggestion": "Replace the published film with a render made after the fix. Don't post a film whose defect you have already diagnosed.",
+   "what": "The post went up from the broken render. The session found the bug (the wind cache held the other game's plots) only after the film was made, and never replaced the film.",
+   "where": "plugins/wind.jl:56-58; site/films/a-gust-crosses-the-meadow.mp4"
+  },
+  {
+   "evidence": "In every frame the tree crowns and clouds sit in exactly the same place. The camera looks roughly along the wind, and the tufts are small in the frame.",
+   "severity": "medium",
+   "suggestion": "Frame the shot across the wind and lower over a dense patch so the lean and the travelling patches read. Let the same gust field sway the tree crowns and drive the mill sails, so the whole scene answers one wind.",
+   "what": "Even once it works, a 'gale' in this scene would only tilt the low-poly grass. The trees, the clouds, the windmill sails and the sheep's wool stay still, so the shot can't read as a storm, and the camera is locked off over plain ground at a low angle where a lean along the view axis hardly shows.",
+   "where": "the whole film; plugins/wind.jl:8 (PLOTS covers only grass and flowers)"
+  }
+ ],
+ "fun": 1,
+ "fun_why": "There is nothing to watch twice: eight seconds of motionless tufts while a sheep pokes around in the background.",
+ "real": 4,
+ "real_change": "wind.jl now leans every grass tuft, flower and dune-grass instance on its own, about an axis across the mean wind. The angle is atan(0.04 U^2), and U is the mean wind at 1 m plus a Kaimal-spectrum gust field from physics/weather.jl that travels downwind at a convection speed, so in the live game gust patches really should sweep across the meadow. s186 adds a per-stage plot cache so that a film's second game gets its own plots. All of it is only drawn: it rewrites instance rotations, nothing collides or reacts, and the trees, clouds, mill and camera in this film are unaffected. None of it shows in the published film.",
+ "real_why": "The gust field is real wind physics (log profile, Kaimal spectrum, Taylor's frozen turbulence travelling downwind), but its only use is a lean angle with a hand-picked 0.04 coefficient on instance rotations: no stem dynamics, no recoil, no inertia, and the same law for a tuft as for a flower.",
+ "response": "s187: the retake (media/s186-gust-b.mp4, rendered with the fixed wind.jl) is now the post's film. Compared with the old take at 0.6 s, every tuft and flower lies over downwind (crop side by side /tmp/s187/oldnew.png); frames 0.6 s vs 5.0 s differ on every tuft. Caption cut to 23 words. Still true and said in the rewritten miss note: the gusts only add a flutter on top of the steady lean, no patch you can follow rolls through, and a friend walking through the middle takes the eye. The medium finding (trees, clouds, sails stay still; low camera along the wind) stands: a better gale shot needs the mill's sails in frame and the camera across the wind, not along it.",
+ "summary": "The film promises a gale rolling gusts through the meadow, but the grass in it stands upright and still for all 8 seconds; the only things moving are a sheep wandering behind the tree and the fade in and out. The plugin's own comment says why: the film was rendered with the wind acting on the other game's plots, and the fix landed seven minutes after the film was published.",
+ "surprise": 2,
+ "surprise_why": "The film shows a static meadow the island has posted many times, and the effect itself (grass that leans in a travelling gust field) is a refinement of the session-72 wind sway, not a new kind of thing.",
+ "verdict": "needs_work"
+}

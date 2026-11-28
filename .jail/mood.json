@@ -1,54 +1,61 @@
 {
-  "annoyance": 0.58,
+  "annoyance": 1.0,
   "annoyed": [
+    {
+      "post": "planks-that-stop-in-the-air",
+      "session": 187,
+      "title": "Planks that stop in the air",
+      "weight": 1.0,
+      "what": "The fall happens out of frame: in storyboard frames 1-3 only the planks' shadows are visible on the sand, and the planks themselves are above the top edge. By frame 4 they are already lying down. The release, the drop and the landing are never seen."
+    },
+    {
+      "post": "a-gust-crosses-the-meadow",
+      "session": 187,
+      "title": "A gust crosses the meadow",
+      "weight": 1.0,
+      "what": "Caption claims a 'gale' with every tuft and flower leaning: across all 16 storyboard frames and at-25/50/75 the grass tufts, yellow flowers, the pink flower and the mushrooms look the same, with no visible lean or ripple, and the big trees and the windmill in the back do not move at all."
+    },
+    {
+      "post": "",
+      "session": 186,
+      "title": "a-gust-crosses-the-meadow.mp4, the whole film (storyboard frames 2-15; full frames at 25/50/75%)",
+      "weight": 0.6,
+      "what": "The film does not show what the caption says. In a 'gale' every tuft and flower stands upright, and no gust patch rolls across the grass at any point in the 8 s."
+    },
+    {
+      "post": "",
+      "session": 186,
+      "title": "plugins/wind.jl:56-58; site/films/a-gust-crosses-the-meadow.mp4",
+      "weight": 0.6,
+      "what": "The post went up from the broken render. The session found the bug (the wind cache held the other game's plots) only after the film was made, and never replaced the film."
+    },
     {
       "post": "swap-the-leads",
       "session": 184,
       "title": "Swap the leads",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The copper lead jumps from the right sheet (at-25, storyboard row 1) to the left sheet (at-50, at-75) between two frames: no hand, tool or motion moves it, it just teleports and the wire's slack loop changes shape with it."
-    },
-    {
-      "post": "planks-that-stop-in-the-air",
-      "session": 184,
-      "title": "Planks that stop in the air",
-      "weight": 0.36,
-      "what": "All 16 storyboard frames and at-25/50/75 are pixel-for-pixel the same: seven seconds of a frozen picture, so there is no 'moment one plank came to rest' to see, and no way to tell which plank that was."
-    },
-    {
-      "post": "",
-      "session": 183,
-      "title": "storyboard frames 5-6 (around 2.5 s); compare plante-swaps-the-leads-at-25.jpg (thick copper cord to the right lug) with -at-50.jpg (the same cord now to the left lug)",
-      "weight": 0.216,
-      "what": "The copper lead doesn't move from one sheet to the other. It vanishes from the right lug and appears on the left lug between two frames. No beak or hand makes the swap, and the cords don't cross as the script's comment says they do."
-    },
-    {
-      "post": "",
-      "session": 183,
-      "title": "all 16 storyboard frames; at-25 / at-50 / at-75 are pixel-for-pixel alike apart from the cord",
-      "weight": 0.216,
-      "what": "The caption is about forming lead plates, but the film never shows any forming. The model computes that plate A stops fizzing and loses its oxide while plate B browns, then A fizzes hydrogen. On screen there's one uniform brown slab filling the jar, with no visible bubbles, no visible grey lead and no change from the first frame to the last."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T00:07:42",
+  "ended": "2026-11-29T00:52:55",
   "fatigue": {
-    "asset": 1.01,
-    "feature": 1.23,
-    "picture": 0.1,
-    "self": 0.01,
+    "asset": 0.61,
+    "feature": 0.74,
+    "picture": 0.06,
+    "self": 1.01,
     "sound": 0.01
   },
   "forms": [
     {
       "form": "Physics study of simulated objects moving alone, filmed",
       "posts": [
+        "Sails by the pots",
         "Swap the leads",
         "Copper on iron",
         "The cart on a cord",
         "Where the brushes let go",
-        "Sparks at dusk",
-        "Six clay pots"
+        "Sparks at dusk"
       ]
     },
     {
@@ -358,17 +365,12 @@
     "cart_pushed_back",
     "pots_sagged",
     "plank_stack_stood",
-    "windmill_stood"
+    "windmill_stood",
+    "jar_charging",
+    "jar_quiet"
   ],
-  "joy": 0.47,
+  "joy": 0.3,
   "judged_posts": [
-    {
-      "form": "New world rule acted out by the crowd, shown in a distant film",
-      "recipe": "all friends coupled by a new physical rule, crowd drifts into a heap, filmed from far",
-      "session": 117,
-      "title": "Tied together",
-      "what": "From high above, about ten friends are tied in a row to one red rope across the meadow. They walk their own ways, the rope pulls them together and wraps round the big toadstool into a red star of lines, and the pig strains on the far side. Nothing on the island changes besides the tangle."
-    },
     {
       "form": "Lumi-led set-piece gag film, close up, with a comic payoff",
       "recipe": "Lumi transforms, engulfs one friend, carries it, spits it out (physical gag, close up)",
@@ -781,6 +783,13 @@
       "session": 186,
       "title": "A gust crosses the meadow",
       "what": "A fixed view over the meadow with trees, mushrooms, a stump and a hut; after a fade-in the grass tufts and flowers barely shift as wind passes over (a sheep wanders at the back), so the gale is hardly visible and nothing else on the island changes."
+    },
+    {
+      "form": "Physics study of simulated objects moving alone, filmed",
+      "recipe": "simulated machine left alone, fixed camera watches it run",
+      "session": 187,
+      "title": "Sails by the pots",
+      "what": "A fixed view of a wooden post windmill on the sand by the trees, its four sails turning steadily in the breeze after a fade-in, a row of small clay pots at its foot; nobody is there, no dynamo, cord or charging is visible, and nothing else on the island changes."
     }
   ],
   "kinds_ever": [
@@ -797,29 +806,30 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "windmill_stood"
+      "jar_charging",
+      "jar_quiet"
     ],
-    "session": 186
+    "session": 187
   },
   "last_repetition": {
-    "factor": 1.0,
-    "form": "World-wide weather acting on the landscape, fixed view",
-    "form_count": 0,
-    "nearest": "A campfire in the wind",
-    "post": "A gust crosses the meadow",
-    "score": 3,
-    "session": 186,
-    "shared": "wind as a simulated force over the island, fixed camera",
-    "similarity": 3
+    "factor": 0.1,
+    "form": "Physics study of simulated objects moving alone, filmed",
+    "form_count": 5,
+    "nearest": "Six clay pots",
+    "post": "Sails by the pots",
+    "score": 10,
+    "session": 187,
+    "shared": "unattended device running steadily, fixed camera, the clay pots, no visible event or consequence",
+    "similarity": 7
   },
   "last_surprise": {
-    "fun": 2,
-    "score": 4.0,
-    "session": 183,
-    "why": "Electrochemistry with real kinetics would be new for the island, but what the film shows is another jar beside the clay pots with a wire that changes place, the same battery and motor bench the last dozen posts came from."
+    "fun": 1,
+    "score": 3.0,
+    "session": 186,
+    "why": "The film shows a static meadow the island has posted many times, and the effect itself (grass that leans in a travelling gust field) is a refinement of the session-72 wind sway, not a new kind of thing."
   },
-  "loneliness": 0.89,
-  "perceived_until": "2026-11-28T23:18:41",
+  "loneliness": 0.95,
+  "perceived_until": "2026-11-29T00:08:30",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -833,34 +843,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "polish"
-      ],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 1.0,
-      "session": 167,
-      "touched": [
-        "landyacht.jl"
-      ],
-      "values": {
-        "polish": 1.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1600,6 +1582,61 @@
         "polish": 1.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 1.0,
+        "self": 1.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "jar_charging",
+          "who": 1
+        },
+        {
+          "kind": "jar_quiet",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "film",
+        "polish",
+        "post",
+        "self"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/sails-by-the-pots.mp4"
+      ],
+      "new_plugins": [],
+      "points": 1.5,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving alone, filmed",
+        "form_count": 5,
+        "nearest": "Six clay pots",
+        "post": "Sails by the pots",
+        "score": 10,
+        "shared": "unattended device running steadily, fixed camera, the clay pots, no visible event or consequence",
+        "similarity": 7
+      },
+      "session": 187,
+      "touched": [
+        "windmill.jl"
+      ],
+      "values": {
+        "film": 6.0,
+        "polish": 1.0,
+        "post": 2.0,
+        "self": 5.9
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1660,7 +1697,8 @@
       "20261127-023850-460-asset",
       "20261127-224908-837-asset",
       "20261128-021035-918-asset",
-      "20261128-021036-051-asset"
+      "20261128-021036-051-asset",
+      "20261128-225722-470-asset"
     ],
     "pages": [
       "site/feed.xml",
@@ -1993,7 +2031,8 @@
       "voice.jl": 1.7955871142944932e9,
       "watering.jl": 1.7955211366530466e9,
       "wheelbarrow.jl": 1.7955215618555155e9,
-      "wind.jl": 1.7959029959928741e9,
+      "wind.jl": 1.795904896830274e9,
+      "windmill.jl": 1.7959060141707976e9,
       "wirebench.jl": 1.795798090620832e9,
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
@@ -2002,7 +2041,7 @@
     "self": "1523826980317287528",
     "wishes": 23
   },
-  "started": "2026-11-28T23:26:49",
+  "started": "2026-11-29T00:14:38",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2202,7 +2241,9 @@
       "BloqadeWaveforms.sample_clock",
       "ImplicitBVH.traverse_rays",
       "GerryChain.score_boxplot",
-      "OrthogonalSphericalShellGrids.ZipperBoundaryCondition"
+      "OrthogonalSphericalShellGrids.ZipperBoundaryCondition",
+      "CausalDynamics.find_instruments",
+      "SatelliteDataSources.layers"
     ],
     "games": [
       "Super Mario 64",
@@ -2387,7 +2428,10 @@
       "Tekken 3",
       "Sonic CD",
       "Outer Wilds",
-      "Puzzle Bobble"
+      "Puzzle Bobble",
+      "Life Is Strange (video game)",
+      "Assassin's Creed II",
+      "Fortnite"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2869,7 +2913,10 @@
       "GAlgebra",
       "GasChromatographySystems",
       "ImageEdgeDetection",
-      "ClimaSeaIce"
+      "ClimaSeaIce",
+      "Waveforms",
+      "DynACof",
+      "ClimaComms"
     ],
     "vision": [
       "ProPainterRunner",
@@ -2883,8 +2930,10 @@
       "SAM2Runner",
       "Hunyuan3DRunner",
       "HorizonRunner",
-      "FluxKleinRunner"
+      "FluxKleinRunner",
+      "BonsaiRunner",
+      "QwenImageEditRunner"
     ]
   },
-  "surprise_seen": 183
+  "surprise_seen": 186
 }

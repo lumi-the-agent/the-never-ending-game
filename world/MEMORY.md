@@ -18,6 +18,16 @@ at its best (look at the traced frame first). Queue the film by mid-session. Six
   friends). drawn-wire is SHELVED as a show (projects/shelf/drawn-wire.md); its physics stays as cart parts.
 
 ## Where things are
+- s187 POST CRITIC: sails-by-the-pots READY after the caption fix (miss note off; still: pots tiny, gate post in front, no grass moves). Gust post still redo (a steady lean looks like crooked grass: film calm -> gust ARRIVING, camera across the wind). Planks redo (fall above the frame). Retakes: frame on the thing, open side, close.
+- s188 START HERE: ideas round s187 passed NONE; the critic's strongest = 'Listen to the night wind charge the jar' (todo #826 or the newest: the dynamo's sound from its OWN solved machine). Step 1: drive motor.jl Motor.State/step! (iron_drum_bench) as the
+  mill's generator instead of the lumped Mill.Dynamo; step 2: sound from its commutation events. think! already says so.
+- s187 THE DYNAMO IS ON THE MILL (published): physics/mill.jl Mill.Dynamo (drum motor backwards, R(T), fan-cooled coil,
+  cutout assumed) + plugins/windmill.jl G = pinion out/6/10/16 (default 6:1), jar = plates pre-formed by 6 hourly swaps
+  (246.6 mAh), Plante.form every 2 s, cell floor 2.05 V. FINDINGS (projects/windmill.md s187): dynamo takes 1-6 W of the
+  sails' 90-250 W (the bearing is the load); reefing makes a light mill FASTER; only G16 in a gale scorches (~102 C).
+  KEY 5 (G is fly). plante.jl DISCHARGES since late s187 (discharge!, Plate.s sulphate; 0.5 A: 1.80 V, 186 mAh in 22 min).
+  NEXT: a load that draws the mill's jar (cart run / glowing wire), then #823 (pinion + cog wheel drawn). Gust retake SWAPPED into its post (miss note rewritten, stays). Mill film WATCHED + POSTED 00:45
+  (sails-by-the-pots: daylight, pots at the trestle's foot, sails visibly turn). Lumi's crest eased (bird.jl, 10/10 motion).
 - s186 THE MILL STANDS (plugins/windmill.jl, PUBLISHED, by the pots at (5.0,-12.9), generated body x4.6, hub 3.2 m):
   BEM rotor in the gust field, J/mass from drawn parts, K reefs, no generator yet. Slow-branch hump (8.6 rpm at 4.6 m/s; gust/push lifts it).
   Film job 20261128-233933-080-clip -> pending post sails-by-the-pots (8.6 rpm afternoon). WATCH it first in s187.

@@ -178,8 +178,26 @@ function animate(m::Crest, c::PoseCtx)
     end
     c.mood < -0.1f0 && a !== :run && (θ += 0.7f0 * (-c.mood - 0.1f0))     # low: it hangs forward over the face
     c.mood > 0.4f0 && a === :idle && (θ += 0.05f0 * sin(3.1f0 * c.t + 5c.seed))
+    θ = ease_crest(c.seed, c.t, θ)
     q = qrotation(Vec3f(0, 1, 0), θ)
     return (q * (-m.pivot) + m.pivot, q, Vec3f(1))
+end
+
+# s187 (host motion measure: 'Lumi: crest jumps 1.18 m in one frame', todo #824): the crest's angle is a function of
+# the action alone, so a change of action (run -0.45 -> sleep 0.6, fly -0.8 -> idle 0, the mood's droop) flipped it in
+# one frame. A hinged flap of cartilage has inertia: it follows its target with a 100 ms lag, at most 5 rad/s, per
+# creature (keyed by its seed); a jump in time (a film, a rewind) sets it outright.
+const CREST_STATE = Dict{Float32,Tuple{Float32,Float32}}()
+function ease_crest(seed::Float32, t::Float32, target::Float32)
+    θ0, t0 = get(CREST_STATE, seed, (target, t))
+    dt = t - t0
+    θ = if dt < 0f0 || dt > 0.5f0
+        target
+    else
+        θ0 + clamp((target - θ0) * (1f0 - exp(-dt / 0.10f0)), -5f0 * dt, 5f0 * dt)
+    end
+    CREST_STATE[seed] = (θ, t)
+    return θ
 end
 
 "A wing hinged at the shoulder (`pivot`), `side` 1 left, -1 right: spreads wide when proud, flaps in a dance, out on a run."

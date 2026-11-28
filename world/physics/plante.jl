@@ -29,13 +29,18 @@ Base.@kwdef struct Kin
     E_H2::Float64 = 0.0;  b_H2::Float64 = 0.12; i0_H2::Float64 = 1e-8
 end
 
-"One plate: formed depth d (m), share x of the layer that is PbO2 (the rest spongy Pb), fresh film on the bare lead."
+"""
+One plate: formed depth d (m), share x of the layer that is PbO2, share s that is PbSO4 left by a discharge (s187;
+the rest spongy Pb), fresh film on the bare lead.
+"""
 mutable struct Plate
     d::Float64
     x::Float64
     film::Float64
+    s::Float64
 end
-Plate() = Plate(0.0, 0.0, 0.0)
+Plate() = Plate(0.0, 0.0, 0.0, 0.0)
+Plate(d, x, film) = Plate(d, x, film, 0.0)
 
 tafel(i0, E, E0, b) = i0 * 10^((E - E0) / b)
 
@@ -45,9 +50,9 @@ function anodic(p::Plate, E, k::Kin)
     (s * A_V * p.d * (1 - p.x), s * exp(-p.film / DELTA_P), tafel(k.i0_O2, E, k.E_O2, k.b_O2) * (1 + A_V * p.d * p.x))
 end
 
-"Cathodic split at potential E (A per m2, positive numbers): (oxide reduced to spongy lead, hydrogen)."
+"Cathodic split at potential E (A per m2, positive numbers): (oxide or sulphate reduced to spongy lead, hydrogen)."
 function cathodic(p::Plate, E, k::Kin)
-    (tafel(k.i0_n, -E, -k.E_n, k.b_n) * A_V * p.d * p.x, tafel(k.i0_H2, -E, -k.E_H2, k.b_H2) * (1 + A_V * p.d * (1 - p.x)))
+    (tafel(k.i0_n, -E, -k.E_n, k.b_n) * A_V * p.d * (p.x + p.s), tafel(k.i0_H2, -E, -k.E_H2, k.b_H2) * (1 + A_V * p.d * (1 - p.x)))
 end
 
 "The potential at which the plate passes current density j (A/m2): bisection on the monotone total."
@@ -91,11 +96,19 @@ function form(; schedule = [(1.0, 1), (1.0, -1), (1.0, 1)], E_src = 5.2, R_src =
             jl, jf, jo = anodic(pos, Ep, k)
             jr, jh = cathodic(neg, En, k)
             nl = C_PB * pos.d                # mol/m2 in the layer before the step
+            ns = min(pos.s * nl, jl * dt / (2F))     # s187: sulphate from a discharge turns back first (2 e- each)
             new = jf * dt / (4F) / C_PB      # m of new depth, born as PbO2
-            ox = pos.x * nl + (jl + jf) * dt / (4F)
+            ox = pos.x * nl + ns + (jl * dt - 2F * ns) / (4F) + jf * dt / (4F)
+            sul = pos.s * nl - ns
             pos.d += new; pos.film += new
             pos.x = clamp(ox / (C_PB * pos.d), 0.0, 1.0)
-            neg.d > 0 && (neg.x = clamp(neg.x - jr * dt / (4F) / (C_PB * neg.d), 0.0, 1.0))
+            pos.s = clamp(sul / (C_PB * pos.d), 0.0, 1.0 - pos.x)
+            if neg.d > 0
+                nn = C_PB * neg.d
+                ss = min(neg.s * nn, jr * dt / (2F))  # sulphate back to spongy lead first (2 e-), then oxide (4 e-)
+                neg.s = max(0.0, neg.s - ss / nn)
+                neg.x = clamp(neg.x - (jr * dt - 2F * ss) / (4F) / nn, 0.0, 1.0)
+            end
             t += dt
             push!(out.t, t); push!(out.I, I); push!(out.V, Ep - En + I * R_acid); push!(out.pol, pol)
             push!(out.O2, jo * area / (4F)); push!(out.H2, jh * area / (2F))      # mol/s of gas
@@ -108,8 +121,32 @@ end
 "What the formed pair holds (A h): oxide on the positive against spongy lead on the negative, 2 e- each way on discharge."
 function capacity(r)
     pos, neg = r.pol[end] > 0 ? (r.A, r.B) : (r.B, r.A)
-    n = min(C_PB * pos.d * pos.x, C_PB * neg.d * (1 - neg.x)) * r.area
-    n * 2F / 3600
+    held(pos, neg, r.area)
+end
+"What a pair holds now (A h): PbO2 on the positive against spongy lead on the negative, 2 e- per atom on discharge."
+held(pos::Plate, neg::Plate, area) = min(C_PB * pos.d * pos.x, C_PB * neg.d * max(0.0, 1 - neg.x - neg.s)) * area * 2F / 3600
+
+"Overpotential (V) of a reaction with Tafel slope `b` passing `j` A/m2 over true surface `a` m2/m2: Butler-Volmer
+with symmetric transfer, so it is zero at rest and the Tafel line at high current."
+eta(j, i0, a, b) = b * asinh(j / (2 * i0 * max(a, 1e-12))) / log(10)
+
+"""
+    discharge!(pos, neg, I, dt; area, R_acid, k) -> V
+
+s187: the pair gives current `I` (A) for `dt` s: PbO2 -> PbSO4 on the positive, Pb -> PbSO4 on the negative, 2 e- per
+lead atom, each on its own REMAINING active surface (A_V x depth x share), so the voltage sags as the active share
+runs out: a load stops where the plates do. Rest potential = the two couples' (2.05 V); the acid (a litre to a few
+hundred mAh) hardly changes and is not tracked. Returns the terminal voltage; 0 when a plate has nothing left.
+"""
+function discharge!(pos::Plate, neg::Plate, I, dt; area = 0.03, R_acid = 0.05, k = Kin())
+    j = I / area
+    ap = A_V * pos.d * pos.x; an = A_V * neg.d * max(0.0, 1 - neg.x - neg.s)
+    (ap <= 0 || an <= 0) && return 0.0
+    V = (k.E_s - eta(j, k.i0_s, ap, k.b_s)) - (k.E_n + eta(j, k.i0_n, an, k.b_n)) - I * R_acid
+    m = j * dt / (2F)                       # mol/m2 of lead atoms that turn to sulphate on each plate
+    dx = min(pos.x, m / (C_PB * pos.d)); pos.x -= dx; pos.s += dx
+    neg.s = min(1 - neg.x, neg.s + m / (C_PB * neg.d))
+    return V
 end
 
 end

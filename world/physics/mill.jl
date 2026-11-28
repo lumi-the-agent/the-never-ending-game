@@ -59,6 +59,54 @@ function torque(rot, secs, r, V, Ω; ρ = 1.225)
     return Q, T
 end
 
+"""
+The drum motor run backwards as the mill's dynamo (s187): commutated EMF = `ke` x its own speed, coil resistance
+rising with the copper's temperature (0.39 %/K), and a coil temperature from I^2 R in against air out. The drum spins,
+so it cools itself: a rotating cylinder of diameter `D` in still air, Nu = 0.133 Re^(2/3) Pr^(1/3) (Becker; Kays &
+Bjorklund), never below natural convection (h 10), plus radiation (h 6.5 at a dull enamel's 0.8). The inside of the
+wound bundle (side `a`, wound copper and cotton k ~ 0.5 W/m K) runs hotter than its surface by q''' a^2 / 8k.
+Defaults are the iron drum bench (physics/motor.jl iron_drum_bench: 2 coils x 80 turns of 0.7 mm, 46 m, 159 g Cu,
+ke 0.052 V s/rad, coil 2.01 Ohm at 20 C, drum 54 mm).
+"""
+Base.@kwdef mutable struct Dynamo
+    ke::Float64 = 0.0517
+    Rw20::Float64 = 2.01
+    R_ext::Float64 = 0.25          # two copper brushes 0.05 each + jar acid and cords 0.15
+    τfric::Float64 = 0.019         # N m at the dynamo's shaft
+    C::Float64 = 61.2              # J/K: 159 g copper
+    A::Float64 = 0.0153            # m2: outer surface of the two wound bundles
+    a::Float64 = 0.0066            # m: bundle side
+    vol::Float64 = 2.53e-5         # m3: the two bundles
+    D::Float64 = 0.054
+    T::Float64 = 15.0              # coil surface, C
+    I::Float64 = 0.0
+end
+
+coil_R(d::Dynamo) = d.Rw20 * (1 + 0.0039 * (d.T - 20))
+
+"Heat transfer coefficient (W/m2 K) of the spinning drum at `ω` rad/s."
+function coil_h(d::Dynamo, ω)
+    ν, k, Pr = 1.6e-5, 0.027, 0.71
+    Re = abs(ω) * d.D^2 / ν
+    return 6.5 + max(10.0, 0.133 * Re^(2 / 3) * Pr^(1 / 3) * k / d.D)
+end
+
+"The hottest turn, inside the bundle (C)."
+hot_spot(d::Dynamo) = d.T + d.I^2 * coil_R(d) / d.vol * d.a^2 / (8 * 0.5)
+
+"""
+One step of the dynamo at its own speed `ω` (rad/s) on a cell that stands at `E_cell` volts: current only while the
+EMF beats the cell (a CUTOUT; without one the jar would run back through the coil in every lull), the coil's heat.
+Returns the torque it takes at its shaft (N m).
+"""
+function step!(d::Dynamo, ω, E_cell, dt; T_air = 15.0)
+    R = coil_R(d) + d.R_ext
+    d.I = max(0.0, (d.ke * ω - E_cell) / R)
+    P = d.I^2 * coil_R(d)
+    d.T += dt * (P - coil_h(d, ω) * d.A * (d.T - T_air)) / d.C
+    return d.ke * d.I + (ω > 1e-3 ? d.τfric : 0.0)
+end
+
 "Power coefficient at tip speed ratio λ (for checks and the journal)."
 function cp(s::Sails, λ; V = 6.0, reef = 1.0, ρ = 1.225)
     rot, secs, r = rotor(s; reef)

@@ -16,3 +16,16 @@ Next: RETAKE 'Swap the leads' (post id swap-the-leads, film site/films/plante-sw
 - What is still lumped: one potential per plate (no current distribution), the acid's strength does not change with
   charge (no Nernst on H2SO4), no self-discharge, the oxide's patchiness is drawn from thresholds (edges first),
   not solved.
+
+## s187: discharge, designed (todo #822; the windmill's jar is always 'full' without it)
+- The mill (plugins/windmill.jl, published s187) charges plates pre-formed by six hourly swaps (246.6 mAh) through
+  Plante.form. With no discharge state a formed pair is FULL forever, so the dynamo's current all goes to gas.
+- The acid tells NOTHING: 1 L of 1.20 acid, full -> empty 246 mAh consumes 0.9 g H2SO4: SG 1.2000 -> 1.1996, OCV
+  (0.84 + SG) 2.040 both. A hydrometer float and the rest voltage can't show a Plante jar's charge (pasted cells starve
+  their acid on purpose; this jar does not). The charge must come from the plates' own state.
+- Plan: Plate gets a sulphate share `s` beside the oxide share `x` (positive: PbO2 x, PbSO4 s, Pb 1-x-s; negative:
+  Pb 1-x-s spongy, PbSO4 s). Discharge: PbO2 -> PbSO4 (positive) and Pb -> PbSO4 (negative) by the same Tafel pairs
+  run backwards (b 0.04, i0 0.1 A/m2 of true surface = A_V d x resp. A_V d (1-x-s)), so the voltage sags when the
+  remaining active surface gets small: the cart stops where the plates run out, not where a number says. Charge then
+  converts the sulphate first (surface A_V d s), and only a full plate gasses. Keep Plate(d, x, film) working
+  (outer constructor with s = 0) for movies/plante.jl. Rest potential floor 2.05 V stays.

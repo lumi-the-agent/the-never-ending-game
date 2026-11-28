@@ -16,6 +16,16 @@ const NG = NeverendingGame
 const WM = Main.WINDMILL
 isdefined(@__MODULE__, :mo_wood) || Base.include(@__MODULE__, joinpath(@__DIR__, "..", "physics", "motorlook.jl"))
 isdefined(@__MODULE__, :Mill) || Base.include(@__MODULE__, joinpath(@__DIR__, "..", "physics", "mill.jl"))
+isdefined(@__MODULE__, :Plante) || Base.include(@__MODULE__, joinpath(@__DIR__, "..", "physics", "plante.jl"))
+# s187 the dynamo: the oak cog wheel on the windshaft drives the drum motor run backwards (Mill.Dynamo) at G times the
+# sails' speed, into a pair of lead plates in acid (Plante.form: the current where dynamo and cell agree, split by
+# Tafel kinetics into formed layer or gas). 5 near the mill: pinion out -> 6:1 -> 10:1 -> 16:1. Solved s187: the
+# dynamo takes 1-6 W of the sails' 90-250 W, so the mill's speed is the bearing's business; a high gear charges from
+# a light wind but in a gale its coil runs at ~100 C inside (cotton and shellac's limit) and the jar mostly fizzes.
+const WM_GEARS = (0, 6, 10, 16)
+const WM_GEARKEY = Makie.Keyboard._5   # G is Jump in's fly; 5 is the magnet stone's only on the north beach
+const WM_JAR_DT = 2.0                 # s of island time between jar updates (its state changes over minutes)
+const WM_PLATE = 0.03                 # m2 per plate (both faces), as plante.md's jar
 
 struct WindmillSys <: System end
 
@@ -250,26 +260,99 @@ function NG.step!(::WindmillSys, game, dt)
     d, U = wm_wind(w.t, hubxy)
     target = atan(d[2], d[1])                  # +x of the mill frame points downwind
     WM[:yaw] = yaw0 === nothing ? target : yaw0 + 0.02 * dt * (mod(target - yaw0 + π, 2π) - π)
-    # the rotor: J dΩ/dt = Q_aero - Q_bearing (generator not yet coupled), integrated in small steps
+    # the rotor: J dΩ/dt = Q_aero - Q_bearing - G Q_dynamo, integrated in small steps
     J = WM[:J]; Ω = WM[:Ω]
     Qb = 0.12 * 0.06 * WM[:mass] * 9.81       # neck bearing: mu * journal radius * weight
+    G = WM_GEARS[get!(WM, :gear, 2)]      # 6:1 meshed unless the player lifted it
+    # WM lives in Main and outlives a plugin reload, but Mill and Plante are new modules each load: an object of the
+    # old module's type has no methods here (s187: the system was switched off). Rebuild what is not this load's.
+    get(WM, :dyn, nothing) isa Mill.Dynamo || (WM[:dyn] = Mill.Dynamo())
+    get(WM, :plates, nothing) isa Tuple{Plante.Plate,Plante.Plate} || delete!(WM, :plates)
+    dyn = WM[:dyn]
+    Ecell = get!(WM, :Ecell, 2.1)
     h = dt / 4
     for _ in 1:4
         Q = WM[:bem] === nothing ? 0.0 : first(Mill.torque(WM[:bem]..., U, Ω))
-        Ω = max(0.0, Ω + h * (Q - Qb * (Ω > 1e-3 ? 1 : min(1.0, Q / Qb))) / J)
+        Qd = G > 0 ? G * Mill.step!(dyn, G * Ω, Ecell, h) : (Mill.step!(dyn, 0.0, Ecell, h); 0.0)
+        Ω = max(0.0, Ω + h * (Q - Qd - Qb * (Ω > 1e-3 ? 1 : min(1.0, Q / Qb))) / J)
     end
     WM[:Ω] = Ω; WM[:U] = U
     WM[:φ] = mod(WM[:φ] + Ω * dt, 2π)
+    wm_jar!(w, G * dyn.ke * Ω, dyn, dt)
     wm_pose!(gz)
-    # K near the mill: reef (full -> half -> quarter -> furled -> full)
+    # K near the mill: reef (full -> half -> quarter -> furled -> full); 5: the pinion out, or in at 6, 10, 16 to 1
     me = NG.creature(w, "Lumi")
     near = me !== nothing && me.controlled && (game.minigame === nothing || game.minigame isa NG.JumpIn) &&
            hypot(me.pos[1] - WM_AT[1], me.pos[2] - WM_AT[2]) < 4.0
+    WM[:near] = near
+    isdefined(Main, :LOCAL_KEYS) && (Main.LOCAL_KEYS["windmill"] = wm_keys_line)
     down = WM_KEY in game.keys_down; was = get(WM, :key_was, false); WM[:key_was] = down
     if near && down && !was
         WM[:reef] = WM[:reef] % length(WM_REEFS) + 1
         wm_rotor_plots!(game)
         NG.emit!(w, :windmill_reefed; reef = WM_REEFS[WM[:reef]], rpm = round(Ω * 60 / 2π; digits = 1), wind = round(U; digits = 1))
+    end
+    gdown = WM_GEARKEY in game.keys_down; gwas = get(WM, :gkey_was, false); WM[:gkey_was] = gdown
+    if near && gdown && !gwas
+        WM[:gear] = WM[:gear] % length(WM_GEARS) + 1
+        G = WM_GEARS[WM[:gear]]
+        NG.emit!(w, G == 0 ? :pinion_lifted : :pinion_meshed; gear = G, rpm = round(Ω * 60 / 2π; digits = 1),
+                 wind = round(U; digits = 1))
+    end
+    return nothing
+end
+
+"Jump in's key card by the mill: what K and 5 do, and what the sails and the dynamo are doing right now."
+function wm_keys_line(game)
+    get(WM, :near, false) || return nothing
+    G = WM_GEARS[get(WM, :gear, 2)]
+    d = get(WM, :dyn, nothing)
+    now = d === nothing ? "" : string(" (", round(Int, get(WM, :Ω, 0.0) * 30 / π), " rpm, ", round(d.I; digits = 2), " A)")
+    reef = ("full", "half", "quarter", "furled")[get(WM, :reef, 1)]
+    "K reef the sails (now $reef)   5 pinion " * (G == 0 ? "out" : "in at $G:1") * now
+end
+
+"""
+The jar on the dynamo: every WM_JAR_DT s of island time Plante.form runs one step at the mean EMF of that window
+behind the dynamo's own resistance (hot coil + brushes), so the plates form, take charge or fizz by their kinetics.
+The cell's voltage at that current is what the dynamo works against until the next update.
+"""
+function wm_jar!(w, emf, dyn, dt)
+    WM[:emf_sum] = get(WM, :emf_sum, 0.0) + emf * dt
+    WM[:jar_t] = get(WM, :jar_t, 0.0) + dt
+    WM[:jar_t] < WM_JAR_DT && return nothing
+    Δt = WM[:jar_t]; E = WM[:emf_sum] / Δt
+    WM[:jar_t] = 0.0; WM[:emf_sum] = 0.0
+    # Fresh plates would hold nothing however long one polarity runs (the negative never turns to spongy lead: s182),
+    # so the jar on the mill is one Lumi formed by the pots first, six hourly swaps (246 mAh), and the dynamo is wired
+    # the way it was formed. plante.jl has no discharge yet: this pair is FULL, so what the mill sends now goes to
+    # gas until the cart draws it down (next step: discharge in plante.jl).
+    if !haskey(WM, :plates)
+        r0 = Plante.form(schedule = [(1.0, isodd(k) ? 1 : -1) for k in 1:6], area = WM_PLATE, dt = 30.0)
+        WM[:plates] = (r0.A, r0.B); WM[:pol] = r0.pol[end]
+    end
+    R = Mill.coil_R(dyn) + dyn.R_ext - 0.15            # the acid's own 0.15 is the cell's R_acid below
+    r = Plante.form(schedule = [(Δt / 3600, WM[:pol])], E_src = max(E, 1e-6), R_src = R, area = WM_PLATE, R_acid = 0.15,
+                    dt = Δt, plates = WM[:plates])
+    I = r.I[end]
+    # the cell's own EMF + overpotentials at this current; never below the formed couple's rest potential (PbO2/PbSO4
+    # minus Pb/PbSO4 = 2.05 V): pure Tafel has no rest potential, so a weak source would drag the solved V down with it
+    k = Plante.Kin()
+    WM[:Ecell] = max(r.V[end] - I * 0.15, k.E_s - k.E_n)
+    WM[:Ah] = get(WM, :Ah, 0.0) + I * Δt / 3600
+    WM[:held] = Plante.capacity(r)
+    gas = (r.O2[end] + r.H2[end]) * 22.4e3              # cm3/s of gas at STP
+    WM[:gas] = gas
+    charging = I > 0.02
+    if charging != get(WM, :charging, false)
+        WM[:charging] = charging
+        NG.emit!(w, charging ? :jar_charging : :jar_quiet; amps = round(I; digits = 2), held_mAh = round(1000WM[:held]; digits = 1),
+                 fizz_cm3_min = round(60gas; digits = 2))
+    end
+    hot = Mill.hot_spot(dyn) > 105
+    if hot != get(WM, :coil_hot, false)
+        WM[:coil_hot] = hot
+        hot && NG.emit!(w, :coil_scorching; hot_C = round(Mill.hot_spot(dyn); digits = 1), amps = round(dyn.I; digits = 2))
     end
     return nothing
 end

@@ -1,6 +1,6 @@
 # The night's wind drives the morning cart
 Goal: (passed s184, round 3: surprise 7 fun 7 real 7 toward 9) At dusk the player sets the windmill by the pots (how much canvas, reefed or full) and leaves it on the jar; the mill turns all night in the island's real gusts; at dawn the player switches the cart onto that jar and it drives along the plank road exactly as far as the night's charge carries it, then slows and stops beside the plank that marks the record. Too much canvas: a gust over-speeds the mill and the sails flog; too little on a calm night: the cart barely leaves the pots. A choice today, answered by tonight's weather, played out by the cart tomorrow.
-Next: s186 the mill STANDS by the pots (plugins/windmill.jl, published): post mill of oak parts, 4 lattice sails + canvas, rotor J dOmega/dt = CCBlade torque at the hub's own gust-field wind - neck-bearing friction; J 92 kg m2 and mass 108 kg SUMMED from the drawn parts; K reefs (full/half/quarter/furled rebuilds the BEM rotor). NO generator yet: NEXT couple the oak cog wheel + pinion to motor.jl run as a generator (k^2 load, EMF into circuit.jl/plante.jl) so the load decides slow vs fast branch; then the jar overnight. Film job 20261128-233933-080-clip -> pending post sails-by-the-pots: WATCH it.
+Next: s187 DONE and published: the mill drives the drum motor as a dynamo (physics/mill.jl Mill.Dynamo, fan-cooled coil), 5 by the mill = pinion out/6/10/16 (default 6:1, card shows rpm and amps, tests/windmill.jl), jar = plates formed by six hourly swaps (246.6 mAh) charged by Plante.form; plante.jl now DISCHARGES (discharge!, sulphate share). NEXT: something that DRAWS the mill's jar overnight-to-morning (the cart's run via discharge!, or a glowing wire), so the mill refills it and the dawn run shows how far; then the cog wheel + pinion drawn at the windshaft (#823).
 
 ## Critic's risks (s184)
 - The WaterLily box at the rotor must survive a whole night in the human's game and stay fast (the land yacht's sail server: 6 ms/step, its own process).
@@ -57,3 +57,40 @@ Next: s186 the mill STANDS by the pots (plugins/windmill.jl, published): post mi
   3.2 m, WM_HUBX -1.50 clears stub -1.31 and eave -1.29); the drawn buck stays as the fallback for forks without it.
   Path traced: media/s186-mill-asset-traced3.png (film eye (2.0,-22.5,2.1) -> (4.8,-12.9,2.9)). Asset has a dark gash
   on its +y side (Trellis). The 8.6 rpm figure was simmed at a 4 m hub; at 3.2 m the wind is a little weaker.
+## s187: the drum motor as the mill's generator (steady states, physics/mill.jl + motor.jl iron_drum_bench)
+- Generator = iron drum bench run backwards: ke 0.052 V s/rad (mean |kt|), coil 2.0 Ohm (80 turns 0.7 mm, 159 g Cu),
+  brushes 2x0.05, jar+cords 0.15, jar EMF 2.1 V. Load at the windshaft = G (kt I + 0.019) with I = (G ke Omega - 2.1)/R.
+- IT DOES NOT LOAD THE MILL: fast-branch rpm at 4.6 m/s = 79.7 / 79.4 / 78.2 for G 6 / 10 / 16. The sails make
+  90-250 W, almost all into the neck bearing (7.6 N m); the generator takes 1-3 W. The slow/fast branch is decided by
+  the bearing and the push, NOT by how many plates hang on it (the s185 'too much load stalls it' needed a 330 W load).
+- Cut-in (fast branch, EMF > jar): G 6 from ~4.6 m/s (2.6 V, 0.22 A); G 10 already at 3 m/s (2.4 V, 0.15 A).
+- (CORRECTED below, s187 later: the drum is fan-cooled) THE LIMIT IS THE COIL'S HEAT: G 10 at 6 m/s = 1.6 A, 5.4 W in the coil; gale 10.8 m/s = 30 W. G 6 gale = 7.7 W.
+  159 g Cu = 61 J/K: 7.7 W adiabatic is +100 K in 13 min (cotton/shellac goes ~110 C). Copper's R rises 0.39 %/K,
+  which self-limits partly: model it (coil temperature state, cooling ~ h A dT) before trusting any overnight number.
+- REEFING MAKES IT WORSE: a lightly loaded mill runs at its runaway lambda, which rises as the canvas narrows. Gale,
+  G 6: full 200 rpm 7.7 W, half 231 rpm 11.4 W, quarter 247 rpm 13.7 W. Only these protect the coil: lift the pinion
+  out of mesh, the brake on the brake wheel, or the tail pole turning the cap out of the wind. That is the miller's
+  real dusk choice (and the critic's 'sails must flog' risk): set the gear and leave it, and a gale cooks the coil.
+- Mismatch to decide: a 4 m rotor on a 2 W dynamo. Either many coils/jars on one wheel, a bigger wound dynamo (torque
+  ~ volume), or the mill's surplus does other work. Check the cart's need in Wh (cartcord.jl) against 8 h x 1-2 W first.
+- OPEN, decides the big goal's ending: the jar, not the wind, is the store. A dune run costs ~22 C (dune.md); the
+  s182 formed jar holds 0.25 Ah = 900 C = ~40 runs, and one jar is 2.0 V where the cart ran on 5.2 V of pots (needs
+  3 jars in series, each formed). 'Stops one plank short' is honest only if the cart's REAL draw with three friends
+  aboard (mass into cartcord.jl, drum coil current and heat) meets a small, real capacity. Solve that before a film.
+
+- s187 LATER, FAN-COOLED: the drum spins, h = 6.5 rad + 0.133 Re^(2/3) Pr^(1/3) k/D (D 54 mm), 33-98 W/m2K. 20 min coupled
+  rotor+dynamo, steady coil surface / hot spot inside the bundle: G6 gale 24/27 C; G10 gale 40/52 C; G16 4.6 m/s 25/29 C,
+  8 m/s 47/65 C, gale 68/102 C (cotton+shellac ~105). So only 16:1 in a gale scorches: high gear = charges from light wind
+  but needs lifting in a gale. Adiabatic 'cooks in 13 min' above was wrong.
+- s187 THE JAR: fresh plates on one polarity hold 0 mAh however long (the negative never forms spongy lead), so the mill
+  needs plates formed by swaps first (six hourly swaps from the pots: 246 mAh, 1.1 s at dt 5, use dt 30 in a plugin).
+  A formed pair is FULL in plante.jl (no discharge state): the dynamo's current all goes to gas (4.3 V: 0.58 A, 6 cm3/min;
+  6.5 V: 1.5 A, 16 cm3/min). Fresh/full cell stands at ~2.58 V at small current, not 2.1. Plante.form one step 0.24 ms.
+- s187: the model assumes a CUTOUT (no reverse current): without one the jar runs back through the coil in every lull
+  (2 V / 2.3 Ohm = 0.9 A: a 246 mAh jar flat in ~17 min). A real part to build (a ratchet contact or a relay), not a given.
+
+## s187 ideas rounds (none passed)
+- R3 critic: "Ride the gust from the shore to the jar" real 7 toward 7 alike 5 (x0.46): the daylight oner moving at Uc is the first new form; risks: patch unreadable from height, sails quicken from the gust not the gear, scorch must show. "Listen to the night wind" alike 3, real 6, toward 5: the critic's strongest -> taken for s188 (todo). Both need the drum motor's OWN model as the generator first.
+- s187 LATE: the drum motor's OWN model runs the mill as a generator with no new code: Motor.step! with st.E = jar 2.05 V,
+  st.J += J_mill/G^2, tauload = -(Q_BEM - Q_bearing)/G. 6:1 at 6 m/s: 107.4 rpm, -0.63 A mean (lumped 0.62), ripple
+  -1.02..-0.28 A, 128 sparks/3 s (4 per rev), max 5.3 mJ; 3.7 ms/frame at h 2e-4 (too slow live: h 5e-4 or own loop).

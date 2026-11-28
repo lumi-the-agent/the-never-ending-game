@@ -1725,6 +1725,18 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   so an old plot's `parent` is NOT nothing. plugins/wind.jl kept Main.WIND[:plots] from the previous film and bent
   THAT grass: the gust film showed a meadow standing still in a gale. Key any plot cache by `game.stage`
   (W[:stage] === game.stage || refind) and reset per-game clocks with it. Check other Main-global plugins the same way.
+- SECOND TIME (s187), so the rule: a Main-global Dict (Main.WINDMILL...) outlives EVERY plugin reload, but the plugin's
+  own modules (Mill, Plante included into it) are new each load. An object of the old load's type (a Mill.Dynamo) has
+  no methods in the new one: MethodError 'no method matching step!(::Mill.Dynamo...)' with a candidate of the SAME
+  printed type. Check every cached struct by `isa ThisLoad.T || rebuild` at the top of step!. The engine's guarded()
+  switches a throwing system OFF with NO sign in live_status (plugin still 'ok', frame stats stale): the error is in
+  state/todos.json as a 'dropped system:... failed in step!' todo. When a plugin's thing stops moving: grep there first,
+  and check game.systems (SystemSlot: .plugin .system .started) for its type.
+- The sandbox loads every plugin edit within a second: two Edits in parallel can run a half-edited file (one calling a
+  function the other adds), which switches the system off. Edit a live plugin in one go, or the helper first.
+- PURE TAFEL HAS NO REST POTENTIAL (s187, plante.jl): at a source below the cell's EMF the solved cell voltage follows
+  the source down (0.7 V for a charged pair), because only forward reactions exist. Anything that uses that V as a back
+  EMF needs the couple's rest potential as a floor (PbO2 - Pb = 1.69 + 0.356 = 2.05 V).
 - FILMS FROZE AT FRAME 1 (found s184): movies/plankdrop.jl replaced each plank's mesh Observable every frame; the
   path traced film never showed the new geometry, so s181's AND s183's films were frame 1's pose for 7 s (planks
   edge-on at eye height, read as 'fence boards'). The plante film's oxide 'never changing' is likely the same.
@@ -1784,3 +1796,11 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   (plugins/wind.jl); my first version put the sea breeze and the calm nights 7 h off the sun.
 - Rain rides the wind (plugins/showers.jl s185): a drop h above ground sits vx*h/6.3 upwind, streaks tilted along
   (vx, vy, -6.3). In the day-31 gale (10 m/s at 3 m) it slants ~58 deg (media/s185-rain-gale.png).
+- BUTLER-VOLMER, NOT TAFEL, WHEN A REACTION RUNS BOTH WAYS (s187 plante.jl discharge!): eta = b asinh(j / (2 i0 a)) / ln 10
+  is zero at rest and the Tafel line at high current; a bare b log10(j / (i0 a)) gives the WRONG SIGN below i0 a.
+  The active surface a = A_V x depth x the share still able to react, so the voltage sags as a plate runs out by itself.
+- A POSE THAT IS A PURE FUNCTION OF THE ACTION SNAPS ON EVERY ACTION CHANGE (s187, Lumi's crest 1.18 m in one frame):
+  bird.jl animate(::Crest) gave run -0.45 / sleep 0.6 / fly -0.8 rad outright. Fix without new state in PoseCtx: a
+  module Dict keyed by c.seed (per creature) holding (angle, t), lag + rate cap (crest: 100 ms, 5 rad/s), set outright
+  when t jumps (films, rewinds). 12 rad/s still measured 0.33 m snaps on a crest that long; 5 rad/s = 10 of 10 well.
+  Wings (animate(::Wing)) and other Birdy parts have the same shape of code: check them the same way when flagged.

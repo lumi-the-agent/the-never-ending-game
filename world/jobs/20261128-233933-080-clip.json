@@ -1,16 +1,29 @@
 {
+  "created": "2026-11-28T23:39:33.080",
+  "finished": "2026-11-29T00:45:49.322",
   "id": "20261128-233933-080-clip",
   "kind": "clip",
-  "status": "queued",
   "params": {
-    "path": "site/films/sails-by-the-pots.mp4",
-    "script": "movies/mill.jl",
     "call": "mill_film",
     "kwargs": {
       "hour": 16.8,
       "samples": 24,
       "seconds": 8.0
-    }
+    },
+    "path": "site/films/sails-by-the-pots.mp4",
+    "script": "movies/mill.jl"
   },
-  "created": "2026-11-28T23:39:33.080"
+  "result": {
+    "frames": 192,
+    "hour": 17.218202388833575,
+    "path": "site/films/sails-by-the-pots.mp4",
+    "seconds_per_frame": 9.919255574544271,
+    "sun_dim": [
+      1.0,
+      1.0
+    ]
+  },
+  "seconds": 1981.3,
+  "started": "2026-11-29T00:12:48.031",
+  "status": "done"
 }
