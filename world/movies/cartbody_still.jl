@@ -30,7 +30,8 @@ end
 function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics", "data", "cartbody-s193-a.jls"),
                         size = (1280, 720), samples = 128, hour = 16.8, rasterize = false, side = 1.0, s0 = 3.4,
                         origin = DH_O, head = DH_HEAD, eye_off = (0.95, -0.05, 0.26), look = (-0.30, 0.0, 0.04),
-                        film = nothing, fps = 30, pusher = false, push_z = 0.40f0, follow = false)
+                        film = nothing, fps = 30, pusher = false, push_z = 0.40f0, follow = false, push_part = :body,
+                        watch = true, watch_off = (1.3f0, 0.2f0))
     R = deserialize(run)
     K = Ref(argmin([abs(p[1] - t) for p in R.poses[1]]))
     k = K[]
@@ -95,8 +96,14 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
     # torque about its hooves balances: centre of mass ahead of the feet by tan(theta) = Fp / (m g), m = shove's m_push 30 kg.
     # s199: placed every frame (the film follows the cart), its breast against the deck's back edge, its feet stepping
     # with the distance the cart has gone (Lumi's gait: species stride rad per metre; phase pi/2 = braced, both feet down)
-    lm = pusher && hasproperty(R, :log) ? by_name_cb(w, "Lumi") : nothing
+    # s200: `pusher` may name a species ("Snootle"): Lumi is ~4x the cart's height and reads as a heap on a toy, while
+    # shove.jl's pusher was always a 30 kg hoofed friend. `push_part` is the part that touches the deck (:snoot for a piglet).
+    lm = pusher === false || !hasproperty(R, :log) ? nothing :
+         pusher === true ? by_name_cb(w, "Lumi") :
+         w.creatures[findfirst(c -> NG.species_of(c).name == pusher, w.creatures)]
+    watcher = pusher isa AbstractString && watch ? by_name_cb(w, "Lumi") : nothing
     xref = Ref(NaN)
+    watched = Ref(false)
     function place_pusher!()
         lm === nothing && return
         l = R.log[clamp(K[] - 1, 1, length(R.log))]
@@ -110,8 +117,8 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
         # how far ahead of its feet the breast reaches below the deck's top, in this very pose
         out = [(Point3f[], Makie.Quaternionf[], Vec3f[], Any[]) for _ in sp.parts]
         NG.pose_parts!(out, sp, Point3f(0), 0f0, :push, ϕ, 0f0, θ, Float32(lm.seed), NG.anim_time(w))
-        jb = findfirst(q -> q.name === :body, sp.parts)
-        reach = maximum(v -> (P = out[jb][1][1] + out[jb][2][1] * v; P[3] < push_z ? P[1] : -1f0),
+        jb = findfirst(q -> q.name === Symbol(push_part), sp.parts)   # a job passes it as a String
+        reach = maximum(v -> (P = out[jb][1][1] + out[jb][2][1] * (out[jb][3][1] .* v); P[3] < push_z ? P[1] : -1f0),
                         GeometryBasics.coordinates(NG.SHAPES[sp.parts[jb].shape]))
         rear = cg + qg * Vec3f(p[1] - CB_BASE_S / 2 - 0.14, 0, 0)        # the deck's back edge
         at = rear - (reach - 0.01f0) * fwd
@@ -119,6 +126,15 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
         lm.yaw = Float32(atan(fwd[2], fwd[1])) - sp.heading                # facing the cart, along its +x
         lm.action = :push; lm.extra = θ; lm.phase = ϕ
         NG.DRAWN_YAW[lm] = lm.yaw      # s199: a yaw set outright is eased at 4.5 rad/s (0.08 rad a sync): snap it
+        if watcher !== nothing && watcher !== lm && !watched[]   # s200: Lumi watches from the cart's far side (placed once: no glide)
+            watched[] = true
+            cc = cg + qg * Vec3f(p[1] - C0[1], 0, 0)
+            sv = -Float32(sign(eye_off[1]) * side) * Vec3f(-sin(head), cos(head), 0)   # the side away from the camera
+            wat = cc + watch_off[1] * sv + watch_off[2] * fwd
+            watcher.pos = NG.ground(w.island, (wat[1], wat[2])); watcher.controlled = true; watcher.goal = NG.Goal()
+            watcher.yaw = Float32(atan(-sv[2], -sv[1])) - NG.species_of(watcher).heading
+            NG.DRAWN_YAW[watcher] = watcher.yaw
+        end
         @info "pusher" Fp = l.Fp lean_deg = rad2deg(θ) t = l.t x = l.x reach maxlog = 3
     end
     pose_bodies!(); place_pusher!()

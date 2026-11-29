@@ -1,0 +1,37 @@
+{
+  "addressed": true,
+  "findings": [
+    {
+      "evidence": "The beak tip ends at about x=230, y=240, above and in front of the jars at x=230-300, y=225-290, with open sky and sand between them. The cart's wheels are smaller than the bird's foot.",
+      "severity": "high",
+      "suggestion": "Put the chest or the beak on the cart's back board, with real contact (IK onto the cart's collider), and check the scale of the cart and the bird against each other before anything is filmed.",
+      "what": "The bird doesn't touch the cart or the jars at all. Its beak hangs in the air in front of the jars and its chest is nowhere near the back of the cart, so it is not 'getting down to it'. The cart is also tiny next to the bird (the jars come up to its knees), so the scene reads as a giant bird standing beside a toy rather than one pushing a cart.",
+      "where": "shoulder-to-it-b.png, the beak and the jars on the left"
+    },
+    {
+      "evidence": "There is a black cavity in the yellow feathers at the shoulder, the grey shin lies flat and points to the right with its foot hanging in the air, and the yellow feather mass spreads out over the plank at y=340.",
+      "severity": "high",
+      "suggestion": "Limit the joints so the leg can't bend backwards and the mesh doesn't open at the shoulder, keep the wing off the ground, then shoot the pose again with the whole head in the frame.",
+      "what": "The body is broken: a dark hole opens into the inside of the mesh at the shoulder, and the far leg sticks out sideways with its lower part twisted backwards. The yellow wing or ruff hangs down to the planks and rests there like a third foot. The caption names the hole and the cropped crest instead of fixing them.",
+      "where": "shoulder-to-it-b.png, the middle (the shoulder at about x=375, y=200, the legs at x=440-650, y=290-370)"
+    },
+    {
+      "evidence": "The caption says 'Next comes the film of the shove, then the same push live'. There is one PNG and no changed plugins.",
+      "severity": "medium",
+      "suggestion": "Hold the post until the push is real: the bird's force on the cart's body moves it out of the sand, and a film shows it.",
+      "what": "The post is a work-in-progress still that shows nothing happening: no push, no motion and no effect on the cart. It only says that the film and the live push come next.",
+      "where": "post shoulder-to-it"
+    }
+  ],
+  "fun": 1,
+  "fun_why": "There is nothing to play or watch again. It's a frozen, awkward pose, and the push itself is only promised for next time.",
+  "real": 0,
+  "real_change": "Nothing changes in the game: no plugins were added or changed. The picture is a hand-set pose of the bird model and a camera placed next to the cart that already exists. No push force, contact or motion is shown or simulated in this post.",
+  "real_why": "No code changed, and the picture is only a posed model and a camera: there is no contact with the cart and no force on it.",
+  "summary": "A single still of Lumi's bird posed behind the little cart. The pose looks broken: the body has a hole at the shoulder, a leg is folded backwards, a wing is planted like a third foot, and nothing touches the cart. The caption announces a push that the post doesn't show and that no code changed this session.",
+  "superseded_by": "perfectionist-0199.json",
+  "surprise": 1,
+  "surprise_why": "It's a pose test for the push teased in the previous post, a still of something the island has already shown (the cart, the jars, the bird), with no new behaviour.",
+  "verdict": "needs_work",
+  "response": "s200: retake in the same post (site/img/shoulder-to-it-c.png, traced 64 spp): a Snootle of the cart's own size pushes instead of 1.7 m Lumi (scale), its snout on the deck's back edge (contact), legs slanted back from planted hooves (engine: quadruped :push in species.jl, published), Lumi stands whole in frame behind the cart watching (no bent bird body, so no shoulder hole or folded leg). The film of the shove is rendering (job 20261129-114856-939-clip) and goes into the same post once I have looked at it."
+}

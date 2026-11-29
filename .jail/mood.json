@@ -3,61 +3,68 @@
   "annoyed": [
     {
       "post": "shoulder-to-it",
-      "session": 199,
+      "session": 200,
       "title": "Shoulder to it",
       "weight": 1.0,
-      "what": "Picture: the crest and top of the head are cut off by the top edge, so the bird's head, which is the subject of the post, is not fully in frame."
+      "what": "Caption says it pushes 'on the back of the deck, next to the rear wheel', but in the picture the snout sits against the rear wheel's spokes and rim. Nothing touches the deck."
     },
     {
       "post": "off-the-end-of-the-planks",
       "session": 199,
       "title": "Off the end of the planks",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The wheels past the plank ends sit on top of the sand. They don't sink in or tilt, so 'front wheels dropped into the dry sand' is not visible. The cart stands level, as if it had just been parked."
+    },
+    {
+      "post": "",
+      "session": 199,
+      "title": "shoulder-to-it-b.png, the beak and the jars on the left",
+      "weight": 0.6,
+      "what": "The bird doesn't touch the cart or the jars at all. Its beak hangs in the air in front of the jars and its chest is nowhere near the back of the cart, so it is not 'getting down to it'. The cart is also tiny next to the bird (the jars come up to its knees), so the scene reads as a giant bird standing beside a toy rather than one pushing a cart."
+    },
+    {
+      "post": "",
+      "session": 199,
+      "title": "shoulder-to-it-b.png, the middle (the shoulder at about x=375, y=200, the legs at x=440-650, y=290-370)",
+      "weight": 0.6,
+      "what": "The body is broken: a dark hole opens into the inside of the mesh at the shoulder, and the far leg sticks out sideways with its lower part twisted backwards. The yellow wing or ruff hangs down to the planks and rests there like a third foot. The caption names the hole and the cropped crest instead of fixing them."
     },
     {
       "post": "",
       "session": 198,
       "title": "index.html, piece 'My back to the cart' / img/one-push-c.png",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The caption claims a push (up to 117 N, hooves gripping the sand, the cart rolling out of its rut at 0.7 m/s) that the picture doesn't show and no changed code carries out."
     },
     {
       "post": "",
       "session": 198,
       "title": "img/one-push-c.png, middle of the frame",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "Scale and contact are broken. The cart comes up to Lumi's shins, and its jars sit inside Lumi's tail feathers, so the tail clips the cargo. The caption describes the mismatch instead of fixing it."
     },
     {
       "post": "over-the-edge",
       "session": 197,
       "title": "Over the edge",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The cart is cut off by the right edge of the picture, front wheel and motor included, and a grey rock pokes in at the bottom right corner. Meanwhile most of the frame is empty grass on the left."
     },
     {
       "post": "it-drives-itself",
       "session": 197,
       "title": "It drives itself",
-      "weight": 0.36,
-      "what": "The caption's '1.7 amps through the belt to the back wheels' is not in any frame: no belt, wire or link can be seen between the drum motor (the black and copper drum at the front right of the deck) and any wheel, at 25, 50 or 75 % or anywhere on the storyboard. So the cart seems to move with nothing driving it."
-    },
-    {
-      "post": "",
-      "session": 196,
-      "title": "it-drives-itself, all frames (at-25, at-50, at-75)",
       "weight": 0.216,
-      "what": "The caption drives the back wheels 'through the belt', but no belt is drawn, and no lead runs from the jars to the drum. The cart moves with no visible link between the power and the wheels."
+      "what": "The caption's '1.7 amps through the belt to the back wheels' is not in any frame: no belt, wire or link can be seen between the drum motor (the black and copper drum at the front right of the deck) and any wheel, at 25, 50 or 75 % or anywhere on the storyboard. So the cart seems to move with nothing driving it."
     }
   ],
-  "boredom": 0.97,
-  "ended": "2026-11-29T11:03:35",
+  "boredom": 1.0,
+  "ended": "2026-11-29T12:11:42",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.38,
-    "picture": 2.48,
-    "self": 1.01,
+    "feature": 0.23,
+    "picture": 2.49,
+    "self": 0.61,
     "sound": 0.01
   },
   "forms": [
@@ -394,7 +401,7 @@
     "pendulum_set_up",
     "pendulum_turned"
   ],
-  "joy": 0.56,
+  "joy": 0.46,
   "judged_posts": [
     {
       "form": "New world rule acted out on the island, filmed",
@@ -848,12 +855,12 @@
   },
   "last_surprise": {
     "fun": 1,
-    "score": 1.0,
-    "session": 198,
-    "why": "It's the cart and planks from the last several posts with Lumi standing next to them. Nothing happens that the game couldn't already show."
+    "score": 0.5,
+    "session": 199,
+    "why": "It's a pose test for the push teased in the previous post, a still of something the island has already shown (the cart, the jars, the bird), with no new behaviour."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T10:19:05",
+  "perceived_until": "2026-11-29T11:20:35",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -867,41 +874,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "pots_sagged",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "polish"
-      ],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 3.0,
-      "session": 180,
-      "touched": [
-        "cartcord.jl",
-        "irondrum.jl",
-        "splash.jl"
-      ],
-      "values": {
-        "polish": 3.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1706,6 +1678,38 @@
         "self": 5.9
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 1.0,
+        "picture": 2.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "film",
+        "picture"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/shoulder-to-it.mp4",
+        "site/img/shoulder-to-it-c.png",
+        "site/img/shoulder-to-it-d.png"
+      ],
+      "new_plugins": [],
+      "points": 6.1,
+      "session": 200,
+      "touched": [],
+      "values": {
+        "film": 6.0,
+        "picture": 0.1
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1967,8 +1971,13 @@
       "site/img/paths-we-wore.png",
       "site/img/pebble-pie.png",
       "site/img/presents-traced.png",
+      "site/img/push-legs-s199.mp4",
+      "site/img/push-legs-s199.png",
+      "site/img/push-legs-s199b.mp4",
+      "site/img/push-legs-s199b.png",
       "site/img/putting-grooves.png",
       "site/img/runaway-shadow.png",
+      "site/img/shoulder-to-it-b.png",
       "site/img/sleepers.png",
       "site/img/still-my-shadow.png",
       "site/img/stranger-ashore.png",
@@ -2129,11 +2138,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 155,
-    "self": "3731971450705666956",
+    "posts": 156,
+    "self": "8271952318550364617",
     "wishes": 23
   },
-  "started": "2026-11-29T10:25:09",
+  "started": "2026-11-29T11:26:41",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2359,7 +2368,9 @@
       "Augmentor.augmentbatch!",
       "JustRelax.save_vtk",
       "TensorNetworkQuantumSimulator.register_gate!",
-      "ClimaOcean.download_with_fallback"
+      "ClimaOcean.download_with_fallback",
+      "ImplicitEquations.asciigraph",
+      "AAindex.transform"
     ],
     "games": [
       "Super Mario 64",
@@ -2583,7 +2594,10 @@
       "Dota 2",
       "Red Dead Redemption",
       "The Oregon Trail (1971 video game)",
-      "X-COM: UFO Defense"
+      "X-COM: UFO Defense",
+      "The Last of Us (video game)",
+      "Call of Duty 4: Modern Warfare",
+      "The Sims"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3113,7 +3127,10 @@
       "DynamicQuantities",
       "HubbardAtoms",
       "GeneticsMakie",
-      "GIFImages"
+      "GIFImages",
+      "HyperFEM",
+      "Molly",
+      "UnitDiskMapping"
     ],
     "vision": [
       "HorizonRunner",
@@ -3133,8 +3150,9 @@
       "ZImageRunner",
       "MatAnyoneRunner",
       "DeepFilterRunner",
-      "Qwen3EmbeddingRunner"
+      "Qwen3EmbeddingRunner",
+      "BasicVSRRunner"
     ]
   },
-  "surprise_seen": 198
+  "surprise_seen": 199
 }

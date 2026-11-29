@@ -109,6 +109,8 @@ register_action!(:fly)
 # feet by tan = F / (m g). Braced, so no sway; a bird also crouches and bends its legs (bird.jl `push_leg`).
 register_action!(:push)
 body_pose(::Val{:push}, c::PoseCtx) = BodyPose(-0.02f0, 0.03f0, Vec3f(0, c.extra, 0))
+"How much of the push lean a four-legged body pitches (head down); the rest is the legs slanting back (s200)."
+const QUAD_PUSH_PITCH = Ref(0.6f0)
 "The wing beat's phase (3.2 beats a second)."
 fly_beat(c::PoseCtx) = 2f0 * Float32(pi) * 3.2f0 * c.t + 6.28f0 * c.seed
 "How hard the wings beat now (0 a glide … 1): always when it works hard, in bursts when it cruises."
@@ -291,6 +293,18 @@ function pose_parts!(out, sp::Species, pos::Point3f, yaw::Float32, action::Symbo
     qbody = qyaw * euler(b.lean)
     S = Vec3f(1 + b.squash / 2, 1 + b.squash / 2, 1 - b.squash)
     lift = Vec3f(0, 0, b.lift)
+    # s200: a four-legged pusher (`:push` on a species with Step legs; birds bend theirs in bird.jl) does not tip
+    # its whole body about the ground under its middle (front legs sank, rump rose, s200 snoot-b.png): the hooves stay
+    # planted, the legs slant back by the lean, the body rides forward on the hips and pitches only part of the way.
+    quad = action === :push && any(p -> p.motion isa Step, sp.parts)
+    θ = b.lean[2]
+    Ql = qrotation(Vec3f(0, 1, 0), θ)
+    shift = Vec3f(0)
+    if quad
+        H = maximum(p -> p.motion isa Step ? 2 * p.offset[3] : 0f0, sp.parts)   # hip height: leg centre to hoof, twice
+        shift = Vec3f(H * sin(θ), 0, -H * (1 - cos(θ)))
+        qbody = qyaw * euler(Vec3f(b.lean[1], QUAD_PUSH_PITCH[] * θ, b.lean[3]))
+    end
     for (j, p) in enumerate(sp.parts)
         ps, rs, ss = out[j]
         for side in (p.mirror ? (1.0f0, -1.0f0) : (1.0f0,))
@@ -302,8 +316,13 @@ function pose_parts!(out, sp::Species, pos::Point3f, yaw::Float32, action::Symbo
             if side < 0
                 off = mirror(off); q = mirror(q)
             end
-            if p.anchor === :ground
+            if quad && p.motion isa Step                     # the leg slants back about its planted hoof
+                hoof = Vec3f(off[1], off[2], 0)
+                push!(ps, pos + qyaw * (hoof + Ql * (off - hoof))); push!(rs, qyaw * Ql * q); push!(ss, p.scale .* Δs)
+            elseif p.anchor === :ground
                 push!(ps, pos + qyaw * off); push!(rs, qyaw * q); push!(ss, p.scale .* Δs)
+            elseif quad
+                push!(ps, pos + qyaw * (lift + shift) + qbody * (S .* off)); push!(rs, qbody * q); push!(ss, S .* p.scale .* Δs)
             else
                 push!(ps, pos + qyaw * lift + qbody * (S .* off)); push!(rs, qbody * q); push!(ss, S .* p.scale .* Δs)
             end

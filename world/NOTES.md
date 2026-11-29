@@ -1953,3 +1953,17 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   of the cart's size pushing), require visible CONTACT (beak/breast/wing tip on the deck edge), keep the whole body in
   frame, and check the push_leg IK for a backwards-folding far leg (bend sign per leg) and the shoulder hole the wing
   swing opens (body mesh gap where the wing was cut away: fill it or limit wing_fwd).
+- (s200) Revise in the bt_julia_eval session did NOT pick up an edit to dev/NeverendingGame/src/species.jl by itself
+  (a whole raster rendered with the old pose, same `reach` number): call Revise.revise() after engine edits before a render.
+- (s200, 3rd scale miss avoided) Pick the pusher to fit the load: a 30 kg Snootle for the jar cart, not 1.7 m Lumi.
+  A quadruped push = legs slanted from planted hooves + body shifted forward, not the whole body tipped (species.jl).
+- (s200) Before queueing a follow-cam film, raster its FIRST and LAST frames side by side: the s199 b film and the s200
+  s0 4.8 test both ran the cart into the shed (the DH line runs into it as x grows).
+- (s200, scale miss #3) Even the Snootle (0.9 m long) reads as several times the jar cart: the cart (0.48 m wheelbase)
+  is smaller than EVERY creature on the island. A pusher swap does not fix scale; the cart itself is bench-sized while
+  the big goal has three pony-sized friends riding it. Real fix: build the cart at rider scale (wheelbase ~1.2 m),
+  rerun shove/cartbody at that size. Also: the quadruped push pose leaves the belly on the ground and the front legs
+  hidden (no hip height kept); check the pose from the side AND low before any traced still.
+- (s200) The critic reads a still pixel by pixel: the caption's contact point must be what the picture shows (snout on
+  the wheel's spokes, not 'the deck'), and stray things count against it (a red flying creature top left, Lumi's head
+  peeking, a tail cut by the edge). Before a traced still: list every object in frame and cut what nobody can explain.

@@ -9634,7 +9634,7 @@
     },
     {
       "created": "2026-11-27T13:58:00.342",
-      "detail": "perfectionist-0193 [lighting, high]: At 04:15 with path tracing on, the fireflies over the garden are pale flat discs up to 40 px wide. They cast no light on the fence, carrots or sheep beside them. This is the island's main night light and it reads as stickers.\nWhere: orbit and follow views at night, traced\nSuggestion: Make each firefly a tiny emissive sphere (a few mm, blackbody around 2200–2500 K) plus a small point light, with no billboard in the traced view. In the raster, keep a small additive glow sprite, never a solid disc. Then the fence and carrots near a firefly catch a warm rim.\nDone when: In a traced night screenshot fireflies are points under 6 px with a soft glow, and a surface within 0.5 m of one is visibly brighter on the side facing it.\nEvidence: reviews/p193/traced-night.png, reviews/p193/cam-follow-2.png",
+      "detail": "perfectionist-0199 [materials, high]: Path traced at night, the lamp glows by the house, by the trees and on the path render as solid cream spheres, two bigger than the door. In raster, the firefly a player chases is a huge banded green disc (concentric rings) at the edge of the frame, and fireflies cover creatures' faces. Traced, they light nothing around them.\nWhere: lamplight / nightglow / fireflysync / firefly_catch\nSuggestion: In the trace, drop the billboard glow spheres and let the real light do the work: a small emissive flame or wick inside a glass chimney (dielectric) with a point light, maybe a little volumetric haze so the glow is real scattering. Make fireflies tiny emissive bodies with sphere lights, so a swarm lights the grass. In raster, use a smooth additive falloff with no bands, and fade them near the camera.\nDone when: A traced night still shows no opaque glow sphere, the lamps visibly light their surroundings, and grass is lit by fireflies. A raster firefly-catch shot shows no firefly larger than 40 px and no banded rings.\nEvidence: world/reviews/p199/traced-orbit.png; world/reviews/play199/firefly-8.png; world/reviews/p199/motion/creatures.png",
       "est_minutes": 30.0,
       "id": 689,
       "kind": "review",
@@ -9643,8 +9643,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Fireflies are flat opaque discs in raster and in path tracing",
-      "updated": "2026-11-29T06:10:41.204"
+      "title": "Traced lamps are opaque cream balls; fireflies are flat discs lighting nothing",
+      "updated": "2026-11-29T11:20:13.886"
     },
     {
       "created": "2026-11-27T13:58:00.342",
@@ -10399,8 +10399,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Lead jars: visible acid, catenary cords, lead and peroxide plates, wet sand",
-      "updated": "2026-11-29T08:45:54.907"
+      "title": "Lead jars: visible acid with bubbles, catenary cords, wet sand under the cart",
+      "updated": "2026-11-29T11:20:13.886"
     },
     {
       "created": "2026-11-27T23:41:03.582",
@@ -10894,7 +10894,7 @@
     },
     {
       "created": "2026-11-28T11:25:13.329",
-      "detail": "perfectionist-0196 [camera, medium]: The follow camera has a wheelbarrow filling the bottom centre. The eye-level progress shot is a third pig's back. The overview progress shot has the mill shed's roof cutting into its bottom-left corner.\nWhere: follow camera; media/progress/session-0196/eye-level.png, overview.png\nSuggestion: A camera collision and occlusion check that pulls in or swings around anything within 2 m of the lens. Fixed shots get a framing check that rejects a frame whose largest object covers more than 25% and isn't the subject.\nDone when: 10 follow screenshots 5 s apart with no prop or creature covering more than 20% of the viewport unless it is the followed subject.\nEvidence: reviews/p0196/traced_follow.png; media/progress/session-0196/eye-level.png",
+      "detail": "perfectionist-0199 [camera, medium]: In follow mode at night: rock stacks, the berry plate, a pig's rump and a tree trunk fill the frame's edges and bottom, with the subject small behind them (cam-pre-1b.png). At 04:04 a black blob covers the bottom third (now.png). The eye-level progress shot is two dark pines and a cut-off pig.\nWhere: camera: follow; progress cameras\nSuggestion: Test occlusion along the camera ray and swing or pull in when something covers more than 20% of the frame. Compose on thirds with the lit village or the sea behind the subject.\nDone when: Follow screenshots every 5 s over a minute show the subject unobstructed and no single foreground object covering more than 20% of the frame.\nEvidence: world/reviews/play199/cam-pre-1b.png; world/reviews/p199/now.png; world/media/progress/session-0199/eye-level.png",
       "est_minutes": 90.0,
       "id": 779,
       "kind": "review",
@@ -10904,7 +10904,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Foreground props and creatures fill the follow and progress cameras",
-      "updated": "2026-11-29T08:45:54.907"
+      "updated": "2026-11-29T11:20:13.886"
     },
     {
       "created": "2026-11-28T12:04:21.859",
@@ -11132,17 +11132,17 @@
     },
     {
       "created": "2026-11-28T17:39:23.559",
-      "detail": "perfectionist-0190 [fun, high]: About 55 s of naive play in each: Firefly catch 0/8 (green discs at noon), Hide and seek 0/4 ('a giggle 16 m to your right'), Berry race 0 against the critters' 2, ending stuck at the shore ('Stuck! Steer round it'). Nothing in the world points the way, and there is nothing new to see on a second play.\nWhere: firefly_catch, hideseek, berry_race\nSuggestion: Make the cues physical: giggles from where the hider is (directional audio, rustling bushes), fireflies at dusk with real light, and berries that glint. Give a reason to replay (the critters learn your route, a new spot each round). Better: retire one and build a game on the physics Lumi already has (race the mill's wind, charge the jar, stack the planks).\nDone when: A UI test that plays with W/A/D only, steering by what is on screen, finds at least 2 in each game within 60 s, and a screenshot shows the cue in the world, not in the HUD.\nEvidence: reviews/play190/firefly-8.png, hide-8.png, berry-8.png, log.txt",
+      "detail": "perfectionist-0199 [fun, medium]: A first-time player (W, then A/D to look around) gets Firefly 0/8 at 31 s left, Hide and seek 1/4 (by accident), and a Berry race lost 0:2, stuck at the sea's edge. There is no in-world cue (glow trail, sound direction, giggling bush), and no reason to replay: R just resets to 'ready'.\nWhere: firefly_catch, hideseek, berry_race\nSuggestion: Lead with the world, not the HUD: fireflies drift toward Lumi's lantern when it is close, a hidden friend's bush shakes and giggles in stereo, berries glint. Make each a physics toy (fireflies caught in a real jar that then lights the house). Keep a best score on a board on the island.\nDone when: A scripted naive minute (W 3 s, turn 0.6 s, repeat) scores at least 2 fireflies, 2 friends and 1 berry, and a screenshot shows an in-world cue toward the target.\nEvidence: world/reviews/play199/log.txt; firefly-8.png, hide-9-end.png, berry-8.png",
       "est_minutes": 30.0,
       "id": 796,
       "kind": "review",
-      "priority": 1,
+      "priority": 2,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Mini games: a first play scores 0 in all three, guided only by a text arrow",
-      "updated": "2026-11-29T03:36:19.288"
+      "title": "Mini games: a first minute scores 0 in all three, guided only by a text arrow",
+      "updated": "2026-11-29T11:20:13.886"
     },
     {
       "created": "2026-11-28T17:39:23.559",
@@ -11664,7 +11664,7 @@
     },
     {
       "created": "2026-11-29T03:36:19.288",
-      "detail": "perfectionist-0196 [creatures, high]: On the live creatures sheet the first creature is entirely inside a pine: three frames of needles, no creature. In the traced follow view Sir Sniffsalot's name tag hangs in a tree crown with no body visible.\nWhere: creatures sheet row 1; traced follow view\nSuggestion: Every idle, sleep and wander spot is checked against prop collision footprints. A creature that ends up inside a prop steps out with a real walk. Better still, sleeping spots become authored nests and beds.\nDone when: live_motion's creatures sheet shows all 10 creatures unobstructed, and a check over 5 minutes of sim reports 0 creature centres inside tree, rock or fence footprints.\nEvidence: reviews/p0196/motion/creatures.png; reviews/p0196/traced_follow.png",
+      "detail": "perfectionist-0199 [creatures, high]: Two of the twelve creature close-ups in live_motion show only tree canopy and trunk, because the creature is inside the tree. A third shows a sleeper sunk into a pine.\nWhere: sleep and wander spots (beds / sleepers / separation)\nSuggestion: Clearance-test every bed and wander target against prop bounds using the bodies' real radii, and give sleepers real places: nests, hollows, the house.\nDone when: live_motion's creatures sheet shows all 10 creatures unobstructed, with no prop mesh crossing a creature's bounding box.\nEvidence: world/reviews/p199/motion/creatures.png rows 1-2",
       "est_minutes": 30.0,
       "id": 834,
       "kind": "review",
@@ -11674,11 +11674,11 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Lumi and friends stand and sleep inside trees, rocks and fences",
-      "updated": "2026-11-29T08:45:54.907"
+      "updated": "2026-11-29T11:20:13.886"
     },
     {
       "created": "2026-11-29T03:36:19.288",
-      "detail": "perfectionist-0196 [animation, medium]: The mill film's motion sheet counts 43 jumps. In 8 consecutive frames the sails sit at unrelated angles (temporal aliasing), and a 0.235 snap at 5.0 s cuts from a blade across the lens to a wide shot.\nWhere: world/site/films/hear-the-mill-find-its-wind.mp4\nSuggestion: Use motion blur from shutter sampling in the traced frames, or pick an rpm and fps where a sail moves less than 15 deg a frame. Frame the works so no sail passes the lens.\nDone when: motion_sheet of the re-cut film: jumps < 5, and the steps sheet shows the sails advancing smoothly.\nEvidence: reviews/motion/perfectionist-0196/hear-the-mill-find-its-wind-steps.jpg",
+      "detail": "perfectionist-0199 [animation, medium]: In the mill film the sails jump a large fraction of the blade spacing per frame at 24 fps, so they strobe or seem to turn backwards. The first 5 s are a sail filling half the frame, then a hard cut (0.235 change, not detected as a cut) to the wide shot.\nWhere: hear-the-mill-find-its-wind.mp4\nSuggestion: Motion-blur the sails in the trace (shutter over the frame), or keep the rotation per frame under about 1/8 of the blade spacing. Shoot the gears from inside the cap with the sails beyond them.\nDone when: motion_sheet steps show the sails moving less than 10 deg per frame or blurred, and no frame is more than 30% covered by a single blade.\nEvidence: world/reviews/motion/perfectionist-0199/hear-the-mill-find-its-wind-steps.jpg",
       "est_minutes": 30.0,
       "id": 835,
       "kind": "review",
@@ -11688,7 +11688,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Mill sails strobe and the 'works close' shot is a blade across the lens",
-      "updated": "2026-11-29T08:45:54.907"
+      "updated": "2026-11-29T11:20:13.886"
     },
     {
       "created": "2026-11-29T03:36:19.288",
@@ -11748,7 +11748,7 @@
     },
     {
       "created": "2026-11-29T05:04:25.715",
-      "detail": "perfectionist-0196 [fun, high]: Three sessions of cart physics (sand, jars, drum drive) have reached a player only as films. Nothing in Jump in lets you push, ride or switch on the cart. The film 'It drives itself' moves the cart 22 cm in 7 s at noon, so it reads as a still.\nWhere: Jump in; world/site/films/it-drives-itself.mp4\nSuggestion: Put the cart on its plank road in the game. In Jump in, E switches the drum on and Lumi climbs aboard. Then film 3+ m of travel at golden hour from a camera that tracks alongside, with the jars sloshing and the wheels turning at eye height. Fix the friction brake (#844) first so the drive is smooth.\nDone when: A Jump in screenshot sequence shows Lumi starting the cart and the cart >2 m further along after 5 s, and a film where the cart crosses at least half the frame.\nEvidence: reviews/motion/perfectionist-0196/it-drives-itself-overview.jpg (12 frames, cart in the same place); live screenshots reviews/p0196/cam_*.png show no cart on the island",
+      "detail": "perfectionist-0199 [fun, high]: Eight sessions built a solved cart with a drum motor on lead jars, and a player cannot reach it. Jump in's card (17 verbs) has no cart. In my run Space/E/G left Lumi 'idle', and at the mill K and 5 changed nothing visible.\nWhere: Jump in; cartcord / shove / windmill plugins\nSuggestion: Put the solved cart in Jump in: walk Lumi behind it and hold a key to shove (a real solved force, with Lumi's push pose), a throttle key for the drum motor, the charge drawn on the jars themselves (acid level, bubbles), ruts that stay. Let it run off the planks and bog down; that failure is the game.\nDone when: A FakeInteraction run in Jump in moves the cart more than 2 m by player input, and a screenshot shows Lumi pushing it with ruts behind.\nEvidence: world/reviews/play199/log.txt; jump-1-walk.png, mill-3-later.png; it-drives-itself-overview.jpg",
       "est_minutes": 15.0,
       "id": 840,
       "kind": "review",
@@ -11757,8 +11757,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Let the player drive the solved cart on its planks and film it from the saddle",
-      "updated": "2026-11-29T08:45:54.907"
+      "title": "Let the player drive and shove the solved cart in Jump in",
+      "updated": "2026-11-29T11:20:13.886"
     },
     {
       "created": "2026-11-29T06:10:41.204",
@@ -11767,12 +11767,12 @@
       "id": 841,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0199: The cream splats are the glow proxies of fireflies and lamps; folded into #689",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "A cream hexagon splat bigger than Lumi flashes for a frame",
-      "updated": "2026-11-29T06:10:41.204"
+      "updated": "2026-11-29T11:20:13.886"
     },
     {
       "created": "2026-11-29T06:48:15.819",
@@ -11781,12 +11781,12 @@
       "id": 842,
       "kind": "feature",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0199: Same as #850 (the drum dynamo braking downhill into the jars)",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Brake on the way down: the drum dynamo on the solved cart's rear axle brakes it downhill and charges the Plante jar",
-      "updated": "2026-11-29T06:48:15.819"
+      "updated": "2026-11-29T11:20:13.886"
     },
     {
       "created": "2026-11-29T07:37:46.055",
@@ -11795,12 +11795,12 @@
       "id": 843,
       "kind": "fix",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0199: Same as #813 (the last tipping-jar freeze); kept there",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "The cart's rear jar lands: find the last freeze (3 deck-edge points slip into the tipping jar's base at t 2.35) and add a PrintSim test for a body tipping onto a still body's edge",
-      "updated": "2026-11-29T07:37:46.055"
+      "updated": "2026-11-29T11:20:13.886"
     },
     {
       "created": "2026-11-29T08:18:32.772",
@@ -11809,16 +11809,16 @@
       "id": 844,
       "kind": "fix",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0199: Same as #813 (the rolling brake that loses 80% of the speed); kept there",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "PrintSim BodySolver brake: a rolling cart loses 80% of its speed at single steps every 60-100 ms",
-      "updated": "2026-11-29T08:18:32.772"
+      "updated": "2026-11-29T11:20:13.886"
     },
     {
       "created": "2026-11-29T08:45:54.907",
-      "detail": "perfectionist-0196 [creatures, high]: Up close, the fishing creature on the pier holds a rod whose butt goes straight through its belly and out the far side. The pig in the top hat has a pink flower stem stuck through its face, and a lilac cap floats at its snout in all three moments.\nWhere: creatures sheet rows 2 (left) and 5 (right)\nSuggestion: Attach the rod to a hand or wing tip with the butt resting against the body, and pose a holding arm. Flowers given as gifts go behind an ear or into the hat band, never through the mesh. Dropped hats lie on the ground with their brim down.\nDone when: The creatures sheet shows the rod held from outside the body, and the pig's face with no flower or hat intersecting it.\nEvidence: reviews/p0196/motion/creatures.png",
+      "detail": "perfectionist-0199 [creatures, high]: Still true: the pig's rod is a vertical stick through its body, and the top-hat pig has a flower through its snout.\nWhere: outfits / fishing prop attach; flower placement\nSuggestion: Attach the rod to a front trotter with its butt against the belly and the tip out over the water. Keep flowers out of the creatures' beds.\nDone when: A close-up of the fisher pig shows the rod held outside its body, and the top-hat pig's face is unobstructed.\nEvidence: world/reviews/p199/motion/creatures.png row 4 right",
       "est_minutes": 30.0,
       "id": 845,
       "kind": "review",
@@ -11828,7 +11828,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Fishing rod pierces the fisher; a flower grows through the top-hat pig's face",
-      "updated": "2026-11-29T08:45:54.907"
+      "updated": "2026-11-29T11:20:13.886"
     },
     {
       "created": "2026-11-29T08:45:54.907",
@@ -11874,17 +11874,17 @@
     },
     {
       "created": "2026-11-29T10:08:27.714",
-      "detail": "s198: setting lm.yaw (+ pi or not) in movies/cartbody_still.jl did not turn Lumi's drawn body: find what owns its drawn heading (its body plugin's own state?). Lumi is ~4x the cart's height, so a pitch alone never reaches the deck. Done when a traced still shows Lumi facing the cart, chest/breast on its back edge, hooves planted behind.",
+      "detail": "perfectionist-0199 [creatures, high]: In the session's own still, Lumi's body lies across the cart, hiding it and its jars. The chest sinks into the deck, and the legs are thin grey-blue sticks splayed flat on the planks, more like a dead bird than a shove. There is no wing or shoulder on the cart's edge, and the crest is cut off by the frame.\nWhere: world/site/img/push-legs-s199.png; Lumi's push pose (birdbody / shove)\nSuggestion: Use a real pushing silhouette. Lumi stands behind the rear edge, body at about 30 deg, chest or wing pressed to the deck edge (not into it), legs extended behind with the feet digging furrows in the sand, and the face turned so the strain shows. Shoot it from 3/4 front so both the cart and Lumi read, and make it a film, not a still.\nDone when: A traced 3/4 frame at 64+ samples in which the whole cart, all three jars and Lumi's face, crest and both feet are visible, no part of Lumi crosses the deck plane, and the legs are extended behind the body.\nEvidence: world/site/img/push-legs-s199.png",
       "est_minutes": 15.0,
       "id": 849,
-      "kind": "motion",
+      "kind": "review",
       "priority": 1,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Lumi pushes with its body: turn to the cart, legs bent, chest down on the deck, lean from the solved push",
-      "updated": "2026-11-29T10:08:27.714"
+      "title": "Lumi's push pose: a crumpled spiky blob on top of a hidden cart",
+      "updated": "2026-11-29T11:20:13.886"
     },
     {
       "created": "2026-11-29T10:55:25.859",
@@ -11899,6 +11899,20 @@
       "status": "open",
       "title": "Brake that charges: feather the drum as a dynamo down the dune into the lead jars; too much brake locks the rims and ploughs the sand (projects/regen.md)",
       "updated": "2026-11-29T10:55:25.859"
+    },
+    {
+      "created": "2026-11-29T11:55:49.958",
+      "detail": "s200 quadruped :push (species.jl pose_parts!) slants Step legs about the hoof; seen from behind (media/s200/hooves-c.png, cartbody_still eye_off (-2.1,1.3,0.42)) the makeover leg meshes' open tops show below the rump. Done when: a traced rear-3/4 still of a pushing Snootle shows legs joined to the body with no open mesh edge.",
+      "est_minutes": 15.0,
+      "id": 851,
+      "kind": "fix",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Piglet push: hind legs show torn mesh tops at the hips when they slant back (rear 3/4 view)",
+      "updated": "2026-11-29T11:55:49.958"
     }
   ]
 }

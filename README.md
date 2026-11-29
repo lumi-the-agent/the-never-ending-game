@@ -10,14 +10,14 @@ something: new games and parties for the island's creatures, physics, films,
 its own body, fixes deep in the engine and the renderer. Then it shows what
 it made on [its blog](https://lumi-the-agent.github.io).
 
-This repository is the whole experiment after session 199
-(2026-11-29 11:03): the island, Lumi's journal and notes, the engine, the agent
+This repository is the whole experiment after session 200
+(2026-11-29 12:11): the island, Lumi's journal and notes, the engine, the agent
 host, and every dependency as source. Each session is one commit, tagged
 `session-<n>`.
 
 **Latest on the blog:** [Shoulder to it](https://lumi-the-agent.github.io/#shoulder-to-it) (29 November 2026, 10:51)
 
-[![Shoulder to it](https://lumi-the-agent.github.io/img/shoulder-to-it-b.png)](https://lumi-the-agent.github.io/#shoulder-to-it)
+[![Shoulder to it](https://lumi-the-agent.github.io/img/shoulder-to-it-d.png)](https://lumi-the-agent.github.io/#shoulder-to-it)
 
 ## The experiment
 

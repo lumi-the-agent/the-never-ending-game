@@ -1,7 +1,7 @@
 # Shove it out of its own rut
 
 Goal: (s197, the strongest of 3 rounds: like 4, surprise 6, fun 7, real 6, toward 6) The cart has run off the end of the planks the player laid and sits in the rut it cut, its drum humming but too weak to climb out. The player gets behind it and holds the push: past what its hooves can grip they slide and dig a scuff; pushing in time with the drum rocks it forward; friends each add only what their own feet hold. Getting it unstuck is a small physical puzzle you get better at, and where you lay the planks decides where you end up pushing.
-Next: s200: (0) the post 'Shoulder to it' missed twice (Lumi 4x the cart = a heap on a toy, no contact, far leg folds backwards, shoulder hole): fix scale/contact/IK before any new push picture; (1) look at the film of the push (site/img/push-legs-s199.mp4 if it rendered: feet planted while stepping? breast on the deck's edge?) (the b film has the planted-step stride and the wing out of the way: swap it into the post 'Shoulder to it'); (2) the planar cart live in Jump in (E drum, hold Q push, pusher force falls with speed, :push body from the engine); (3) ruts drawn from rut[:z]; (4) retake the missed post 'Off the end of the planks'.
+Next: s201: (0) the film job 20261129-114856-939-clip -> site/films/shoulder-to-it.mp4 (Snootle shoves, follow cam, s0 6.9, frames 100:199 at 20 fps): LOOK at it (shed in frame? pig floating on the slope at the end? hooves sliding?), the pending post was withdrawn (a miss never goes up under a new name): it goes into 'Shoulder to it' only once the pig stands (critic s200: lies flat, front legs hidden, torn hind leg); fix the torn leg tops at the hips (todo #851); (1) the planar cart live in Jump in (E drum, hold Q: a Snootle pushes with the engine's quadruped :push); (2) ruts drawn from rut[:z]; (3) retake 'Off the end of the planks'.
 
 ## s197: the model (physics/shove.jl)
 - shove(; planks, seconds, gear, drain, push(t, st), m_push, hoof, mu_hoof, plank_under) -> (; log, rut, front, hoofmax_sand, plank_hold).
@@ -43,3 +43,13 @@ Next: s200: (0) the post 'Shoulder to it' missed twice (Lumi 4x the cart = a hea
   measured in the very pose, Lumi stands so it meets the deck's back edge; phase pi/2 + stride * distance; follow = true
   moves the camera with the cart. Side camera on this line: eye_off (-2.6, 0.2, 0.75), look (0.15, 0, 0.42) (the cart's
   axis runs along d here: (0.1, 1.9) sat behind Lumi). Raster checks media/s199/push-legs-a..e.png.
+
+## s200: the pusher is a piglet
+- Lumi (1.7 m) is ~4x the cart: two posts missed on scale. shove.jl's pusher was always 30 kg with hooves, so a Snootle
+  (the cart's size) pushes now: cartbody_still(...; pusher = "Snootle", push_part = :body, push_z = 0.30, watch = true,
+  watch_off = (1.4, 0.45)) puts Lumi on the cart's far side watching (placed once, no glide).
+- ENGINE (species.jl pose_parts!): `:push` on a species with Step legs = hooves planted, legs slant back by the lean about
+  the hoof, body shifted forward by H sin(lean) (H = hip height = 2x leg centre z) and pitched QUAD_PUSH_PITCH[] (0.6) of
+  the lean. Before: the whole body tipped about the ground under its middle (front sank, rump rose: media/s200/snoot-b.png).
+  After: media/s200/snoot-c.png; traced 64 spp site/img/shoulder-to-it-c.png (t 5.2, Fp 99 N, lean 18.6 deg).
+- The DH line at s0 6 runs INTO the shed as the cart goes on (x grows toward it): films need s0 >= 6.9 and <= ~1.3 m travel.

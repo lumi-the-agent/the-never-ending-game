@@ -65,19 +65,26 @@ function roll(slope; n = 3, on = true, seconds = 20.0, dt = 2e-4, gear = 6.0, r_
     Rjar = s.st.Rw + 2s.b.R_contact
     xend = isempty(ground) ? Inf : (length(ground) - 1) * dg - 0.3
     xs = Float64[]; vs = Float64[]; tnext = 0.0
+    # s200 'The belt squeals first' (projects/regen.md): while the belt slips, the leather slides over the small pulley at
+    # `rate` m/s under the capstan limit Fmax; F * rate is the heat (and the squeal) the leather makes. slip_s = how long
+    # it slipped, heat_J = what went into the leather instead of the jars.
+    slip_t = 0.0; heat = 0.0; slipv = Float64[]
+    b_ = s.belt
     while s.t < seconds && s.cart.x < xend               # a real road ends where its samples do (the waterline)
         s.st.E = V; s.st.Rloop = Rjar
         on && (s.st.on = mod(s.t, period) < duty * period)
         CartCord.step!(s, dt)                         # its pot bookkeeping is overwritten next line: no pots here
+        rate = b_.r_p * s.st.ω / b_.gear - b_.r_a * s.cart.v / s.cart.r_w
+        b_.slipping && (slip_t += dt; heat += s.Fmax * abs(rate) * dt)
         I = s.st.on ? s.st.I : 0.0
         V, st_, g_ = jar_step!(js, I, dt)
         I > 0 && (drawn += I * dt)
         stored += st_; gas += g_
-        s.t >= tnext && (push!(xs, s.cart.x); push!(vs, s.cart.v); tnext += 0.05)
+        s.t >= tnext && (push!(xs, s.cart.x); push!(vs, s.cart.v); push!(slipv, b_.slipping ? rate : 0.0); tnext += 0.05)
     end
     held1 = sum(Plante.held(p, q, AREA) for (p, q) in js) / n
     (; slope, n, on, gear, t = s.t, v = s.cart.v, x = s.cart.x, I = s.st.I, drawn, stored, gas, dheld_mAh = 1e3 * (held1 - held0),
-       slipping = s.belt.slipping, events = s.events, xs, vs, duty)
+       slipping = s.belt.slipping, events = s.events, xs, vs, duty, slip_s = slip_t, heat_J = heat, slipv)
 end
 
 function survey(; n = 3, seconds = 20.0, drain = 0.0, gears = (6.0, 10.0))

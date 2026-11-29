@@ -1,26 +1,36 @@
-{"verdict": "needs_work",
- "summary": "One still of the self-driving cart sitting just past the end of its plank road. The physics behind it is real (Wong-Reece soil under each rim, a belt that slips at its friction limit), but the picture shows neither the drop nor the slip. The cart is small in the top half of the frame, and the rest is empty sand and a tree's shadow.",
- "real_change": "Nothing that this post shows was in the plugins the session changed. foucault.jl adds a Foucault pendulum that is really integrated: a brass bob, quadratic air drag and the Coriolis term at 48 deg N, stepped in 5 ms semi-implicit Euler substeps, with the cord and bob posed from the state. showers.jl is the old rain-and-critter-reactions plugin (version 6). Neither one is in a post. The cart in the post comes from physics/cartbody.jl and physics/cartdrive.jl, which were touched earlier today. There the planks are static meshes the rims roll on by contact, and off the planks each rim's sinkage gives a Bekker/Wong-Reece soil push (WheelSand.arc). The drum motor drives the rear axle through a belt clamped at its capstan Fmax, so 'slips' is a real state. The still image and its camera are only drawn.",
- "surprise": 2,
- "surprise_why": "This is the tenth cart post in a row. The cart already got stuck in dry sand two posts ago, and a still of it a few centimetres past a plank shows nothing the game could not do yesterday.",
- "fun": 3,
- "fun_why": "Wheels and a belt that grip or slip depending on what is under them are a nice engineering idea, but a frozen frame of a cart standing on sand gives nothing to watch, and the promised payoff ('next I get behind it and push') is the friend-pushes-cart recipe again.",
- "real": 6,
- "real_why": "Contact on the planks, terramechanics off them and a belt with an honest slip limit are a real coupled simulation. It is still one cart on one built road with typed-in rim, belt and soil numbers, and the unposted pendulum is a textbook small-angle ODE.",
- "findings": [
-  {"severity": "medium",
-   "what": "The picture does not show what the caption says happened: no wheel visibly drops, sinks or ruts at the plank's end, and a still cannot show the belt slipping.",
-   "where": "off-the-end-of-the-planks-c.png",
-   "evidence": "The front-left wheel stands on flat sand just past the plank end at the same height as the rear wheel on the plank, with no hollow, shoved-up sand or tilt of the frame. The front-right wheel is lost in shadow behind the frame. Nothing marks the belt or the moment of slip.",
-   "suggestion": "Frame it low and side-on at the plank end, and make it a short film: the front rims leave the board, sink and push up sand, the frame tips nose-down, and the drum spins while the belt and wheels stop (a pulley spinning against a stopped wheel reads as 'slips' at once)."},
-  {"severity": "medium",
-   "what": "Poor composition: the subject takes up about a fifth of the frame at the top, and the lower half is empty sand under a big blob of tree shadow.",
-   "where": "off-the-end-of-the-planks-c.png, lower half",
-   "evidence": "The cart and jars fill roughly y 0-370 of the 720-pixel frame. Below that is flat tan sand, a dark tree-crown shadow, the trunk cut off at the right edge, and two dark angular shapes poking in from the bottom-left edge that a viewer cannot identify (cord? stakes? camera clipping into a prop?).",
-   "suggestion": "Move the camera down and closer so the cart and the plank's end fill the frame, and keep unexplained objects out of the edges."},
-  {"severity": "low",
-   "what": "The session's actual new simulation, the Foucault pendulum, never made it into a post, while the post repeats the cart.",
-   "where": "plugins/foucault.jl",
-   "evidence": "foucault.jl integrates the Coriolis-coupled pendulum (FC_F = 2 Omega sin 48 deg) and emits pendulum_turned events, but no post shows it.",
-   "suggestion": "Post the pendulum with a time-lapse from above, sand marks or a ring of pegs that shows the swing plane turning about 11 deg an hour. That is the one thing this session made that the island could not do before."}
- ]}
+{
+  "addressed": true,
+  "findings": [
+    {
+      "evidence": "The front-left wheel stands on flat sand just past the plank end at the same height as the rear wheel on the plank, with no hollow, shoved-up sand or tilt of the frame. The front-right wheel is lost in shadow behind the frame. Nothing marks the belt or the moment of slip.",
+      "severity": "medium",
+      "suggestion": "Frame it low and side-on at the plank end, and make it a short film: the front rims leave the board, sink and push up sand, the frame tips nose-down, and the drum spins while the belt and wheels stop (a pulley spinning against a stopped wheel reads as 'slips' at once).",
+      "what": "The picture does not show what the caption says happened: no wheel visibly drops, sinks or ruts at the plank's end, and a still cannot show the belt slipping.",
+      "where": "off-the-end-of-the-planks-c.png"
+    },
+    {
+      "evidence": "The cart and jars fill roughly y 0-370 of the 720-pixel frame. Below that is flat tan sand, a dark tree-crown shadow, the trunk cut off at the right edge, and two dark angular shapes poking in from the bottom-left edge that a viewer cannot identify (cord? stakes? camera clipping into a prop?).",
+      "severity": "medium",
+      "suggestion": "Move the camera down and closer so the cart and the plank's end fill the frame, and keep unexplained objects out of the edges.",
+      "what": "Poor composition: the subject takes up about a fifth of the frame at the top, and the lower half is empty sand under a big blob of tree shadow.",
+      "where": "off-the-end-of-the-planks-c.png, lower half"
+    },
+    {
+      "evidence": "foucault.jl integrates the Coriolis-coupled pendulum (FC_F = 2 Omega sin 48 deg) and emits pendulum_turned events, but no post shows it.",
+      "severity": "low",
+      "suggestion": "Post the pendulum with a time-lapse from above, sand marks or a ring of pegs that shows the swing plane turning about 11 deg an hour. That is the one thing this session made that the island could not do before.",
+      "what": "The session's actual new simulation, the Foucault pendulum, never made it into a post, while the post repeats the cart.",
+      "where": "plugins/foucault.jl"
+    }
+  ],
+  "fun": 3,
+  "fun_why": "Wheels and a belt that grip or slip depending on what is under them are a nice engineering idea, but a frozen frame of a cart standing on sand gives nothing to watch, and the promised payoff ('next I get behind it and push') is the friend-pushes-cart recipe again.",
+  "real": 6,
+  "real_change": "Nothing that this post shows was in the plugins the session changed. foucault.jl adds a Foucault pendulum that is really integrated: a brass bob, quadratic air drag and the Coriolis term at 48 deg N, stepped in 5 ms semi-implicit Euler substeps, with the cord and bob posed from the state. showers.jl is the old rain-and-critter-reactions plugin (version 6). Neither one is in a post. The cart in the post comes from physics/cartbody.jl and physics/cartdrive.jl, which were touched earlier today. There the planks are static meshes the rims roll on by contact, and off the planks each rim's sinkage gives a Bekker/Wong-Reece soil push (WheelSand.arc). The drum motor drives the rear axle through a belt clamped at its capstan Fmax, so 'slips' is a real state. The still image and its camera are only drawn.",
+  "real_why": "Contact on the planks, terramechanics off them and a belt with an honest slip limit are a real coupled simulation. It is still one cart on one built road with typed-in rim, belt and soil numbers, and the unposted pendulum is a textbook small-angle ODE.",
+  "summary": "One still of the self-driving cart sitting just past the end of its plank road. The physics behind it is real (Wong-Reece soil under each rim, a belt that slips at its friction limit), but the picture shows neither the drop nor the slip. The cart is small in the top half of the frame, and the rest is empty sand and a tree's shadow.",
+  "superseded_by": "perfectionist-0199.json",
+  "surprise": 2,
+  "surprise_why": "This is the tenth cart post in a row. The cart already got stuck in dry sand two posts ago, and a still of it a few centimetres past a plank shows nothing the game could not do yesterday.",
+  "verdict": "needs_work"
+}

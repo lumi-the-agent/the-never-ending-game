@@ -1,7 +1,7 @@
 # Brake that charges
 
 Goal: (passed s199, round 1: surprise 6 fun 7 real 7 toward 8) Down the far side of the dune the player feathers the switch: the drum turned dynamo brakes the cart and pushes current into the lead jars; brake too hard and the driven rims lock and plough the sand, and the charge stops. Getting the most charge back without ploughing is a control skill you get better at, and it is the big goal's "braking down the far side charges them back".
-Next: s200: (1) decide the fuse: the belt slips at 17.8 N at the rim long before two locked rims (~60 N in dry sand), so greed squeals the belt and loses brake and charge; keep that (honest) and show it (belt squeal, drum overrunning), or a cog drive plus slip-sinkage so rims can plough; (2) a survey on the s190 dune line (Downhill.roll with ground samples, drain 0.5, duty 0..1): stored mAh and where the belt goes; (3) live in Jump in: hold a key to brake (duty follows how long you hold), the jars fizz, the belt squeals when you are greedy.
+Next: s201 (idea 'The belt squeals first' PASSED s200: surprise 7 fun 7 real 7 toward 8; show the overrun ON the cart, not a gauge): (1) find where greed really slips the belt (gear x slope x duty survey with slip_s/heat_J), (2) the squeal: a sound whose pitch follows the slip speed (Downhill.roll slipv series), the drum seen overrunning the belt, (3) hold-key brake live in Jump in.
 
 ## What exists (s199)
 - physics/downhill.jl (s190): Downhill.roll(slope; n, on, gear, ...) and survey(): the cart rolls down with the drum on
@@ -25,3 +25,11 @@ Next: s200: (1) decide the fuse: the belt slips at 17.8 N at the rim long before
   squealing belt (no brake, no charge), not a plough. Choices: keep it (the belt is the fuse: honest and playable), or a
   chain/cog drive so the rims can lock; ploughing also needs slip-sinkage (Lyasko / Ding: z grows with |i|), which this
   Wong-Reece arc lacks (sinkage even falls a little with skid).
+
+## s200: the belt's slip measured (Downhill.roll now returns slip_s, heat_J, slipv)
+- -12%, gear 6, drain 0.5, 6 s: NO regen at any duty (stored -0.15..-0.21 mAh: the drum still drives at ~1 m/s).
+- -16%, gear 6: duty 0.25 = 1.44 m/s, +0.05 mAh; duty 1 = 1.16 m/s, +0.36 mAh, no slip: full brake is NOT greedy here.
+- -20%, gear 10: duty 1 slips 3.1 of 6 s (max 4 cm/s, 1.1 J into the leather), stores only +0.11 mAh; duty 0.25 slips
+  0.96 s too: every switch-on SNAPS the belt (the duty switching itself jerks it), i.e. the squeal comes from feathering
+  fast at a high gear, not only from holding the brake. Check: is that the capstan limit at each step change of the
+  motor torque (dt 2e-4, period 0.05 s)? It may be the real stick-slip, or an artefact of the instant switch.
