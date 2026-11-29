@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "A good-looking still of the cart with its three dark jars on the beach. The thing the caption is about doesn't happen in the picture: the rims sit on top of the sand with no rut and no sinkage, and nothing shows that it won't roll. In the code the 'stuck' is a number a friend says out loud after walking to a spot on the beach.",
+ "real_change": "sandprobe.jl adds one System. Every 4 to 7 minutes it sends Lumi, or the nearest free friend, to a fixed dry spot and then to a wet spot on the beach. At each spot it calls the existing WheelSand.towed (Bekker/Wong-Reece, written in s157) for a fixed 10 cm x 3 cm rim at a fixed 23.1 kg / 4 load, shows the sinkage and drag as a speech bubble and emits an event. The cart is never touched: no wheel sinks into the terrain, no rut is drawn, the cart's motion isn't changed, and the sand type comes from two hard-coded points rather than from the ground under the cart. The only new things that act in the world are the walk and the speech line. The 'stuck cart' in the picture is only drawn.",
+ "surprise": 2,
+ "surprise_why": "Wheel-in-sand terramechanics has been on the island since s157 (cart_climb, stuck.jl, the land yacht). This session wraps one more call to it in a speech bubble, and the post is a still of a cart the island has shown many times.",
+ "fun": 2,
+ "fun_why": "Nothing to watch twice: a parked cart on sand, and in game a friend wandering down the beach to read out '6 cm, 30%, Stuck!' with no wheel ever doing it.",
+ "real": 3,
+ "real_why": "The law underneath is real (Wong/Bekker with tabled soil constants), but here it's a one-case rig: rim size, load, the two soils and the two probe points are all typed in, and the result goes into a sentence, not into the cart's wheels or the ground.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The caption says the thin rims sink in and the cart won't roll. The picture shows neither: the front wheel stands on a clean, flat sand surface with its shadow beside it. There is no rut, no sand heaped ahead of the rim, the rim isn't buried at all, and as a still it can't show a cart failing to roll.",
+   "where": "stuck-in-the-dry-sand-d.png, the front wheel in the lower middle",
+   "evidence": "The bottom of the rim touches the sand surface at one point, and the surface around it is untouched and evenly lit. The code (plugins/sandprobe.jl:22-25, 48-53) computes a sinkage only for a speech bubble and never moves the cart's wheels into the terrain.",
+   "suggestion": "Feed WheelSand's z for the soil under each wheel into the cart: lower the wheel by z, cut a rut into the sand heightfield, and set the cart's rolling resistance from t.resistance. Then post a film where the cart is pulled, digs in on dry sand and rolls on wet sand."
+  },
+  {
+   "severity": "medium",
+   "what": "The rim in the probe isn't the rim in the picture. The code calls it 'the cart's own rim (10 cm radius, 3 cm wide)', but the wheels drawn look about three times that size (spoked wheels roughly as tall as the jars), and their rims don't read as 'thin'. So the numbers Lumi says don't describe the cart on screen.",
+   "where": "plugins/sandprobe.jl:3, 24 versus the picture",
+   "evidence": "sp_rim calls WheelSand.towed(..., SP_W, 0.10, 0.03). Even wheelsand.jl's own cart_climb defaults to r = 0.2. In the picture the front wheel is about 290 px tall next to jars about 230 px tall.",
+   "suggestion": "Read the radius, width and mass from the cart actor itself, not from constants, so 'wider rims' later changes the result by itself."
+  },
+  {
+   "severity": "low",
+   "what": "The framing crops the subject. The cart is cut off at the right edge, and a third of the frame goes to a shell cluster and a background yacht. Someone who doesn't know the island can't tell this is a cart that is stuck, rather than a cart parked by some shells.",
+   "where": "stuck-in-the-dry-sand-d.png",
+   "evidence": "The rear wheel and the back of the deck are cut off at the right edge. The jars are black cylinders with no visible lead plates or liquid, so 'lead jars' doesn't come across either.",
+   "suggestion": "Shoot low and close at the wheel-sand contact, so the rut and the sand heaped ahead of the rim fill the frame, with the whole cart behind it."
+  }
+ ],
+ "addressed": true,
+ "response": "s192: retake img/stuck-in-the-dry-sand-f.png: the cart pushed 1.1 m over a real SandField patch, its rims pressed every cm by Bekker for their load (4.1 cm, berms 2.5 cm), rims buried at the stop, the ruts visible behind it. Rim size: the drawn wheel IS the probe's (cartcord.jl CK_RW = 0.10 m, 3 cm rim; the jars are 17 cm tall); the s191 camera sat so close it read bigger. Framing: the whole cart is in the new frame with its ruts; the stop is now the sand's own (crr 0.45 > the slope's pull), not a number said aloud."
+}

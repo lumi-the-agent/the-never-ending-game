@@ -317,18 +317,22 @@ function wm_works!(game)
     jc = Point3f(0.12, 0.30, -0.03)            # the jar's foot on the shelf (local +y: where the leads run)
     jar = GeometryBasics.normal_mesh(Cylinder(jc, jc + Point3f(0, 0, 0.17), 0.065f0))
     acid = GeometryBasics.normal_mesh(Cylinder(jc + Point3f(0, 0, 0.004), jc + Point3f(0, 0, 0.13), 0.060f0))
-    plates = wm_merge([GeometryBasics.normal_mesh(Rect3f(jc + Point3f(-0.045, s - 0.003, 0.01), Vec3f(0.09, 0.006, 0.19))) for s in (-0.02f0, 0.02f0)])
-    lead = NG.Hikari.Principled(base_color = (0.36, 0.33, 0.34), metallic = 0.6, roughness = 0.55)
+    plate(s) = GeometryBasics.normal_mesh(Rect3f(jc + Point3f(-0.045, s - 0.003, 0.01), Vec3f(0.09, 0.006, 0.19)))
+    # s192: the plates by their chemistry (spongy lead grey -, lead peroxide chocolate brown +); the jar and the acid are
+    # thin glass sheets (thin_wall): a solid dielectric round the plates traced black (s191 cart jars)
+    lead = NG.Hikari.Principled(base_color = (0.42, 0.42, 0.44), metallic = 0.5, roughness = 0.6)
+    pbo2 = NG.Hikari.Principled(base_color = (0.20, 0.10, 0.05), metallic = 0.0, roughness = 0.85)
     # the shelf stays at the lifted pinion's level; a meshed pinion is smaller the higher the gear, so the miller wedges
     # the drum's board and the jar up on an oak shim to mesh it (the shim's height = how far up, posed by scale!)
     WM[:shelf] = mesh!(sc, wm_merge(sh); color = RGBf(0.46, 0.34, 0.22), material = oak, name = :windmill_shelf)
     WM[:shim] = mesh!(sc, GeometryBasics.normal_mesh(Rect3f(Point3f(-0.17, -0.13, 0), Vec3f(0.39, 0.52, 1)));
                       color = RGBf(0.52, 0.39, 0.25), material = oak, name = :windmill_shim)
-    st = Any[mesh!(sc, jar; color = RGBAf(0.85, 0.95, 0.9, 0.3), material = NG.Hikari.Glass(color = (0.93, 0.99, 0.95), ior = 1.5),
+    st = Any[mesh!(sc, jar; color = RGBAf(0.85, 0.95, 0.9, 0.3), material = NG.Hikari.Glass(color = (0.95, 0.99, 0.97), ior = 1.5, thin_wall = true),
                    transparency = true, name = :windmill_jar),
-             mesh!(sc, acid; color = RGBAf(0.8, 0.9, 0.85, 0.3), material = NG.Hikari.Glass(color = (0.96, 0.99, 0.97), ior = 1.38),
+             mesh!(sc, acid; color = RGBAf(0.8, 0.9, 0.85, 0.3), material = NG.Hikari.Glass(color = (0.96, 0.99, 0.97), ior = 1.38, thin_wall = true),
                    transparency = true, name = :windmill_acid),
-             mesh!(sc, plates; color = RGBf(0.36, 0.33, 0.34), material = lead, name = :windmill_plates)]
+             mesh!(sc, plate(-0.02f0); color = RGBf(0.42, 0.42, 0.44), material = lead, name = :windmill_plates),
+             mesh!(sc, plate(0.02f0); color = RGBf(0.20, 0.10, 0.05), material = pbo2, name = :windmill_plate_pos)]
     # the leads from the brushes' wires (motor_plots!: base + (0.04, 0.28 / 0.22, -0.02)) to the plates' lugs
     for (k, s) in enumerate((0.02f0, -0.02f0))
         b0 = Point3f(0.093f0 + 0.05f0 + 0.04f0, k == 1 ? 0.31f0 : 0.19f0, -0.02f0)

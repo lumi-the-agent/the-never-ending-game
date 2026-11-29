@@ -63,9 +63,11 @@ function pose_jar_cart!(g; s0 = 3.4, side = 1.0, origin = DH_O, head = DH_HEAD, 
         nm in ("cartcord_belt", "cartcord_cord", "cartcord_clip") && (p.visible[] = false)
     end
     # three lead jars on the deck in front of the motor: glass, acid, two plates each, a lead from jar to jar
-    glass = NG.Hikari.Glass(color = (0.93, 0.99, 0.95), ior = 1.5)
-    acid = NG.Hikari.Glass(color = (0.96, 0.99, 0.97), ior = 1.38)
-    lead = NG.Hikari.Principled(base_color = (0.36, 0.33, 0.34), metallic = 0.6, roughness = 0.55)
+    # s192: the jar is a thin glass wall (thin_wall: one sheet, no solid block of dielectric round the plates, which
+    # rendered as black tins); the plates read by their chemistry: lead peroxide chocolate brown (+), spongy lead grey (-)
+    glass = NG.Hikari.Glass(color = (0.95, 0.99, 0.97), ior = 1.5, thin_wall = true)
+    lead = NG.Hikari.Principled(base_color = (0.42, 0.42, 0.44), metallic = 0.5, roughness = 0.6)
+    pbo2 = NG.Hikari.Principled(base_color = (0.20, 0.10, 0.05), metallic = 0.0, roughness = 0.85)
     cu = NG.Hikari.Principled(base_color = (0.86, 0.46, 0.24), metallic = 1.0, roughness = 0.35)
     for p in copy(sc.plots)                                    # a second call replaces the first one's jars
         startswith(string(get(p.attributes, :name, Observable(:x))[]), "dh_") && delete!(sc, p)
@@ -79,8 +81,9 @@ function pose_jar_cart!(g; s0 = 3.4, side = 1.0, origin = DH_O, head = DH_HEAD, 
             Makie.rotate!(p, q); Makie.translate!(p, c)
         end
         for (j, sy) in enumerate((-0.018f0, 0.018f0))
+            pm, pc = j == 2 ? (pbo2, RGBf(0.20, 0.10, 0.05)) : (lead, RGBf(0.42, 0.42, 0.44))
             p = mesh!(sc, GeometryBasics.normal_mesh(Rect3f(b + Point3f(-0.04, sy - 0.003, 0.01), Vec3f(0.08, 0.006, 0.19)));
-                      color = RGBf(0.36, 0.33, 0.34), material = lead, name = Symbol("dh_plate", k, "_", j))
+                      color = pc, material = pm, name = Symbol("dh_plate", k, "_", j))
             Makie.rotate!(p, q); Makie.translate!(p, c)
             push!(lugs, b + Point3f(0, sy, 0.20))
         end

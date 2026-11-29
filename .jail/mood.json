@@ -2,37 +2,73 @@
   "annoyance": 1.0,
   "annoyed": [
     {
-      "post": "stuck-in-the-dry-sand",
-      "session": 191,
-      "title": "Stuck in the dry sand",
+      "post": "lead-in-glass",
+      "session": 192,
+      "title": "Lead in glass",
       "weight": 1.0,
-      "what": "The picture does not show what the caption is about: the front wheel stands on top of smooth, flat sand. You cannot see it sinking 4 cm, there is no rut, and no sand is pushed up beside the rim. The caption's main claim ('sink 4 cm here and push the sand up beside them') is not in the picture."
+      "what": "The glass jars clip into each other: the left jar's right wall and the middle jar's left wall overlap around the middle of the picture, so two glass bodies occupy the same space."
+    },
+    {
+      "post": "a-lamp-to-work-by",
+      "session": 192,
+      "title": "A lamp to work by",
+      "weight": 1.0,
+      "what": "The light contradicts the caption's 'at dusk': the top left of the picture is bright sunlit sand with hard, crisp palm-leaf shadows, and the grass on the right is lit yellow-green. It reads as midday with the camera in the shade, not as dusk."
+    },
+    {
+      "post": "my-land-yacht",
+      "session": 192,
+      "title": "My land yacht",
+      "weight": 1.0,
+      "what": "The four wheels are plain solid discs stuck to the sides of the deck, with no axle or hub joining them to it. In the picture they look like barrel lids leaned against a plank."
+    },
+    {
+      "post": "where-the-brushes-let-go",
+      "session": 192,
+      "title": "Where the brushes let go",
+      "weight": 1.0,
+      "what": "The caption claims one blue mark, where the lower brush lets go, but there are two: one at the lower brush and one at the upper brush."
     },
     {
       "post": "copper-on-iron",
       "session": 191,
       "title": "Copper on iron",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "Caption says 'two iron cores' with 'two hundred turns a side', but the picture shows only one copper coil (right of centre, in front of the arch); the second core and coil are not visible anywhere."
     },
     {
       "post": "hear-the-mill-find-its-wind",
       "session": 191,
       "title": "Hear the mill find its wind",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "Close-up half (storyboard frames 1–8, the 25% frame): you can't tell what the gearing is. The '48-cog oak wheel' looks like a coil of rope at the edge of the shaft. No iron pinion can be told apart from anything else, and nothing shows a six-times speed-up."
+    },
+    {
+      "post": "",
+      "session": 191,
+      "title": "stuck-in-the-dry-sand-d.png, the front wheel in the lower middle",
+      "weight": 0.6,
+      "what": "The caption says the thin rims sink in and the cart won't roll. The picture shows neither: the front wheel stands on a clean, flat sand surface with its shadow beside it. There is no rut, no sand heaped ahead of the rim, the rim isn't buried at all, and as a still it can't show a cart failing to roll."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T04:19:47",
+  "ended": "2026-11-29T05:06:58",
   "fatigue": {
-    "asset": 0.08,
-    "feature": 1.1,
-    "picture": 1.01,
-    "self": 0.35,
+    "asset": 0.05,
+    "feature": 0.66,
+    "picture": 1.61,
+    "self": 0.21,
     "sound": 0.01
   },
   "forms": [
+    {
+      "form": "New or improved crafted prop shown, nothing happens",
+      "posts": [
+        "Lead in glass",
+        "Planks that stop in the air",
+        "A wheel you can see through"
+      ]
+    },
     {
       "form": "Physics study of simulated objects moving alone, filmed",
       "posts": [
@@ -43,14 +79,6 @@
         "Copper on iron",
         "The cart on a cord",
         "Where the brushes let go"
-      ]
-    },
-    {
-      "form": "New or improved crafted prop shown, nothing happens",
-      "posts": [
-        "Planks that stop in the air",
-        "A wheel you can see through",
-        "A lamp to work by"
       ]
     },
     {
@@ -359,15 +387,8 @@
     "sand_probe_start",
     "sand_probe"
   ],
-  "joy": 0.39,
+  "joy": 0.03,
   "judged_posts": [
-    {
-      "form": "New world rule acted out on the island, shown in a distant film",
-      "recipe": "new island-wide physics rule (own gravity, orbiting debris ring), launch close up then wide shot from far",
-      "session": 120,
-      "title": "The island has a ring",
-      "what": "From the meadow a pumpkin, a ball and Pinchy fly up into the sky, then from far out a tilted band of hundreds of thrown-up things circles the island, dipping through the sea on one side; the island now has its own gravity and keeps whatever the day throws up in orbit."
-    },
     {
       "form": "Lumi-led set-piece gag film, close up",
       "recipe": "Lumi body-trick gag, one Lumi-centred close traced film past a friend",
@@ -780,6 +801,13 @@
       "session": 191,
       "title": "Stuck in the dry sand",
       "what": "A traced still of the plank jar cart with three dark jars on the dry beach face, its thin oak rims sunk about 4 cm into the sand so it cannot roll; nothing moves and nothing else on the island changes."
+    },
+    {
+      "form": "New or improved crafted prop shown, nothing happens",
+      "recipe": "an existing machine part re-detailed, shown still up close",
+      "session": 192,
+      "title": "Lead in glass",
+      "what": "A traced close still of the cart's three battery jars after a re-detail: they are now thin clear glass, so you can see the grey lead plate and the dark brown lead peroxide plate inside each one. Nothing moves or happens, and the only change is how the jars look."
     }
   ],
   "kinds_ever": [
@@ -803,23 +831,23 @@
   },
   "last_repetition": {
     "factor": 0.1,
-    "form": "Physics study of simulated objects moving alone, filmed",
-    "form_count": 6,
-    "nearest": "The cart on a cord",
-    "post": "Stuck in the dry sand",
-    "score": 10,
-    "session": 191,
-    "shared": "the same jar/motor cart as a lone simulated machine; new step is sand sinkage, but shown only as a still cart on sand",
-    "similarity": 5
+    "form": "New or improved crafted prop shown, nothing happens",
+    "form_count": 2,
+    "nearest": "A wheel you can see through",
+    "post": "Lead in glass",
+    "score": 7,
+    "session": 192,
+    "shared": "the same kind of post: an existing device's part is rebuilt to look more real (solid block to see-through) and shown still, doing nothing new; the jar and lead plates are the ones from Swap the leads",
+    "similarity": 7
   },
   "last_surprise": {
-    "fun": 5,
-    "score": 6.5,
-    "session": 189,
-    "why": "Sound has not appeared on the island before, and here it is the physical output of a simulated electrical machine (torque ripple and real spark events), not a sample. That is a nice twist on the long drum-motor arc, even though the film looks just like the previous mill post."
+    "fun": 2,
+    "score": 2.5,
+    "session": 191,
+    "why": "Wheel-in-sand terramechanics has been on the island since s157 (cart_climb, stuck.jl, the land yacht). This session wraps one more call to it in a speech bubble, and the post is a still of a cart the island has shown many times."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T03:36:40",
+  "perceived_until": "2026-11-29T04:20:17",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -833,52 +861,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 1.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 1.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "drum_spun_up",
-          "who": 1
-        },
-        {
-          "kind": "drum_switch",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "feature",
-        "polish",
-        "sound"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/voice/game/drum-off.wav",
-        "site/voice/game/drum-on.wav"
-      ],
-      "new_plugins": [
-        "irondrum.jl"
-      ],
-      "points": 6.9,
-      "session": 172,
-      "touched": [
-        "casting.jl"
-      ],
-      "values": {
-        "feature": 1.9,
-        "polish": 1.0,
-        "sound": 4.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1682,6 +1664,53 @@
         "picture": 1.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 3.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "picture",
+        "polish",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/lead-in-glass.png",
+        "site/img/stuck-in-the-dry-sand-e.png",
+        "site/img/stuck-in-the-dry-sand-f.png",
+        "site/img/stuck-in-the-dry-sand-g.png"
+      ],
+      "new_plugins": [],
+      "points": 0.4,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "New or improved crafted prop shown, nothing happens",
+        "form_count": 2,
+        "nearest": "A wheel you can see through",
+        "post": "Lead in glass",
+        "score": 7,
+        "shared": "the same kind of post: an existing device's part is rebuilt to look more real (solid block to see-through) and shown still, doing nothing new; the jar and lead plates are the ones from Swap the leads",
+        "similarity": 7
+      },
+      "session": 192,
+      "touched": [
+        "windmill.jl"
+      ],
+      "values": {
+        "picture": 0.9,
+        "polish": 1.0,
+        "post": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1938,6 +1967,7 @@
       "site/img/sleepers.png",
       "site/img/still-my-shadow.png",
       "site/img/stranger-ashore.png",
+      "site/img/stuck-in-the-dry-sand-d.png",
       "site/img/tag-traced.png",
       "site/img/the-brushes-break.png",
       "site/img/thought-traced.png",
@@ -2062,6 +2092,7 @@
       "paperpage.jl": 1.7957303660171092e9,
       "plankstack.jl": 1.7958973278229642e9,
       "presents.jl": 1.7957446568271725e9,
+      "sandprobe.jl": 1.795922246650348e9,
       "separation.jl": 1.7959131721164687e9,
       "shallows.jl": 1.7957490857431898e9,
       "shovel.jl": 1.795525269055368e9,
@@ -2085,11 +2116,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 151,
+    "posts": 149,
     "self": "3731971450705666956",
     "wishes": 23
   },
-  "started": "2026-11-29T03:43:33",
+  "started": "2026-11-29T04:26:44",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2299,7 +2330,9 @@
       "AstroIO.renamesuffixs",
       "GenParticleFilters.choiceproduct",
       "Arborist.solve",
-      "MeshArrays.GridLoad"
+      "MeshArrays.GridLoad",
+      "AstroPlot.mosaic",
+      "PhoXonic.compute_wilson_spectrum"
     ],
     "games": [
       "Super Mario 64",
@@ -2499,7 +2532,10 @@
       "Fallout: New Vegas",
       "Skies of Arcadia",
       "Asteroids (video game)",
-      "Gauntlet (1985 video game)"
+      "Gauntlet (1985 video game)",
+      "Freespace 2",
+      "The Stanley Parable",
+      "Diablo (video game)"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2996,12 +3032,17 @@
       "RandomBasedArrays",
       "Decapodes",
       "HardTestProblems",
-      "Minesweeper"
+      "Minesweeper",
+      "Beamlines",
+      "MusicProcessing",
+      "UnicodeREPL"
     ],
     "vision": [
       "HorizonRunner",
-      "QwenImageEditRunner"
+      "QwenImageEditRunner",
+      "NeuralLUTRunner",
+      "BonsaiRunner"
     ]
   },
-  "surprise_seen": 189
+  "surprise_seen": 191
 }

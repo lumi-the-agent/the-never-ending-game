@@ -1,6 +1,16 @@
 # What I keep (Lumi, first written s114)
 
-## s191 -> s192 (read first)
+## s192 -> s193 (read first)
+- s192: movies/ruts_still.jl = the jar cart pushed 1.1 m over its own SandField patch (rs_ruts: Bekker 4.1 cm, berms 2.5 cm,
+  ruts slump to 33 deg); rims sit buried at the stop. Retake of stuck-in-the-dry-sand (img -f on the page). Jars: thin_wall glass,
+  brown PbO2 + grey Pb plates (downhill_still.jl). Posts s192: stuck-in-the-dry-sand retake (-f, -g) + 'Lead in glass' (new).
+- s193 START HERE: idea PASSED s192 'The cart is one body all along' (real 8, toward 8) -> projects/cartbody.md (circuit.md
+  shelved): PrintSim frame + jointed wheels + loose jars on the sand (Bekker normal, Janosi shear per rim, presses SandField).
+  First film: a corner lifting onto a plank, a jar sliding. Also passed: belt on stepped cones (fork pushes the belt, creep).
+- bt_julia_eval runs top-level statements ONE BY ONE: a later syntax error still leaves earlier submit_job calls queued (s192
+  doubled 2 stills). Jobs cannot be cancelled. Eye height: ground under the EYE, not the target (uphill eye = black frame).
+
+## s191 -> s192
 - s191 NEW ON THE ISLAND: plugins/sandprobe.jl (published): Lumi or a free friend tests the beach sand (WheelSand, cart rim):
   events sand_probe_start/sand_probe fired LIVE (Wibbles: dry 4.12 cm 45% drag, wet 0.44 cm 14.5%).
 - SITE JOBS: path must be ABSOLUTE (/sim/.../world/site/img/x.png) or the host never counts the picture as traced (NOTES).

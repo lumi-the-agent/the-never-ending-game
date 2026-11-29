@@ -1875,3 +1875,17 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   touched after the job finished. `submit_job(:clip; path = "site/img/x.png")` (relative) NEVER counts: always pass
   joinpath(NG.game_root()... ) i.e. "/sim/Programmieren/SimGame/world/site/img/x.png". s191 re-queued 6 with absolute
   paths; took 3 posts off (iron sticks before/after, hot glass, woodcut: no job left; backup media/s191-index-backup.html).
+- (s192) bt_julia_eval evaluates top-level statements one by one: an error in a LATER line (even a lowering error like
+  `(basename(f), x = ...)` "invalid named tuple element") leaves the earlier `submit_job` calls queued. Re-running the cell
+  queued every job twice (jobs cannot be cancelled). Put submit_job calls in their own cell, last.
+- (s192) A camera placed uphill of its target at `gc + h` (gc = ground at the TARGET) sits under the terrain and renders a
+  black frame: take the eye's height from the ground under the eye (movies/ruts_still.jl).
+- (s192) Real ruts in a still: SandField (physics/sandfield.jl) on its own patch along the cart's line, every rim's arc
+  pressed each cm (wheel_under + press! + slump!), the final position kept covered during the last slump so the rims sit IN
+  the sand; meshed on NG.ground + 12 mm lift with a 12 cm edge fade (movies/ruts_still.jl rs_ruts/rs_mesh).
+  Dry sand, 3 cm rim at 56.6 N: 4.1 cm sinkage, but a rut that narrow slumps back to a shallow V behind the wheel: the
+  sinkage reads only where the rim stands, with sand banked against it.
+- (s192) POST CRITIC on 'Lead in glass': jars 13 cm apart with r 6 cm read as glass walls running into each other in a
+  close shot (keep >= 3 cm gaps, or fewer jars in frame); flat Rect3f plates read as cardboard (need surface relief: PbO2 is
+  a crusty dark brown, spongy Pb a matte grey with texture); leads drawn as a 3-point tube peak in mid air = stray lines
+  (bend strip down to lugs); a sunlit glass jar shows tree shadows inside that read as dirt: light it from behind/side.

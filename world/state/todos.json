@@ -11468,17 +11468,17 @@
     },
     {
       "created": "2026-11-28T23:34:23.201",
-      "detail": "UndefVarError: `WM_SOLID_R` not defined in `Main.Plugin_windmill`\nSuggestion: check for spelling errors or missing imports.\nStacktrace:\n  [1] step!(::Main.Plugin_windmill.WindmillSys, game::Game, dt::Float64)\n    @ Main.Plugin_windmill /sim/Programmieren/SimGame/world/plugins/windmill.jl:277\n  [2] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [3] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [4] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [5] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [6] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [7] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:334\n  [8] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:409\n  [9] top-level scope\n    @ none:1\n [10] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [11] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [12] _start()\n    @ Base ./client.jl:550",
+      "detail": "UndefVarError: `plates` not defined in `Main.Plugin_windmill`\nSuggestion: check for spelling errors or missing imports.\nStacktrace:\n  [1] wm_works!(game::Game)\n    @ Main.Plugin_windmill /sim/Programmieren/SimGame/world/plugins/windmill.jl:330\n  [2] wm_build!(game::Game)\n    @ Main.Plugin_windmill /sim/Programmieren/SimGame/world/plugins/windmill.jl:222\n  [3] step!(::Main.Plugin_windmill.WindmillSys, game::Game, dt::Float64)\n    @ Main.Plugin_windmill /sim/Programmieren/SimGame/world/plugins/windmill.jl:416\n  [4] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [5] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [6] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [7] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [8] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [9] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:334\n [10] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:409\n [11] top-level scope\n    @ none:1\n [12] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [13] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [14] _start()\n    @ Base ./client.jl:550",
       "est_minutes": 15.0,
       "id": 820,
       "kind": "fix",
       "priority": 1,
-      "result": "Closed at 2026-11-28T23:34:24.123: plugin windmill loaded cleanly.\nHappened again at 2026-11-28T23:34:24.592.\nClosed at 2026-11-28T23:34:42.189: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T00:21:59.857.\nClosed at 2026-11-29T00:22:02.038: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T00:22:02.756.\nClosed at 2026-11-29T00:22:12.471: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T00:22:13.050.\nClosed at 2026-11-29T00:22:20.831: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T00:22:21.386.\nClosed at 2026-11-29T00:23:01.204: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T00:23:01.794.\nClosed at 2026-11-29T00:24:29.272: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T00:24:29.877.\nClosed at 2026-11-29T00:24:41.738: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T00:25:48.634.\nClosed at 2026-11-29T00:25:54.952: plugin windmill loaded cleanly.\ns187: the sandbox switched the windmill system off after a reload: Main.WINDMILL kept a Mill.Dynamo of the previous plugin module's type (no method in the new module). Fixed in plugins/windmill.jl: cached objects whose type is not this load's are rebuilt (:dyn, :plates). Sandbox and human's game run it (game.systems has WindmillSys), published.\nHappened again at 2026-11-29T00:30:13.392.\nClosed at 2026-11-29T00:30:15.574: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T01:20:43.452.\nClosed at 2026-11-29T01:20:45.790: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T01:41:11.155.\nClosed at 2026-11-29T01:42:23.230: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T02:01:36.949.\nClosed at 2026-11-29T02:01:44.419: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T02:01:45.322.\nClosed at 2026-11-29T02:01:45.649: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T02:01:46.514.\nClosed at 2026-11-29T02:02:12.629: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T02:06:10.288.\nClosed at 2026-11-29T02:08:42.995: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T02:26:44.627.\nClosed at 2026-11-29T02:26:44.863: plugin windmill loaded cleanly.",
+      "result": "Closed at 2026-11-28T23:34:24.123: plugin windmill loaded cleanly.\nHappened again at 2026-11-28T23:34:24.592.\nClosed at 2026-11-28T23:34:42.189: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T00:21:59.857.\nClosed at 2026-11-29T00:22:02.038: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T00:22:02.756.\nClosed at 2026-11-29T00:22:12.471: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T00:22:13.050.\nClosed at 2026-11-29T00:22:20.831: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T00:22:21.386.\nClosed at 2026-11-29T00:23:01.204: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T00:23:01.794.\nClosed at 2026-11-29T00:24:29.272: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T00:24:29.877.\nClosed at 2026-11-29T00:24:41.738: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T00:25:48.634.\nClosed at 2026-11-29T00:25:54.952: plugin windmill loaded cleanly.\ns187: the sandbox switched the windmill system off after a reload: Main.WINDMILL kept a Mill.Dynamo of the previous plugin module's type (no method in the new module). Fixed in plugins/windmill.jl: cached objects whose type is not this load's are rebuilt (:dyn, :plates). Sandbox and human's game run it (game.systems has WindmillSys), published.\nHappened again at 2026-11-29T00:30:13.392.\nClosed at 2026-11-29T00:30:15.574: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T01:20:43.452.\nClosed at 2026-11-29T01:20:45.790: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T01:41:11.155.\nClosed at 2026-11-29T01:42:23.230: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T02:01:36.949.\nClosed at 2026-11-29T02:01:44.419: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T02:01:45.322.\nClosed at 2026-11-29T02:01:45.649: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T02:01:46.514.\nClosed at 2026-11-29T02:02:12.629: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T02:06:10.288.\nClosed at 2026-11-29T02:08:42.995: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T02:26:44.627.\nClosed at 2026-11-29T02:26:44.863: plugin windmill loaded cleanly.\nHappened again at 2026-11-29T04:44:35.728.\nClosed at 2026-11-29T04:44:38.068: plugin windmill loaded cleanly.",
       "source": "system",
       "spent_minutes": 0.0,
       "status": "dropped",
       "title": "system:windmill.WindmillSys failed in step! and was switched off",
-      "updated": "2026-11-29T02:26:44.863"
+      "updated": "2026-11-29T04:44:38.068"
     },
     {
       "created": "2026-11-28T23:43:18.394",
@@ -11711,12 +11711,12 @@
       "id": 837,
       "kind": "feature",
       "priority": 3,
-      "result": "",
+      "result": "s192 retake: movies/ruts_still.jl pushes the jar cart 1.1 m over its own SandField patch (origin (4.0,-14.8), head -90 deg, s0 1.5): every cm all four 3 cm rims press their arc (wheel_under + press! + slump!), Bekker sinkage 4.1 cm at 56.6 N a rim (WheelSand.towed, dry sand, resistance 25.5 N a rim), berms 2.5 cm, the final position kept covered so the rims sit buried. Traced 128 spp: site/img/stuck-in-the-dry-sand-e.png (two ruts up the slope behind, rims banked in sand); post updated in place (miss note stays until the critic says ready). Jars: thin_wall glass + brown PbO2 / grey Pb plates (downhill_still.jl; windmill.jl published).",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "The sand gives way under the cart: wheels sink into the terrain itself and leave ruts as deep as WheelSand says (retake of 'Stuck in the dry sand')",
-      "updated": "2026-11-29T04:12:14.997"
+      "updated": "2026-11-29T04:54:57.923"
     },
     {
       "created": "2026-11-29T04:12:15.226",
@@ -11731,6 +11731,34 @@
       "status": "open",
       "title": "Lumi in the pond turns back and forth 8 times a second (host motion measure s191: body, beak, face vibrating; beak snaps 0.53 m)",
       "updated": "2026-11-29T04:12:15.226"
+    },
+    {
+      "created": "2026-11-29T04:54:58.211",
+      "detail": "projects/dune.md next step, big goal moment. Start from movies/ruts_still.jl rs_ruts (press per cm) + physics/steer.jl (rolling loss per rim) + WheelSand.foot/foot_creep (paw grip). Done when: in the sandbox, Q (or the friends) push the stalled cart on the beach patch, it creeps over fresh ruts, a friend's paws slip in dry sand and grip on a plank; a traced film of it.",
+      "est_minutes": 15.0,
+      "id": 839,
+      "kind": "build",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Friends get off and push: the jar cart on a live SandField in the game, friends push it with a force capped by the sand's shear under their paws (slipping paws dig pits), ruts stay",
+      "updated": "2026-11-29T04:54:58.211"
+    },
+    {
+      "created": "2026-11-29T05:04:25.715",
+      "detail": "Passed s192 round 2 (real 8, toward 8). Done when: in the sandbox the cart built from PrintSim bodies rolls one wheel onto a plank and that corner lifts, a jar slides on the deck when it lurches, rims press the SandField; frame p95 < 33 ms; a traced film of it.",
+      "est_minutes": 15.0,
+      "id": 840,
+      "kind": "build",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The cart is one body: PrintSim frame + jointed wheels + loose jars on the sand (projects/cartbody.md)",
+      "updated": "2026-11-29T05:04:25.715"
     }
   ]
 }
