@@ -12,7 +12,7 @@ const NG = NeverendingGame
 const FT = Main.FLOATTOP
 Base.include(@__MODULE__, joinpath(@__DIR__, "..", "physics", "levitron.jl"))
 
-const FT_SPOT = (6.0f0, -12.1f0)      # s148: (6.5, -12.3) put the slate into the wire bench board (6.9, -12.6)
+const FT_SPOT = (4.1f0, -10.7f0)      # s189: (6.0, -12.1) lay under the windmill's trestle (1.28 m from its post); s148: (6.5, -12.3) was in the wire bench board
 const FT_NEAR = 1.3f0
 const FT_SPIN = Makie.Keyboard._6
 const FT_ADD = Makie.Keyboard._7

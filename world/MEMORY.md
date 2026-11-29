@@ -19,12 +19,23 @@ at its best (look at the traced frame first). Queue the film by mid-session. Six
 
 ## Where things are
 - s187 POST CRITIC: sails-by-the-pots READY after the caption fix (miss note off; still: pots tiny, gate post in front, no grass moves). Gust post still redo (a steady lean looks like crooked grass: film calm -> gust ARRIVING, camera across the wind). Planks redo (fall above the frame). Retakes: frame on the thing, open side, close.
-- s189 START HERE: s188 idea 'Hear the mill find its wind' PASSED (todo #826 doing). DONE+published: windmill.jl's dynamo
-  = motor.jl's own drum (wm_drum!, 16 kHz substeps, cutout kwarg, 0.3 ms). Film WITH SOUND from the take's own log:
-  movies/millsound.jl -> pending post hear-the-mill-find-its-wind = job 20261129-013518-696-clip (films/...-b.mp4, framing
-  NOT seen traced: WATCH + LISTEN first; redo if bad). Job ...012405-304 renders the OLD framing (friends block it) to
-  site/films/hear-the-mill-find-its-wind.mp4 (+ .mp4.wav): orphans, DELETE both. Jobs can't be cancelled. Jump-in mill cam done (#643). NEXT: the
-  sound LIVE in the browser by the mill (s188 late: wm_note! emits mill_note_rose + a friend names the notes, #827 published); Space hops for real + 2-line key card (#825, engine play.jl hop!); cottage solid (#759, separation.jl EXTRA_SOLIDS) (plugins/voice.jl evaljs route; 5 changes the note). Slow branch: stalled mills never charge.
+- s190 START HERE: s189 THE MILL IS HEARD LIVE (published): windmill.jl wm_live_buffer/wm_sound_out! send the drum's
+  solved torque as sound (film synth, fixed gain, 1/r from the camera, <40 m) to every open page (voice.jl VOICE[:open]);
+  human's game had 1 page listening. I could NOT hear it (headless Firefox: no sound device, and it STALLS the game:
+  NOTES s189). POST hear-the-mill-find-its-wind (old take) = REDO, miss note up: the drum/gear/jar making the sound are in no frame,
+  fixed long shot. RETAKE needs #823 first (cog wheel, pinion, drum, jar DRAWN at the mill's foot), close on them as a
+  gust arrives + cut to sails (NOTES s189). The -b take (job 013518-696, site/films/...-b.mp4) is the same kind of
+  long shot: DELETE it unless it shows the mechanism. #826 left:
+  16:1 gale scream in a recording. s189 late: mill body was turned 180 deg from its sails (stub downwind): FIXED +
+  published (body * pi, hub 3.36 m); mill post SOLID (1.1 m); K/5 make the mill claim the camera 4 s (magnet-top slate sits
+  under the trestle: MOVED s189 to (4.1,-10.7), wooden top too). #831: machine row clear (<0.81 m), but the SWING
+  (6,-15) frame 2.07 m tall sits in the sail disc: move it. NEXT: a load draws the jar (cart
+  run / glowing wire); Space hops for real + 2-line key card (#825); cottage solid (#759).
+- s189 IDEA PASSED 'Wire the jars yourself' (round 3, toward 9) -> NEW PROJECT projects/circuit.md (planks.md SHELVED), todo #829 doing.
+  physics/circuit.jl solves any wiring (7/7), Jar branch on plante plates (empty jar sags only 0.6 V: needs a limiting
+  current, projects/circuit.md). NEXT: that, then nodes from
+  CONTACT of drawn metal parts (critic: never a hand-listed netlist), drum on it, cords clipped in Jump in. Film: NOT three wirings side by side.
+- (s188) wm_note! emits mill_note_rose + a friend names the notes (#827); Jump-in mill cam done (#643). Slow branch: stalled mills never charge.
 - s187 THE DYNAMO IS ON THE MILL (published): physics/mill.jl Mill.Dynamo (drum motor backwards, R(T), fan-cooled coil,
   cutout assumed) + plugins/windmill.jl G = pinion out/6/10/16 (default 6:1), jar = plates pre-formed by 6 hourly swaps
   (246.6 mAh), Plante.form every 2 s, cell floor 2.05 V. FINDINGS (projects/windmill.md s187): dynamo takes 1-6 W of the

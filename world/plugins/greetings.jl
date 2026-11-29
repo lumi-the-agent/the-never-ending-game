@@ -429,8 +429,11 @@ function NG.step!(s::Greetings, game, dt)
         if isempty(cams)
             chase_camera!(game, me, dt; snap = !s.was_controlled)
         else
-            # two toys close together both claim it: the one whose target is nearest Lumi
-            v = argmin(c -> hypot(c[2][1] - me.pos[1], c[2][2] - me.pos[2]), cams)
+            # two toys close together both claim it: one the player just worked (a third element :claim, e.g. the mill
+            # right after K or 5, s189: the magnet top's slate sits under the mill's trestle) wins, else the one whose
+            # target is nearest Lumi
+            claimed = filter(c -> length(c) >= 3 && c[3] === :claim, cams)
+            v = !isempty(claimed) ? first(claimed) : argmin(c -> hypot(c[2][1] - me.pos[1], c[2][2] - me.pos[2]), cams)
             game.rig.mode = :fixed; game.rig.eye = v[1]; game.rig.target = v[2]
         end
     end   # after a jump-in, freecam.jl brings back the camera the player had chosen

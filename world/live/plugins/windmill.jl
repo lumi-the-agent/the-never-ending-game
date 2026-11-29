@@ -10,7 +10,7 @@
 #             generator: the next step), so in a gale it free-wheels towards its runaway speed (lambda ~3.9).
 # K near the mill reefs the canvas: full -> half -> quarter -> furled, which changes the BEM rotor itself.
 # Posed only by transforms (rotate!/translate!): the path tracer never sees a replaced mesh (NOTES, s184).
-using GeometryBasics, Makie, LinearAlgebra
+using GeometryBasics, Makie, LinearAlgebra, Base64
 isdefined(Main, :WINDMILL) || Core.eval(Main, :(const WINDMILL = Dict{Symbol,Any}()))
 const NG = NeverendingGame
 const WM = Main.WINDMILL
@@ -32,13 +32,23 @@ const WM_FS = 16020                   # substeps per second (534 per 30 fps fram
 const WM_GEARS = (0, 6, 10, 16)
 const WM_GEARKEY = Makie.Keyboard._5   # G is Jump in's fly; 5 is the magnet stone's only on the north beach
 const WM_JAR_DT = 2.0                 # s of island time between jar updates (its state changes over minutes)
+# s189 the mill heard LIVE in every open page: the same sound as the film (d(tau)/dt of the drum's solved torque at
+# every substep, high-passed at 30 Hz, plus a crack per spark as sqrt of its energy), made from the frames just solved,
+# sent to the browsers in 1/4 s pieces and played back to back by Web Audio. Loudness is fixed, not normalised: a
+# point source falls as 1/r from the camera's eye to the hub, and a still or unmeshed drum is silent.
+const WM_EAR_REF = 3.0                # m: this near the hub the shake below is full scale
+const WM_EAR_FAR = 40.0               # m: no sound is sent beyond
+const WM_SHAKE_REF = 40.0             # N m/s of filtered d(tau)/dt at full scale (a 5.8 m/s wind at 0.64 A peaks 21)
+const WM_SPARK_REF = 0.01             # J: a spark this big cracks at 0.6 of full scale (5.8 m/s: 6.5 mJ typical)
+const WM_CHUNK = 0.25                 # s of sound per message
 const WM_PLATE = 0.03                 # m2 per plate (both faces), as plante.md's jar
 
 struct WindmillSys <: System end
 
 const WM_AT = (5.0f0, -12.9f0)        # the post's foot: clear ground north of the pots (no prop within 2.5 m)
 const WM_POST = 2.5f0                 # the cap sits on the post's top
-const WM_HUBZ = 3.2                   # hub height above the ground: the body's stub (0.70 of 4.6 m); tips sweep to 1.2 m
+const WM_SOLID_R = 1.1f0              # m: nobody walks through the post and its quarter bars
+const WM_HUBZ = 3.36                  # hub height above the ground: the body's stub centre (0.73 of 4.6 m, measured s189); tips sweep to 1.36 m
 const WM_HUBX = -1.50f0               # the hub stands this far upwind of the post (the body's windshaft stub is at
                                       # -1.31, its roof eave at -1.29: the sails turn clear in front of both)
 const WM_BODY = "20261128-225722-470-asset"   # the generated post mill body (trestle, boarded buck, shingles, stub)
@@ -244,8 +254,12 @@ function wm_pose!(gz)
     yaw = WM[:yaw]
     qy = Makie.qrotation(Vec3f(0, 0, 1), Float32(yaw))
     foot = Vec3f(WM_AT[1], WM_AT[2], gz)
+    # the generated body's windshaft stub points along its OWN +x (measured s189: 128 vertices at x 0.22..0.29,
+    # z 0.71..0.75 of its height; the -x side is the roof's overhang), so it is turned half round to face upwind,
+    # where the hub is (until s189 the sails turned in front of the buck's back wall, the stub poking out behind)
+    qb = qy * Makie.qrotation(Vec3f(0, 0, 1), Float32(π))
     for p in WM[:body]
-        Makie.rotate!(p, qy); Makie.translate!(p, foot)
+        Makie.rotate!(p, qb); Makie.translate!(p, foot)
     end
     hub = foot + qy * Vec3f(WM_HUBX, 0, Float32(WM_HUBZ))
     q = qy * Makie.qrotation(Vec3f(1, 0, 0), -Float32(WM[:φ]))   # anticlockwise seen from upwind
@@ -259,6 +273,10 @@ function NG.step!(::WindmillSys, game, dt)
     game.stage === nothing && return
     isdefined(Main, :WIND) && haskey(Main.WIND, :ms) || return
     get(WM, :built, nothing) === game.stage.scene || wm_build!(game)
+    # the post and its quarter bars are solid (s189: creatures walked through the trestle): measured from the body
+    # mesh, the crosstrees reach 0.31 of its height (1.4 m) from the post; their low ends can be stepped over
+    isdefined(Main, :EXTRA_SOLIDS) && !haskey(Main.EXTRA_SOLIDS, "windmill") &&
+        (Main.EXTRA_SOLIDS["windmill"] = [(Point2f(WM_AT[1], WM_AT[2]), WM_SOLID_R)])
     w = game.world
     gz = WM[:gz]
     # the miller keeps the sails into the wind by the tail pole: the cap follows the wind's mean direction slowly
@@ -281,6 +299,7 @@ function NG.step!(::WindmillSys, game, dt)
     bearing(Ωm, Q) = Ωm > 1e-3 ? Qb : clamp(Q, 0.0, Qb)     # the neck bearing holds a stopped shaft up to Qb
     n = max(1, round(Int, dt * WM_FS)); hs = dt / n
     rec = get(WM, :rec, nothing)
+    live = wm_live_buffer(game)
     if G == 0
         for _ in 1:4
             Q = aero(Ω)
@@ -288,12 +307,17 @@ function NG.step!(::WindmillSys, game, dt)
         end
         Mill.step!(dyn, 0.0, Ecell, dt)                      # the coil cools, no current
         rec === nothing || append!(rec[:τ], zeros(Float32, n))
+        if live !== nothing                                  # the drum stands: its torque holds, nothing shakes
+            WM[:live_fs] = 1 / hs
+            append!(live, fill(isempty(live) ? Float32(get(WM, :live_hp, (0.0,))[1]) : live[end], n))
+        end
     else
         b, st = wm_drum!(G, J, Ω)
         st.E = Ecell
         st.Rloop = Mill.coil_R(dyn) + 2b.R_contact + 0.15        # hot coil + brushes + the jar's acid and cords
         haskey(WM, :rec) && !haskey(rec, :t0) && (rec[:t0] = st.t; rec[:fs] = 1 / hs)
         Isum = 0.0; I2 = 0.0; τload = 0.0; q = max(1, n ÷ 4)
+        t_frame = st.t; k_frame = live === nothing ? 0 : length(live)
         for k in 1:n
             if (k - 1) % q == 0                                  # the sails' torque four times a frame
                 Ωm = max(st.ω / G, 0.0); Q = aero(Ωm)
@@ -302,9 +326,16 @@ function NG.step!(::WindmillSys, game, dt)
             Motor.step!(st, b, hs; h = hs, τload, cutout = true)
             Isum += st.I; I2 += st.I^2
             rec === nothing || push!(rec[:τ], Float32(st.τ))
+            live === nothing || push!(live, Float32(st.τ))
         end
         st.ω < 0 && (st.ω = 0.0)
         rec === nothing || append!(rec[:sparks], [(t - rec[:t0], E) for (t, E) in st.sparks])
+        if live !== nothing
+            WM[:live_fs] = 1 / hs
+            for (t, E) in st.sparks                             # each spark at the sample where it struck
+                push!(WM[:live_sparks], (k_frame + clamp(round(Int, (t - t_frame) / hs), 0, n - 1) + 1, E))
+            end
+        end
         WM[:sparks_frame] = length(st.sparks); empty!(st.sparks)
         Ω = st.ω / G
         # the coil's heat from the current it really carried this frame; the drum's spin fans it
@@ -312,6 +343,7 @@ function NG.step!(::WindmillSys, game, dt)
         dyn.T += dt * (I2 / n * Mill.coil_R(dyn) - Mill.coil_h(dyn, st.ω) * dyn.A * (dyn.T - 15.0)) / dyn.C
     end
     WM[:Ω] = Ω; WM[:U] = U
+    live === nothing || wm_sound_out!(game, live)
     wm_note!(w, G)
     WM[:φ] = mod(WM[:φ] + Ω * dt, 2π)
     wm_jar!(w, G * dyn.ke * Ω, dyn, dt)
@@ -327,12 +359,14 @@ function NG.step!(::WindmillSys, game, dt)
     if near && down && !was
         WM[:reef] = WM[:reef] % length(WM_REEFS) + 1
         wm_rotor_plots!(game)
+        WM[:claim_until] = w.t + 4.0
         NG.emit!(w, :windmill_reefed; reef = WM_REEFS[WM[:reef]], rpm = round(Ω * 60 / 2π; digits = 1), wind = round(U; digits = 1))
     end
     gdown = WM_GEARKEY in game.keys_down; gwas = get(WM, :gkey_was, false); WM[:gkey_was] = gdown
     if near && gdown && !gwas
         WM[:gear] = WM[:gear] % length(WM_GEARS) + 1
         G = WM_GEARS[WM[:gear]]
+        WM[:claim_until] = w.t + 4.0
         NG.emit!(w, G == 0 ? :pinion_lifted : :pinion_meshed; gear = G, rpm = round(Ω * 60 / 2π; digits = 1),
                  wind = round(U; digits = 1))
     end
@@ -360,6 +394,104 @@ function wm_drum!(G, J, Ω)
 end
 
 """
+Where this frame's live sound is gathered: the drum's torque at every substep. `nothing` (and the piece so far
+dropped) when no page of the game is open or the camera's eye is more than WM_EAR_FAR from the hub.
+"""
+function wm_live_buffer(game)
+    op = isdefined(Main, :VOICE) ? get(Main.VOICE, :open, nothing) : nothing
+    pages = op === nothing ? nothing : Base.invokelatest(op, game)
+    eye = game.rig.eye
+    hub = Vec3f(WM_AT[1], WM_AT[2], get(WM, :gz, 0.0) + WM_HUBZ)
+    d = Float64(norm(Vec3f(eye[1], eye[2], eye[3]) - hub))
+    WM[:ear_d] = d
+    if pages === nothing || isempty(pages) || d > WM_EAR_FAR || get(WM, :live_off, false)
+        for k in (:live, :live_sparks, :live_hp)
+            delete!(WM, k)
+        end
+        return nothing
+    end
+    WM[:live_pages] = pages
+    if !haskey(WM, :live)
+        WM[:live_sparks] = Tuple{Int,Float64}[]
+        w = game.world
+        if w.t - get(WM, :heard_said, -Inf) > 120
+            WM[:heard_said] = w.t
+            NG.emit!(w, :mill_heard; pages = length(pages), ear_m = round(d; digits = 1), wind = round(get(WM, :U, 0.0); digits = 1),
+                     rpm = round(get(WM, :Ω, 0.0) * 30 / π; digits = 1), gear = WM_GEARS[get(WM, :gear, 2)])
+        end
+    end
+    return get!(() -> Float32[], WM, :live)
+end
+
+"""
+Once a quarter second of torque is gathered: the sound as the film's (d(tau)/dt through a 30 Hz high-pass whose
+state runs on across pieces, a 4 ms crack per spark), at a fixed gain falling as 1/r from the eye, sent as 16-bit
+samples to every open page, where Web Audio plays the pieces back to back.
+"""
+function wm_sound_out!(game, live)
+    fs = get(WM, :live_fs, Float64(WM_FS))
+    length(live) < WM_CHUNK * fs && return nothing
+    τp, yp, xp = get(WM, :live_hp, (Float64(live[1]), 0.0, 0.0))
+    a = exp(-2π * 30 / fs)
+    g = min(1.0, WM_EAR_REF / max(WM[:ear_d], 0.1))
+    m = length(live)
+    y = Vector{Float64}(undef, m)
+    for k in 1:m
+        x = (live[k] - τp) * fs; τp = Float64(live[k])
+        yp = a * (yp + x - xp); xp = x
+        y[k] = g * yp / WM_SHAKE_REF
+    end
+    WM[:live_hp] = (τp, yp, xp)
+    for (k0, E) in WM[:live_sparks]
+        A = g * 0.6 * sqrt(E / WM_SPARK_REF)
+        for j in 0:round(Int, 0.004fs)
+            k = k0 + j; k > m && break
+            y[k] += A * (2rand() - 1) * exp(-j / (0.0006fs))
+        end
+    end
+    WM[:live_peak] = maximum(abs, y)
+    s16 = [round(Int16, 32767 * clamp(v, -1.0, 1.0)) for v in y]
+    b64 = base64encode(reinterpret(UInt8, s16))
+    empty!(live); empty!(WM[:live_sparks])
+    rate = round(Int, fs)
+    for s in WM[:live_pages]
+        isopen(s) || continue
+        NG.Bonito.evaljs(s, NG.Bonito.js"""
+            try {
+                const m = window.millAudio || (window.millAudio = {t: 0, n: 0, got: 0, peak: 0});
+                if (!m.ctx) {
+                    m.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const wake = () => { if (m.ctx.state !== 'running') m.ctx.resume(); };
+                    window.addEventListener('pointerdown', wake, true);
+                    window.addEventListener('keydown', wake, true);
+                }
+                const ctx = m.ctx;
+                const bin = atob($(b64));
+                const n = bin.length >> 1;
+                const buf = ctx.createBuffer(1, n, $(rate));
+                const ch = buf.getChannelData(0);
+                let pk = 0;
+                for (let i = 0; i < n; i++) {
+                    let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8);
+                    if (v > 32767) v -= 65536;
+                    ch[i] = v / 32768; pk = Math.max(pk, Math.abs(ch[i]));
+                }
+                m.got += 1; m.peak = pk; m.last = buf;
+                if (ctx.state !== 'running') ctx.resume().catch(() => {});
+                if (ctx.state === 'running') {
+                    const src = ctx.createBufferSource();
+                    src.buffer = buf; src.connect(ctx.destination);
+                    const now = ctx.currentTime;
+                    if (m.t < now + 0.03 || m.t > now + 1.5) m.t = now + 0.3;
+                    src.start(m.t); m.t += buf.duration; m.n += 1;
+                }
+            } catch (e) { console.log('mill sound:', e); }
+        """)
+    end
+    return nothing
+end
+
+"""
 While Lumi stands at the mill (K reefs, 5 gears) the follow camera frames the whole mill from upwind and to Lumi's
 side: all four sails, the post and the pots at its foot, so a reef or a gear change is seen, not just read.
 """
@@ -376,6 +508,9 @@ function wm_place_view(game)
     gz = get(WM, :gz, 0.0)
     eye = Point3f(hx + 9.0ux, hy + 9.0uy, gz + 2.2)
     target = Point3f(0.5(hx + WM_AT[1]), 0.5(hy + WM_AT[2]), gz + 2.5)
+    # for 4 s after a reef or a gear change the mill holds the view, so the change is seen (the magnet top's slate
+    # under the trestle would otherwise win whenever Lumi stands nearer to it)
+    game.world.t < get(WM, :claim_until, -Inf) && return eye, target, :claim
     return eye, target
 end
 
@@ -475,6 +610,7 @@ function NG.stop!(::WindmillSys, game)
     end
     delete!(WM, :built)
     isdefined(Main, :LOCAL_CAMS) && delete!(Main.LOCAL_CAMS, "windmill")
+    isdefined(Main, :EXTRA_SOLIDS) && delete!(Main.EXTRA_SOLIDS, "windmill")
 end
 
 register!(WindmillSys())

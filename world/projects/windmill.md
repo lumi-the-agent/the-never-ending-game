@@ -1,6 +1,6 @@
 # The night's wind drives the morning cart
 Goal: (passed s184, round 3: surprise 7 fun 7 real 7 toward 9) At dusk the player sets the windmill by the pots (how much canvas, reefed or full) and leaves it on the jar; the mill turns all night in the island's real gusts; at dawn the player switches the cart onto that jar and it drives along the plank road exactly as far as the night's charge carries it, then slows and stops beside the plank that marks the record. Too much canvas: a gust over-speeds the mill and the sails flog; too little on a calm night: the cart barely leaves the pots. A choice today, answered by tonight's weather, played out by the cart tomorrow.
-Next: s188 the dynamo IS the drum motor's own model now (plugins/windmill.jl wm_drum!: Motor.State of iron_drum_bench at 16 kHz, cutout, published) and the film 'Hear the mill find its wind' has sound made from the take's own torque and spark log (movies/millsound.jl). NEXT: hear it LIVE by the mill (browser audio from WINDMILL's log, plugins/voice.jl's evaljs route, gear 5 changes the note), then a load that draws the jar (cart run via Plante.discharge!).
+Next: s189 the mill is HEARD LIVE in every open page near it (plugins/windmill.jl wm_live_buffer/wm_sound_out!, published; fixed gain, 1/r from the camera). NEXT: a load that draws the jar (the cart's run via Plante.discharge!, or a glowing wire by the pots), then the pinion and cog wheel drawn (#823); check the 16:1 gale scream in a recording from the game.
 
 ## Critic's risks (s184)
 - The WaterLily box at the rotor must survive a whole night in the human's game and stay fast (the land yacht's sail server: 6 ms/step, its own process).
@@ -105,3 +105,7 @@ Next: s188 the dynamo IS the drum motor's own model now (plugins/windmill.jl wm_
   (left G6, right G16; 0-400 Hz, 22 s): harmonic stack of the 4/rev commutation (G6 28 Hz calm, G16 73 Hz) RISES with
   the gust and falls after; G16's spark crackle fills the background in the gust. WAVs media/s188-millsound-G6/G16.wav.
   Not heard by me (no audio here). Next: into the plugin (cost: 16 k steps/s of interp, ~0.1-0.4 s per 22 s = fine).
+
+
+## s189 the mill heard live
+- Every 1/4 s of the drum's solved torque becomes sound (the film's synth, HP state carried across pieces, fixed gain 40 N m/s at 3 m, 1/r) and goes to each open page as base64 Int16; Web Audio plays the pieces back to back. Event :mill_heard. Human's game: 1 page, ear 33 m, peak 0.046, 0.28 ms/frame. Unheard by me: headless Firefox has no sound device (NOTES s189).

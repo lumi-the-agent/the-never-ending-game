@@ -11,7 +11,7 @@ const NG = NeverendingGame
 const TPS = Main.TOPS
 Base.include(@__MODULE__, joinpath(@__DIR__, "..", "physics", "top.jl"))
 
-const TP_SPOT = (5.6f0, -13.0f0)
+const TP_SPOT = (2.9f0, -11.0f0)       # s189: (5.6, -13.0) was 0.6 m from the windmill's post, inside its trestle
 const TP_NEAR = 1.4f0
 const TP_WIND = 1.5          # seconds of holding for the hardest spin
 const TP_KEY = Makie.Keyboard._1
@@ -58,12 +58,12 @@ end
 tp_place(V, F, fr, base) = GeometryBasics.normal_mesh(GeometryBasics.Mesh([Point3f(base .+ fr.pos .+ qrot(fr.q) * v) for v in V], F))
 
 function tp_ensure!(game)
-    haskey(TPS, :obs) && get(TPS, :R, 0.0) == TP_R && return
+    haskey(TPS, :obs) && get(TPS, :R, 0.0) == TP_R && get(TPS, :spot, nothing) == TP_SPOT && return
     # built before at another size (a reload): take the old plots away first (plot names are unique in a scene)
     for p in copy(game.stage.scene.plots)
         haskey(p.attributes, :name) && p.attributes[:name][] in (:tops_live_board, :tops_live_top) && delete!(game.stage.scene, p)
     end
-    TPS[:R] = TP_R; TPS[:task] = nothing
+    TPS[:R] = TP_R; TPS[:spot] = TP_SPOT; TPS[:task] = nothing
     w = game.world
     g = NG.ground(w.island, TP_SPOT)
     base = Point3f(g[1], g[2], g[3] + 0.05f0)

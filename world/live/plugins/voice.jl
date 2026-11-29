@@ -122,4 +122,7 @@ end
 
 NG.start!(::Voice, game) = (VO[:last] = :idle; VO[:said] = -Inf; nothing)
 
+# Other plugins that sound in the pages (the windmill's dynamo, s189) find the open pages through this one.
+VO[:open] = sessions!
+
 register!(Voice())

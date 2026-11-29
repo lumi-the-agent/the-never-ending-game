@@ -1816,3 +1816,41 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   960x540 x 24 spp. Plan max_minutes from that: setup+warmup ~6 min, then frames x 10 s.
 - (s188) Julia string "...$b!" interpolates a variable named `b!` (UndefVarError, the system switched itself off):
   write "$(b)!" whenever a `!` follows an interpolated name.
+- (s189) THE MILL HEARD LIVE (plugins/windmill.jl wm_live_buffer / wm_sound_out!, sandbox only, NOT published yet):
+  while a page is open (voice.jl now shares its page list as Main.VOICE[:open]) and the camera's eye is within 40 m
+  of the hub, every substep's drum torque is gathered; each 1/4 s it becomes the film's sound (d(tau)/dt, 30 Hz HP
+  with state carried across pieces, cracks per spark) at a FIXED gain (40 N m/s full scale at 3 m, 1/r), sent as
+  base64 Int16 to every page and played back to back by Web Audio (window.millAudio: got/n/peak). Event :mill_heard
+  (once per 120 s). WM[:live_off] = true silences it. Measured: 5.8 m/s, 0.64 A -> filtered peak 21 N m/s, 6.5 mJ sparks.
+- (s189) HEADLESS FIREFOX ON THE SANDBOX: the page's assets and websocket use the public URL 192.168.178.59:8791,
+  unreachable from the jail; /tmp/ffmill/proxy.js (node HTTP proxy + CONNECT to sandbox/run/web.sock) and
+  network.proxy prefs make it connect. BUT the software-GL client STALLS THE GAME: sim 0.0033x real time with the
+  mill's sound off as well as on (so it is the dashboard's own traffic, not the audio). Its AudioContext stays
+  'suspended' (no sound device). Use it only for short checks; close it at once (the sim returns to 1.00x).
+- (s189 post critic, 'Hear the mill find its wind' REDO) A SOUND FILM MUST SHOW WHAT MAKES THE SOUND: the caption explained a
+  drum, brushes, sparks and a jar that were in no frame; one fixed long shot of sails = a 10 s still with the sound off.
+  Before filming a machine's sound: the machine's sounding parts are DRAWN and in frame, close; something starts or
+  changes in the film (a gust arriving, a gear moved, the camera walking in as it grows louder); at least one cut.
+- (s189) MEASURE A GENERATED ASSET'S PARTS, DON'T ASSUME THEM: the post mill body's windshaft stub is on its OWN +x
+  (128 vertices at x 0.22..0.29, z 0.71..0.75 of its height; the -x side's many vertices are the roof overhang). My
+  s186 comment said -x, so for three sessions the sails turned in front of the buck's back wall with the stub poking out
+  behind (critic: 'the blades cut across the house's corner'). Fixed: body turned by pi, WM_HUBZ 3.36 (stub centre).
+  Check with a side-on screenshot across the wind, not only from upwind (from upwind it looks right either way).
+- (s189) WHY THE TRACED NIGHT LOOKS LIKE NOON (todo #830): the raster's night is only the sun light's COLOUR
+  (scenery.jl sync_sun! set_light!(...; color = sun_color(w))), while RayMakie's to_trace_light(::SunSkyLight)
+  ignores colour and bakes a Hosek-Wilkie daylight sky + white sun (sun() keeps the 'moon' >= 11 deg up at ~half
+  intensity). Fix where it lives (RayMakie/Hikari): tint/scale the baked sky and sun by the light's colour and darken
+  the sky at night; verify with a traced 03:00 still, and that dusk is unchanged.
+  MORE (s189): Makie.SunSkyLight has NO colour field, and Makie.set_light!(graph, i; kwargs...) rebuilds the light from
+  its fieldnames only, so unknown keywords (like sync_sun!'s color = sun_color(w)) are SILENTLY DROPPED: the moonlight
+  tint never reached either renderer. A keyword that a constructor rebuild ignores is a no-op; check the struct.
+- (s189) THE MAGNET TOP'S SLATE (floattop.jl FT_SPOT (6.0,-12.1), near 1.3 m) SITS 1.28 m FROM THE MILL'S POST, under its
+  trestle: Jump in's camera picks the claim whose target is nearest Lumi, so by the mill the ring's close-up often won
+  (review: 'K reefs and you see the trestle legs'). Now a LOCAL_CAMS fn may return (eye, target, :claim) to win
+  outright (greetings.jl); the mill claims for 4 s after K or 5. Better later: move the float top off the mill's foot.
+  FIXED s189 late: floattop.jl FT_SPOT moved to (4.1, -10.7), open grass downwind of the mill (2.4 m from the post,
+  clear of the trestle and the sails); its stop! deletes FT[:top], so a reload/publish rebuilds it there.
+  Also s189: the wooden top (tops.jl TP_SPOT) was 0.6 m from the mill's post: moved to (2.9, -11.0) beside the magnet
+  top; tp_ensure! now also rebuilds when TP_SPOT changes (TPS[:spot]). The Jump-in hint (engine play.jl) says
+  "on the grass behind my windmill". LESSON: before placing a big thing, check every plugin's *_SPOT / *_AT within
+  its footprint, not only props (the mill landed on two toys in s186).

@@ -8,7 +8,7 @@ const NG = NeverendingGame
 const SW = Main.SWING
 
 const ASSET = "20261125-034314-135-asset"    # the wooden swing (with a teddy on the seat, which we cut away)
-const SPOT = Point2f(6, -15)                 # open meadow south of the island's middle
+const SPOT = Point2f(6, -15)                 # open meadow south of the island's middle (s189 #831: it stands in the windmill's sail disc; a move to (-0.8,-10.8) launched riders east onto the toys: reverted)
 const HEIGHT = 2.3f0                         # frame height (m)
 const T_HOP = 1.5; const T_SWING = 10.0; const T_LOOP = 1.6; const T_FLY = 1.6; const T_AFTER = 4.0
 const GAP = (1500.0, 2700.0)                 # sim seconds between two big swings
