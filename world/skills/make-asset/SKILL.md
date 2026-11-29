@@ -52,7 +52,9 @@ never with a plot per copy: every plot sends its mesh and texture to each
 browser that opens the page, and forty single-tree plots (2048² textures)
 made the page take minutes to load and froze the game meanwhile. Textures for
 the raster and the browser are 256² (`asset_color`); the path tracer uses the
-full one from the material.
+material's, at most 1024² (`NG.ASSET_TEXTURE_PX`, also the largest `texture`
+a `:mesh` job bakes): it keeps each as float spectra, 16 bytes a texel, in RAM
+and on the GPU, and a game process has 10 GB in all (`NG.MEMORY_BUDGET_GB`).
 
 Single steps: `submit_job(:image; prompt)`, `submit_job(:mesh; image = path)`.
 Path traced stills of the current world: `submit_job(:trace; path, samples = 128)`.

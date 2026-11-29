@@ -742,16 +742,25 @@ function free(plot::AbstractPlot)
     return
 end
 
+"Every plot of `plot`'s tree, `plot` included, children before their parent."
+plot_tree(plot::AbstractPlot) = plot_tree!(AbstractPlot[], plot)
+function plot_tree!(out::Vector{AbstractPlot}, plot::AbstractPlot)
+    foreach(p -> plot_tree!(out, p), plot.plots)
+    push!(out, plot)
+    return out
+end
+
 # Note: can be called from scene finalizer
 function Base.delete!(scene::Scene, plot::AbstractPlot)
     filter!(x -> x !== plot, scene.plots)
 
     scene.onplot[] = false => plot
 
-    # Remove references to the plot compute graph from any parent compute graph.
-    # (E.g. the scene compute graph)
-    # This is meant to make the plot graph GC-able.
-    ComputePipeline.disconnect!(plot.attributes)
+    # Remove references to the plot's compute graphs from the graphs they read from (the scene's
+    # camera and lighting nodes, a recipe's attributes), so that they can be GC'd. A recipe's
+    # children read the scene graph themselves: each is disconnected, children before their parent.
+    # With only the recipe's own graph disconnected, the scene kept every deleted recipe alive.
+    foreach(p -> ComputePipeline.disconnect!(p.attributes), plot_tree(plot))
 
     # TODO, if we want to delete a subplot of a plot,
     # It won't be in scene.plots directly, but will still be deleted

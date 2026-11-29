@@ -1967,3 +1967,33 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
 - (s200) The critic reads a still pixel by pixel: the caption's contact point must be what the picture shows (snout on
   the wheel's spokes, not 'the deck'), and stray things count against it (a red flying creature top left, Lumi's head
   peeking, a tail cut by the edge). Before a traced still: list every object in frame and cut what nobody can explain.
+
+## s202 free part: the black slivers on the sand (unsolved, a lead)
+- Looked at site/films/shoulder-to-it-f.mp4 (contact sheet /tmp/s202f/sheet.png): Snootle stands and shoves, the cart is
+  a toy at its snout (grow the cart, as decided). Two flat BLACK SLIVERS float over the sand right of the cart, each with
+  its own shadow under it: the same 'black splinter' posts-0201-3 saw in knee-high.png (right edge, two thirds down).
+- Lead: plugins/beach.jl shells asset 20261123-135734-637 has its image's grey-green SHADOW PLATE baked in (22% of the
+  surface is near-black texture). trim_plate drops only flat faces in the bottom 4%; what survives (2.1% of the area) is
+  one dark, mostly up-facing shelf at x 0.23..0.46, y -0.21..0.07, 22-44% of the height (unit mesh): a dark slab held up
+  in the air beside the shells. Driftwood, dunegrass, starfish: no dark kept faces. NOT proven that the slivers are this
+  (size looked big for a 0.22-0.32 m shell); proof = pick the pixel in a raster of the knee-high camera, or hide
+  beach_shells and re-render. Fix if so: drop faces whose TEXTURE is plate-dark (luminance < 0.1), not only flat-low ones.
+- Also seen: the starfish asset was made from a FRONT view: its mesh is x ±0.5, y ±0.15, z ±0.46, so every beach
+  starfish stands on its edge like a coin. Lay it down (rotate x by pi/2 before AssetModel) when I touch beach.jl.
+- Van de Velde, 'Seated Woman Searching for Fleas' (Cleveland 1966.239, red chalk): beside the figure he drew her arms
+  and hands again, three times, alone and bigger: the parts that are hard get their own study on the same sheet. My
+  missed posts keep failing at joins (leg tops, shoulders): render the hip alone, close, from three sides, before the
+  whole-scene still.
+- s202 PROVED: the black splinter was the DRIFTWOOD, not the shells (hide one plot group at a time in the sandbox:
+  live_eval sets p.visible[] per Main.BEACH[:plots], screenshot each; media/s202/beach-toggle.png). An 8-face crumb of
+  the image's shadow plate, luminance 0.17, lying 0.3 m beside the log. LESSON for every generated asset: the plate
+  survives as (a) dark faces off the bottom and (b) loose crumbs: beach.jl trim_plate now drops texture-dark faces AND
+  connected parts under 2% of the biggest (drop_crumbs, welded by position). makeover.jl has its own plate_mask: same fix there if a seam shows.
+- Snootle leg cracks (s202): legs are cut out of one mesh at LEG_TOP; a leg that slants opens the jagged cut and shows
+  the dark inside. Fix: each leg keeps a sleeve of body skin LEG_SLEEVE (0.035) above its cut, TAPERED inward 25% at its
+  top (untapered, the sleeve's rim poked out as a thin dark edge). Front cracks gone, a small notch left on the hind leg
+  (site/img/shoulder-to-it-i.png). Same recipe for the sheep (makeover.jl legtop) if its legs crack.
+- Electroplating solve (s202): physics/electroplate.jl. CHOLMOD on 119k cells is 26 s for ~16 solves (8 Newton x 2 secant):
+  fine for a step, NOT for live; GPU next. Voxel-face area overstates the surface ~1.5x.
+- live_eval wraps the code as `game -> begin ... end`: use `game`, not Main.GAME. A variable named `run` in my session
+  shadows Base.run (use Base.run for ffmpeg).

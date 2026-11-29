@@ -12,6 +12,7 @@ const PIG = "20261124-222311-224-asset"
 const HEIGHT = 1.0f0               # m, top of the head
 const LEG_TOP = 0.12f0             # mesh units: below this, near a foot, is leg (0.17 took belly with it: torn seams)
 const FOOT_R = 0.085f0
+const LEG_SLEEVE = 0.035f0         # mesh units of body skin each leg keeps above its cut (s202: no cracks when it swings)
 const NPUFF = 24
 const SAY = ("I'm... a REAL piggy?!", "Look at my EARS!", "So soft!", "Oink! A proper oink!")
 
@@ -46,11 +47,16 @@ function piglet(game)
         isempty(sel) && error("the piglet mesh has no foot in quadrant $q")
         feet[q] = Point2f(sum(p -> p[1], sel) / length(sel), sum(p -> p[2], sel) / length(sel))
     end
-    legof(q) = [ci[3] < LEG_TOP && hypot(ci[1] - feet[q][1], ci[2] - feet[q][2]) < FOOT_R for ci in c]
+    legof(q; top = LEG_TOP) = [ci[3] < top && hypot(ci[1] - feet[q][1], ci[2] - feet[q][2]) < FOOT_R for ci in c]
     legs = Dict(q => legof(q) for q in keys(feet))
+    # s202: the cut at LEG_TOP is a jagged line of triangles; a leg that swings or slants into a shove opened it and
+    # showed the dark inside of the body as cracks at every leg top (posts-0201: 'the mesh looks torn at the joints').
+    # Each leg keeps a sleeve of the body's skin LEG_SLEEVE above its cut (the body keeps those faces too), so the
+    # moved leg's sleeve covers the body's rim and its own open top stays inside the body.
+    sleeves = Dict(q => legof(q; top = LEG_TOP + LEG_SLEEVE) for q in keys(feet))
     tail = [ci[2] > 0.42f0 && ci[3] > 0.3f0 for ci in c]
     plate = plate_mask(mesh)
-    for q in keys(legs); legs[q] = legs[q] .& .!plate; end
+    for q in keys(legs); legs[q] = legs[q] .& .!plate; sleeves[q] = sleeves[q] .& .!plate; end
     anyleg = reduce((a, b) -> a .| b, values(legs))
     body = .!(anyleg .| tail .| plate)
     mat = model.material
@@ -62,8 +68,11 @@ function piglet(game)
     for (k, q) in enumerate(((1, -1), (-1, -1), (1, 1), (-1, 1)))     # front left, front right, back left, back right
         hip = Point3f(feet[q][1], feet[q][2], LEG_TOP)
         name = Symbol(:piglet_leg_, k)
-        NG.register_shape!(name, NG.piece_of(mesh, legs[q], p -> frame(p - hip), turn))
-        back = q[2] > 0                                                 # +y is the back of the mesh
+        # the sleeve tapers in towards the leg's axis (25% at its top), so it stays under the body's skin when the leg
+        # slants and closes the body's hole from inside (s202 first try, untapered: its rim poked out as a thin dark edge)
+        inset(d) = (k = 1f0 - 0.25f0 * clamp(d[3] / LEG_SLEEVE, 0f0, 1f0); Point3f(d[1] * k, d[2] * k, d[3]))
+        NG.register_shape!(name, NG.piece_of(mesh, sleeves[q], p -> frame(inset(p - hip)), turn))
+        back = q[2] > 0                                                # +y is the back of the mesh
         diag = (q[1] > 0) == back                                       # diagonal pairs step together
         push!(parts, NG.part(Symbol(:leg_, k), name, Tuple(frame(hip)), (1, 1, 1); material = mat, attributes = skin,
                              motion = NG.Step(0.07, 0.13; offset = diag ? 0 : pi)))   # longer steps, fewer (gait.jl, s76); on the body: a jump took the body up and left the legs behind (s74)

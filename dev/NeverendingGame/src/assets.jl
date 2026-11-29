@@ -151,9 +151,10 @@ function run_job(::Val{:mesh}, ws::WorkerState, id, params)
     # the runner was loaded during this job: every call into it goes through the latest world
     noise = Base.invokelatest(T2.Noise, get(params, "seed", 42))
     mesh = Base.invokelatest(T2.generate, ws.trellis, rgba; noise,
-                             texture = get(params, "texture", 2048), decimation = get(params, "faces", 40_000))
+                             texture = min(get(params, "texture", ASSET_TEXTURE_PX), ASSET_TEXTURE_PX),
+                             decimation = get(params, "faces", 40_000))
     path = joinpath(dir, "mesh.jls")
-    Serialization.serialize(path, mesh)
+    Serialization.serialize(path, fit_textures!(mesh))
     return Dict{String,Any}("mesh" => path, "faces" => length(GeometryBasics.faces(mesh)))
 end
 
@@ -235,15 +236,6 @@ end
 run_job(::Val{:restart}, ws::WorkerState, id, params) = Dict{String,Any}("restarted" => string(Dates.now()))
 
 run_job(::Val{K}, ws::WorkerState, id, params) where {K} = error("unknown job kind $(K)")
-
-"""
-The worker's peak memory (GB) after which it ends between two jobs, and the host starts a fresh one.
-On Nov 26 the worker grew to 51 GB over eleven films and was killed: plugins kept each film's game
-in their globals, and Makie scenes were never freed (`with_scratch_game` tells the story; both are
-fixed). What remains is what every film compiles anew for its plugins' new modules, never freed;
-this bounds that, and whatever leaks next.
-"""
-const WORKER_MAX_GB = 28
 
 """
 A job that hangs (a GPU wait that never returns) is stopped from OUTSIDE the worker, by a shell process:
@@ -395,8 +387,13 @@ function run_worker(; root::AbstractString = game_root(), kinds = nothing, skip 
         j["seconds"] = round(time() - t0; digits = 1)
         write_json(job_path(p, id), j)
         j["kind"] == "restart" && return    # the host starts a fresh worker with the current code
-        if Sys.maxrss() / 2^30 > WORKER_MAX_GB
-            @info "worker: $(round(Sys.maxrss() / 2^30; digits = 1)) GB at its peak (over $WORKER_MAX_GB): ending, the host starts a fresh one"
+        # what every film compiles anew for its plugins' new modules is never freed, nor is the last
+        # film's game some plugins keep in `Main`: a worker over budget makes room for a fresh one
+        give_back_memory!()
+        m = process_memory()
+        if memory_total(m) > MEMORY_BUDGET_GB
+            @info @sprintf("worker: %.1f GB (%.1f RAM, %.1f swap, %.1f GPU), over its %d GB: ending, the host starts a fresh one",
+                           memory_total(m), m.ram, m.swap, m.gpu, MEMORY_BUDGET_GB)
             return
         end
     end
@@ -428,12 +425,35 @@ every plot's texture to each browser that opens the page, as float colours
 (2048² is 67 MB). The path tracer reads the full texture from the material.
 Pass a larger `size` for a hero piece seen up close.
 """
-function asset_color(image::AbstractMatrix{<:Colorant}; size::Integer = 256)
-    k = cld(maximum(Base.size(image)), size)
+asset_color(image::AbstractMatrix{<:Colorant}; size::Integer = 256) = fit_texture(image, size, RGBA{Colors.N0f8})
+
+"""
+    fit_texture(image, px, T = eltype(image)) -> Matrix{T}
+
+`image` box filtered by a whole factor to at most `px` pixels a side, or `image` itself when it fits.
+"""
+function fit_texture(image::AbstractMatrix{<:Colorant}, px::Integer, ::Type{T} = eltype(image)) where {T<:Colorant}
+    k = cld(maximum(size(image)), px)
     k == 1 && return image
-    h, w = Base.size(image) .÷ k
-    return [RGBA{Colors.N0f8}(mapreduce(c -> RGBA{Float32}(c), +, view(image, (k * (i - 1) + 1):(k * i), (k * (j - 1) + 1):(k * j))) / k^2)
+    h, w = size(image) .÷ k
+    return [convert(T, mapreduce(c -> RGBA{Float32}(c), +, view(image, (k * (i - 1) + 1):(k * i), (k * (j - 1) + 1):(k * j))) / k^2)
             for i in 1:h, j in 1:w]
+end
+
+"""
+The largest side of an asset's textures, in pixels. Hikari keeps each texture as float spectra,
+16 bytes a texel, in memory and again on the GPU: an asset's two 2048² maps took 128 MB, and the
+catalog's 58 assets made 6 GB of each game (Nov 29), whose budget is 10 GB. 1024² stays sharp on a
+prop that fills half of a 1280×720 frame.
+"""
+const ASSET_TEXTURE_PX = 1024
+
+"`mm` with every texture of its materials at most `px` pixels a side (`fit_texture`)."
+function fit_textures!(mm::GeometryBasics.MetaMesh, px::Integer = ASSET_TEXTURE_PX)
+    for material in values(mm[:materials]), entry in values(material)
+        entry isa AbstractDict && haskey(entry, "image") && (entry["image"] = fit_texture(entry["image"], px))
+    end
+    return mm
 end
 
 """

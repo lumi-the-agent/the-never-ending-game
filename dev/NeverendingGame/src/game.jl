@@ -304,10 +304,74 @@ function save_world!(g::Game; reason::AbstractString = "periodic")
     log_event!(g.log, g.world.t, :snapshot; reason)
 end
 
-"Once a minute: frame statistics to `state/perf.json`; three slow minutes in a row become a perf todo."
+"""
+What one process of the game may hold, in GB: RAM, swap and GPU memory together (`process_memory`).
+A game over it files a perf todo; a worker over it ends between two jobs and the host starts a
+fresh one. On Nov 26 the worker grew to 51 GB over eleven films, on Nov 29 to 41 GB over seven,
+while a game held 12 GB (6 GB of it asset textures, now `ASSET_TEXTURE_PX`) and Lumi's session grew
+to 59 GB until the kernel killed it: Makie kept every deleted recipe plot, and with it its scene
+(fixed in `delete!(scene, plot)`), and a plugin's module is never freed.
+"""
+const MEMORY_BUDGET_GB = 10
+
+"""
+    process_memory(pid = getpid()) -> (; ram, swap, gpu)
+
+The GB a process holds: resident RAM, RAM swapped out, and its buffers on the GPU
+(`drm-resident-vram` and `-gtt` in `/proc/<pid>/fdinfo`, each render client once; on a
+unified-memory GPU that is RAM as well). Linux only.
+"""
+function process_memory(pid::Integer = getpid())
+    status = readlines("/proc/$pid/status")
+    kb(key) = parse(Int, split(only(filter(startswith(key), status)))[2]) / 2^20
+    return (ram = kb("VmRSS:"), swap = kb("VmSwap:"), gpu = gpu_memory(pid))
+end
+
+memory_total(m) = m.ram + m.swap + m.gpu
+
+function gpu_memory(pid::Integer)
+    clients = Dict{Tuple{String,String},Float64}()
+    dir = "/proc/$pid/fdinfo"
+    for fd in readdir(dir)
+        lines = fdinfo_lines(joinpath(dir, fd))
+        client = findfirst(startswith("drm-client-id:"), lines)
+        client === nothing && continue
+        device = findfirst(startswith("drm-pdev:"), lines)
+        key = (device === nothing ? "" : lines[device], lines[client])
+        resident = filter(l -> startswith(l, "drm-resident-vram:") || startswith(l, "drm-resident-gtt:"), lines)
+        clients[key] = sum(l -> parse(Int, split(l)[2]) / 2^20, resident; init = 0.0)   # KiB → GB
+    end
+    return sum(values(clients); init = 0.0)
+end
+
+"The lines of a `/proc` fdinfo file; none when its descriptor was closed after the directory was listed."
+function fdinfo_lines(path::AbstractString)
+    try
+        return readlines(path)
+    catch e
+        e isa SystemError && e.errnum == Libc.ENOENT || rethrow()
+        return String[]
+    end
+end
+
+"""
+Once a minute: frame statistics and memory to `state/perf.json`; three slow minutes in a row become
+a perf todo, and so does a game over its memory budget (`MEMORY_BUDGET_GB`).
+"""
 function check_perf!(g::Game)
     s = clock_summary(g.clock)
-    write_json(joinpath(g.paths.state, "perf.json"), Dict("fps_target" => g.fps, "parts" => s, "time" => string(Dates.now())))
+    m = process_memory()
+    write_json(joinpath(g.paths.state, "perf.json"),
+               Dict("fps_target" => g.fps, "parts" => s, "time" => string(Dates.now()),
+                    "memory_gb" => Dict(string(k) => round(v; digits = 2) for (k, v) in pairs(m))))
+    if memory_total(m) > MEMORY_BUDGET_GB
+        report_problem!(g, "The $(g.paths.instance) game is over its memory budget of $(MEMORY_BUDGET_GB) GB",
+                        @sprintf("It holds %.1f GB: %.1f GB in RAM, %.1f GB swapped out, %.1f GB on the GPU; %.1f GB of it are live Julia objects. ",
+                                 memory_total(m), m.ram, m.swap, m.gpu, Base.gc_live_bytes() / 2^30) *
+                        "Past $(MEMORY_BUDGET_GB + 4) GB the host restarts it. What a plugin keeps " *
+                        "(plots, textures, caches in its globals or in `Main`) is the usual cause, and so are plots " *
+                        "made again and again without `delete!` of the old ones."; kind = :perf)
+    end
     total = get(g.clock.parts, "frame", Float64[])
     budget = 1000 / g.fps
     g.slow_minutes = pctl(total, 0.95) > 1.2budget ? g.slow_minutes + 1 : 0

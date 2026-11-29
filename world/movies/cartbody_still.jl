@@ -31,7 +31,8 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
                         size = (1280, 720), samples = 128, hour = 16.8, rasterize = false, side = 1.0, s0 = 3.4,
                         origin = DH_O, head = DH_HEAD, eye_off = (0.95, -0.05, 0.26), look = (-0.30, 0.0, 0.04),
                         film = nothing, fps = 30, pusher = false, push_z = 0.40f0, follow = false, push_part = :body,
-                        watch = true, watch_off = (1.3f0, 0.2f0), extra = nothing)
+                        watch = true, watch_off = (1.3f0, 0.2f0), extra = nothing,
+                        lineup = false, lineup_gap = 0.72, lineup_back = 0.75)
     R = deserialize(run)
     K = Ref(argmin([abs(p[1] - t) for p in R.poses[1]]))
     k = K[]
@@ -140,8 +141,22 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
     pose_bodies!(); place_pusher!()
     # s201: `extra(w, cart_centre, fwd)` places anything else around the cart (the size lineup)
     extra === nothing || extra(w, cg + qg * Vec3f(R.poses[1][K[]][2][1] - C0[1], 0, 0), qg * Vec3f(1, 0, 0))
+    # s202: the size lineup as a kwarg (a worker job cannot pass a function): one of each species in `lineup`, in a
+    # row along the cart `lineup_back` m behind it on the side away from the camera, `lineup_gap` m apart, facing the lens
+    if lineup !== false
+        cc = cg + qg * Vec3f(R.poses[1][K[]][2][1] - C0[1], 0, 0); fwd = qg * Vec3f(1, 0, 0)
+        sv = -Float32(sign(eye_off[1]) * side) * Vec3f(-sin(head), cos(head), 0)
+        names = lineup === true ? ("Blorbo", "Fluffkin", "Snootle", "Lumi") : Tuple(lineup)
+        for (i, nm) in enumerate(names)
+            c = nm == "Lumi" ? by_name_cb(w, "Lumi") : w.creatures[findfirst(c -> NG.species_of(c).name == nm, w.creatures)]
+            at = cc + lineup_back * sv + Float32((i - (length(names) + 1) / 2) * lineup_gap) * fwd
+            c.pos = NG.ground(w.island, (at[1], at[2])); c.controlled = true; c.goal = NG.Goal(); c.action = :idle
+            c.yaw = Float32(atan(-sv[2], -sv[1])) - NG.species_of(c).heading
+            NG.DRAWN_YAW[c] = c.yaw
+        end
+    end
     # the herd blends a new action in from the old one over POSE_BLEND, starting at 0: a single sync! drew the OLD pose
-    lm === nothing || empty!(NG.POSE_MEMORY)
+    (lm === nothing && lineup === false) || empty!(NG.POSE_MEMORY)
     # the plank, dug in at its near end as in the solve, laid on the island's own ground (the beach face is not the
     # solve's flat plane: s193's first raster had the plank's far end buried under the rising terrain)
     gzw(P) = Float64(NG.ground(w.island, (Float32(P[1]), Float32(P[2])))[3])

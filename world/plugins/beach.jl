@@ -7,7 +7,7 @@ isdefined(Main, :BEACH) || Core.eval(Main, :(const BEACH = Dict{Symbol,Any}()))
 using Serialization
 
 const NG = NeverendingGame
-const BEACH_VERSION = 9
+const BEACH_VERSION = 11
 
 """
 Ground Lumi has cleared of dune grass, as (xmin, xmax, ymin, ymax): the yard round the six clay pots, the drum's
@@ -70,17 +70,60 @@ end
 
 """
 The image's soft shadow became a flat plate under the driftwood and the shells (a dark square on the
-sand): drop the flat faces at the very bottom of the mesh.
+sand): drop the flat faces at the very bottom of the mesh, and every face painted plate-dark (s202: the
+shells' plate also came out as a tilted shelf 22-44% up the heap, held in the air beside the shells, and
+traced it was a black sliver over the sand with its own shadow under it; knee-high.png, shoulder-to-it-f.mp4).
 """
-function trim_plate(mm; frac = 0.04f0)
+function trim_plate(mm; frac = 0.04f0, dark = 0.1f0)
     m = mm.mesh
     ps = GeometryBasics.coordinates(m)
+    uv = m.uv
+    img = only(values(mm[:materials]))["diffuse map"]["image"]
+    h, w = size(img)
+    texel(t) = img[clamp(round(Int, (1 - clamp(t[2], 0, 1)) * (h - 1)) + 1, 1, h), clamp(round(Int, clamp(t[1], 0, 1) * (w - 1)) + 1, 1, w)]
+    lum(c) = 0.2126f0 * Float32(Colors.red(c)) + 0.7152f0 * Float32(Colors.green(c)) + 0.0722f0 * Float32(Colors.blue(c))
+    plate_dark(f) = lum(texel((uv[f[1]] + uv[f[2]] + uv[f[3]]) / 3)) < dark
     zs = [p[3] for p in ps]
     zmin, zmax = extrema(zs)
     lim = zmin + frac * (zmax - zmin)
     flat(f) = (n = cross(ps[f[2]] - ps[f[1]], ps[f[3]] - ps[f[1]]); norm(n) == 0 || abs(n[3]) > 0.9f0 * norm(n))
-    keep = [f for f in GeometryBasics.faces(m) if !(all(zs[i] < lim for i in f) && flat(f))]
+    keep = [f for f in GeometryBasics.faces(m) if !(all(zs[i] < lim for i in f) && flat(f)) && !plate_dark(f)]
+    keep = drop_crumbs(ps, keep)
     return GeometryBasics.MetaMesh(GeometryBasics.Mesh(keep; GeometryBasics.vertex_attributes(m)...), mm.meta)
+end
+
+"""
+Loose crumbs of the plate: pieces of the mesh not joined to the thing itself (s202: the driftwood kept an 8-face
+grey flake 0.3 m beside the log, luminance 0.17, too light for `plate_dark`: the black splinter by the log in
+knee-high.png and the shove film). Keep the connected parts with at least `frac` of the biggest part's faces;
+vertices are welded by position first (the meshes split them at uv seams). The starfish's three big layers stay.
+"""
+function drop_crumbs(ps, faces; frac = 0.02)
+    key = Dict{NTuple{3,Int32},Int}()
+    id = [get!(key, (round(Int32, p[1] * 1f4), round(Int32, p[2] * 1f4), round(Int32, p[3] * 1f4)), length(key) + 1) for p in ps]
+    par = collect(1:length(key))
+    root(x) = (while par[x] != x; par[x] = par[par[x]]; x = par[x]; end; x)
+    for f in faces
+        r = root(id[f[1]])
+        for i in (f[2], f[3]); par[root(id[i])] = r; end
+    end
+    n = Dict{Int,Int}()
+    for f in faces; k = root(id[f[1]]); n[k] = get(n, k, 0) + 1; end
+    big = maximum(values(n))
+    return [f for f in faces if n[root(id[f[1]])] >= frac * big]
+end
+
+"""
+The starfish was made from a picture taken face on, so its mesh stands up (x +-0.5, z +-0.46, 0.3 thick in y,
+the bumps towards +y) and every starfish on the beach stood on its edge like a coin (s202). Turn it a quarter
+about x: the bumpy face looks at the sky and it lies on the sand.
+"""
+function lay_flat(mm)
+    m = mm.mesh
+    r(p) = typeof(p)(p[1], -p[3], p[2])
+    ps = [r(p) for p in GeometryBasics.coordinates(m)]
+    ns = [r(n) for n in m.normal]
+    return GeometryBasics.MetaMesh(GeometryBasics.Mesh(ps, GeometryBasics.faces(m); normal = ns, uv = m.uv), mm.meta)
 end
 
 ready(game) = all(t -> isfile(joinpath(game.paths.world, "assets", t[1], "mesh.jls")), THINGS)
@@ -101,6 +144,7 @@ function build!(game)
     taken = Point2f[]
     for (j, (name, (id, n, band, len, gain))) in enumerate(pairs(THINGS))
         mm = trim_plate(Serialization.deserialize(joinpath(game.paths.world, "assets", id, "mesh.jls")))
+        name === :starfish && (mm = lay_flat(mm))
         model = NG.AssetModel(mm; material = bright(only(values(mm[:materials])), gain))
         ps = GeometryBasics.coordinates(model.mesh)
         ext = maximum(maximum(p[i] for p in ps) - minimum(p[i] for p in ps) for i in 1:3)

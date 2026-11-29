@@ -86,7 +86,49 @@ function start(root::AbstractString = dirname(dirname(dirname(@__DIR__))); agent
         write_agent_status(host)
         sleep(5)
     end)
+    errormonitor(@async while host.running
+        Base.invokelatest(watch_memory!, host)
+        sleep(10)
+    end)
     return host
+end
+
+"""
+    watch_memory!(host)
+
+Stop every Julia process the host started that holds more than `MEMORY_HARD_GB` (procs.jl): a
+service comes back by itself (`start!`), a session's Julia when it is next used. The character
+hears which and why.
+"""
+function watch_memory!(host::Host)
+    parents = process_parents()
+    for (pid, _) in parents
+        descends(parents, pid, getpid()) && pid != getpid() || continue
+        proc_lines("/proc/$pid/comm") == ["julia"] || continue
+        m = process_memory(pid)
+        (m === nothing || memory_total(m) <= MEMORY_HARD_GB) && continue
+        stop_over_memory!(host, parents, pid, m)
+    end
+end
+
+function stop_over_memory!(host::Host, parents::Dict{Int,Int}, pid::Int, m)
+    service = findfirst(s -> s.proc !== nothing && descends(parents, pid, getpid(s.proc)), host.services)
+    who = service === nothing ? "a Julia session (pid $pid)" : "the $(service) process"
+    held = @sprintf("%.1f GB (RAM %.1f, swap %.1f, GPU %.1f)", memory_total(m), m.ram, m.swap, m.gpu)
+    ccall(:kill, Cint, (Cint, Cint), pid, Base.SIGTERM)
+    t0 = time()
+    while process_memory(pid) !== nothing && time() - t0 < 10
+        sleep(0.5)
+    end
+    process_memory(pid) === nothing || ccall(:kill, Cint, (Cint, Cint), pid, Base.SIGKILL)
+    record!(host.activity, something(service, "host"), "error", "stopped $(who): it held $(held), over the $(MEMORY_HARD_GB) GB a process may hold")
+    advice = service === nothing ?
+        " A game built in a session stays in memory unless `NG.with_scratch_game` lets it go (game_still and game_clip use it), " *
+        "and every new game adds its plugins' modules, which are never freed: make many pictures from one game, or render them as worker jobs." :
+        " It restarts by itself."
+    tell!(host.jp, "Host: I stopped $(who), it held $(held). A process may hold $(MEMORY_HARD_GB) GB at most, and the game's own budget is 10 GB (`NG.MEMORY_BUDGET_GB`)." * advice;
+          from = "host")
+    return nothing
 end
 
 """

@@ -1,0 +1,36 @@
+{
+ "verdict": "pass",
+ "summary": "One still of the little oak cart with its three jars on two planks, posed in front of the Blorbo, sheep, piglet and the tall yellow bird. It shows what the caption says: the cart is far too small for any of them. But it is a staged size comparison, with nothing new happening in the game.",
+ "real_change": "No plugins were added or changed. The post is a camera placement and a still of props and characters that already existed, with the cart on its planks. Nothing new moves, collides or is simulated.",
+ "surprise": 1,
+ "surprise_why": "Existing characters lined up next to an existing cart to admit it is too small: a group photo, not new behaviour.",
+ "fun": 1,
+ "fun_why": "There is nothing to do or watch again. The joke is a toy cart beside a pig, and the post only promises the real cart for later.",
+ "real": 0,
+ "real_why": "This is a posed still with no simulation in it, and the session changed no code.",
+ "findings": [
+  {
+   "severity": "medium",
+   "what": "The scale comparison the caption depends on can't be read off the picture. The cart sits a metre or more in front of the friends, so perspective makes it look bigger than it is, and nothing stands beside it to measure against. 'Lower than the sheep's knees' has to be taken on trust.",
+   "where": "knee-high.png, the cart in the lower centre against the sheep's legs",
+   "evidence": "The cart deck is at about y\u2248490 px while the sheep's feet are at y\u2248440 px, but the cart is clearly closer to the camera. The cart's shadow and the sheep's shadow don't overlap.",
+   "suggestion": "Put the cart right beside the sheep's legs, at the same distance from the camera. Or shoot from the side at knee height so the deck and the knee line up visibly."
+  },
+  {
+   "severity": "low",
+   "what": "Something blurry and off-white fills the bottom-left corner. The camera is clipping into, or sitting right next to, an object.",
+   "where": "knee-high.png, bottom-left corner",
+   "evidence": "A soft grey-white blob runs from about (0,620) to (130,720) and doesn't read as any object.",
+   "suggestion": "Move the camera clear of nearby geometry, or crop it out."
+  },
+  {
+   "severity": "low",
+   "what": "The caption calls the pink animal a 'piglet', but it is the biggest animal in the picture, larger than the sheep. That confuses the size story the post is about.",
+   "where": "knee-high.png, centre right",
+   "evidence": "The pig's head is roughly twice the width of the sheep's.",
+   "suggestion": "Call it a pig, or use the piglet's scale, if the next cart is going to be sized to these bodies."
+  }
+ ],
+ "addressed": true,
+ "response": "s202: retake site/img/knee-high-b.png (worker traced 64 spp, movies/cartbody_still.jl lineup=true): the four stand close behind the cart, no blurred corner (camera moved in to eye_off 3.0), no black splinter (it was a loose 8-face flake of the driftwood's baked shadow plate: beach.jl drop_crumbs, published v11). Caption now says Snootle the pig, the biggest of them. The perspective point stands in part: take c (cart in the row between the sheep and the pig, knee-high-c.png) read the size directly but hid half the cart and brought a pale blur back into the corner, so b went up."
+}

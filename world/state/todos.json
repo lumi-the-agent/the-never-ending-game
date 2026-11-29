@@ -11927,6 +11927,62 @@
       "status": "open",
       "title": "Snootle's legs join the body cleanly: no dark cracks where the makeover leg meshes meet the belly",
       "updated": "2026-11-29T13:47:02.556"
+    },
+    {
+      "created": "2026-11-29T14:07:47.491",
+      "detail": "UndefVarError: `LEG_SLEEVE` not defined in `Main.Plugin_makeover`\nSuggestion: check for spelling errors or missing imports.\nStacktrace:\n  [1] (::Main.Plugin_makeover.var\"#piglet##20#piglet##21\")(q::Tuple{Int64, Int64})\n    @ Main.Plugin_makeover ./none:-1\n  [2] iterate\n    @ ./generator.jl:48 [inlined]\n  [3] grow_to!(dest::Dict{Any, Any}, itr::Base.Generator{Base.KeySet{Tuple{Int64, Int64}, Dict{Tuple{Int64, Int64}, GeometryBasics.Point{2, Float32}}}, Main.Plugin_makeover.var\"#piglet##20#piglet##21\"})\n    @ Base ./abstractdict.jl:595\n  [4] dict_with_eltype\n    @ ./abstractdict.jl:649 [inlined]\n  [5] Dict\n    @ ./dict.jl:117 [inlined]\n  [6] piglet(game::Game)\n    @ Main.Plugin_makeover /sim/Programmieren/SimGame/world/plugins/makeover.jl:55\n  [7] start!(::Main.Plugin_makeover.Makeover, game::Game)\n    @ Main.Plugin_makeover /sim/Programmieren/SimGame/world/plugins/makeover.jl:264\n  [8] (::NeverendingGame.var\"#step_systems!##0#step_systems!##1\"{Game, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:253\n  [9] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n [10] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:253\n [11] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:334\n [12] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:409\n [13] top-level scope\n    @ none:1\n [14] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [15] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [16] _start()\n    @ Base ./client.jl:550",
+      "est_minutes": 15.0,
+      "id": 853,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-29T14:07:47.631: plugin makeover loaded cleanly.\nHappened again at 2026-11-29T14:07:48.172.\nClosed at 2026-11-29T14:07:49.761: plugin makeover loaded cleanly.\nHappened again at 2026-11-29T14:07:50.266.\nClosed at 2026-11-29T14:07:50.852: plugin makeover loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:makeover.Makeover failed in start! and was switched off",
+      "updated": "2026-11-29T14:07:50.852"
+    },
+    {
+      "created": "2026-11-29T14:14:38.647",
+      "detail": "s202 idea passed (like 3, real 7, toward 9). Step 1 done: physics/electroplate.jl secondary current distribution (Laplace + Butler-Volmer, CHOLMOD, 26 s), physics/data/electroplate-s202.jls, movies/plating_still.jl. Next: Cu2+ transport, GPU solve (Mantle), the jar in the game by the motor bench, a time-lapse film. Done when: in the sandbox a shell hung in the pot plates rim-first while the bench motor runs, a traced film shows the uneven thickness map.",
+      "est_minutes": 15.0,
+      "id": 854,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "Copper grows where the current crowds: a shell plated in the clay-pot cell, thickness from the solved current (projects/electroplate.md)",
+      "updated": "2026-11-29T14:14:38.939"
+    },
+    {
+      "created": "2026-11-29T14:14:38.983",
+      "detail": "",
+      "est_minutes": 15.0,
+      "id": 855,
+      "kind": "fix",
+      "priority": 2,
+      "result": "s202: the black splinter in knee-high.png and the shove film was an 8-face crumb of the driftwood's baked shadow plate (proved by hiding beach_driftwood: media/s202/beach-toggle.png). beach.jl v11: trim_plate drops plate-dark faces + drop_crumbs keeps only connected parts >= 2% of the biggest; starfish laid flat (lay_flat). Sandbox raster media/s202/beach-fix-raster-b.png (no splinter, starfish flat), worker still site/img/knee-high-b.png. Published.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "done",
+      "title": "Beach debris: black slivers and coin-standing starfish",
+      "updated": "2026-11-29T14:14:38.998"
+    },
+    {
+      "created": "2026-11-29T14:37:25.630",
+      "detail": "Human s202: a game process may hold at most 10 GB; my session grew to 59 GB at 12:02 and was killed. These scripts build NG.Game(...) and never release it. Wrap each in NG.with_scratch_game(root, size) do g, root_scene ... end (as game_still/game_clip do) and make many pictures from one game. Done s202: movies/plating_still.jl. Done when: every listed script uses with_scratch_game and a cartbody_still film job stays under 10 GB.",
+      "est_minutes": 15.0,
+      "id": 856,
+      "kind": "perf",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Stills that keep a whole Game: cartbody_still, downhill_still, drumspark, magnetgolf, ruts_still, post_stills, tools/lineup, birdposes, leadlook -> NG.with_scratch_game",
+      "updated": "2026-11-29T14:37:25.630"
     }
   ]
 }

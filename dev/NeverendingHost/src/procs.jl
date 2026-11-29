@@ -102,3 +102,76 @@ end
 status_dict(s::Service) = Dict{String,Any}("name" => s.name, "running" => isrunning(s), "restarts" => s.restarts,
                                            "uptime" => isrunning(s) ? round(time() - s.started) : 0.0,
                                            "last_exit" => isempty(s.exits) ? nothing : last(s.exits))
+
+# ── memory ──────────────────────────────────────────────────────────────────
+#
+# Every Julia process the host started (the games, the workers, the Julia sessions of the
+# character and its reviewers) is stopped when it holds more than `MEMORY_HARD_GB`, RAM, swap
+# and GPU memory together (`watch_memory!`). Below that the processes keep to the game's own
+# budget, NeverendingGame's `MEMORY_BUDGET_GB` (10 GB): a worker restarts itself, a game files a
+# todo. On Nov 29 a session grew to 59 GB and the worker to 41 GB, and the Bosgame's 124 GB ran out.
+
+"The GB at which the host stops a process it started."
+const MEMORY_HARD_GB = 14
+
+"The lines of a `/proc` file, or `nothing` when it is gone: its process or descriptor ended."
+function proc_lines(path::AbstractString)
+    try
+        return readlines(path)
+    catch e
+        e isa SystemError && e.errnum in (Libc.ENOENT, Libc.ESRCH) || rethrow()
+        return nothing
+    end
+end
+
+"""
+    process_memory(pid) -> (; ram, swap, gpu) or nothing
+
+The GB process `pid` holds: resident RAM, RAM swapped out, and its buffers on the GPU
+(`drm-resident-vram` and `-gtt` of its fdinfo, each render client once; on a unified-memory GPU
+that is RAM as well). `nothing` once the process has ended.
+"""
+function process_memory(pid::Integer)
+    status = proc_lines("/proc/$pid/status")
+    # a zombie (ended, not yet reaped) has no memory lines left
+    (status === nothing || !any(startswith("VmRSS:"), status)) && return nothing
+    kb(key) = parse(Int, split(only(filter(startswith(key), status)))[2]) / 2^20
+    fds = "/proc/$pid/fdinfo"
+    clients = Dict{Tuple{String,String},Float64}()
+    names = isdir(fds) ? readdir(fds) : String[]
+    for fd in names
+        lines = proc_lines(joinpath(fds, fd))
+        lines === nothing && continue
+        client = findfirst(startswith("drm-client-id:"), lines)
+        client === nothing && continue
+        device = findfirst(startswith("drm-pdev:"), lines)
+        resident = filter(l -> startswith(l, "drm-resident-vram:") || startswith(l, "drm-resident-gtt:"), lines)
+        clients[(device === nothing ? "" : lines[device], lines[client])] = sum(l -> parse(Int, split(l)[2]) / 2^20, resident; init = 0.0)
+    end
+    return (ram = kb("VmRSS:"), swap = kb("VmSwap:"), gpu = sum(values(clients); init = 0.0))
+end
+
+memory_total(m) = m.ram + m.swap + m.gpu
+
+"Every running process's parent: pid => parent pid."
+function process_parents()
+    parents = Dict{Int,Int}()
+    for d in readdir("/proc")
+        pid = tryparse(Int, d)
+        pid === nothing && continue
+        stat = proc_lines("/proc/$d/stat")
+        stat === nothing && continue
+        line = only(stat)
+        parents[pid] = parse(Int, split(line[findlast(')', line) + 2:end])[2])   # after "pid (name) state"
+    end
+    return parents
+end
+
+"Whether `pid` is `root` or descends from it."
+function descends(parents::Dict{Int,Int}, pid::Integer, root::Integer)
+    while pid > 1
+        pid == root && return true
+        pid = get(parents, pid, 0)
+    end
+    return false
+end

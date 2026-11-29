@@ -1,0 +1,27 @@
+UndefVarError: `normalize` not defined in `Main.ClipScript`
+Suggestion: check for spelling errors or missing imports.
+Hint: a global variable of this name also exists in LinearAlgebra.
+Hint: a global variable of this name also exists in LLVM.
+Stacktrace:
+  [1] (::Main.ClipScript.var"#22#23"{Main.ClipScript.var"#kf#21", Dict{Tuple{Int32, Int32, Int32}, GeometryBasics.Vec{3, Float32}}})(p::GeometryBasics.Point{3, Float32})
+    @ Main.ClipScript ./none:-1
+  [2] iterate
+    @ ./generator.jl:48 [inlined]
+  [3] collect(itr::Base.Generator{Vector{GeometryBasics.Point{3, Float32}}, Main.ClipScript.var"#22#23"{Main.ClipScript.var"#kf#21", Dict{Tuple{Int32, Int32, Int32}, GeometryBasics.Vec{3, Float32}}}})
+    @ Base ./array.jl:790
+  [4] plating_still(path::String; data::String, at::Tuple{Float64, Float64}, yaw::Float64, eye_off::Tuple{Float64, Float64, Float64}, look_z::Float64, size::Tuple{Int64, Int64}, samples::Int64, hour::Float64)
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/plating_still.jl:43
+  [5] invokelatest
+    @ ./Base_compiler.jl:250 [inlined]
+  [6] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:211
+  [7] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:370
+  [8] top-level scope
+    @ none:1
+  [9] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [10] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:283
+ [11] _start()
+    @ Base ./client.jl:550

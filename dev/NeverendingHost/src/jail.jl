@@ -153,6 +153,9 @@ function jailed(jp::JailPaths, cfg::HostConfig, role::Symbol, argv::Vector{Strin
                            writable_dir = role !== :review, sandbox = cfg.jail, user_home = jp.user_home)
 end
 
-"A Julia command line in the game environment."
+"""
+A Julia command line in the game environment. Its GC collects harder as the heap nears 6 GB, which
+leaves room for code and GPU memory in the game's budget of 10 GB (NeverendingGame's `MEMORY_BUDGET_GB`).
+"""
 julia_argv(jp::JailPaths, code::AbstractString; threads::Int = 8) =
-    String["julia", "--project=$(jp.root)", "--startup-file=no", "--threads=$(threads)", "-e", code]
+    String["julia", "--project=$(jp.root)", "--startup-file=no", "--threads=$(threads)", "--heap-size-hint=6G", "-e", code]

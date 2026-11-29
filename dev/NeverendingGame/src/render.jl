@@ -339,10 +339,12 @@ release_denoiser!(c::GPUOIDN) = OIDNRunner.release!(c.denoiser)
 
 `f(game, root_scene)` with a quiet copy of the game (latest snapshot, every plugin) and a root
 scene of `size`, both let go afterwards, also when `f` fails: the scene is emptied, so its plots
-and their GPU buffers go at once, and the game is released from its plugins' globals (`release!`).
+and their GPU buffers go at once, the game is released from its plugins' globals (`release!`), and
+the freed memory goes back to the system (`give_back_memory!`).
 Every film cost the worker about 5 GB it never got back, until it was killed at 51 GB (Nov 26):
 plugins kept the game in their globals, and every Makie scene shared the default theme's
 `clip_planes` Observable, so nothing a scene drew was ever freed (fixed in Makie's default theme).
+On Nov 29 Makie still kept every deleted recipe plot, and its scene with it (fixed in `delete!`).
 """
 function with_scratch_game(f, root::AbstractString, size)
     g = Game(root; quiet = true)
@@ -352,7 +354,22 @@ function with_scratch_game(f, root::AbstractString, size)
     finally
         empty!(root_scene)
         Base.invokelatest(release!, g)       # the plugins' globals were defined after this call began
+        give_back_memory!()
     end
+end
+
+"""
+    give_back_memory!()
+
+Return freed memory to the system: a full collection, then the GPU pool's empty blocks, which
+Mantle keeps for the next allocation (3.0 of 3.6 GB after a traced still, Nov 29), then the C
+heap's free pages (`malloc_trim`: 1.8 GB). After a job or a film, and before a memory figure.
+"""
+function give_back_memory!()
+    GC.gc(true)
+    Mantle.trim_gpu_pool!(; invalidate_recordings = true)
+    Sys.islinux() && ccall(:malloc_trim, Cint, (Csize_t,), 0)
+    return nothing
 end
 
 "`f(screen)`, then `screen` closed and the denoiser `oidn` let go, also when `f` fails."

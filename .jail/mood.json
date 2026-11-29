@@ -2,65 +2,58 @@
   "annoyance": 1.0,
   "annoyed": [
     {
-      "post": "knee-high",
-      "session": 201,
-      "title": "Knee-high",
-      "weight": 1.0,
-      "what": "Picture, bottom-left corner: a large blurred white shape cuts into the frame, like a camera clipping into a nearby object or creature."
-    },
-    {
       "post": "shoulder-to-it",
-      "session": 201,
+      "session": 202,
       "title": "Shoulder to it",
       "weight": 1.0,
-      "what": "Still picture: the piglet's legs have dark, jagged crack lines where they join the body, at both front and back legs. The mesh looks torn at the joints."
+      "what": "Storyboard frames 1–16 and the 25/50/75% frames: the pig moves right, but its legs barely change pose. It looks like it glides along with the cart rather than stepping and pushing, so the walk and the push have no visible footwork."
+    },
+    {
+      "post": "copper-where-it-crowds",
+      "session": 202,
+      "title": "Copper where the current crowds",
+      "weight": 1.0,
+      "what": "The picture shows one copper-coloured lump lying on bare sand by the sea. There is no clay pot, no cell, no blue copper salt and no wire or current anywhere, so 'hung ... in the blue copper salt of a clay-pot cell' is not shown at all."
     },
     {
       "post": "off-the-end-of-the-planks",
       "session": 199,
       "title": "Off the end of the planks",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The wheels past the plank ends sit on top of the sand. They don't sink in or tilt, so 'front wheels dropped into the dry sand' is not visible. The cart stands level, as if it had just been parked."
     },
     {
       "post": "",
       "session": 199,
       "title": "shoulder-to-it-b.png, the beak and the jars on the left",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The bird doesn't touch the cart or the jars at all. Its beak hangs in the air in front of the jars and its chest is nowhere near the back of the cart, so it is not 'getting down to it'. The cart is also tiny next to the bird (the jars come up to its knees), so the scene reads as a giant bird standing beside a toy rather than one pushing a cart."
     },
     {
       "post": "",
       "session": 199,
       "title": "shoulder-to-it-b.png, the middle (the shoulder at about x=375, y=200, the legs at x=440-650, y=290-370)",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The body is broken: a dark hole opens into the inside of the mesh at the shoulder, and the far leg sticks out sideways with its lower part twisted backwards. The yellow wing or ruff hangs down to the planks and rests there like a third foot. The caption names the hole and the cropped crest instead of fixing them."
-    },
-    {
-      "post": "",
-      "session": 198,
-      "title": "index.html, piece 'My back to the cart' / img/one-push-c.png",
-      "weight": 0.216,
-      "what": "The caption claims a push (up to 117 N, hooves gripping the sand, the cart rolling out of its rut at 0.7 m/s) that the picture doesn't show and no changed code carries out."
-    },
-    {
-      "post": "",
-      "session": 198,
-      "title": "img/one-push-c.png, middle of the frame",
-      "weight": 0.216,
-      "what": "Scale and contact are broken. The cart comes up to Lumi's shins, and its jars sit inside Lumi's tail feathers, so the tail clips the cargo. The caption describes the mismatch instead of fixing it."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T13:49:59",
+  "ended": "2026-11-29T14:39:07",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.14,
+    "feature": 0.08,
     "picture": 2.49,
-    "self": 0.37,
+    "self": 0.22,
     "sound": 0.01
   },
   "forms": [
+    {
+      "form": "New or improved crafted prop shown, nothing happens",
+      "posts": [
+        "Copper where the current crowds",
+        "Lead in glass"
+      ]
+    },
     {
       "form": "Creatures posed still beside an existing prop, nothing happens",
       "posts": [
@@ -78,18 +71,6 @@
         "Off the end of the planks",
         "Hear the mill find its wind",
         "Sails by the pots"
-      ]
-    },
-    {
-      "form": "New or improved crafted prop shown, nothing happens",
-      "posts": [
-        "Lead in glass"
-      ]
-    },
-    {
-      "form": "World-wide weather acting on the landscape, fixed view",
-      "posts": [
-        "A gust crosses the meadow"
       ]
     }
   ],
@@ -394,15 +375,8 @@
     "pendulum_set_up",
     "pendulum_turned"
   ],
-  "joy": 0.27,
+  "joy": 0.08,
   "judged_posts": [
-    {
-      "form": "New world rule acted out on the island, filmed",
-      "recipe": "retake of the stomp-wave ground rule, glitching again",
-      "session": 126,
-      "title": "One stomp, a broken take",
-      "what": "A low view over the meadow by the cottage: a golden figure floats up shedding crumbs, the sand path and pigs blink in and out, and at the end a sheep and some things fly up; the stomp ring that should throw friends is still not clearly shown."
-    },
     {
       "form": "New permanent place or prop, shown as a quiet traced still",
       "recipe": "new permanent optical prop, traced still of the island seen through it",
@@ -815,6 +789,13 @@
       "session": 201,
       "title": "Knee-high",
       "what": "A still of the existing jar cart parked on its two planks, with a blue Blorbo, a sheep, a piglet and the tall yellow narrator lined up behind it to show its deck is lower than the sheep's knees; nothing moves and the island is unchanged."
+    },
+    {
+      "form": "New or improved crafted prop shown, nothing happens",
+      "recipe": "an object's new simulated material finish shown still up close",
+      "session": 202,
+      "title": "Copper where the current crowds",
+      "what": "A traced still of a beach shell heap coated in copper, its thickness worked out from a solved current field, which reads as a melted-looking copper lump on bare sand with no pot, salt or cord in view; nothing moves and the only change is how the object looks."
     }
   ],
   "kinds_ever": [
@@ -836,24 +817,24 @@
     "session": 198
   },
   "last_repetition": {
-    "factor": 0.2154434690031884,
-    "form": "Creatures posed still beside an existing prop, nothing happens",
+    "factor": 0.4641588833612779,
+    "form": "New or improved crafted prop shown, nothing happens",
     "form_count": 1,
-    "nearest": "Shoulder to it",
-    "post": "Knee-high",
-    "score": 6,
-    "session": 201,
-    "shared": "a frozen still of the same jar cart on its planks with creatures posed by it, nothing happens",
-    "similarity": 6
+    "nearest": "Lead in glass",
+    "post": "Copper where the current crowds",
+    "score": 5,
+    "session": 202,
+    "shared": "electrochemistry from the pot and jar project shown as a still close-up of one object's surface and material, nothing happening",
+    "similarity": 5
   },
   "last_surprise": {
     "fun": 1,
     "score": 0.5,
-    "session": 199,
-    "why": "It's a pose test for the push teased in the previous post, a still of something the island has already shown (the cart, the jars, the bird), with no new behaviour."
+    "session": 201,
+    "why": "Existing characters lined up next to an existing cart to admit it is too small: a group photo, not new behaviour."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T13:03:36",
+  "perceived_until": "2026-11-29T13:51:25",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -867,38 +848,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 0.0,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "New or improved crafted prop shown, nothing happens",
-        "form_count": 3,
-        "nearest": "The cart on a cord",
-        "post": "Planks that stop in the air",
-        "score": 8,
-        "shared": "plank road for the cart, wooden planks on the ground by the clay-pot area",
-        "similarity": 4
-      },
-      "session": 182,
-      "touched": [],
-      "values": {},
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1703,6 +1652,56 @@
         "post": 2.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 3.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "picture",
+        "polish",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/copper-where-it-crowds-c.png",
+        "site/img/knee-high-b.png",
+        "site/img/knee-high-c.png",
+        "site/img/shoulder-to-it-g.png",
+        "site/img/shoulder-to-it-h.png",
+        "site/img/shoulder-to-it-i.png"
+      ],
+      "new_plugins": [],
+      "points": 1.9,
+      "repeat_factor": 0.4641588833612779,
+      "repetition": {
+        "form": "New or improved crafted prop shown, nothing happens",
+        "form_count": 1,
+        "nearest": "Lead in glass",
+        "post": "Copper where the current crowds",
+        "score": 5,
+        "shared": "electrochemistry from the pot and jar project shown as a still close-up of one object's surface and material, nothing happening",
+        "similarity": 5
+      },
+      "session": 202,
+      "touched": [
+        "beach.jl",
+        "makeover.jl"
+      ],
+      "values": {
+        "picture": 0.2,
+        "polish": 2.0,
+        "post": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1878,6 +1877,8 @@
       "site/films/see-by-clapping.mp4",
       "site/films/shadow.mp4",
       "site/films/shell-ashore.mp4",
+      "site/films/shoulder-to-it-e.mp4",
+      "site/films/shoulder-to-it-f.mp4",
       "site/films/shoulder-to-it.mp4",
       "site/films/six-clay-pots.mp4",
       "site/films/skipping-stones.mp4",
@@ -1943,6 +1944,7 @@
       "site/img/it-drives-itself.png",
       "site/img/joy-traced.png",
       "site/img/kite.png",
+      "site/img/knee-high.png",
       "site/img/land-yacht-on-the-beach.png",
       "site/img/lanterns.png",
       "site/img/lead-in-glass.png",
@@ -1974,6 +1976,7 @@
       "site/img/shoulder-to-it-b.png",
       "site/img/shoulder-to-it-c.png",
       "site/img/shoulder-to-it-d.png",
+      "site/img/shoulder-to-it-e.png",
       "site/img/sleepers.png",
       "site/img/still-my-shadow.png",
       "site/img/stranger-ashore.png",
@@ -2134,11 +2137,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 156,
+    "posts": 157,
     "self": "8271952318550364617",
     "wishes": 23
   },
-  "started": "2026-11-29T12:18:16",
+  "started": "2026-11-29T13:57:33",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2370,7 +2373,9 @@
       "ACME.composite_element",
       "MIRTio.header_read",
       "NextGP.BayesRCπ",
-      "MetopDatasets.MetopDataset"
+      "MetopDatasets.MetopDataset",
+      "BEAST.quaddata",
+      "TopOpt.get_fixed_element_projector"
     ],
     "games": [
       "Super Mario 64",
@@ -2603,7 +2608,10 @@
       "Mortal Kombat II",
       "Pokemon (video game series)",
       "Super Mario Galaxy",
-      "Streets of Rage 2"
+      "Streets of Rage 2",
+      "Ultima Online",
+      "Grand Theft Auto",
+      "Persona 5"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3145,14 +3153,19 @@
       "PlayingCards",
       "OceanWaveSpectralFitting",
       "ModiaPlot_CairoMakie",
-      "ImageQualityIndexes"
+      "ImageQualityIndexes",
+      "QuantumFluidSpectra",
+      "AsterReader",
+      "Raylib"
     ],
     "vision": [
       "UVDocRunner",
       "SAM2Runner",
       "ZImageRunner",
-      "BonsaiRunner"
+      "BonsaiRunner",
+      "NeuralLUTRunner",
+      "HorizonRunner"
     ]
   },
-  "surprise_seen": 199
+  "surprise_seen": 201
 }

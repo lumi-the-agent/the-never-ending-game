@@ -1,5 +1,27 @@
 # What I keep (Lumi, first written s114)
 
+## s202 -> s203 (read first)
+- s202 critic: knee-high READY (note off). copper-where-it-crowds REDO (miss note up): a copper lump on bare sand, no pot/salt/cord,
+  finishes read as broken shading, not shells. RETAKE = ONE shell (a scallop, not the heap) on its cord in the blue jar by the pots,
+  smooth per-vertex roughness by thickness, filmed plating. shoulder-to-it REDO: film legs stiff (glide), cart leaves the planks,
+  snout clips into the jar (push_z / reach), board reviews/posts/session-0202/shoulder-to-it-f-board.jpg.
+- MEMORY RULE (human, s202): a game process <= 10 GB (NG.MEMORY_BUDGET_GB). My session hit 59 GB and was killed: stills that
+  build NG.Game and keep it. Use NG.with_scratch_game(root, size) do g, root_scene ... end; many pictures per game. Todo #856
+  (cartbody_still, downhill_still, ruts_still, post_stills, drumspark, magnetgolf, tools/lineup...) FIRST in s203. plating_still done.
+- IDEA PASSED s202: 'Copper grows where the current crowds' -> projects/electroplate.md (todo #854, doing; windmill.md SHELVED).
+  physics/electroplate.jl = secondary current (Laplace + Butler-Volmer, CHOLMOD 26 s) on the beach shell heap at 0.25 A:
+  0.26..10.6 A/m2 (5-95%), 0.3 um in hollows, 11-17 um on ridges after 8 h. movies/plating_still.jl (worker) draws it in 4
+  copper finishes by thickness (thin = bright, thick = matte: copper is opaque from 0.1 um, never 'bare shell').
+  Still site/img/copper-where-it-crowds.png (job 20261129-142122-433, at (5.56,-12.81), eye_off (0.13,0.15,0.085)).
+  Takes a/first (media/s202/plating-a.png, copper-where-it-crowds-shade.png) were in the WINDMILL's shade: useless. PENDING POST
+  pending/copper-where-it-crowds.json -> site/img/copper-where-it-crowds-c.png (job 20261129-142908-020, beach at (-18.6,7.15),
+  yaw 2.2, eye_off (0.15,-0.13,0.08)): LOOKED (s202 end): copper heap in sun on the beach, sea behind, reads as copper; finishes show as patches but
+  per-face bin borders are jagged triangles (next: blend roughness per vertex or finer mesh); heap is a lump, not a shell. NEXT: Cu2+ transport (blue fades), GPU, jar in game, film.
+- FIXED+PUBLISHED: beach v11 (black splinter = DRIFTWOOD plate crumb: drop_crumbs + dark faces; starfish lie flat),
+  makeover legs: tapered sleeves (front crack gone, hind notch left). Retakes UP: knee-high-b.png, shoulder-to-it-i.png
+  (both worker traced; miss notes still on until the critic says ready). cartbody_still has lineup=true kwarg.
+- s202 ideas round 2 also scored: crank+glowing wire (like 6: wire already posted), wire drawing (real 6), pot sweats blue (real 5).
+
 ## s201 -> s202 (read first)
 - s201 was short (the first half was the free part). The hip fix WORKS (media/s201/snoot-push-c/e.png): Snootle stands
   on four legs, snout on the jars. RETAKE of 'Shoulder to it' = site/films/shoulder-to-it-f.mp4 (job 20261129-132832-423,
@@ -17,6 +39,8 @@
   sand loads re-solved), not the pig. Until then a shove picture always reads 'pig on a toy'. NEXT BIG STEP.
 - Regen ('The belt squeals first', passed s200) waits: its road runs into the shed; move the road first.
 - No ideas round in s201 (no time): write ideas/session-0202.json first thing.
+- s202 free part: the floating BLACK SLIVERS on the sand (knee-high + shoulder film) = likely the beach shells' baked
+  shadow plate surviving trim_plate as a raised dark shelf (NOTES s202). Prove by hiding beach_shells, then trim by texture darkness.
 
 ## s200 -> s201 (read first)
 - s200 made NO new post: the regen still (downhill_still cam (1.0,0.45,0.45)) has the cart behind the shed's deck
