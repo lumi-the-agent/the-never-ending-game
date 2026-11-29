@@ -1,6 +1,6 @@
 # Casting lead in the beach sand
 Goal: press anything into damp sand (a foot, a plank end, a wheel, a stone), melt lead from the scrap heap over the fire, pour it in and dig out a metal copy of exactly the hole you made: the accumulator's lead plates, a weight, a medal for a friend. A sloppy mould or a slow pour gives a sloppy casting (it freezes on the way), so pouring is a skill.
-Next: (s171: lead look fixed + published, real cove sand at (6..7.5,-16), stamp only on sand, a cast camera, Lumi steps back off the print) press the print INTO the beach's own terrain mesh (no patch square: two s171 previews showed it), then the close dusk still; the cast camera must see past driftwood and grass (#779), then trace the cast in the south cove at dusk (the sky in the liquid footprint) and post; then a plate mould.
+Next: (s207: battery plate mould ct_plate, CAST[:shape]=:plate, :tpour, :rate; post "castplate") (1) a Jump in verb that tilts the ladle (hold = faster stream), Tpour from the fire; (2) the plate's filled area (ct_plate_area) goes into Plante.form for the cart's jar, replacing the typed area; (3) Casting.step! to Mantle kernels (it allocates, 1 ms CPU steps); (4) a dusk film: a full pour next to a misrun, the short plate dug out.
 
 ## Physics (physics/casting.jl, check physics/casting_check.jl passes)
 - Virtual-pipe flow on the mould's height field (cross-section = upwind depth: shallow-water speed), lead's surface
@@ -85,3 +85,17 @@ Main.CAST clashed with post_stills.jl's CAST of characters: the plugin's state i
   same planes. media/s172-tile-top3.png / -low3.png (driftwood + grass hidden for the shot only): NO square edge. Still:
   the print reads small and faint in raster; at the stamp spot from (6.6,-15.6) DRIFTWOOD and a dunegrass tuft lie
   right over it (#779): pick a clear sand spot or move them. Next: trace it, then the dusk still.
+
+## s207: the battery plate (idea round 3 winner, 'Pour the cart's battery into the beach')
+- ct_plate(yaw): 4x4 cm cup 15 mm deep at the patch middle (ladle cell), 2 cm gate 10 mm, plate 24x16 cm 6 mm deep forward.
+  A 4 mm plate cannot fill: thinner than the capillary front hmin 4.2 mm (lead's surface tension), real for open sand moulds.
+- 1 cm cells, damp sand, volume = mould x 1.03 (physics run in session, 10 s CPU each):
+  420 C 40 cm3/s: 81% of plate, 127 cells spill over the edge, 94 mAh (Plante.form default schedule)
+  400 C 25: 67%, 78 spill, 80 mAh | 360 C 10: 41%, 29 spill, 55 mAh | 340 C 6: 30%, 18 spill, 42 mAh.
+  Two ways to fail: hot+fast overflows (the narrow gate can't pass the stream), cool+slow freezes short. The game is
+  the middle. Overflow is partly my mould: a deeper cup or wider gate would take a faster stream.
+- 5 mm cells (14x8 cm, data/plate-pour-s207-*.txt maps) agree: 420/40 90%, 380/20 84%, 345/6 45%.
+- s207 POST RENDERS: the full post_still trace was killed twice (14 GB). 'lean' (1 compile task, no warm-up) got
+  through in 63-145 s, but the cove sand traced as LAWN (media/s207/castplate-traced-{b,c}-lawn.png). The 1x1 cm cells
+  show as stair-steps on the lead's edge: smooth the frozen sheet's outline (marching squares on ds, or 5 mm cells).
+  Camera c (side, 0.4 m, 0.3 up) frames lead + empty mould well. Take d (1 warm-up step) was still rendering at the end.

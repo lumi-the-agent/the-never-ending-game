@@ -645,6 +645,29 @@ function setup_post!(g, post)
         p = L[:pos]
         return p + Point3f(4.2f0, 4.6f0, 2.4f0), p + Point3f(-0.2f0, 0f0, 1.75f0)
     end
+    if post == "castplate"        # s207: a battery plate's mould stamped in the cove sand, poured too cool: it freezes short
+        M = plugin(g, "casting")
+        lumi = w.creatures[findfirst(c -> c.name == "Lumi", w.creatures)]
+        u = Vec2f(cos(-1.2f0), sin(-1.2f0)); side = Vec2f(-u[2], u[1])
+        spot = (6.8f0, -16.2f0)
+        pose!(w, lumi, spot, atan(u[2], u[1]) - NG.species_of(lumi).heading, :idle)
+        C = Main.CASTING
+        C[:shape] = :plate; C[:tpour] = 360.0; C[:rate] = 10e-6
+        Base.invokelatest(M.ct_stamp!, g, lumi)
+        Base.invokelatest(M.Casting.pour!, C[:pour]; src = M.ct_src(), volume = C[:volume], rate = 10e-6, Tpour = 360.0, tmax = 200.0)
+        C[:stage] = :pouring
+        Base.invokelatest(M.ct_pour_step!, g, 0.001)
+        delete!(C, :backstep)
+        o = C[:o]
+        # Lumi beside the gate, looking down the short plate
+        lp = (o[1] - 0.15f0 * u[1] + 0.85f0 * side[1], o[2] - 0.15f0 * u[2] + 0.85f0 * side[2])
+        pose!(w, lumi, lp, atan(o[2] + 0.2f0 * u[2] - lp[2], o[1] + 0.2f0 * u[1] - lp[1]) - NG.species_of(lumi).heading, :idle)
+        z = NG.terrain_height(w.island, Float32(o[1]), Float32(o[2]))
+        # s207 take 1 (media/s207/castplate-raster.png) read: the lead, the empty mould beside it, my feet. Closer, lower.
+        # (take 2 from the plate's far end looked away from it: media/s207/castplate-raster2.png)
+        c = Point3f(o[1] + 0.15f0 * u[1], o[2] + 0.15f0 * u[2], z + 0.01f0)
+        return c - 0.40f0 * Point3f(side[1], side[2], 0) - 0.12f0 * Point3f(u[1], u[2], 0) + Point3f(0, 0, 0.30f0), c
+    end
     if post == "castfoot"         # s170: my own footprint in the wet sand of the beach, filled with molten lead
         M = plugin(g, "casting")
         lumi = w.creatures[findfirst(c -> c.name == "Lumi", w.creatures)]
@@ -679,6 +702,10 @@ function setup_post!(g, post)
 end
 
 function post_still(path; post = "visit", size = (1280, 720), samples = 256, hour = 11.0, rasterize = false)
+    # s207: the castplate trace was killed twice at the 14 GB limit; the clay film got through with one compile at a
+    # time and no warm-up step_systems! (NOTES 'Traced render memory'): do the same for the newer posts
+    lean = post in ("castplate",)
+    lean && (ENV["MANTLE_COMPILE_TASKS"] = "1")
     g = NG.Game(NG.game_root(); quiet = true)
     w = g.world
     NG.skip_to_hour!(w, hour)
@@ -686,7 +713,8 @@ function post_still(path; post = "visit", size = (1280, 720), samples = 256, hou
     scene = Scene(root_scene; viewport = Rect2i(0, 0, size...), lights = NG.stage_lights(w))
     cam3d!(scene)
     g.stage = NG.Stage(scene, w; show_names = false)
-    for _ in 1:3
+    # lean: ONE warm-up step (none left the cove sand drawn as lawn in the trace: media/s207 take b)
+    for _ in 1:(lean ? 1 : 3)
         Base.invokelatest(NG.step_systems!, g, 1 / 30)
     end
     eye, target = Base.invokelatest(setup_post!, g, post)

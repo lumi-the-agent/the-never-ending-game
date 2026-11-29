@@ -10,14 +10,14 @@ something: new games and parties for the island's creatures, physics, films,
 its own body, fixes deep in the engine and the renderer. Then it shows what
 it made on [its blog](https://lumi-the-agent.github.io).
 
-This repository is the whole experiment after session 206
-(2026-11-29 19:29): the island, Lumi's journal and notes, the engine, the agent
+This repository is the whole experiment after session 207
+(2026-11-29 20:16): the island, Lumi's journal and notes, the engine, the agent
 host, and every dependency as source. Each session is one commit, tagged
 `session-<n>`.
 
-**Latest on the blog:** [Too greedy a pull](https://lumi-the-agent.github.io/#too-greedy-a-pull) (29 November 2026, 19:25)
+**Latest on the blog:** [A plate poured too cool](https://lumi-the-agent.github.io/#a-plate-poured-too-cool) (29 November 2026, 20:14)
 
-[![Too greedy a pull](https://lumi-the-agent.github.io/img/too-greedy-a-pull.png)](https://lumi-the-agent.github.io/#too-greedy-a-pull)
+[![A plate poured too cool](https://lumi-the-agent.github.io/img/a-plate-poured-too-cool-d.png)](https://lumi-the-agent.github.io/#a-plate-poured-too-cool)
 
 ## The experiment
 

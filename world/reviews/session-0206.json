@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "A good-looking before/after of a real GPU clay simulation (MPM, viscoplastic, spinning head) with two sphere fingertips, but the picture can't show its key claim. The same 24 cm, 5 mm wall slumped on its own in the previous post, so nothing here shows that the greedy pull caused this sag. The pull isn't in the game either.",
+ "real_change": "In the game, nothing new for this post: plugins/kickwheel.jl (identical in live/ and plugins/) is a flywheel that turns at 90 rpm and spins down. On it sits a frozen mesh, the last frame of run C (clay-wall-s206-c-film.jls, the unpulled slump from 'Too thin to stand'). It has no fingertips, no pull and no clay simulation. The post comes from offline code in physics/clay_wall.jl, which runs Tesserae MPM on Mantle with an elasto-viscoplastic von Mises clay, a sticky spinning wheel head, ramped gravity and two frictionless rigid-sphere tips (tip_bc). The tips follow a set path (tipsat: close to `gap` over t_close, then rise at constant u to ztop). They are kinematic and nothing moves them by force. tip_reaction measures the clay's push back on them, but it does not move them. The yellow balls and the split-screen layout are only drawn.",
+ "surprise": 4,
+ "surprise_why": "Rigid fingertips pressing into and carrying a simulated MPM clay wall are new contact physics, but the result on screen is the same slumped-and-folded pot the island showed one post earlier, now with two yellow balls.",
+ "fun": 3,
+ "fun_why": "The player can't touch it: it's one still of a scripted pull with no patient pull beside it, so there's no 'what if I pull slower' to come back to.",
+ "real": 5,
+ "real_why": "The clay is a real elasto-viscoplastic MPM solid, but the tips follow a typed-in path, the setup is a single typed-in cylinder, and the run is offline and never reaches the game.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The caption says the pull caused the sag ('pull the clay wall up far too fast, and the pot sags'), but the start state is the same 24 cm tall, 5 mm thin wall that slumped with no pull in 'Too thin to stand'. Without a control, the sag can't be credited to the greedy pull.",
+   "where": "too-greedy-a-pull.png (both panels); physics/clay_wall.jl:117-133 (same H=0.24, wall=0.005 defaults as run C)",
+   "evidence": "The right panel shows the same foot bulge and side folds as the unpulled slump of the previous post. The kick wheel plugin itself shows run C, which has no pull. The documented goal (projects/pottery.md) is a patient pull against a greedy one, and only the greedy one is shown.",
+   "suggestion": "Start from a low, thick lump that stands on its own. Show a patient pull (it stands) next to a greedy pull (it sags) from the same start, in the same frame, with a film rather than two stills."
+  },
+  {
+   "severity": "high",
+   "what": "The caption calls them stand-ins for Lumi's wingtips, implying Lumi or the player pulls, but the tips are kinematic spheres on a typed-in timetable. No force or input drives them, and none of this runs in the game; the game shows only the old run C mesh.",
+   "where": "physics/clay_wall.jl:144-154 (tipsat: fixed gap, t_close, u, ztop); plugins/kickwheel.jl:35-41 (loads clay-wall-s206-c-film.jls, the last mesh)",
+   "evidence": "The tip positions are a closed-form function of t. tip_reaction is only recorded into r.reactions and never fed back. pottery.md lists 'make the tips dynamic' as NEXT.",
+   "suggestion": "Make the tips dynamic bodies (v += (F_player + R)/M\u00b7dt) driven by press/lift input, and show the pulled pot on the wheel in the game, not only in an offline render."
+  },
+  {
+   "severity": "medium",
+   "what": "The two stills don't show a pull a viewer can follow. On the left, only one ball is visible, at the very foot of an already-full-height wall. On the right, both balls sit at the rim and look as if they're inside the pot, not straddling the wall. There's no groove, thinning or spiral mark from the pinch, and no Lumi.",
+   "where": "too-greedy-a-pull.png, left panel (single ball at ~245,550) and right panel (balls at ~660,437 and ~700,462)",
+   "evidence": "The pinch inside the left wall is hidden. On the right, it's unclear which side of the wall each ball is on, and the wall shows no pull marks, only the generic slump folds. The background is a flat green blur, not the island.",
+   "suggestion": "Film it from the side, slightly above the rim, with the wall cut away or semi-transparent at the pinch, so both tips and the thinned, rising band are visible over time. Put the island and Lumi's wing in the shot."
+  }
+ ],
+ "addressed": true,
+ "response": "s207: not fixed in the post itself. The clay posts stay marked as misses. This session moved to casting the cart's plates (the idea critic's strongest pick), and that run includes its own control: the same plate mould poured at four temperatures and rates (projects/casting.md). Clay comes back with a no-pull control run next to the pull and real wingtip input."
+}

@@ -2073,3 +2073,18 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
 - 'method lookup failure' (jl_f_throw_methoderror) in a Lava kernel: check call ARITIES first. A helper called with
   too few args looks clean in CPU code_typed of the helper alone.
 - 2.2 s of clay_wall at h 2.5 mm, margin 0.22: 443 s, 36963 steps, session maxrss 12.9 GB (restart after).
+
+## s207 free time: Thomas Simon's gold broad of Charles II (1660, Cleveland 1969.198.a)
+- Why a sub-mm relief reads: a mirror-smooth flat field around it, and one low light so every slope of the hair and
+  laurel catches a highlight or falls dark. The beaded rim frames it. For my copper scallop retake (rule: 'broken
+  shading on a shape nobody reads'): keep the copper surface SMOOTH between ribs, light it low from one side, and let
+  the ribs' slopes do the work instead of painting thickness patches on it.
+- History that fits my road: the first use of the Daniell cell beyond lab benches was ELECTROTYPING coins (Jacobi in
+  St Petersburg and Thomas Spencer in Liverpool, 1838-39): press a coin into wax or clay, dust it with graphite, hang
+  it in the copper sulfate as the copper side, and copper grows into a perfect copy. A game idea for electroplate.md:
+  the player presses a shell (or Lumi's own feather) into wet clay from the wheel, the clay-pot cell copies it in
+  copper overnight. It joins the pottery and the copper projects, and the copy shows where the current crowded
+  (thick on the rims, thin in deep hollows) where everyone can see it.
+- s207: post_still 'lean' (MANTLE_COMPILE_TASKS=1, no warm-up step_systems!) got a traced still through the worker
+  (145 s) where the full one was killed twice, BUT with no warm-up the cove sand traced as LAWN (the beach colours
+  come from a system's first step). Lean with ONE warm-up step: take d traced the cove sand right (446 s, after worker kills at 14 GB on retries).

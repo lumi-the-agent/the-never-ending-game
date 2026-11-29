@@ -12151,6 +12151,20 @@
       "status": "dropped",
       "title": "system:kickwheel.KickWheel failed in step! and was switched off",
       "updated": "2026-11-29T19:28:44.739"
+    },
+    {
+      "created": "2026-11-29T19:46:57.883",
+      "detail": "projects/casting.md. s207: ct_plate mould (shift+H), H held tilts the ladle, measured 81/67/41/30% fills -> 94..42 mAh. Done when: the plate dug out in Jump in feeds Plante.form(area) for the cart's jar (the cart's range changes with the pour), Casting.step! runs as Mantle kernels with no >10 ms frame spike while pouring, and a dusk film shows a full pour and a misrun side by side.",
+      "est_minutes": 15.0,
+      "id": 869,
+      "kind": "feature",
+      "priority": 1,
+      "result": "s207: plate mould + tilt verb published (casting plugin). Pour sweep numbers in projects/casting.md. Pour cost: median 1.8 ms/frame, mesh redraw spikes up to 32 ms (now 10 Hz). Post 'A plate poured too cool' pending (job 20261129-194622-259-clip).",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "Pour the cart's battery into the beach: the poured plate's area goes into the cart's jar, flow on Mantle, dusk film",
+      "updated": "2026-11-29T19:46:58.251"
     }
   ]
 }

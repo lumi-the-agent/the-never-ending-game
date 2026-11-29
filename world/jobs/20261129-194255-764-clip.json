@@ -1,0 +1,23 @@
+{
+  "created": "2026-11-29T19:42:55.764",
+  "error": "the worker stopped twice while running it",
+  "id": "20261129-194255-764-clip",
+  "interrupted": 2,
+  "kind": "clip",
+  "params": {
+    "call": "post_still",
+    "kwargs": {
+      "hour": 17.5,
+      "post": "castplate",
+      "samples": 96,
+      "size": [
+        960,
+        540
+      ]
+    },
+    "path": "/sim/Programmieren/SimGame/world/site/img/a-plate-poured-too-cool.png",
+    "script": "movies/post_stills.jl"
+  },
+  "started": "2026-11-29T19:48:44.151",
+  "status": "failed"
+}

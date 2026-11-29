@@ -51,6 +51,26 @@ function ct_foot(yaw)
     g
 end
 
+"""
+A battery plate's mould as a depth map (s207): a 4 cm pour cup 15 mm deep at the patch's middle (the ladle's cell),
+a 2 cm gate 10 mm deep, then the plate itself, `L` x `W` m and `d` deep, running forward along `yaw`. The plate's
+cells are what Plante forms: `ct_plate_area` measures how much of it the lead really filled.
+"""
+function ct_plate(yaw; L = 0.24, W = 0.16, d = 0.006)
+    g = zeros(CT_N, CT_N); c = (CT_N + 1) / 2
+    for j in 1:CT_N, i in 1:CT_N
+        x = (i - c) * CT_DX; y = (j - c) * CT_DX
+        u = x * cos(yaw) + y * sin(yaw); v = -x * sin(yaw) + y * cos(yaw)
+        g[i, j] = (abs(u) <= 0.02 && abs(v) <= 0.02) ? -0.015 :
+                  (0.02 < u <= 0.04 && abs(v) <= 0.02) ? -0.010 :
+                  (0.04 < u <= 0.04 + L && abs(v) <= W / 2) ? -d : 0.0
+    end
+    g
+end
+ct_plate_cells(yaw; L = 0.24, W = 0.16, d = 0.006) = findall(==(-d), ct_plate(yaw; L, W, d))
+"The plate area (m2) the lead filled at least half deep."
+ct_plate_area(p, cells; d = 0.006) = count(k -> p.ds[k] > 0.5d, cells) * CT_DX^2
+
 ct_pt(i, j, o, ter, z) = Point3f(o[1] + (i - (CT_N + 1) / 2) * CT_DX, o[2] + (j - (CT_N + 1) / 2) * CT_DX, ter[i, j] + ct_lift() + z)
 
 function ct_grid_mesh(o, ter, zf)
@@ -187,7 +207,7 @@ function ct_stamp!(game, lumi)
     yaw = lumi.yaw + NG.species_of(lumi).heading
     o = (lumi.pos[1] + 0.35 * cos(yaw), lumi.pos[2] + 0.35 * sin(yaw))
     ter = [NG.terrain_height(is, Float32(o[1] + (i - (CT_N + 1) / 2) * CT_DX), Float32(o[2] + (j - (CT_N + 1) / 2) * CT_DX)) for i in 1:CT_N, j in 1:CT_N]
-    ground = ct_foot(yaw)
+    ground = get(CAST, :shape, :foot) == :plate ? ct_plate(yaw) : ct_foot(yaw)
     ys = isdefined(Main, :LANDYACHT) ? get(Main.LANDYACHT, :sand, nothing) : nothing
     half = CT_N * CT_DX / 2 + 0.05
     on_yacht_sand = ys !== nothing && ys.x0 + half < o[1] < ys.x0 + 6.0 - half && ys.y0 + half < o[2] < ys.y0 + 6.0 - half
@@ -199,7 +219,7 @@ function ct_stamp!(game, lumi)
         tile, tcol, ter = ct_press_tile!(sc, is, o, ground)
         CAST[:sandplot] = mesh!(sc, tile; color = tcol, material = NG.Hikari.Diffuse(color = (1, 1, 1)), name = :cast_sand)
     end
-    p = Casting.Pour(ground, CT_DX)
+    p = Casting.Pour(ground, CT_DX); CAST[:drawn_t] = -1.0
     CAST[:pour] = p; CAST[:o] = o; CAST[:ter] = ter; CAST[:yaw] = yaw
     CAST[:backstep] = game.world.t + 3.0                          # step back off the print (ct_backstep!)
     CAST[:volume] = -sum(ground) * CT_DX^2 * 1.03                    # the print's volume, and a little over
@@ -237,16 +257,25 @@ end
 "The pour's cell: the print's heel pad (the deepest point, the middle of the patch)."
 ct_src() = ((CT_N + 1) ÷ 2, (CT_N + 1) ÷ 2)
 
+"""The ladle's stream (m3/s). A plate is poured by hand: holding H tips the ladle (30 cm3/s), letting go leaves a
+trickle (6 cm3/s); too slow and the front freezes short, too fast and the cup overflows (projects/casting.md s207).
+A foot print keeps the steady CT_RATE. CAST[:rate] overrides both (films)."""
+ct_rate() = haskey(CAST, :rate) ? CAST[:rate] : get(CAST, :shape, :foot) == :plate ? (get(CAST, :tilt, false) ? 30e-6 : 6e-6) : CT_RATE
+
 function ct_pour_step!(game, dt)
     p = CAST[:pour]
     n = clamp(round(Int, dt / 1e-3), 1, 60)                     # 1 ms steps (the front moves ~30 cm/s on 1 cm cells)
     for _ in 1:n
-        r = p.poured < CAST[:volume] ? CT_RATE : 0.0
-        Casting.step!(p, 1e-3; src = ct_src(), rate = r, Tpour = 400.0, sand = Casting.SANDS[:damp])
+        r = p.poured < CAST[:volume] ? ct_rate() : 0.0
+        Casting.step!(p, 1e-3; src = ct_src(), rate = r, Tpour = get(CAST, :tpour, 400.0), sand = Casting.SANDS[:damp])
     end
     o, ter = CAST[:o], CAST[:ter]
-    CAST[:solidplot][1][] = ct_grid_mesh(o, ter, ct_solid_z(p))
-    CAST[:liquidplot][1][] = ct_grid_mesh(o, ter, ct_liquid_z(p))
+    # s207: the two 70x70 meshes cost ~12 ms a frame to rebuild and upload (the flow itself 3.7 ms): redraw at 10 Hz
+    if p.t - get(CAST, :drawn_t, -1.0) >= 0.1 || dt <= 0.001
+        CAST[:solidplot][1][] = ct_grid_mesh(o, ter, ct_solid_z(p))
+        CAST[:liquidplot][1][] = ct_grid_mesh(o, ter, ct_liquid_z(p))
+        CAST[:drawn_t] = p.t
+    end
     pouring = p.poured < CAST[:volume]
     sp = get(CAST, :streamplot, nothing)
     if pouring && sp === nothing
@@ -258,6 +287,7 @@ function ct_pour_step!(game, dt)
     end
     if !pouring && all(<(1e-7), p.dl)
         CAST[:stage] = :cast
+        CAST[:solidplot][1][] = ct_grid_mesh(o, ter, ct_solid_z(p)); CAST[:liquidplot][1][] = ct_grid_mesh(o, ter, ct_liquid_z(p))
         c = CAST[:result] = Casting.casting(p)
         NG.log_event!(game.log, game.world.t, :cast_frozen; g = round(1000c.kg, digits = 0), cells = c.cells, s = round(p.t, digits = 1))
     end
@@ -373,7 +403,8 @@ function NG.step!(::CastingSys, game, dt)
         on_ys = ys !== nothing && ys.x0 < lumi.pos[1] < ys.x0 + 6.0 && ys.y0 < lumi.pos[2] < ys.y0 + 6.0
         sandy = bw > 0.5 || on_ys || NG.ground(w.island, (lumi.pos[1], lumi.pos[2]))[3] < 0.36f0
         if (st == :none || st == :lifted || !near) && st != :pouring
-            sandy ? ct_stamp!(game, lumi) : NG.say!(w, lumi, "I need sand for a mould (the beach)"; duration = 3.0)
+            # shift+H stamps a battery plate's mould instead of a foot (s207)
+            sandy ? (CAST[:shape] = Makie.Keyboard.left_shift in game.keys_down ? :plate : :foot; delete!(CAST, :rate); ct_stamp!(game, lumi)) : NG.say!(w, lumi, "I need sand for a mould (the beach)"; duration = 3.0)
         elseif st == :print
             CAST[:stage] = :pouring
             NG.log_event!(game.log, w.t, :cast_pour)
@@ -382,6 +413,7 @@ function NG.step!(::CastingSys, game, dt)
         end
     end
     CAST[:h_was] = h_now
+    CAST[:tilt] = h_now                                          # holding H tips the ladle further: a fuller stream
     playing && ct_backstep!(game, lumi, dt)
     get(CAST, :stage, :none) == :pouring && ct_pour_step!(game, dt)
     return

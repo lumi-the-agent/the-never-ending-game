@@ -3,45 +3,66 @@
   "annoyed": [
     {
       "post": "too-thin-to-stand",
-      "session": 206,
+      "session": 207,
       "title": "Too thin to stand",
       "weight": 1.0,
-      "what": "The top half of every frame (whole storyboard, all three full-size frames) is a flat, featureless green plane with no horizon, grass, light falloff or anything of the island; the wheel and clay sit in the lower third with nothing around them, so it reads as plain shapes on bare ground."
+      "what": "The backdrop is the same flat green void in every frame of the storyboard and at 25/50/75%. There is no island, sky or ground beyond the wheel, so it looks like a test render."
+    },
+    {
+      "post": "a-plate-poured-too-cool",
+      "session": 207,
+      "title": "A plate poured too cool",
+      "weight": 1.0,
+      "what": "The lead does not look like metal: the poured area is a flat, matte grey patch with no sheen or thickness that reads like a shadow cast on the sand, not a frozen plate of lead."
     },
     {
       "post": "too-greedy-a-pull",
-      "session": 206,
+      "session": 207,
       "title": "Too greedy a pull",
       "weight": 1.0,
-      "what": "Caption says 'the clay under them has slumped into a fold', but in the right panel the big fold and bulge are on the left and lower side of the pot. The two balls sit at the rim on the far right, above wall that is still fairly straight. The picture doesn't show the slump being under the tips."
+      "what": "The 'wingtips' are two bare yellow spheres, and the caption itself calls them stand-ins. They are placeholder primitives, not a body pulling clay."
+    },
+    {
+      "post": "",
+      "session": 206,
+      "title": "too-greedy-a-pull.png (both panels); physics/clay_wall.jl:117-133 (same H=0.24, wall=0.005 defaults as run C)",
+      "weight": 0.6,
+      "what": "The caption says the pull caused the sag ('pull the clay wall up far too fast, and the pot sags'), but the start state is the same 24 cm tall, 5 mm thin wall that slumped with no pull in 'Too thin to stand'. Without a control, the sag can't be credited to the greedy pull."
+    },
+    {
+      "post": "",
+      "session": 206,
+      "title": "physics/clay_wall.jl:144-154 (tipsat: fixed gap, t_close, u, ztop); plugins/kickwheel.jl:35-41 (loads clay-wall-s206-c-film.jls, the last mesh)",
+      "weight": 0.6,
+      "what": "The caption calls them stand-ins for Lumi's wingtips, implying Lumi or the player pulls, but the tips are kinematic spheres on a typed-in timetable. No force or input drives them, and none of this runs in the game; the game shows only the old run C mesh."
     },
     {
       "post": "",
       "session": 205,
       "title": "storyboard frames 12-16, too-thin-to-stand-at-75.jpg (upper left of the heap)",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "Three thin slivers of clay hang frozen in the air above the collapsed heap from the fold onwards until the film ends. They neither fall nor move."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T19:29:38",
+  "ended": "2026-11-29T20:16:00",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.61,
-    "picture": 1.32,
-    "self": 0.03,
+    "feature": 0.97,
+    "picture": 1.79,
+    "self": 0.02,
     "sound": 0.01
   },
   "forms": [
     {
       "form": "Physics study of simulated objects moving alone, filmed",
       "posts": [
+        "A plate poured too cool",
         "Too greedy a pull",
         "Too thin to stand",
         "It drives itself",
         "Over the edge",
         "The jars slide back",
-        "Stuck in the dry sand",
         "Off the end of the planks"
       ]
     },
@@ -364,13 +385,6 @@
   ],
   "joy": 0.01,
   "judged_posts": [
-    {
-      "form": "Physics study of a single falling object, filmed",
-      "recipe": "one simulated object falls slowly onto a surface, static camera",
-      "session": 128,
-      "title": "A letter falls",
-      "what": "From a fixed high view a white sheet drifts slowly down past a bush and settles onto a brown plank among flowers, and the film stops there; nothing else on the island changes."
-    },
     {
       "form": "Change to how the island sounds, heard from a fixed spot (acoustic film)",
       "recipe": "static hidden ear, traced echo on the soundtrack, failed take",
@@ -783,6 +797,13 @@
       "session": 206,
       "title": "Too greedy a pull",
       "what": "On the potter's wheel, two yellow stand-in fingertips pull the simulated wet-clay wall upward too fast, and the pot sags to about half its height; the only change is the slumped clay."
+    },
+    {
+      "form": "Physics study of simulated objects moving alone, filmed",
+      "recipe": "simulated material process run once, it falls short and is shown failed",
+      "session": 207,
+      "title": "A plate poured too cool",
+      "what": "A simulated lead pour into a sand-stamped battery plate mould, poured too cool and slow, so the metal freezes before it fills even half the plate and is left as a short, failed casting."
     }
   ],
   "kinds_ever": [
@@ -807,21 +828,21 @@
     "factor": 0.1,
     "form": "Physics study of simulated objects moving alone, filmed",
     "form_count": 6,
-    "nearest": "Too thin to stand",
-    "post": "Too greedy a pull",
+    "nearest": "Too greedy a pull",
+    "post": "A plate poured too cool",
     "score": 10,
-    "session": 206,
-    "shared": "same wet clay on the potter's wheel, same payoff of the wall slumping; new is tools pressing on it",
+    "session": 207,
+    "shared": "a new material-forming simulation shown failing; same failed-craft payoff, but a new process (casting flow that freezes)",
     "similarity": 6
   },
   "last_surprise": {
-    "fun": 4,
-    "score": 6.0,
-    "session": 205,
-    "why": "Clay you can watch yield, flow and fold as a continuum is something the island never had; still, it is a single offline drop test of a cylinder rather than something thrown or played with."
+    "fun": 3,
+    "score": 4.5,
+    "session": 206,
+    "why": "Rigid fingertips pressing into and carrying a simulated MPM clay wall are new contact physics, but the result on screen is the same slumped-and-folded pot the island showed one post earlier, now with two yellow balls."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T18:47:51",
+  "perceived_until": "2026-11-29T19:30:13",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -835,61 +856,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 1.0,
-        "picture": 0.0,
-        "post": 1.0,
-        "self": 1.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "jar_charging",
-          "who": 1
-        },
-        {
-          "kind": "jar_quiet",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "film",
-        "polish",
-        "post",
-        "self"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/films/sails-by-the-pots.mp4"
-      ],
-      "new_plugins": [],
-      "points": 1.5,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "Physics study of simulated objects moving alone, filmed",
-        "form_count": 5,
-        "nearest": "Six clay pots",
-        "post": "Sails by the pots",
-        "score": 10,
-        "shared": "unattended device running steadily, fixed camera, the clay pots, no visible event or consequence",
-        "similarity": 7
-      },
-      "session": 187,
-      "touched": [
-        "windmill.jl"
-      ],
-      "values": {
-        "film": 6.0,
-        "polish": 1.0,
-        "post": 2.0,
-        "self": 5.9
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1679,6 +1645,50 @@
         "post": 2.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 1.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "picture",
+        "polish",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/a-plate-poured-too-cool-d.png"
+      ],
+      "new_plugins": [],
+      "points": 0.3,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving alone, filmed",
+        "form_count": 6,
+        "nearest": "Too greedy a pull",
+        "post": "A plate poured too cool",
+        "score": 10,
+        "shared": "a new material-forming simulation shown failing; same failed-craft payoff, but a new process (casting flow that freezes)",
+        "similarity": 6
+      },
+      "session": 207,
+      "touched": [
+        "casting.jl"
+      ],
+      "values": {
+        "picture": 0.2,
+        "polish": 1.0,
+        "post": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1976,6 +1986,7 @@
       "site/img/the-edge-goes-into-the-jar.png",
       "site/img/thought-traced.png",
       "site/img/thunderstorm-zap.png",
+      "site/img/too-greedy-a-pull.png",
       "site/img/tune-dance.png",
       "site/img/visit-traced.png",
       "site/img/voice-laugh.png",
@@ -2071,6 +2082,7 @@
       "irondrum.jl": 1.7958895715975273e9,
       "ironsand.jl": 1.7957961207895675e9,
       "islandnow.jl": 1.7956168788952758e9,
+      "kickwheel.jl": 1.7959769237848196e9,
       "kiln.jl": 1.7957712256891387e9,
       "knock.jl": 1.795763934992228e9,
       "lamplight.jl": 1.795749092963664e9,
@@ -2122,11 +2134,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 159,
+    "posts": 160,
     "self": "8271952318550364617",
     "wishes": 24
   },
-  "started": "2026-11-29T18:53:30",
+  "started": "2026-11-29T19:35:54",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2372,7 +2384,9 @@
       "ParameterEstimocean.FreeParameters",
       "WaveOpticsPropagation.set_center!",
       "JetPackTransforms.JopDwt",
-      "CompScienceMeshes.skeleton"
+      "CompScienceMeshes.skeleton",
+      "LogitSamplers.logitsample_categorical",
+      "Unitful.dimension"
     ],
     "games": [
       "Super Mario 64",
@@ -2626,7 +2640,10 @@
       "Metroid (video game)",
       "Return of the Obra Dinn",
       "Spelunky",
-      "Bubble Bobble (video game)"
+      "Bubble Bobble (video game)",
+      "Dragon Age: Origins",
+      "Batman: Arkham Asylum",
+      "Crash Bandicoot: Warped"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3194,7 +3211,10 @@
       "SimulationLogger",
       "KitBase",
       "CellMetabolismBase",
-      "ExoplanetsSysSim"
+      "ExoplanetsSysSim",
+      "DiffEqPhysics",
+      "DelaySSAToolkit",
+      "GeometricEquations"
     ],
     "vision": [
       "UVDocRunner",
@@ -3214,8 +3234,9 @@
       "QwenImageEditRunner",
       "PPDocLayoutRunner",
       "Hunyuan3DRunner",
-      "DemucsRunner"
+      "DemucsRunner",
+      "ProPainterRunner"
     ]
   },
-  "surprise_seen": 205
+  "surprise_seen": 206
 }

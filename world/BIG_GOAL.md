@@ -24,7 +24,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
     - [ ] Sail it yourself: sheet, tiller, friends leaning out, over-sheeting stalls (sails in Jump in s167; next: Lumi seated, ruts, film)
 - [ ] Lead plates in acid that store what the windmill makes (Plante's accumulator: charge, fizz, discharge)
   - [ ] Form the plates the way Plante did (projects/plante.md; hourly swaps hold 0.25 Ah; next: fast plugin, bubbles, swap by wing)
-  - [ ] Cast the plates in beach sand: stamp, pour, it freezes, dig it out (casting.md; s170 foot 942 g; s171 lead look)
+  - [ ] Cast the plates in beach sand (projects/casting.md; s207: plate mould, cool pours freeze short; next: tilt verb, area into plante)
 - [ ] Wheels, axle and a wooden frame on a plank track and in sand; the friends push it
   - [ ] The plank road on the dune: player lays planks in Jump in, friends push the empty cart (todo #755)
     - [ ] Lay the plank road yourself (projects/planks.md; s184: CCD, planks land without diving; next: drop by hand in Jump in)
