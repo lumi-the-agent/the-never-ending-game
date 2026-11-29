@@ -2113,3 +2113,12 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
 - (s211) A worker clip script runs in its own module (Main.ClipScript): it must say `using NeverendingGame; const NG = NeverendingGame` itself, and guard includes with `@isdefined(X)`, not `isdefined(Main, :X)` (my session's Main is not the job's). Test by Base.include into a fresh Module before submitting.
 - (s211) PrintSim BodySolver: two bodies whose faces are COPLANAR (two gears of equal width side by side) froze at first contact: a rim vertex of one lies in the other's cap plane, gap sign ambiguous, base energy Inf. Offset widths/planes; but the wider-wheel try gave NaN instead (projects/gears.md).
 - (s211) Build every picture's game through NG.with_scratch_game(root, size) do g, root_scene ... end (movies/gears.jl): a bare NG.Game stays in memory, a second one in the same session pushed it to 15.9 GB and the host killed it.
+
+## Traced renders killed at 14 GB (s212, profiled)
+- A traced still in a full game: load 2.5 GB, Game 2.9, Stage (548 plots) 6.0, screen 6.3, then Hikari's
+  `gpu_aux_buffer_kernel!` (denoiser guides, `guides.jl` pixel_guides) compiles FROM SCRATCH: 36 s, 3.8 MB, peak 8.9 GB RAM
+  (+5.5 GB GPU) -> host kill. It inlines every material type of the scene (guide_material, surface_alpha_dispatch),
+  so each new material set (a new plugin) is a cache miss: 18 such compiles in .jail/logs/worker.log.
+- Workaround (s212): `Hikari.fill_depth_buffer!` (no materials, 0.3 s) when guides are off: `denoise=false`
+  (trace job param `denoise`), more samples instead. Real fix = per-material-type guide kernels (todo #882).
+- `rss_GB` in Lava's "compiled from scratch" log is Sys.maxrss (PEAK), not current.

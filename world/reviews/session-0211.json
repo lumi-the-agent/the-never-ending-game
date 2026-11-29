@@ -1,0 +1,36 @@
+{
+  "addressed": true,
+  "findings": [
+    {
+      "evidence": "All 16 frames show the same framing: a jar body with its rim cut off at the top of the image, a dark plate, and white squares that grow denser from frame 1 to frame 4 and then barely change. No cords, lugs or pots are visible (the red blur at the right is the only pot). Nothing in the picture changes at the 50-minute stop or at the restart.",
+      "severity": "high",
+      "suggestion": "Pull the camera back so the jar top, both lugs, the cord to the pots and the drum are in shot. Show the solve's own state: bubbles or a darkening acid in the pores, the drum turning and stopping, or a small sagging voltage needle driven by V(t). Then the stop and the restart after the rest become events you can see.",
+      "what": "The film does not show what the caption says. There is no visible pull, no stop when the acid runs out, no ten-minute rest and no three minutes more. The only cue for the rests, the cord unclipped from the lug, is outside the frame, and the sulphate share never goes down during a rest, so the 'breath back' cannot be seen at all.",
+      "where": "jar-breath storyboard, all 16 frames; jar-breath-at-25/50/75.jpg"
+    },
+    {
+      "evidence": "In the full-size frames the white squares are crisp, axis-aligned quads on a flat slab. The glass is fine, but the scene behind it is a blurred red cylinder and a beige ramp. The author's own journal says: 'the camera sits on the sand, the jar top is cut and the sulphate reads as pixel confetti'.",
+      "severity": "medium",
+      "suggestion": "Make the sulphate a roughness/colour change on the paste texture (a blended white crust that follows the solved depth share), give the paste a porous normal map, and frame the shot from table height with the whole jar in view.",
+      "what": "The picture is poor. The camera is on the sand and almost touching the glass, the jar is cropped, and the second (brown PbO2) plate behind is lost. The sulphate is drawn as hard square stickers that read as pixel confetti or TV snow, not as a white crust on paste.",
+      "where": "jar-breath-at-50.jpg; movies/jarbreath.jl:13 (bf_speckle) and eye=(0.17,-0.21,0.13)"
+    },
+    {
+      "evidence": "The rec loop switches onph off after 600 s regardless of V, and 2990 s is reached only after the clips at 600 s and 1800 s. No plugin includes physics/jarbreath.jl.",
+      "severity": "medium",
+      "suggestion": "Couple JarBreath.step! into the cart's jar step so the cart itself stalls and creeps on after a rest, and film that. In the caption, say the jar was pulled in ten-minute bouts.",
+      "what": "The caption presents this as a jar by the clay pots in the island, but the breath model exists only in an offline film script. The cart and the jars in the game still use the old fixed-voltage discharge, and the 600 s on/off rhythm is a schedule typed into the film loop, so the caption also leaves out the two earlier forced rests before the 50-minute starve.",
+      "where": "movies/jarbreath.jl:48-53; projects/jarbreath.md 'Next: (2) couple JarBreath.step! into cartdrive.jl'"
+    }
+  ],
+  "fun": 2,
+  "fun_why": "Nothing happens that a viewer can read: no current, no voltage, no stop and no restart are visible. You cannot play with it yet, because the cart does not use the solve.",
+  "real": 5,
+  "real_change": "Simulated, but only offline for this film: physics/jarbreath.jl (s210) solves H2SO4 diffusion through 1.5 mm of porous paste (30 cells, Bruggeman D_eff) plus the free acid in the half-gap. The reaction is shared out by c*solid in each depth cell, the voltage comes from Nernst on the local acid minus the IR drop, and the jar starves at 2990 s and recovers after a rest. movies/jarbreath.jl replays this solve on a 600 s on / 600 s off schedule. Only drawn: the jar, plates, acid, cords and the white speckle. The speckle is a random threshold mask on the solved sulphate share of the three outer cells. Rests show only as one cord end moving off its lug, and that happens above the frame. The solve is not coupled into the game: the cart still runs on Plante.discharge!, which the project notes list as the next step. The session's only changed plugin, sundial.jl, is an unrelated static equatorial sundial whose shadow is cast by the renderer. No post shows it.",
+  "real_why": "An honest Fick + Nernst + IR model, no Peukert fit, and the recovery emerges from the solve. But it is a single 1-D face with one geometry and constant activity, run only in a film script and not in the game, so it stays at the one-setup cap.",
+  "summary": "The physics behind 'Its breath back' is real and honest: a 1-D Fick solve of acid diffusing through pasted plates, where the stop-then-recover comes out of diffusion and nobody typed it in. The film shows none of it. For 4 seconds a camera sitting low on the sand looks at a glass jar cut off at the top, and white square confetti slowly thickens on a dark slab. The pull, the stop, the rest and the 'breath back' cannot be seen.",
+  "superseded_by": "perfectionist-0211.json",
+  "surprise": 4,
+  "surprise_why": "Diffusion-limited sag and recovery is new physics for the island and a nice idea, but the film shows only a speckle texture thickening on a slab, which looks like the earlier 'Swap the leads' and 'Lead in glass' jar shots.",
+  "verdict": "needs_work"
+}

@@ -875,7 +875,12 @@ function refresh_guides!(screen::Screen, state::RayMakieState; guides::Bool = sc
     # Adapt is cheap: reads scene.accel.static_tlas after a no-op sync!.
     adapted_scene = Adapt.adapt(screen.config.device, state.hikari_scene)
     has_infinite_lights = any(Hikari.is_infinite_light, state.hikari_scene.lights.data_order)
-    Hikari.fill_aux_buffers!(state.film, adapted_scene, state.camera[]; has_infinite_lights, grid)
+    if guides
+        Hikari.fill_aux_buffers!(state.film, adapted_scene, state.camera[]; has_infinite_lights, grid)
+    else
+        # Only depth is read: no material kernel to compile per scene (s212, the 14 GB worker kills).
+        Hikari.fill_depth_buffer!(state.film, adapted_scene, state.camera[]; has_infinite_lights)
+    end
     state.guide_grid = grid
     return
 end

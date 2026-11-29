@@ -10390,7 +10390,7 @@
     },
     {
       "created": "2026-11-27T23:15:34.123",
-      "detail": "perfectionist-0196 [materials, high]: In 'It drives itself' and 'The cart rolls as one body' the three jars read as opaque dark-green slabs: no meniscus, no plates through the glass, no refraction of the deck behind them. The drum dynamo is two black boxes. The sand is flat yellow with no grain or wet edge.\nWhere: world/site/films/it-drives-itself.mp4\nSuggestion: Use clear thin-walled glass with an acid volume (slight yellow absorption), the grey and brown plates sharp behind it, and copper leads that sag. Use a sand texture with grains and a darker wet rut behind the wheels. Light it low and from the side so the glass shows caustics on the deck.\nDone when: A 64+ spp traced close still of the cart where the plates are readable through the glass and the glass throws a caustic or refracted highlight onto the deck.\nEvidence: reviews/motion/perfectionist-0196/it-drives-itself-strip.jpg",
+      "detail": "perfectionist-0211 [materials, high]: In jar-breath.mp4 the camera sits on the sand with the jar's top cut off. The plate is a black rectangle with white one-pixel dots for lead sulphate, which looks like TV static. The acid is invisible, there are no bubbles, and the sand behind is a flat textureless plane. The glass itself is good.\nWhere: site/img/jar-breath.mp4, the jar-breath lean renderer\nSuggestion: Frame the whole jar at eye height with the pots behind and a low sun through the acid. Give the acid a faint-yellow transmissive medium with a meniscus. Grow the sulphate as a crystalline white crust with displacement and roughness, and send bubbles up off the plates while it charges.\nDone when: A traced still shows the whole jar with a visible liquid level and meniscus, bubbles, and a sulphate crust that reads as crystals at 100% zoom, not single pixels.\nEvidence: world/reviews/p0211/jarbreath.png (frame at 2 s)",
       "est_minutes": 15.0,
       "id": 743,
       "kind": "review",
@@ -10400,7 +10400,7 @@
       "spent_minutes": 0.0,
       "status": "doing",
       "title": "Lead jars: visible acid with bubbles, catenary cords, wet sand under the cart",
-      "updated": "2026-11-29T11:20:13.886"
+      "updated": "2026-11-29T23:43:59.300"
     },
     {
       "created": "2026-11-27T23:41:03.582",
@@ -11132,17 +11132,17 @@
     },
     {
       "created": "2026-11-28T17:39:23.559",
-      "detail": "perfectionist-0202 [fun, high]: A minute of each, played like a first-time player with WASD. Firefly catch: 1/8, the arrow says 'nearest 18 m to your right' and stays there. Hide and seek: 1/4, and only because Cumulus walked into Lumi. Berry race: 0 to 4, Lumi wedged on an empty beach under 'Stuck! Steer round it with A or D'. There are no sounds or marks in the world that lead you, and the follow camera faces away from the target. There's no reason to play twice.\nWhere: Firefly catch, Hide and seek, Berry race\nSuggestion: Lead with the world: fireflies that light the grass under them (a real light in traced mode), giggles that pan in stereo, berry bushes that shake as critters reach them. Let the camera look where you need to go, and give the berry race a physics twist: berries roll downhill, critters bump you.\nDone when: A scripted first-minute run (W plus steering toward the arrow) scores >= 4/8 fireflies, >= 2/4 friends and >= 3 berries, and screenshots show the target in frame.\nEvidence: reviews/play202/log.txt, reviews/p0202/sheet-firefly.jpg, sheet-hide.jpg, sheet-berry.jpg",
+      "detail": "perfectionist-0211 [fun, medium]: A bot that only turns toward the nearest target and walks won the berry race 8 to 2/2/2 in 35 s, found all 4 hiders in 37 s, and caught 5/8 fireflies. The three critters barely contest a berry. By day the fireflies are flat lime discs with flat halo rings that light nothing.\nWhere: plugins/berry_race.jl, hideseek.jl, firefly_catch.jl\nSuggestion: Give each game one physical twist from the island's own physics: berries that roll down the slope when bumped, fireflies that flee Lumi's footsteps (the acoustics already exist), hiders that move when they hear you. Make the rivals cut you off and steal. By day, make the fireflies glowing beetles with emissive abdomens that light the grass under them, and play the game at dusk.\nDone when: The same straight-line bot scores at most 50% of the berries and at most 5/8 fireflies; a traced firefly frame shows each fly lighting the leaves around it.\nEvidence: world/reviews/p0211/play/log.txt, berry-end.png, hide-2.png, firefly-end.png",
       "est_minutes": 30.0,
       "id": 796,
       "kind": "review",
-      "priority": 1,
+      "priority": 2,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Firefly catch: perfect steering gets 7/8 in 60 s, and by day the flies are unlit lime balls",
-      "updated": "2026-11-29T18:47:30.451"
+      "title": "Mini games have no challenge: a straight-line bot wins berry race 8 to 2/2/2",
+      "updated": "2026-11-29T23:43:59.300"
     },
     {
       "created": "2026-11-28T17:39:23.559",
@@ -11375,12 +11375,12 @@
       "id": 813,
       "kind": "feature",
       "priority": 1,
-      "result": "s193: same freeze in the jointed cart (physics/cartbody.jl r7): island_energy[2] = Inf at t 1.401, s.energy index 3194 = point 797 slot 2: a 32-gon jar's bottom-rim vertex (dynamic body) inside deck board mesh 12 of the frame (dynamic body), after sliding over the 8.6 mm gap between boards. Suspect body_pair_ccd / near_triangles keeping only the 2 nearest triangles at a box edge, so the side face it crosses is never tested.",
+      "result": "s193: same freeze in the jointed cart (physics/cartbody.jl r7): island_energy[2] = Inf at t 1.401, s.energy index 3194 = point 797 slot 2: a 32-gon jar's bottom-rim vertex (dynamic body) inside deck board mesh 12 of the frame (dynamic body), after sliding over the 8.6 mm gap between boards. Suspect body_pair_ccd / near_triangles keeping only the 2 nearest triangles at a box edge, so the side face it crosses is never tested.\nperfectionist-0211: Overlaps #877 and #850 (cart drive and braking); the solver limits belong there",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "PrintSim BodySolver: rolling rim on plank friction brake, last tipping-jar freeze, no tunnelling",
-      "updated": "2026-11-29T08:45:54.907"
+      "updated": "2026-11-29T23:43:59.300"
     },
     {
       "created": "2026-11-28T21:22:04.946",
@@ -11655,16 +11655,16 @@
       "id": 833,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0211: The Jump in key card now lists H cast lead and no dead P/X/U/B (play/jump-walk.png)",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Jump in card: dead P/X/U/B verbs listed, the working H cast missing",
-      "updated": "2026-11-29T21:06:57.342"
+      "updated": "2026-11-29T23:43:59.300"
     },
     {
       "created": "2026-11-29T03:36:19.288",
-      "detail": "perfectionist-0208 [creatures, high]: In the creatures sheet, Lumi's close-up is three frames of pine needles with its beak poking out, and the crab's close-up is the inside of a tree canopy with its legs under the trunk. Both stand inside the tree, not behind it.\nWhere: creature placement and separation vs prop colliders\nSuggestion: One shared collision of creatures against tree trunks and canopies (the same step-aside as #279), and a close-up camera that pulls round to a clear side.\nDone when: Two creatures sheets 5 minutes apart show every creature unobstructed, and a check of all creature positions against tree trunk radii finds none inside.\nEvidence: reviews/p208/motion/creatures.png row 1 left, row 3 left; motion-strip.png",
+      "detail": "perfectionist-0211 [creatures, high]: live_motion's close-ups: Lumi is under a pine canopy for the whole 2.4 s strip, and Gloop and Cumulus are hidden under pine skirts in their views. In the firefly game Lumi walks into a log bench and stands inside it. Thought bubbles ('A present for a friend') float above trees with Lumi nowhere in view.\nWhere: pathing/steering near pines and props; plugins/separation.jl\nSuggestion: Give every tree and solid prop a footprint from its mesh (canopy for pines) and keep creatures out of it. Hide a bubble or name tag whose owner is occluded, or pin it to the screen edge with a pointer.\nDone when: live_motion's creatures sheet shows every creature unoccluded in all 3 moments, two runs in a row.\nEvidence: world/reviews/motion/p0211/creatures.png, motion-strip.png; world/reviews/p0211/live1.png; world/reviews/p0211/play/firefly-end.png",
       "est_minutes": 30.0,
       "id": 834,
       "kind": "review",
@@ -11674,7 +11674,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Lumi and friends stand inside pines and tree trunks",
-      "updated": "2026-11-29T21:06:57.342"
+      "updated": "2026-11-29T23:43:59.300"
     },
     {
       "created": "2026-11-29T03:36:19.288",
@@ -11823,12 +11823,12 @@
       "id": 845,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0211: Duplicate of #834 (creatures inside trees)",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "The fisher's rod goes through its head; sleepers snore inside pines",
-      "updated": "2026-11-29T18:47:30.451"
+      "updated": "2026-11-29T23:43:59.300"
     },
     {
       "created": "2026-11-29T08:45:54.907",
@@ -12042,7 +12042,7 @@
     },
     {
       "created": "2026-11-29T17:30:55.974",
-      "detail": "perfectionist-0208 [performance, high]: I switched the orbit camera on in the sandbox and called live_path_tracing(true). Within 20 s the socket was gone: the host stopped the process at 14.4 GB (RAM 8.6, GPU 5.8). In s205 it died at 14.2 GB. Three sessions later nothing has moved, and the human's game has the same button.\nWhere: dashboard 'Path tracing' button, set_path_tracing!; Lava/Mantle kernel cache\nSuggestion: Until it fits, the button must refuse with a message instead of killing the game. Then bisect the RSS growth (scene upload, BVH, kernel lookups) with the logbook from s205, and share the raster's meshes.\nDone when: live_path_tracing(true) for 120 s on the orbit camera: the sandbox stays up, a screenshot shows a traced frame, and the log has no 'stopped the sandbox process' line.\nEvidence: world/log/agent-2026-11-29.jsonl 21:04:12 'stopped the sandbox process: it held 14.4 GB (RAM 8.6, swap 0.0, GPU 5.8)'; .jail/logs/sandbox.log rss_GB 8.71",
+      "detail": "perfectionist-0211 [performance, high]: Reproduced today: live_path_tracing(true) in the sandbox, and 25 s later the host terminated it (sandbox.log: 'signal 15: Terminated', then a restart at 23:37:47). In the worker, both s211 posts failed: gears-caught 'stopped twice', and sundial.png, a plain :trace at 960x540 with 32 samples, also 'stopped twice'. 6 of the last 12 jobs failed. Nothing this cycle has a working traced picture except the jar film.\nWhere: dashboard Path tracing toggle; worker trace/clip jobs; Hikari/Mantle memory\nSuggestion: Stop starting new topics until this is fixed. Measure what the traced scene allocates (BVH over 1.4 M triangles, textures, kernel compile caches), share the BVH between frames, cap texture memory, and add a test that traces a 640x360 frame of the full island under a memory ceiling.\nDone when: In the sandbox, Path tracing on for 60 s keeps RSS under 10 GB and a screenshot shows a converging traced view; a worker :trace job at 960x540/64 spp of the cove finishes.\nEvidence: /sim/Programmieren/SimGame/.jail/logs/sandbox.log ~line 13983; jobs/20261129-231537-687-trace.json; jobs/20261129-230101-500-clip.json",
       "est_minutes": 60.0,
       "id": 861,
       "kind": "review",
@@ -12051,8 +12051,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "The dashboard's Path tracing button kills the game at 14.4 GB",
-      "updated": "2026-11-29T21:06:57.342"
+      "title": "Path tracing kills the game, and the worker can't trace a 960x540 still",
+      "updated": "2026-11-29T23:43:59.300"
     },
     {
       "created": "2026-11-29T17:30:56.202",
@@ -12243,12 +12243,12 @@
       "id": 875,
       "kind": "feature",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0211: Duplicate of #870 (filings on the motor)",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Filings on the motor: retake as a lean traced still (take c film died twice of memory)",
-      "updated": "2026-11-29T21:23:53.369"
+      "updated": "2026-11-29T23:43:59.300"
     },
     {
       "created": "2026-11-29T22:19:56.560",
@@ -12277,6 +12277,118 @@
       "status": "open",
       "title": "The cart stops on the dune where its jars starve, and creeps on after a rest: JarBreath.step! inside cartdrive.jl",
       "updated": "2026-11-29T22:19:56.793"
+    },
+    {
+      "created": "2026-11-29T23:43:59.300",
+      "detail": "perfectionist-0211 [fun, high]: In Jump in I pressed C, L, O, V, T, E, H and Y. The replies were speech lines: 'The breeze pushed it 21 m off. Throw it with the wind!', 'I need sand for a mould (the beach)'. In the frames 2.5 s later no boomerang was in view, T (storm) left the sky blue and unchanged, and the camera looked straight down through tree canopies. The game's description lists 30 verbs, each tied to a place the player can't find.\nWhere: Jump in (dev/NeverendingGame/src/play.jl, plugins), follow camera in play\nSuggestion: Make fewer verbs, every one visible and physical. The camera should frame what the verb does: the boomerang's arc, the storm rolling in, the lead running. Put a little signpost at each verb's place, and let the physics work (gears to crank, the cart to shove, clay to throw) be things you do in Jump in rather than films.\nDone when: Pressing each listed verb in Jump in produces, within 2 s, a screenshot where its effect is in frame without moving the camera by hand; the key card lists only verbs that do that.\nEvidence: world/reviews/p0211/play/jump-storm.png, jump-boomerang.png, jump-pour.png, jump-walk.png",
+      "est_minutes": 30.0,
+      "id": 878,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Jump in's verbs answer in words: storm, boomerang and pour show nothing",
+      "updated": "2026-11-29T23:43:59.300"
+    },
+    {
+      "created": "2026-11-29T23:43:59.300",
+      "detail": "perfectionist-0211 [props, high]: The new sundial by the cove is a faceted beige disc on a grey cylinder, with 15 black spheres in an arc and a gold bead on a stub. At 12:00 in the raster no shadow falls on it at all, so it does not tell the time, and its traced still failed. A sundial that does not show the time is just a beige disc on a post.\nWhere: plugins/sundial.jl; cove\nSuggestion: Make it a real instrument: a carved stone or bronze dial (asset generator or lathed SDF), engraved hour lines instead of marbles, and a thin gnomon with a crisp shadow. Then use it for what the human asks for in goals 6 and 7: a traced time-lapse where its shadow walks across the hours while the island's light goes from morning to golden.\nDone when: A traced still at 09:00, 12:00 and 17:00 shows the gnomon's shadow on the matching hour line, and the dial is not faceted at 1080p.\nEvidence: world/media/s211-sundial-nodus.png; jobs/20261129-231537-687-trace.json (failed)",
+      "est_minutes": 30.0,
+      "id": 879,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The sundial is a 15-gon disc with black marbles and casts no shadow",
+      "updated": "2026-11-29T23:43:59.300"
+    },
+    {
+      "created": "2026-11-29T23:43:59.300",
+      "detail": "perfectionist-0211 [animation, high]: The gear pair at the cove hangs in the air over a plank with two grey stubs for axles: no bearing blocks, no frame, nothing holding them up. The caps shade in star streaks. In the solve they turn 0.1 rad and lock with a tooth inside its neighbour. Their still job failed first with `UndefVarError: NG not defined` (movies/gears.jl:11), then the worker stopped twice.\nWhere: physics/gears.jl, movies/gears.jl:11, cove\nSuggestion: Fix the contact, then make the gears turn where they matter: in the mill's works between the windshaft and the dynamo, in an oak frame with bearing blocks, filmed close in a warm low light.\nDone when: A traced film shows the pinion turning at least 5 full turns with the wheel following at ratio 2.00 ± 1%, both gears seated on axles in a visible frame.\nEvidence: world/media/s211-gears-raster2.png; jobs/20261129-225952-320-clip.error.txt",
+      "est_minutes": 30.0,
+      "id": 880,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Oak gears float above their plank and lock after 0.1 rad",
+      "updated": "2026-11-29T23:43:59.300"
+    },
+    {
+      "created": "2026-11-29T23:43:59.300",
+      "detail": "perfectionist-0211 [camera, medium]: With 'Camera: follow' chosen while watching, the view went to Gloop, then 4 s later to Truffle, and never to Lumi. Lumi is the character the human is meant to watch at work. In Jump in, the follow view sits nearly overhead, so canopies cover half the frame and the horizon is gone.\nWhere: dashboard follow camera (rig.mode :follow); Jump in chase view\nSuggestion: In watching mode, follow Lumi by default and cut to a friend only when Lumi is asleep or something happens to that friend. In play, use a lower over-the-shoulder chase with the horizon in frame, rising only when a tree blocks the line of sight.\nDone when: 5 follow screenshots 4 s apart while watching all show Lumi unoccluded; a Jump in screenshot on open grass shows the horizon in the upper third.\nEvidence: world/reviews/p0211/play/cam-follow-a.png, cam-follow-b.png, jump-walk.png, jump-storm.png",
+      "est_minutes": 30.0,
+      "id": 881,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Follow camera never follows Lumi, and in play it looks straight down",
+      "updated": "2026-11-29T23:43:59.300"
+    },
+    {
+      "created": "2026-11-30T00:04:04.695",
+      "detail": "s212: profiled a traced still: Game 2.9 GB, Stage (548 plots) 6.0 GB, then Hikari.gpu_aux_buffer_kernel! compiles from scratch (36 s, 3.8 MB SPIR-V, peak RSS 8.9 GB) and the host kills at 14 GB with GPU 5.5. It inlines guide_material/alpha over the whole StaticMultiTypeSet, so every new material tuple is a cache miss (18 scratch compiles in worker.log). s212 added Hikari.fill_depth_buffer! (no materials, 0.3 s compile) used when denoise=false, and :trace jobs take denoise. Next: guides per material type (like gpu_vp_shader_values_kernel!: primary hits into a queue, one small albedo/normal kernel per type), so OIDN renders cache too. Done when: a worker :trace at 960x540/64 spp with OIDN of the cove finishes twice in a row and live_path_tracing(true) keeps the sandbox under 10 GB for 60 s.",
+      "est_minutes": 15.0,
+      "id": 882,
+      "kind": "feature",
+      "priority": 1,
+      "result": "s212: workaround in: Hikari.fill_depth_buffer! when guides are off; worker :trace with denoise=false 960x540/160 spp of the sundial finished (site/img/sundial.png, job 20261130-000237-914-trace) where two OIDN tries were killed. Per-type guide kernels still to do.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Traced stills and films survive: split Hikari's guide kernel per material type so the denoiser's guides stop recompiling (9 GB peak) for every new material set",
+      "updated": "2026-11-30T00:16:00.610"
+    },
+    {
+      "created": "2026-11-30T00:18:07.317",
+      "detail": "s212: physics/meter.jl (d'Arsonval, zeta 0.89) tested with JarBreath pasted plates at 1.5 A: 1.816->1.754 V, rest 1.986, +1270 s after 10 min. Done when: in Jump in the player drives the cart up the dune and a traced still/film shows the needle visibly lower near the stop than on the flat, and back up after a rest; JarBreath.step! runs in cartdrive.jl, not a film schedule.",
+      "est_minutes": 15.0,
+      "id": 883,
+      "kind": "feature",
+      "priority": 1,
+      "result": "s212: meter physics in, coupling next\ns212: suppressed zero (bucking cell 1.7 V, 0.4 V span, zeta 0.93): needle 26->12 deg over the 1.5 A pull, 63->64 deg in a 10 min rest, 14->11 deg pulling again, stop after 1270 s more. Next: into cartdrive.jl, brass meter model on the dash.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "The needle that breathes: a moving-coil meter on the cart's dash reads the jars' JarBreath voltage live, suppressed zero so the sag shows (projects/jarbreath.md)",
+      "updated": "2026-11-30T00:18:25.972"
+    },
+    {
+      "created": "2026-11-30T00:20:44.173",
+      "detail": "s212: traced still (denoise=false) was from the shaded back; meadow shadows contradict the dark line. Done when: a traced film/strip at 3 hours shows the bead's shadow on the matching studs, dial smooth at 1080p, cove in frame.",
+      "est_minutes": 15.0,
+      "id": 884,
+      "kind": "feature",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Sundial retake: from the sun's side with the cove behind, stone face with carved hour lines, rod seated in the face, shadow filmed crossing studs over hours (post a-clock-that-waits-for-its-shadow is a miss)",
+      "updated": "2026-11-30T00:20:44.173"
+    },
+    {
+      "created": "2026-11-30T00:22:47.121",
+      "detail": "MethodError: no method matching trace_parts(::RayMakie.RenderObject)\nThe function `trace_parts` exists, but no method is defined for this combination of argument types.\n\nClosest candidates are:\n  trace_parts(!Matched::Hikari.SceneHandle)\n   @ RayMakie /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/plots/mesh.jl:1123\n  trace_parts(!Matched::NamedTuple)\n   @ RayMakie /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/plots/mesh.jl:1124\n\nStacktrace:\n  [1] delete_trace_handles!(hikari_scene::Hikari.Scene{Mantle.BatchedTLAS{Raycore.Triangle{Hikari.TriangleMeta}, Mantle.LavaDevice, Mantle.LavaBLAS}, Raycore.MultiTypeSet{Mantle.LavaDevice}, Raycore.MultiTypeSet{Mantle.LavaDevice}, Raycore.MultiTypeSet{Mantle.LavaDevice}, Mantle.LavaArray{Hikari.MediumInterfaceIdx, 1}, Base.RefValue{Tuple{Raycore.Bounds3, GeometryBasics.Sphere{Float32}}}}, robj::RayMakie.RenderObject)\n    @ RayMakie /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/plots/mesh.jl:1113\n  [2] delete_trace_robj!(screen::RayMakie.Screen, plot::Makie.Lines{Tuple{Vector{GeometryBasics.Point{3, Float32}}}})\n    @ RayMakie /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/RayMakie.jl:988\n  [3] #174\n    @ /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/screen.jl:1656 [inlined]\n  [4] for_each_atomic_plot(f::RayMakie.var\"#174#175\"{RayMakie.Screen}, plot::Makie.Lines{Tuple{Vector{GeometryBasics.Point{3, Float32}}}})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/layouting/data_limits.jl:153\n  [5] delete!(screen::RayMakie.Screen, scene::Makie.Scene, plot::Makie.Lines{Tuple{Vector{GeometryBasics.Point{3, Float32}}}})\n    @ RayMakie /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/screen.jl:1660\n  [6] delete!(scene::Makie.Scene, plot::Makie.Lines{Tuple{Vector{GeometryBasics.Point{3, Float32}}}})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/scenes.jl:781\n  [7] bm_build!(game::Game)\n    @ Main.Plugin_breathmeter /sim/Programmieren/SimGame/world/plugins/breathmeter.jl:23\n  [8] start!(::Main.Plugin_breathmeter.BreathMeter, game::Game)\n    @ Main.Plugin_breathmeter /sim/Programmieren/SimGame/world/plugins/breathmeter.jl:58\n  [9] (::NeverendingGame.var\"#step_systems!##0#step_systems!##1\"{Game, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:253\n [10] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n [11] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:253\n [12] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n [13] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [14]",
+      "est_minutes": 15.0,
+      "id": 885,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-30T00:24:00.155: plugin breathmeter loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:breathmeter.BreathMeter failed in start! and was switched off",
+      "updated": "2026-11-30T00:24:00.155"
     }
   ]
 }

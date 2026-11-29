@@ -239,6 +239,44 @@ function fill_aux_buffers!(film::Film, scene, camera; has_infinite_lights::Bool=
 end
 
 """
+    fill_depth_buffer!(film, scene, camera; has_infinite_lights=false)
+
+Only the film's depth, from the centre ray of every pixel; albedo and normal are zeroed. For a
+render nothing denoises: nothing reads the guides then, and this kernel takes no materials, so it
+is one compile for every scene. The full guide kernel inlines every material of the scene and is
+compiled anew for each new set of materials, at a peak of ~3 GB of RAM (s212: what got the
+render worker killed at 14 GB).
+"""
+function fill_depth_buffer!(film::Film, scene, camera; has_infinite_lights::Bool=false)
+    backend = KA.get_backend(film.depth)
+    accel = Adapt.adapt(backend, scene.accel)
+    return fill_depth_buffer!(film, accel, camera, backend; has_infinite_lights)
+end
+
+function fill_depth_buffer!(film::Film, accel, camera, backend; has_infinite_lights::Bool=false)
+    miss_depth = has_infinite_lights ? MISS_DEPTH : Inf32
+    fill!(film.albedo, RGB{Float32}(0, 0, 0))
+    fill!(film.normal, Vec3f(0))
+    depth_buffer_kernel!(backend)(film.depth, accel, camera, miss_depth; ndrange = length(film.depth))
+    Mantle.waitidle(mantle_device(backend))
+    return film
+end
+
+@kernel inbounds=true function depth_buffer_kernel!(depth, accel, camera, miss_depth::Float32)
+    idx = @index(Global)
+    h, _ = size(depth)
+    row = ((idx - 1) % h) + 1
+    col = ((idx - 1) ÷ h) + 1
+    ray, ω = generate_ray(camera, CameraSample(pixel_centre(row, col, h), Point2f(0.5f0, 0.5f0), 0.0f0))
+    d = miss_depth
+    if ω > 0.0f0
+        hit, _, t, _, _ = Raycore.closest_hit(accel, ray, CAMERA_RAYS)
+        hit && (d = t)
+    end
+    depth[idx] = d
+end
+
+"""
 The raster position of the centre of film pixel (`row`, `col`), as `vp_generate_camera_rays_kernel!`
 places it: film rows run downward, camera raster y runs upward. Guides off by even one pixel
 from the radiance leave the denoiser a halo on one side of every edge.

@@ -56,6 +56,14 @@ function fill_aux_buffers!(film::Film, scene::Scene{<:AdaptedAccel}, camera;
     return film
 end
 
+function fill_depth_buffer!(film::Film, scene::Scene{<:AdaptedAccel}, camera; has_infinite_lights::Bool=false)
+    hwtlas = scene.accel.hwtlas
+    hwtlas === nothing && return nothing
+    Raycore.n_instances(hwtlas) == 0 && return nothing
+    backend = KA.get_backend(film.depth)
+    return fill_depth_buffer!(film, Adapt.adapt(backend, hwtlas), camera, backend; has_infinite_lights)
+end
+
 # ============================================================================
 # VolPath Dispatch Overrides
 # ============================================================================

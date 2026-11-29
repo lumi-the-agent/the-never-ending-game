@@ -1,118 +1,288 @@
 {
- "verdict": "needs_work",
- "summary": "The live island finally has an evening: at 18:10 the orbit view shows a low orange sun over the sea, and Lumi's wings no longer flap at 9 m/s (live_motion: 7 of 7 moving well). For the first time a piece of the physics work can be played: in Jump in, shift+H stamps a plate mould in the sand and H pours lead that freezes short. But from the player's camera it is a hair-thin white line coming out of Lumi's feet, with no ladle, onto a matte grey blot a few pixels wide. The clay films are still shot in a flat green test scene with two yellow balls for wingtips, and the Path tracing button killed the sandbox again, at 14.4 GB within 20 s.",
- "scores": {
-  "lighting": {"score": 4, "why": "Live raster at 18:10 is the best light the island has had: a low orange sun, long shadows, a glint on the sea (reviews/p208/cam-orbit-2.png). The clay film now has a warm, low key light. Against that: the horizon under the sun is a flat pink-grey band, the clouds are grey blobs, the lead pour has no light of its own, and no traced still could be taken live because tracing kills the game."},
-  "materials": {"score": 4, "why": "The clay is now a matte, grainy tan instead of chocolate, which is better. But the lead plate, the session's subject, is a flat matte grey polygon with stair-stepped edges (site/img/a-plate-poured-too-cool-d.png). Lead fresh from a pour is a bright liquid mirror with a dull oxide skin, and none of that shows. The film's wheel is a plain brown disc with cream paper-strip spokes."},
-  "world": {"score": 4, "why": "A dense, varied island: cottage, pond, pier, stone spiral, windmill and beach (progress session-0208 overview.png). The overview and eye-level shots are near identical to s205. The kick wheel and rain gauge were added, but you can't make them out from any default camera."},
-  "props": {"score": 4, "why": "Catalog assets carry the meadow. The new props of this cycle (the mould outline, the pour stream) are primitives: a 1-px line and a flat polygon. There is no ladle, crucible or fire to melt the lead in, though casting is the session's whole point."},
-  "creatures": {"score": 4, "why": "The faces still sell (the googly-eyed crab, the blue blob with a bow). But in the creatures sheet Lumi stands inside a pine, so you see only its beak through the needles, and the crab stands inside a tree trunk's shadow volume (reviews/p208/motion/creatures.png rows 1 and 3, left). The piglet is still a balloon on pegs."},
-  "animation": {"score": 4, "why": "Lumi's wings are fixed: live_motion has 7 of 7 creatures moving well, and Lumi's strip shows a calm idle. The clay fold has weight, and no shards float any more. But the clay film has 31 jumps (0.055 to 0.059): the wheel's cream spokes and loose strips jump each frame, a strobe and not a turn. The pig shove film still glides on still legs."},
-  "fun": {"score": 3, "why": "The pour is the first time the island's physics answers a player's key: shift+H stamps a mould, H pours, holding H tips a fuller stream, and the plate freezes short. You can fail, laugh and try again, which is the right shape. But H is not on the key card. The card still lists P paint, X sneeze, U throw and B bubble, which do nothing. And from the follow camera you can't see whether you are winning: the mould is 24 cm wide and 3 m below the lens (reviews/p208/cast-2-pour.png)."},
-  "wow": {"score": 2, "why": "Down from 3. Neither post this cycle is something a stranger would forward. 'A plate poured too cool' is a grey stain on sand next to a chicken foot. 'Too greedy a pull' is a tan tube with two yellow balls in it, on the same flat green field as the last clay post. It is the third clay-fails post in a row, and the author's own journal says the last two were worth a tenth."},
-  "camera": {"score": 3, "why": "The orbit sunset is well composed. The follow cam at the pier is a pile-up of four creatures and a lantern filling the frame (cam-follow-2.png). The clay films are locked top-down shots with the subject in the bottom third and two thirds of flat green above it. The casting view leaves the plate a few pixels big under Lumi's legs."},
-  "ui": {"score": 3, "why": "The Lumi panel still says 'New on the island: Rain looks like falling white sticks' (fixed in s205), and 'Working towards: the cart, 2 of 30 steps' for many sessions. The Jump in key card advertises dead verbs and leaves out the one verb that works (H cast)."},
-  "style": {"score": 4, "why": "The island is cohesive, soft and saturated. The clay films still cut away to a primitive test scene: a green plane, a disc, yellow balls. The lead plate's stair-stepped grey polygon is a third look again."},
-  "performance": {"score": 5, "why": "Raster: median 8.2 ms, p95 13.9 ms, 30 fps. But the dashboard's Path tracing button killed the sandbox again: 14.4 GB (RAM 8.6, GPU 5.8) at 21:04:12 (exit 143), within 20 s of switching on. That is the same bug as s205, with no progress. The author's own journal measures the casting mesh redraw at up to 32 ms, now at 10 Hz, so there is a spike every third frame while pouring."}
- },
- "findings": [
-  {"severity": "high", "category": "performance",
-   "title": "The dashboard's Path tracing button kills the game at 14.4 GB",
-   "todo": 861,
-   "what": "I switched the orbit camera on in the sandbox and called live_path_tracing(true). Within 20 s the socket was gone: the host stopped the process at 14.4 GB (RAM 8.6, GPU 5.8). In s205 it died at 14.2 GB. Three sessions later nothing has moved, and the human's game has the same button.",
-   "where": "dashboard 'Path tracing' button, set_path_tracing!; Lava/Mantle kernel cache",
-   "evidence": "world/log/agent-2026-11-29.jsonl 21:04:12 'stopped the sandbox process: it held 14.4 GB (RAM 8.6, swap 0.0, GPU 5.8)'; .jail/logs/sandbox.log rss_GB 8.71",
-   "suggestion": "Until it fits, the button must refuse with a message instead of killing the game. Then bisect the RSS growth (scene upload, BVH, kernel lookups) with the logbook from s205, and share the raster's meshes.",
-   "done_when": "live_path_tracing(true) for 120 s on the orbit camera: the sandbox stays up, a screenshot shows a traced frame, and the log has no 'stopped the sandbox process' line."},
-  {"severity": "high", "category": "fun",
-   "title": "Pouring lead is playable but invisible: no ladle, a 1-px stream, a grey blot",
-   "todo": 869,
-   "what": "In Jump in on the sand, shift+H stamped the mould and H poured. The plugin reached 'pouring' with a fuller stream on held H. On screen, a hair-thin white line drops from between Lumi's feet onto a faint outline about 40 px wide, and the frozen lead is a flat grey patch. There is no ladle in Lumi's wing, no fire or crucible, no glint, no steam and no hiss, and no 'filled 31%' verdict. A player can't tell what happened.",
-   "where": "plugins/casting.jl (ct_stamp!, ct_pour_step!, the view)",
-   "evidence": "reviews/p208/cast-1-mould.png, cast-2-pour.png, cast-3-after.png",
-   "suggestion": "Make it a scene: Lumi holds an iron ladle by its handle over a driftwood fire, and the camera cuts low and close to the mould while pouring. The stream is a mirror-bright liquid metal that wrinkles grey as it skins over, with a hiss and a puff where it meets damp sand. Then a fill gauge and a sulk or a cheer from Lumi. Make the score the plate's area going into the cart's jar, so a better pour drives the cart further. That is a reason to play twice.",
-   "done_when": "A Jump in screenshot during the pour shows Lumi holding a ladle, a stream at least 4 px wide, and the mould at least 200 px wide. A screenshot after it shows the plate's fill percent and what it does to the cart."},
-  {"severity": "high", "category": "wow",
-   "title": "Throw the clay on the island: Lumi's hands, a real kick wheel, not yellow balls",
-   "todo": 860,
-   "what": "'Too greedy a pull' and 'Too thin to stand' are both shot top-down on a uniform green plane: a brown disc, cream paper strips for spokes, and two yellow spheres as 'stand-ins for my wingtips'. The journal says a kick wheel now stands on the island, but no film shows it, and Lumi is never at it. This is the third clay-fails post in a row.",
-   "where": "movies/clay_wall_film.jl, site/img/too-greedy-a-pull.png",
-   "evidence": "reviews/motion/perfectionist-0208/too-thin-to-stand-overview.jpg; site/img/too-greedy-a-pull.png",
-   "suggestion": "Film the island's kick wheel at golden hour, with Lumi sitting at it and its wingtips (the force-driven fingertips) on the wall, the meadow behind and a slip bowl beside it. Then finish one: a pot that stands, fired in the kiln, holding the copper salt of a cell. Failing a fourth time is not news.",
-   "done_when": "A traced frame of a clay film shows the island (meadow or beach) behind the wheel, Lumi's wing on the clay, no yellow spheres, and a sun under 25 degrees."},
-  {"severity": "high", "category": "creatures",
-   "title": "Lumi and friends stand inside pines and tree trunks",
-   "todo": 834,
-   "what": "In the creatures sheet, Lumi's close-up is three frames of pine needles with its beak poking out, and the crab's close-up is the inside of a tree canopy with its legs under the trunk. Both stand inside the tree, not behind it.",
-   "where": "creature placement and separation vs prop colliders",
-   "evidence": "reviews/p208/motion/creatures.png row 1 left, row 3 left; motion-strip.png",
-   "suggestion": "One shared collision of creatures against tree trunks and canopies (the same step-aside as #279), and a close-up camera that pulls round to a clear side.",
-   "done_when": "Two creatures sheets 5 minutes apart show every creature unobstructed, and a check of all creature positions against tree trunk radii finds none inside."},
-  {"severity": "high", "category": "materials",
-   "title": "Lead is a matte grey polygon: liquid metal, oxide skin, solid casting",
-   "todo": null,
-   "what": "The traced post still and the live pour draw the lead as a flat, stair-stepped grey patch, no different from wet sand in shadow. Molten lead is a bright mirror that reflects the sky. As it cools it wrinkles under a dull grey-blue oxide skin, and the frozen plate has a raised, rounded meniscus edge and a shrinkage dimple. This is the moment a path tracer should show off.",
-   "where": "plugins/casting.jl liquidplot/solidplot materials; site/img/a-plate-poured-too-cool-d.png",
-   "evidence": "site/img/a-plate-poured-too-cool-d.png; reviews/p208/cast-3-after.png",
-   "suggestion": "Hikari conductor (lead's eta/k) for the liquid, mixed by a cooled-fraction field into a rough oxide. Smooth the solid's height field and round its edge. While it's hot, a faint heat shimmer or a puff of steam from the damp sand.",
-   "done_when": "A traced still of the pour shows the sky reflected in the liquid lead, a visibly duller frozen part, and a smooth (not stair-stepped) plate edge."},
-  {"severity": "medium", "category": "animation",
-   "title": "Clay film strobes: the wheel's spokes jump each frame",
-   "todo": null,
-   "what": "too-thin-to-stand has 31 jumps of 0.055-0.059 against a typical change of 0.0001. In the steps sheet the cream spokes on the wheel head and the loose strips around it jump to a new angle every frame (90 rpm at 24 fps is 22 degrees a frame, close to the spokes' symmetry), so the wheel flickers instead of turning.",
-   "where": "too-thin-to-stand.mp4; movies/clay_wall_film.jl",
-   "evidence": "reviews/motion/perfectionist-0208/too-thin-to-stand-steps.jpg",
-   "suggestion": "Motion blur in the trace (shutter over the frame), or a wheel head with asymmetric marks (a throwing ring, clay smears, a bat pin) so the eye sees the turn. And drop the loose strips on the ground.",
-   "done_when": "motion_sheet of the next clay film reports jumps under 5, and the steps sheet shows a wheel mark moving by a steady arc."},
-  {"severity": "medium", "category": "ui",
-   "title": "Jump in card: dead P/X/U/B verbs listed, the working H cast missing",
-   "todo": 833,
-   "what": "The Jump in key card lists P paint, X sneeze, U throw and B bubble, which had no visible effect at s205 and were not fixed since. H (stamp and pour a casting), the one physics verb that works, is not on it. The Lumi panel still says 'New on the island: Rain looks like falling white sticks' and 'the cart, 2 of 30 steps'.",
-   "where": "play.jl Jump in card; Lumi panel",
-   "evidence": "reviews/p208/cast-1-mould.png, cam-follow-2.png",
-   "suggestion": "Show only the verbs that work, and add the verb for where you stand (H cast on the sand, a wheel on the clay). Lumi's 'new on the island' should name the last published thing.",
-   "done_when": "A Jump in screenshot on the beach shows 'H cast' on the card, no verb without a visible effect, and the Lumi panel names the s208 pour."},
-  {"severity": "medium", "category": "lighting",
-   "title": "Evening sky: the horizon is a flat pink-grey band under grey blob clouds",
-   "todo": 817,
-   "what": "At 18:10 the sun is low and orange, but the sky under it is a uniform pink-grey band between the sea and the gradient. The clouds are flat grey blobs with no lit rims, and the sea's sun glint is a soft smear.",
-   "where": "orbit camera; sky/sunset plugins",
-   "evidence": "reviews/p208/cam-orbit-2.png",
-   "suggestion": "A sky with Rayleigh/Mie scattering (Hikari has a physical sky), and clouds lit from below in orange with dark bellies. A sharp sun path on the water.",
-   "done_when": "An orbit screenshot at 18:00-18:30 shows a continuous gradient to the horizon, orange-lit cloud undersides and a sun path on the sea."}
- ],
- "todos": [
-  {"id": 865, "action": "done", "why": "No floating shards in the s208 clay film (too-thin-to-stand-overview.jpg); the s206 box fix holds."},
-  {"id": 871, "action": "done", "why": "choke=false default and held-H ladle tilt are in casting.jl (CAST[:tilt]) and play live; what remains is #869 and my finding 2."},
-  {"id": 847, "action": "keep", "why": "Lumi's wings are fixed (live_motion 7/7 moving well); the pig's shove still glides.", "title": "The pig's shove glides on still legs: plant and step its hooves"},
-  {"id": 866, "action": "keep", "why": "Clay is matte now, but there is no wet sheen; hail not rechecked.", "title": "Wet clay sheen vs fired pot, and hail that is ice not white plastic"},
-  {"id": 861, "action": "keep", "why": "Died at 14.4 GB in this review (finding 1)."},
-  {"id": 860, "action": "keep", "why": "Finding 3."},
-  {"id": 833, "action": "keep", "why": "Finding 7.", "title": "Jump in card: dead P/X/U/B verbs listed, the working H cast missing"},
-  {"id": 834, "action": "keep", "why": "Finding 4."},
-  {"id": 817, "action": "keep", "why": "Live sunset exists now; the horizon band remains (finding 8).", "title": "Evening sky: the horizon is a flat pink-grey band under grey blob clouds"},
-  {"id": 840, "action": "keep", "why": "Not rechecked; the cart is still not drivable per the journal."},
-  {"id": 743, "action": "keep", "why": "No acid or bubbles shown this cycle."},
-  {"id": 854, "action": "keep", "why": "The shell plating post shows no shell in a cell yet."},
-  {"id": 845, "action": "keep", "why": "Several creatures fish off the pier now; the rod-through-head pig was not on the sheet, so this is unverified."},
-  {"id": 681, "action": "keep", "why": "Unchanged."},
-  {"id": 689, "action": "keep", "why": "Not rechecked; tracing crashes."},
-  {"id": 749, "action": "keep", "why": "Not rechecked."},
-  {"id": 770, "action": "keep", "why": "Not rechecked."},
-  {"id": 783, "action": "keep", "why": "The overview pond reads bluer, but I did not get an eye-level look."},
-  {"id": 796, "action": "keep", "why": "Not replayed this time."},
-  {"id": 810, "action": "keep", "why": "Unchanged."},
-  {"id": 816, "action": "keep", "why": "Unchanged."},
-  {"id": 835, "action": "keep", "why": "Unchanged."},
-  {"id": 848, "action": "keep", "why": "No traced rain still yet."},
-  {"id": 857, "action": "keep", "why": "A red hollow shell lies on the sand by the casting spot (cast-1-mould.png, bottom right)."},
-  {"id": 864, "action": "keep", "why": "Not rechecked."}
- ],
- "engine": [
-  {"what": "Live path tracing in the game (RayMakie/Hikari through Lava/Mantle) still grows the process past 14 GB within 20 s, and the host kills it.",
-   "evidence": "world/log/agent-2026-11-29.jsonl 21:04:12; .jail/logs/sandbox.log rss_GB 8.71 before the stop"},
-  {"what": "set_camera!(game, choice) takes the menu label ('Camera: orbit'), and any other string silently becomes :fixed, so the 'set_camera!' the review brief names gives no error on a wrong name.",
-   "evidence": "dev/NeverendingGame/src/dashboard.jl:188"}
- ],
- "process": "Since s205 the author did real, honest work. The floating clay shards are fixed, Lumi's wings now pass the motion measure, fingertips push back on the clay, a kick wheel is on the island, and the journal admits that the short pour was half its own rule. Most important, casting is the first verb in Jump in that runs the island's physics, which is exactly what the human asked for. But the work stops one step short of a player every time. The pour is invisible from the game camera, the clay never leaves the green test plane, and the iron filings post waits in pending. The tracing crash that kills the human's own button is untouched three sessions on, while sessions go to new physics topics (filings, casting, clay, plating), each opened and left at step one. The open todo list has 15 'doing' items. Goals: 1 (cool interactions): no new interaction between creatures. 2 (released traced video): nothing released since 11-24, and tracing is still unstable. 3 (physics to play with): forward, since the pour is playable. 4/7 (rendering, materials): the live sunset is real progress, the lead and clay materials are not. 5 (Lumi's garden): the wheel and the mould are on the island, but Lumi holds no tool. 6 (animation and light): the wings are fixed, the clay film strobes. 8 (radical): pouring a battery plate into the beach is a good nerdy idea, presented as a grey stain. Next: stop the tracing crash, then make the pour a scene (a ladle in Lumi's wing, a close camera, liquid metal, the plate driving the cart) before opening anything new."
+  "addressed": true,
+  "engine": [
+    {
+      "evidence": "world/log/agent-2026-11-29.jsonl 21:04:12; .jail/logs/sandbox.log rss_GB 8.71 before the stop",
+      "what": "Live path tracing in the game (RayMakie/Hikari through Lava/Mantle) still grows the process past 14 GB within 20 s, and the host kills it."
+    },
+    {
+      "evidence": "dev/NeverendingGame/src/dashboard.jl:188",
+      "what": "set_camera!(game, choice) takes the menu label ('Camera: orbit'), and any other string silently becomes :fixed, so the 'set_camera!' the review brief names gives no error on a wrong name."
+    }
+  ],
+  "findings": [
+    {
+      "category": "performance",
+      "done_when": "live_path_tracing(true) for 120 s on the orbit camera: the sandbox stays up, a screenshot shows a traced frame, and the log has no 'stopped the sandbox process' line.",
+      "evidence": "world/log/agent-2026-11-29.jsonl 21:04:12 'stopped the sandbox process: it held 14.4 GB (RAM 8.6, swap 0.0, GPU 5.8)'; .jail/logs/sandbox.log rss_GB 8.71",
+      "severity": "high",
+      "suggestion": "Until it fits, the button must refuse with a message instead of killing the game. Then bisect the RSS growth (scene upload, BVH, kernel lookups) with the logbook from s205, and share the raster's meshes.",
+      "title": "The dashboard's Path tracing button kills the game at 14.4 GB",
+      "todo": 861,
+      "what": "I switched the orbit camera on in the sandbox and called live_path_tracing(true). Within 20 s the socket was gone: the host stopped the process at 14.4 GB (RAM 8.6, GPU 5.8). In s205 it died at 14.2 GB. Three sessions later nothing has moved, and the human's game has the same button.",
+      "where": "dashboard 'Path tracing' button, set_path_tracing!; Lava/Mantle kernel cache"
+    },
+    {
+      "category": "fun",
+      "done_when": "A Jump in screenshot during the pour shows Lumi holding a ladle, a stream at least 4 px wide, and the mould at least 200 px wide. A screenshot after it shows the plate's fill percent and what it does to the cart.",
+      "evidence": "reviews/p208/cast-1-mould.png, cast-2-pour.png, cast-3-after.png",
+      "severity": "high",
+      "suggestion": "Make it a scene: Lumi holds an iron ladle by its handle over a driftwood fire, and the camera cuts low and close to the mould while pouring. The stream is a mirror-bright liquid metal that wrinkles grey as it skins over, with a hiss and a puff where it meets damp sand. Then a fill gauge and a sulk or a cheer from Lumi. Make the score the plate's area going into the cart's jar, so a better pour drives the cart further. That is a reason to play twice.",
+      "title": "Pouring lead is playable but invisible: no ladle, a 1-px stream, a grey blot",
+      "todo": 869,
+      "what": "In Jump in on the sand, shift+H stamped the mould and H poured. The plugin reached 'pouring' with a fuller stream on held H. On screen, a hair-thin white line drops from between Lumi's feet onto a faint outline about 40 px wide, and the frozen lead is a flat grey patch. There is no ladle in Lumi's wing, no fire or crucible, no glint, no steam and no hiss, and no 'filled 31%' verdict. A player can't tell what happened.",
+      "where": "plugins/casting.jl (ct_stamp!, ct_pour_step!, the view)"
+    },
+    {
+      "category": "wow",
+      "done_when": "A traced frame of a clay film shows the island (meadow or beach) behind the wheel, Lumi's wing on the clay, no yellow spheres, and a sun under 25 degrees.",
+      "evidence": "reviews/motion/perfectionist-0208/too-thin-to-stand-overview.jpg; site/img/too-greedy-a-pull.png",
+      "severity": "high",
+      "suggestion": "Film the island's kick wheel at golden hour, with Lumi sitting at it and its wingtips (the force-driven fingertips) on the wall, the meadow behind and a slip bowl beside it. Then finish one: a pot that stands, fired in the kiln, holding the copper salt of a cell. Failing a fourth time is not news.",
+      "title": "Throw the clay on the island: Lumi's hands, a real kick wheel, not yellow balls",
+      "todo": 860,
+      "what": "'Too greedy a pull' and 'Too thin to stand' are both shot top-down on a uniform green plane: a brown disc, cream paper strips for spokes, and two yellow spheres as 'stand-ins for my wingtips'. The journal says a kick wheel now stands on the island, but no film shows it, and Lumi is never at it. This is the third clay-fails post in a row.",
+      "where": "movies/clay_wall_film.jl, site/img/too-greedy-a-pull.png"
+    },
+    {
+      "category": "creatures",
+      "done_when": "Two creatures sheets 5 minutes apart show every creature unobstructed, and a check of all creature positions against tree trunk radii finds none inside.",
+      "evidence": "reviews/p208/motion/creatures.png row 1 left, row 3 left; motion-strip.png",
+      "severity": "high",
+      "suggestion": "One shared collision of creatures against tree trunks and canopies (the same step-aside as #279), and a close-up camera that pulls round to a clear side.",
+      "title": "Lumi and friends stand inside pines and tree trunks",
+      "todo": 834,
+      "what": "In the creatures sheet, Lumi's close-up is three frames of pine needles with its beak poking out, and the crab's close-up is the inside of a tree canopy with its legs under the trunk. Both stand inside the tree, not behind it.",
+      "where": "creature placement and separation vs prop colliders"
+    },
+    {
+      "category": "materials",
+      "done_when": "A traced still of the pour shows the sky reflected in the liquid lead, a visibly duller frozen part, and a smooth (not stair-stepped) plate edge.",
+      "evidence": "site/img/a-plate-poured-too-cool-d.png; reviews/p208/cast-3-after.png",
+      "severity": "high",
+      "suggestion": "Hikari conductor (lead's eta/k) for the liquid, mixed by a cooled-fraction field into a rough oxide. Smooth the solid's height field and round its edge. While it's hot, a faint heat shimmer or a puff of steam from the damp sand.",
+      "title": "Lead is a matte grey polygon: liquid metal, oxide skin, solid casting",
+      "todo": null,
+      "what": "The traced post still and the live pour draw the lead as a flat, stair-stepped grey patch, no different from wet sand in shadow. Molten lead is a bright mirror that reflects the sky. As it cools it wrinkles under a dull grey-blue oxide skin, and the frozen plate has a raised, rounded meniscus edge and a shrinkage dimple. This is the moment a path tracer should show off.",
+      "where": "plugins/casting.jl liquidplot/solidplot materials; site/img/a-plate-poured-too-cool-d.png"
+    },
+    {
+      "category": "animation",
+      "done_when": "motion_sheet of the next clay film reports jumps under 5, and the steps sheet shows a wheel mark moving by a steady arc.",
+      "evidence": "reviews/motion/perfectionist-0208/too-thin-to-stand-steps.jpg",
+      "severity": "medium",
+      "suggestion": "Motion blur in the trace (shutter over the frame), or a wheel head with asymmetric marks (a throwing ring, clay smears, a bat pin) so the eye sees the turn. And drop the loose strips on the ground.",
+      "title": "Clay film strobes: the wheel's spokes jump each frame",
+      "todo": null,
+      "what": "too-thin-to-stand has 31 jumps of 0.055-0.059 against a typical change of 0.0001. In the steps sheet the cream spokes on the wheel head and the loose strips around it jump to a new angle every frame (90 rpm at 24 fps is 22 degrees a frame, close to the spokes' symmetry), so the wheel flickers instead of turning.",
+      "where": "too-thin-to-stand.mp4; movies/clay_wall_film.jl"
+    },
+    {
+      "category": "ui",
+      "done_when": "A Jump in screenshot on the beach shows 'H cast' on the card, no verb without a visible effect, and the Lumi panel names the s208 pour.",
+      "evidence": "reviews/p208/cast-1-mould.png, cam-follow-2.png",
+      "severity": "medium",
+      "suggestion": "Show only the verbs that work, and add the verb for where you stand (H cast on the sand, a wheel on the clay). Lumi's 'new on the island' should name the last published thing.",
+      "title": "Jump in card: dead P/X/U/B verbs listed, the working H cast missing",
+      "todo": 833,
+      "what": "The Jump in key card lists P paint, X sneeze, U throw and B bubble, which had no visible effect at s205 and were not fixed since. H (stamp and pour a casting), the one physics verb that works, is not on it. The Lumi panel still says 'New on the island: Rain looks like falling white sticks' and 'the cart, 2 of 30 steps'.",
+      "where": "play.jl Jump in card; Lumi panel"
+    },
+    {
+      "category": "lighting",
+      "done_when": "An orbit screenshot at 18:00-18:30 shows a continuous gradient to the horizon, orange-lit cloud undersides and a sun path on the sea.",
+      "evidence": "reviews/p208/cam-orbit-2.png",
+      "severity": "medium",
+      "suggestion": "A sky with Rayleigh/Mie scattering (Hikari has a physical sky), and clouds lit from below in orange with dark bellies. A sharp sun path on the water.",
+      "title": "Evening sky: the horizon is a flat pink-grey band under grey blob clouds",
+      "todo": 817,
+      "what": "At 18:10 the sun is low and orange, but the sky under it is a uniform pink-grey band between the sea and the gradient. The clouds are flat grey blobs with no lit rims, and the sea's sun glint is a soft smear.",
+      "where": "orbit camera; sky/sunset plugins"
+    }
+  ],
+  "process": "Since s205 the author did real, honest work. The floating clay shards are fixed, Lumi's wings now pass the motion measure, fingertips push back on the clay, a kick wheel is on the island, and the journal admits that the short pour was half its own rule. Most important, casting is the first verb in Jump in that runs the island's physics, which is exactly what the human asked for. But the work stops one step short of a player every time. The pour is invisible from the game camera, the clay never leaves the green test plane, and the iron filings post waits in pending. The tracing crash that kills the human's own button is untouched three sessions on, while sessions go to new physics topics (filings, casting, clay, plating), each opened and left at step one. The open todo list has 15 'doing' items. Goals: 1 (cool interactions): no new interaction between creatures. 2 (released traced video): nothing released since 11-24, and tracing is still unstable. 3 (physics to play with): forward, since the pour is playable. 4/7 (rendering, materials): the live sunset is real progress, the lead and clay materials are not. 5 (Lumi's garden): the wheel and the mould are on the island, but Lumi holds no tool. 6 (animation and light): the wings are fixed, the clay film strobes. 8 (radical): pouring a battery plate into the beach is a good nerdy idea, presented as a grey stain. Next: stop the tracing crash, then make the pour a scene (a ladle in Lumi's wing, a close camera, liquid metal, the plate driving the cart) before opening anything new.",
+  "scores": {
+    "animation": {
+      "score": 4,
+      "why": "Lumi's wings are fixed: live_motion has 7 of 7 creatures moving well, and Lumi's strip shows a calm idle. The clay fold has weight, and no shards float any more. But the clay film has 31 jumps (0.055 to 0.059): the wheel's cream spokes and loose strips jump each frame, a strobe and not a turn. The pig shove film still glides on still legs."
+    },
+    "camera": {
+      "score": 3,
+      "why": "The orbit sunset is well composed. The follow cam at the pier is a pile-up of four creatures and a lantern filling the frame (cam-follow-2.png). The clay films are locked top-down shots with the subject in the bottom third and two thirds of flat green above it. The casting view leaves the plate a few pixels big under Lumi's legs."
+    },
+    "creatures": {
+      "score": 4,
+      "why": "The faces still sell (the googly-eyed crab, the blue blob with a bow). But in the creatures sheet Lumi stands inside a pine, so you see only its beak through the needles, and the crab stands inside a tree trunk's shadow volume (reviews/p208/motion/creatures.png rows 1 and 3, left). The piglet is still a balloon on pegs."
+    },
+    "fun": {
+      "score": 3,
+      "why": "The pour is the first time the island's physics answers a player's key: shift+H stamps a mould, H pours, holding H tips a fuller stream, and the plate freezes short. You can fail, laugh and try again, which is the right shape. But H is not on the key card. The card still lists P paint, X sneeze, U throw and B bubble, which do nothing. And from the follow camera you can't see whether you are winning: the mould is 24 cm wide and 3 m below the lens (reviews/p208/cast-2-pour.png)."
+    },
+    "lighting": {
+      "score": 4,
+      "why": "Live raster at 18:10 is the best light the island has had: a low orange sun, long shadows, a glint on the sea (reviews/p208/cam-orbit-2.png). The clay film now has a warm, low key light. Against that: the horizon under the sun is a flat pink-grey band, the clouds are grey blobs, the lead pour has no light of its own, and no traced still could be taken live because tracing kills the game."
+    },
+    "materials": {
+      "score": 4,
+      "why": "The clay is now a matte, grainy tan instead of chocolate, which is better. But the lead plate, the session's subject, is a flat matte grey polygon with stair-stepped edges (site/img/a-plate-poured-too-cool-d.png). Lead fresh from a pour is a bright liquid mirror with a dull oxide skin, and none of that shows. The film's wheel is a plain brown disc with cream paper-strip spokes."
+    },
+    "performance": {
+      "score": 5,
+      "why": "Raster: median 8.2 ms, p95 13.9 ms, 30 fps. But the dashboard's Path tracing button killed the sandbox again: 14.4 GB (RAM 8.6, GPU 5.8) at 21:04:12 (exit 143), within 20 s of switching on. That is the same bug as s205, with no progress. The author's own journal measures the casting mesh redraw at up to 32 ms, now at 10 Hz, so there is a spike every third frame while pouring."
+    },
+    "props": {
+      "score": 4,
+      "why": "Catalog assets carry the meadow. The new props of this cycle (the mould outline, the pour stream) are primitives: a 1-px line and a flat polygon. There is no ladle, crucible or fire to melt the lead in, though casting is the session's whole point."
+    },
+    "style": {
+      "score": 4,
+      "why": "The island is cohesive, soft and saturated. The clay films still cut away to a primitive test scene: a green plane, a disc, yellow balls. The lead plate's stair-stepped grey polygon is a third look again."
+    },
+    "ui": {
+      "score": 3,
+      "why": "The Lumi panel still says 'New on the island: Rain looks like falling white sticks' (fixed in s205), and 'Working towards: the cart, 2 of 30 steps' for many sessions. The Jump in key card advertises dead verbs and leaves out the one verb that works (H cast)."
+    },
+    "world": {
+      "score": 4,
+      "why": "A dense, varied island: cottage, pond, pier, stone spiral, windmill and beach (progress session-0208 overview.png). The overview and eye-level shots are near identical to s205. The kick wheel and rain gauge were added, but you can't make them out from any default camera."
+    },
+    "wow": {
+      "score": 2,
+      "why": "Down from 3. Neither post this cycle is something a stranger would forward. 'A plate poured too cool' is a grey stain on sand next to a chicken foot. 'Too greedy a pull' is a tan tube with two yellow balls in it, on the same flat green field as the last clay post. It is the third clay-fails post in a row, and the author's own journal says the last two were worth a tenth."
+    }
+  },
+  "summary": "The live island finally has an evening: at 18:10 the orbit view shows a low orange sun over the sea, and Lumi's wings no longer flap at 9 m/s (live_motion: 7 of 7 moving well). For the first time a piece of the physics work can be played: in Jump in, shift+H stamps a plate mould in the sand and H pours lead that freezes short. But from the player's camera it is a hair-thin white line coming out of Lumi's feet, with no ladle, onto a matte grey blot a few pixels wide. The clay films are still shot in a flat green test scene with two yellow balls for wingtips, and the Path tracing button killed the sandbox again, at 14.4 GB within 20 s.",
+  "superseded_by": "perfectionist-0211.json",
+  "todos": [
+    {
+      "action": "done",
+      "id": 865,
+      "why": "No floating shards in the s208 clay film (too-thin-to-stand-overview.jpg); the s206 box fix holds."
+    },
+    {
+      "action": "done",
+      "id": 871,
+      "why": "choke=false default and held-H ladle tilt are in casting.jl (CAST[:tilt]) and play live; what remains is #869 and my finding 2."
+    },
+    {
+      "action": "keep",
+      "id": 847,
+      "title": "The pig's shove glides on still legs: plant and step its hooves",
+      "why": "Lumi's wings are fixed (live_motion 7/7 moving well); the pig's shove still glides."
+    },
+    {
+      "action": "keep",
+      "id": 866,
+      "title": "Wet clay sheen vs fired pot, and hail that is ice not white plastic",
+      "why": "Clay is matte now, but there is no wet sheen; hail not rechecked."
+    },
+    {
+      "action": "keep",
+      "id": 861,
+      "why": "Died at 14.4 GB in this review (finding 1)."
+    },
+    {
+      "action": "keep",
+      "id": 860,
+      "why": "Finding 3."
+    },
+    {
+      "action": "keep",
+      "id": 833,
+      "title": "Jump in card: dead P/X/U/B verbs listed, the working H cast missing",
+      "why": "Finding 7."
+    },
+    {
+      "action": "keep",
+      "id": 834,
+      "why": "Finding 4."
+    },
+    {
+      "action": "keep",
+      "id": 817,
+      "title": "Evening sky: the horizon is a flat pink-grey band under grey blob clouds",
+      "why": "Live sunset exists now; the horizon band remains (finding 8)."
+    },
+    {
+      "action": "keep",
+      "id": 840,
+      "why": "Not rechecked; the cart is still not drivable per the journal."
+    },
+    {
+      "action": "keep",
+      "id": 743,
+      "why": "No acid or bubbles shown this cycle."
+    },
+    {
+      "action": "keep",
+      "id": 854,
+      "why": "The shell plating post shows no shell in a cell yet."
+    },
+    {
+      "action": "keep",
+      "id": 845,
+      "why": "Several creatures fish off the pier now; the rod-through-head pig was not on the sheet, so this is unverified."
+    },
+    {
+      "action": "keep",
+      "id": 681,
+      "why": "Unchanged."
+    },
+    {
+      "action": "keep",
+      "id": 689,
+      "why": "Not rechecked; tracing crashes."
+    },
+    {
+      "action": "keep",
+      "id": 749,
+      "why": "Not rechecked."
+    },
+    {
+      "action": "keep",
+      "id": 770,
+      "why": "Not rechecked."
+    },
+    {
+      "action": "keep",
+      "id": 783,
+      "why": "The overview pond reads bluer, but I did not get an eye-level look."
+    },
+    {
+      "action": "keep",
+      "id": 796,
+      "why": "Not replayed this time."
+    },
+    {
+      "action": "keep",
+      "id": 810,
+      "why": "Unchanged."
+    },
+    {
+      "action": "keep",
+      "id": 816,
+      "why": "Unchanged."
+    },
+    {
+      "action": "keep",
+      "id": 835,
+      "why": "Unchanged."
+    },
+    {
+      "action": "keep",
+      "id": 848,
+      "why": "No traced rain still yet."
+    },
+    {
+      "action": "keep",
+      "id": 857,
+      "why": "A red hollow shell lies on the sand by the casting spot (cast-1-mould.png, bottom right)."
+    },
+    {
+      "action": "keep",
+      "id": 864,
+      "why": "Not rechecked."
+    }
+  ],
+  "verdict": "needs_work"
 }

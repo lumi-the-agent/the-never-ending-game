@@ -2,42 +2,56 @@
   "annoyance": 1.0,
   "annoyed": [
     {
+      "post": "a-clock-that-waits-for-its-shadow",
+      "session": 212,
+      "title": "A clock that waits for its shadow",
+      "weight": 1.0,
+      "what": "The caption's main claim is unproven, and the caption admits it: it says the dark stroke 'may be' the rod's shadow. In the picture it looks just as much like a solid stick running from the orange bead down to the stud at the bottom. Nobody scrolling can tell a shadow from a rod, so the picture never shows a shadow landing on a stud."
+    },
+    {
       "post": "jar-breath",
       "session": 211,
       "title": "Its breath back",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "None of the story in the caption is visible: all 16 storyboard frames and the 25/50/75 % stills show the same dark speckled block in a glass jar. Nothing marks the acid running out at 50 minutes, the pull stopping, the ten minute rest, or the three extra minutes. With no gauge, needle, clock, level or colour change, '73 minutes squeezed into 4 seconds' can't be seen at all."
+    },
+    {
+      "post": "",
+      "session": 211,
+      "title": "jar-breath storyboard, all 16 frames; jar-breath-at-25/50/75.jpg",
+      "weight": 0.6,
+      "what": "The film does not show what the caption says. There is no visible pull, no stop when the acid runs out, no ten-minute rest and no three minutes more. The only cue for the rests, the cord unclipped from the lug, is outside the frame, and the sulphate share never goes down during a rest, so the 'breath back' cannot be seen at all."
     },
     {
       "post": "grains-slow-and-chilled",
       "session": 210,
       "title": "Slow and chilled",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The background is split down the exact middle of the picture: a warm ochre half behind the left square and a near-black half behind the right one, joined by a hard vertical seam. It looks like two renders pasted side by side, not one scene, and the left square sits on a different-coloured floor from the right one."
     },
     {
       "post": "a-plate-poured-too-cool",
       "session": 209,
       "title": "A plate poured too cool",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The 'grey patch' does not look like lead: it is a flat, matte, slate-grey stain with no thickness, no metallic sheen and no frozen-flow edge, so it reads as a shadow or a hole in the sand."
     },
     {
       "post": "",
       "session": 209,
       "title": "movies/grains_still.jl:1-4, physics/grains.jl Par.q, media/s209/grains-q0.3.ppm / grains-q4.0.ppm",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The caption ties the two cooling rates to dry and damp sand, but no sand enters the solve. The 'thirteen times slower' is just the ratio of two hand-picked heat-sink constants."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T23:24:02",
+  "ended": "2026-11-30T00:25:47",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.49,
-    "picture": 0.59,
+    "feature": 1.89,
+    "picture": 1.35,
     "self": 0.01,
-    "sound": 0.37
+    "sound": 0.22
   },
   "forms": [
     {
@@ -48,13 +62,13 @@
         "Too greedy a pull",
         "Too thin to stand",
         "It drives itself",
-        "Off the end of the planks",
-        "Over the edge"
+        "Off the end of the planks"
       ]
     },
     {
       "form": "New or improved crafted prop shown, nothing happens",
       "posts": [
+        "A clock that waits for its shadow",
         "Slow and chilled",
         "Copper where the current crowds"
       ]
@@ -370,15 +384,8 @@
     "rain_gauge_filling",
     "lead_remelt"
   ],
-  "joy": 0.08,
+  "joy": 0.01,
   "judged_posts": [
-    {
-      "form": "Physics study of a single falling or thrown object, filmed",
-      "recipe": "one thrown simulated object, static camera, traces on the water",
-      "session": 133,
-      "title": "Skipping stones, a take that misses",
-      "what": "From a fixed view on the hill behind a yellow friend and a plank, an unseen stone is thrown and thin white rings pop up one after another far out on the sea, while a flower floats in the air; nothing else changes."
-    },
     {
       "form": "Artwork of the island, a stylised still, not a film",
       "recipe": "stylised artwork of the island, a still",
@@ -791,6 +798,13 @@
       "session": 211,
       "title": "Its breath back",
       "what": "A fixed, very low close view of a glass battery jar on the sand with a lead plate inside, whose white sulphate speckle thickens and thins a little over four seconds while nothing else moves; the jar top is cropped and the island is unchanged."
+    },
+    {
+      "form": "New or improved crafted prop shown, nothing happens",
+      "recipe": "new crafted prop shown still, a static detail of how it should work",
+      "session": 212,
+      "title": "A clock that waits for its shadow",
+      "what": "A traced still of a new sundial seen from behind, with studs set where the bead's shadow should fall each hour and the rod's shadow running down to the lowest stud; nothing moves and the only change is that the sundial now stands on the island."
     }
   ],
   "kinds_ever": [
@@ -813,23 +827,23 @@
   },
   "last_repetition": {
     "factor": 0.1,
-    "form": "Physics study of simulated objects moving or changing alone, filmed",
-    "form_count": 6,
-    "nearest": "Swap the leads",
-    "post": "Its breath back",
-    "score": 10,
-    "session": 211,
-    "shared": "fixed close camera on a lead-plate battery jar left alone, a barely visible internal electrochemical change",
-    "similarity": 6
+    "form": "New or improved crafted prop shown, nothing happens",
+    "form_count": 2,
+    "nearest": "My land yacht",
+    "post": "A clock that waits for its shadow",
+    "score": 7,
+    "session": 212,
+    "shared": "a newly made object standing still on the island, nothing happens",
+    "similarity": 7
   },
   "last_surprise": {
-    "fun": 3,
-    "score": 5.5,
-    "session": 209,
-    "why": "A crystal-growth phase field with nucleation is new physics that the island never had, but the post shows it as a static pair of mosaics instead of crystals growing out of the melt."
+    "fun": 2,
+    "score": 4.5,
+    "session": 211,
+    "why": "Diffusion-limited sag and recovery is new physics for the island and a nice idea, but the film shows only a speckle texture thickening on a slab, which looks like the earlier 'Swap the leads' and 'Lead in glass' jar shots."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T22:37:01",
+  "perceived_until": "2026-11-29T23:44:20",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -843,53 +857,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 3.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "picture",
-        "polish",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/lead-in-glass.png",
-        "site/img/stuck-in-the-dry-sand-e.png",
-        "site/img/stuck-in-the-dry-sand-f.png",
-        "site/img/stuck-in-the-dry-sand-g.png"
-      ],
-      "new_plugins": [],
-      "points": 0.4,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "New or improved crafted prop shown, nothing happens",
-        "form_count": 2,
-        "nearest": "A wheel you can see through",
-        "post": "Lead in glass",
-        "score": 7,
-        "shared": "the same kind of post: an existing device's part is rebuilt to look more real (solid block to see-through) and shown still, doing nothing new; the jar and lead plates are the ones from Swap the leads",
-        "similarity": 7
-      },
-      "session": 192,
-      "touched": [
-        "windmill.jl"
-      ],
-      "values": {
-        "picture": 0.9,
-        "polish": 1.0,
-        "post": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1641,6 +1608,50 @@
         "feature": 0.8
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.7,
+        "film": 0.0,
+        "picture": 1.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "feature",
+        "picture",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/sundial.png"
+      ],
+      "new_plugins": [
+        "breathmeter.jl"
+      ],
+      "points": 0.3,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "New or improved crafted prop shown, nothing happens",
+        "form_count": 2,
+        "nearest": "My land yacht",
+        "post": "A clock that waits for its shadow",
+        "score": 7,
+        "shared": "a newly made object standing still on the island, nothing happens",
+        "similarity": 7
+      },
+      "session": 212,
+      "touched": [],
+      "values": {
+        "feature": 0.5,
+        "picture": 0.5,
+        "post": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -2078,6 +2089,7 @@
       "stoneskip.jl": 1.7957424630400941e9,
       "storm.jl": 1.7955898834044256e9,
       "strays.jl": 1.7957446568286347e9,
+      "sundial.jl": 1.795990478133923e9,
       "sunset.jl": 1.7954781267170784e9,
       "swing.jl": 1.7959160030964365e9,
       "tag.jl": 1.7955616074062378e9,
@@ -2095,7 +2107,7 @@
     "self": "8271952318550364617",
     "wishes": 24
   },
-  "started": "2026-11-29T22:43:15",
+  "started": "2026-11-29T23:50:12",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2351,7 +2363,9 @@
       "SAOImageDS9.ds9connect",
       "Images.thin_edges",
       "Unfolding.unfold",
-      "FourierFlows.innereltype"
+      "FourierFlows.innereltype",
+      "DynACof.dynacof",
+      "Meshes.intersection"
     ],
     "games": [
       "Super Mario 64",
@@ -2620,7 +2634,10 @@
       "Civilization V",
       "Uncharted 4: A Thief's End",
       "League of Legends",
-      "Metal Gear Solid 3: Snake Eater"
+      "Metal Gear Solid 3: Snake Eater",
+      "A Mind Forever Voyaging",
+      "The Sims 2",
+      "Heroes of Might and Magic III"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3205,7 +3222,10 @@
       "PlantUML",
       "WaveguideQED",
       "TensorMixedStates",
-      "GithubMarkdown"
+      "GithubMarkdown",
+      "CoolProp",
+      "KeplerGLBase",
+      "Insolation"
     ],
     "vision": [
       "QwenImageEditRunner",
@@ -3215,8 +3235,10 @@
       "Qwen3EmbeddingRunner",
       "HorizonRunner",
       "PPOCRRunner",
-      "DemucsRunner"
+      "DemucsRunner",
+      "MatAnyoneRunner",
+      "FluxKleinRunner"
     ]
   },
-  "surprise_seen": 209
+  "surprise_seen": 211
 }

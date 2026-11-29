@@ -182,7 +182,8 @@ function run_job(::Val{:trace}, ws::WorkerState, id, params)
         if haskey(params, "eye")
             rig.mode = :fixed; rig.eye = Point3f(params["eye"]...); rig.target = Point3f(params["target"]...)
         end
-        Base.invokelatest(game_still, path; root = ws.paths.root, size = sz, samples = get(params, "samples", 128), rig)
+        Base.invokelatest(game_still, path; root = ws.paths.root, size = sz, samples = get(params, "samples", 128), rig,
+                           denoise = get(params, "denoise", true))   # false: no per-scene guide kernel (s212)
     else                                 # the engine's own scene only
         screenshot(path, load_snapshot(latest_world(ws.paths)); size = sz, samples = get(params, "samples", 128))
     end

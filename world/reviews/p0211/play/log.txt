@@ -1,0 +1,75 @@
+camera options: Camera: follow, Camera: orbit, Camera: free
+mini games: Jump in (WASD), Firefly catch (WASD), Hide and seek (WASD), Berry race (WASD)
+shot cam-orbit-a
+shot cam-orbit-b
+Camera: orbit rig.mode=orbit
+shot cam-follow-a
+shot cam-follow-b
+Camera: follow rig.mode=follow
+shot cam-free-a
+shot cam-free-b
+Camera: free rig.mode=fixed
+Firefly: started Main.Plugin_firefly_catch.FireflyCatch
+shot firefly-card
+shot firefly-1
+firefly t=4.0 score=1 caught=1/8 t=4.0
+shot firefly-2
+firefly t=12.0 score=2 caught=2/8 t=11.0
+shot firefly-3
+firefly t=24.0 score=3 caught=3/8 t=22.0
+shot firefly-4
+firefly t=31.0 score=4 caught=4/8 t=29.0
+shot firefly-5
+firefly t=42.0 score=5 caught=5/8 t=39.0
+shot firefly-6
+firefly t=54.0 score=5 caught=5/8 t=50.0
+shot firefly-7
+firefly t=61.0 score=5 caught=5/8 t=57.0
+shot firefly-end
+firefly end: score=5 caught=5/8 t=59.0 state=playing
+Berry: started Main.Plugin_berry_race.BerryRace
+shot berry-card
+shot berry-1
+berry t=5.0 me=0 rivals=[0, 0, 0] t=4.0
+shot berry-2
+berry t=13.0 me=5 rivals=[0, 0, 0] t=12.0
+shot berry-3
+berry t=23.0 me=6 rivals=[1, 0, 1] t=21.0
+shot berry-4
+berry t=33.0 me=8 rivals=[2, 1, 1] t=30.0
+shot berry-end
+berry end: me=8 rivals=[2, 2, 2] t=35.0 state=over
+Hide: started Main.Plugin_hideseek.HideSeek
+shot hide-card
+shot hide-1
+hide t=4.0 found=0/4 t=4.0
+shot hide-2
+hide t=12.0 found=1/4 t=11.0
+shot hide-3
+hide t=23.0 found=2/4 t=21.0
+shot hide-4
+hide t=34.0 found=2/4 t=31.0
+shot hide-5
+hide t=42.0 found=4/4 t=37.0
+shot hide-end
+hide end: found=4/4 t=37.0 state=over
+Jump in: started NeverendingGame.JumpIn
+shot jump-start
+shot jump-walk
+shot jump-sing
+jump sing pressed
+shot jump-stomp
+jump stomp pressed
+shot jump-boomerang
+jump boomerang pressed
+shot jump-shadow
+jump shadow pressed
+shot jump-storm
+jump storm pressed
+shot jump-parade
+jump parade pressed
+shot jump-pour
+jump pour pressed
+shot jump-skip
+jump skip pressed
+shot jump-end
