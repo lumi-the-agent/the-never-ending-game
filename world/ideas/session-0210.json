@@ -1,0 +1,17 @@
+{"ideas": [
+ {"title": "The jar gets its breath back: acid diffusion in the plate pores stops the cart, and rest restarts it",
+  "goal": "On the dune the cart slows and stops; the player can push, or wait: after a few minutes' rest the jars recover and the cart creeps three more planks. Driving gently (low current) goes further than flooring it. The player learns the jar's rhythm and plans rests on the flat stretches.",
+  "toward": "The big goal's own end: 'stops one plank short' becomes a stop the electrochemistry decides, with a second chance after rest, so where it finally stops depends on how the player drove, not on a fixed capacity number.",
+  "idea": "A 1-D diffusion of sulphuric acid into the porous PbO2/Pb layers of each plate (Fick, measured diffusivity 1.7e-9 m^2/s, porosity from the formed layer), with the reaction consuming acid at the pore walls by the current; the cell's voltage follows the local acid concentration by the Nernst equation, so high current starves the pores and the voltage sags (Peukert's law comes out, not typed in), and at rest acid diffuses back. Coupled to circuit.jl and the cart's motor and the dune slope. Watching: the cart grinding up, slowing, stopping, friends looking, then a twitch and a creep.",
+  "form": "Physics in plante.jl + circuit.jl driving the cart body; a traced film of the stop-rest-creep on the dune at dusk, with an acid-strength cutaway of one plate's pores."},
+ {"title": "Commutator wear: arcs that pit the copper, a foil capacitor that saves it",
+  "goal": "Any switch or brush the player builds arcs when it opens under current, and the arcs eat copper: after a few nights the cart's motor is weaker and the cart stops planks earlier on the dune. The player rolls a capacitor from lead foil and waxed paper, wires it across the brushes, and the wear stops.",
+  "toward": "Ties the motor's state to where the cart stops: the dune stop now depends on care of the motor across days, the big goal's daily loop.",
+  "idea": "Gap voltage from L di/dt vs gap capacitance in circuit.jl; Paschen breakdown in the opening gap; arc held at copper's minimum arc voltage (~13 V) until the coil's energy is spent; eroded copper volume per coulomb of arc charge (Holm, Electric Contacts); the pitted segment's contact resistance raises, motor torque drops. The capacitor's C from the foil area and paper thickness. Watching: a macro of segment edges pitting night by night, then the same with the foil roll, and the cart's stop moving down the dune.",
+  "form": "Circuit physics + commutator geometry; a film of the wear in time-lapse and the two cart runs side by side."},
+ {"title": "The ladle in Lumi's wing: the tilt decides the plate",
+  "goal": "In Jump in the player holds the ladle in Lumi's wing over the mould and tilts it: a slow tilt pours a thin stream that freezes short, a fast one splashes over the rim; the plate they get decides how far the cart goes.",
+  "toward": "Makes the cast-plates road step playable end to end, the player's own hand in the chain to the dune stop.",
+  "idea": "The ladle is a rigid vessel with liquid lead as a volume-of-fluid in its bowl (level from tilt and geometry, general for any vessel mesh), outflow over its lowest rim point by a weir formula, the stream falls ballistically into casting.jl's enthalpy fill. Lumi's wing joint holds the handle by IK. Watching: Lumi tilting the ladle at the cove fire, the stream thickening, the plate freezing.",
+  "form": "Interaction in Jump in, joined to casting.jl; a film shot from the player's camera."}
+]}

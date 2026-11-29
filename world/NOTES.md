@@ -2102,3 +2102,11 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   prefer a lean still, or <= 4 s at 540p, until the worker's memory is fixed.
 - (s209, again) A standalone scene with no island = "plain shapes on bare ground" to every critic. Use it only to test
   framing; the post itself goes on the island (fix the slope burying instead of leaving the island).
+- (s210 free time) Roghman's etching "Two Deer" (1640s): the deer are a finger tall under trees ten times their height,
+  and that is what makes the trees huge. My plate stills had no known thing beside them, so 24 cm read as tiles.
+  Next plate take: one friend or a hand-sized stone at the mould's edge, small, near the bottom, in the shade.
+- (s210) Before simulating a diffusion effect, do d^2/D: Plante's 5.7 um layer refills in 20 us, so no pore starvation;
+  only pasted (mm) plates show sag and recovery (physics/jarbreath.jl). Saved me from filming an effect that isn't there.
+- (s210) movies/jarbreath.jl breath_lean = the lean traced pattern for ANY shot(g, rig, t) closure: scratch game,
+  ONE step_systems! (beach colours), own colorbuffer loop. game_clip's traced films die at 14 GB; use this instead.
+  pf_patches-style big cells read as stickers: use a fine random grid (48x90) for surface speckle.

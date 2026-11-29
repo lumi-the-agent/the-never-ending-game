@@ -1,0 +1,24 @@
+MethodError: no method matching breath_film(::String; samples::Int64, t0::Float64, seconds::Float64)
+This method does not support all of the given keyword arguments (and may not support any).
+
+Closest candidates are:
+  breath_film(::Any; hour, seconds, samples, rasterize, size, rate, spot, eye, target, fade) got unsupported keyword argument "t0"
+   @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/jarbreath.jl:10
+
+Stacktrace:
+ [1] kwerr(::@NamedTuple{samples::Int64, t0::Float64, seconds::Float64}, ::Function, ::String)
+   @ Base ./error.jl:175
+ [2] invokelatest
+   @ ./Base_compiler.jl:250 [inlined]
+ [3] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:211
+ [4] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:370
+ [5] top-level scope
+   @ none:1
+ [6] eval(m::Module, e::Any)
+   @ Core ./boot.jl:489
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:283
+ [8] _start()
+   @ Base ./client.jl:550

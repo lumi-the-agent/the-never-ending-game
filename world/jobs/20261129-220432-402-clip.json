@@ -1,0 +1,22 @@
+{
+  "cause": "MethodError: no method matching breath_film(::String; samples::Int64, t0::Float64, seconds::Float64)\nThis method does not support all of the given keyword arguments (and may not support any).\n\nClosest candidates are:\n  breath_film(::Any; hour, seconds, samples, rasterize, size, rate, spot, eye, target, fade) got unsupported keyword argument \"t0\"\n   @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/jarbreath.jl:10\n",
+  "created": "2026-11-29T22:04:32.450",
+  "error": "MethodError: no method matching breath_film(::String; samples::Int64, t0::Float64, seconds::Float64)\nThis method does not support all of the given keyword arguments (and may not support any).\n\nClosest candidates are:\n  breath_film(::Any; hour, seconds, samples, rasterize, size, rate, spot, eye, target, fade) got unsupported keyword argument \"t0\"\n   @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/jarbreath.jl:10\n\nStacktrace:\n [1] kwerr(::@NamedTuple{samples::Int64, t0::Float64, seconds::Float64}, ::Function, ::String)\n   @ Base ./error.jl:175\n [2] invokelatest\n   @ ./Base_compiler.jl:250 [inlined]\n [3] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:211\n [4] run_worker(; root::String, kinds::Nothing, skip::Vector{String})\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:370\n [5] top-level scope\n   @ none:1\n [6] eval(m::Module, e::Any)\n   @ Core ./boot.jl:489\n [7] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:283\n [8] _start()\n   @ Base ./client.jl:550",
+  "error_file": "/sim/Programmieren/SimGame/world/jobs/20261129-220432-402-clip.error.txt",
+  "finished": "2026-11-29T22:04:34.087",
+  "id": "20261129-220432-402-clip",
+  "kind": "clip",
+  "params": {
+    "call": "breath_film",
+    "kwargs": {
+      "samples": 16,
+      "seconds": 0.6,
+      "t0": 0.0
+    },
+    "path": "media/s210/breath-test.mp4",
+    "script": "movies/jarbreath.jl"
+  },
+  "seconds": 0.5,
+  "started": "2026-11-29T22:04:33.615",
+  "status": "failed"
+}

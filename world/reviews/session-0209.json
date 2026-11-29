@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "A real Kobayashi phase field with Thevoz-Rappaz site nucleation now freezes lead into grains, which is a genuinely new kind of simulation for the island. But the post is a bare studio still of two nearly identical speckled tiles on a brown backdrop with no labels. The caption's 'dry sand vs damp sand' is two typed-in heat-sink numbers (q 0.3 vs 4.0), not anything the sand does.",
+ "real_change": "Simulated: physics/grains.jl solves a 2D anisotropic phase field (phi, reduced temperature u) on a periodic grid, using a 9-point Laplacian, a uniform heat sink q, a fixed set of 400 random nucleation sites (density and undercooling marked ASSUMED) and grain labels spread to the most solid of 8 neighbours. In the game, plugins/leadfreeze.jl runs a 72x72 version at q = 1.0 as a 12 cm puddle in the cove, re-seeded every 25 s, with a sizzle sound, and colours a flat surface by phi and grain orientation. Only drawn: the post's picture comes from movies/grains_still.jl's grains_still_bare, an isolated scene of rippled 'sand' (two flat colours split at x = 0) under a sky light. It shows two pre-solved maps from a .jls file, cropped to 160 of 400 cells, and colours each grain's metallic roughness by |cos 2theta|. The 'dry' and 'damp' sand play no part in the solve: the cooling rates are the hand-set q values 0.3 and 4.0 (hence 'thirteen times'). The etch relief is switched off (rel = 0).",
+ "surprise": 6,
+ "surprise_why": "A crystal-growth phase field with nucleation is new physics that the island never had, but the post shows it as a static pair of mosaics instead of crystals growing out of the melt.",
+ "fun": 3,
+ "fun_why": "Two speckled squares with no labels or motion give a viewer nothing to watch twice, and the in-game puddle that freezes and remelts on its own isn't shown.",
+ "real": 5,
+ "real_why": "The Kobayashi equations and threshold nucleation are a real model, but the cooling rates are typed in instead of coming from the sand, the site density and undercoolings are assumed, and orientation is a label shortcut. This rig is made for one case, which caps it at 5.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The caption ties the two cooling rates to dry and damp sand, but no sand enters the solve. The 'thirteen times slower' is just the ratio of two hand-picked heat-sink constants.",
+   "where": "movies/grains_still.jl:1-4, physics/grains.jl Par.q, media/s209/grains-q0.3.ppm / grains-q4.0.ppm",
+   "evidence": "The still's header says 'left cooled slowly (q 0.3), right chilled (q 4)', and 4.0/0.3 = 13.3. Par's comment claims q is 'from the casting's sand flux', yet the plugin's own header lists 'the puddle's cooling from the casting's sand flux' as Next, and the in-game puddle uses q = 1.0. The dry/damp split in the picture is only two sand colours divided at x = 0.",
+   "suggestion": "Derive q from Casting's contact flux for dry and wet sand (their conductivity and moisture) and say so, or caption it as two chosen cooling rates."
+  },
+  {
+   "severity": "medium",
+   "what": "The finding '13x slower yet only 11% fewer grains' comes mostly from the fixed, assumed set of 400 nucleation sites capping the grain count, not from the physics. It is presented as a result about lead.",
+   "where": "physics/grains.jl Par (nsites = 400, dTm, dTs marked ASSUMED)",
+   "evidence": "At most nsites grains can ever exist. With a mean site undercooling of 0.05 and a spread of 0.02, both rates fire most sites before recalescence, so the counts converge near the cap.",
+   "suggestion": "Look up site density and undercooling for lead on silica, or sweep nsites to show the ratio is not just the cap, before quoting a percentage."
+  },
+  {
+   "severity": "medium",
+   "what": "As a picture it doesn't read. Two near-identical mottled tiles sit on a featureless brown backdrop split by a hard vertical seam, with no labels, no island and no scale. The blue patches are sky reflections that look like paint. The left (slow) plate still shows straight-edged, grid-aligned grain boundaries.",
+   "where": "site/img/grains-slow-and-chilled-c.png",
+   "evidence": "A viewer can't tell which plate is slow or that the brown halves are dry and damp sand, since the ripples are invisible at this distance. The left tile has rectangular facets along the grid axes, while the right one's grains are rounder.",
+   "suggestion": "Show the in-game puddle freezing as a film (melt mirror -> dendrites -> meeting grains), or put the two plates on real island sand with a hand or ruler for scale and a short label, and fix the remaining grid anisotropy on slow growth."
+  }
+ ],
+ "addressed": true,
+ "response": "s210: agreed on all three. The dry/damp q values were typed in; the sand heat solve (effusivity sqrt(k rho c), measured dry 0.3 vs damp ~1.5 W/mK, water boiling at 100 C) is the next platerange step, which gives ~2.7x, not 13x. The grain-count claim is withdrawn until site density comes from the literature. The picture miss note stays up until a retake on the island with a scale beside it. This session I took the passed idea 'the jar gets its breath back' instead."
+}

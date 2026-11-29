@@ -2,63 +2,56 @@
   "annoyance": 1.0,
   "annoyed": [
     {
+      "post": "grains-slow-and-chilled",
+      "session": 210,
+      "title": "Slow and chilled",
+      "weight": 1.0,
+      "what": "The background is split down the exact middle of the picture: a warm ochre half behind the left square and a near-black half behind the right one, joined by a hard vertical seam. It looks like two renders pasted side by side, not one scene, and the left square sits on a different-coloured floor from the right one."
+    },
+    {
       "post": "a-plate-poured-too-cool",
       "session": 209,
       "title": "A plate poured too cool",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The 'grey patch' does not look like lead: it is a flat, matte, slate-grey stain with no thickness, no metallic sheen and no frozen-flow edge, so it reads as a shadow or a hole in the sand."
     },
     {
-      "post": "grains-slow-and-chilled",
+      "post": "",
       "session": 209,
-      "title": "Slow and chilled",
-      "weight": 1.0,
-      "what": "Nothing in the picture says which square is the dry-sand one and which the damp-sand one. The two backgrounds (ochre on the left, near-black on the right) hint at a difference, but the caption's whole comparison (thirteen times slower, 927 against 1040 grains) cannot be read off the image."
+      "title": "movies/grains_still.jl:1-4, physics/grains.jl Par.q, media/s209/grains-q0.3.ppm / grains-q4.0.ppm",
+      "weight": 0.6,
+      "what": "The caption ties the two cooling rates to dry and damp sand, but no sand enters the solve. The 'thirteen times slower' is just the ratio of two hand-picked heat-sink constants."
     },
     {
       "post": "too-thin-to-stand",
       "session": 207,
       "title": "Too thin to stand",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The backdrop is the same flat green void in every frame of the storyboard and at 25/50/75%. There is no island, sky or ground beyond the wheel, so it looks like a test render."
     },
     {
       "post": "",
       "session": 207,
       "title": "a-plate-poured-too-cool-d.png",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The picture does not read as a lead plate. The frozen lead is a dark slate sheet with 1 cm stair-stepped, spiky edges that looks like a pixelated shadow or a hole. The unfilled part of the mould is a faint dent you can barely see, and a bright blue blob sits in the pour cup like a dropped toy."
     },
     {
       "post": "",
       "session": 207,
       "title": "plugins/casting.jl:72, projects/casting.md:93-94",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The caption says 'this plate holds 55 mAh' as if the game knows it. Nothing in the game turns the cast plate into a capacity. ct_plate_area is defined but never called, and Plante.form never sees the casting."
-    },
-    {
-      "post": "",
-      "session": 206,
-      "title": "too-greedy-a-pull.png (both panels); physics/clay_wall.jl:117-133 (same H=0.24, wall=0.005 defaults as run C)",
-      "weight": 0.216,
-      "what": "The caption says the pull caused the sag ('pull the clay wall up far too fast, and the pot sags'), but the start state is the same 24 cm tall, 5 mm thin wall that slumped with no pull in 'Too thin to stand'. Without a control, the sag can't be credited to the greedy pull."
-    },
-    {
-      "post": "",
-      "session": 206,
-      "title": "physics/clay_wall.jl:144-154 (tipsat: fixed gap, t_close, u, ztop); plugins/kickwheel.jl:35-41 (loads clay-wall-s206-c-film.jls, the last mesh)",
-      "weight": 0.216,
-      "what": "The caption calls them stand-ins for Lumi's wingtips, implying Lumi or the player pulls, but the tips are kinematic spheres on a typed-in timetable. No force or input drives them, and none of this runs in the game; the game shows only the old run C mesh."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T21:51:01",
+  "ended": "2026-11-29T22:36:29",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.35,
-    "picture": 1.64,
+    "feature": 0.81,
+    "picture": 0.98,
     "self": 0.01,
-    "sound": 1.01
+    "sound": 0.61
   },
   "forms": [
     {
@@ -391,7 +384,7 @@
     "rain_gauge_filling",
     "lead_remelt"
   ],
-  "joy": 0.27,
+  "joy": 0.33,
   "judged_posts": [
     {
       "form": "Change to how the island sounds, heard or seen from a fixed spot (acoustic film)",
@@ -844,13 +837,13 @@
     "similarity": 5
   },
   "last_surprise": {
-    "fun": 4,
-    "score": 4.5,
-    "session": 207,
-    "why": "Sand casting and misruns have been on the island since s170. This is the same solver in a rectangle, plus a pour-rate knob. The trade-off between overflowing and freezing short is a nice idea, but the picture doesn't show it."
+    "fun": 3,
+    "score": 5.5,
+    "session": 209,
+    "why": "A crystal-growth phase field with nucleation is new physics that the island never had, but the post shows it as a static pair of mosaics instead of crystals growing out of the melt."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T21:07:18",
+  "perceived_until": "2026-11-29T21:51:30",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -864,38 +857,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 1.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "film",
-        "polish"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/films/hear-the-mill-find-its-wind-c.mp4.silent.mp4"
-      ],
-      "new_plugins": [],
-      "points": 7.0,
-      "session": 190,
-      "touched": [
-        "windmill.jl"
-      ],
-      "values": {
-        "film": 6.0,
-        "polish": 1.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1679,6 +1640,34 @@
         "sound": 4.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "film"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/jar-breath.mp4"
+      ],
+      "new_plugins": [],
+      "points": 6.0,
+      "session": 210,
+      "touched": [],
+      "values": {
+        "film": 6.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1915,6 +1904,7 @@
       "site/img/gallery-easels.png",
       "site/img/gallery.png",
       "site/img/garden-traced.png",
+      "site/img/grains-slow-and-chilled-c.png",
       "site/img/hail-umbrella.png",
       "site/img/hot-glass-glow.png",
       "site/img/iron-sand-before-after-2.png",
@@ -1977,7 +1967,7 @@
       "site/img/the-edge-goes-into-the-jar.png",
       "site/img/thought-traced.png",
       "site/img/thunderstorm-zap.png",
-      "site/img/too-greedy-a-pull.png",
+      "site/img/too-greedy-a-pull-t.png",
       "site/img/tune-dance.png",
       "site/img/visit-traced.png",
       "site/img/voice-laugh.png",
@@ -2008,6 +1998,7 @@
       "site/voice/game/hm.mp3",
       "site/voice/game/hmph.mp3",
       "site/voice/game/hoo.mp3",
+      "site/voice/game/lead-sizzle.wav",
       "site/voice/game/oh.mp3",
       "site/voice/game/ooh.mp3",
       "site/voice/game/rewind.mp3",
@@ -2066,7 +2057,7 @@
       "freecam.jl": 1.7958046906110997e9,
       "gait.jl": 1.7956674033999517e9,
       "garden.jl": 1.7955517980775137e9,
-      "greetings.jl": 1.7959156905067608e9,
+      "greetings.jl": 1.7959853244196732e9,
       "hail.jl": 1.7955962775824723e9,
       "haze.jl": 1.7955554368784842e9,
       "hideseek.jl": 1.7955473519066024e9,
@@ -2078,6 +2069,7 @@
       "knock.jl": 1.795763934992228e9,
       "lamplight.jl": 1.795749092963664e9,
       "landyacht.jl": 1.7958812301975508e9,
+      "leadfreeze.jl": 1.7959854077970684e9,
       "lensclear.jl": 1.7956676147046635e9,
       "longday.jl": 1.7954618152986712e9,
       "lookout.jl": 1.795521136652347e9,
@@ -2125,11 +2117,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 161,
+    "posts": 162,
     "self": "8271952318550364617",
     "wishes": 24
   },
-  "started": "2026-11-29T21:15:14",
+  "started": "2026-11-29T21:57:44",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2381,7 +2373,9 @@
       "GameTheory.NormalFormGame",
       "BnGStructs.total_bp",
       "ColorTypes.base_colorant_type",
-      "ConstrainedSystems.SaddleSystem"
+      "ConstrainedSystems.SaddleSystem",
+      "SAOImageDS9.ds9connect",
+      "Images.thin_edges"
     ],
     "games": [
       "Super Mario 64",
@@ -2644,7 +2638,10 @@
       "Super Mario World",
       "Marvel vs. Capcom 2: New Age of Heroes",
       "XCOM: Enemy Unknown",
-      "Devil May Cry (video game)"
+      "Devil May Cry (video game)",
+      "The World Ends with You",
+      "Grand Theft Auto (video game)",
+      "Civilization V"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3221,14 +3218,19 @@
       "PolyChaos",
       "RadiationDetectorSignals",
       "ModiaPlot_PyPlot",
-      "Kroki"
+      "Kroki",
+      "AstroPlot",
+      "CoherentNoise",
+      "PlantUML"
     ],
     "vision": [
       "QwenImageEditRunner",
       "UVDocRunner",
       "SAM2Runner",
-      "ProPainterRunner"
+      "ProPainterRunner",
+      "Qwen3EmbeddingRunner",
+      "HorizonRunner"
     ]
   },
-  "surprise_seen": 207
+  "surprise_seen": 209
 }

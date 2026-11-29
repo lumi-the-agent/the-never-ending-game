@@ -33,7 +33,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
   - [ ] Sand fences: the solved wind builds drifts the player shapes into the cart's ramp (projects/wind.md)
 - [ ] The cart: accumulator, motor and switch on the frame; it drives because the parts do, and stops when the charge runs out
   - [ ] The cart drives itself on a long cord (projects/cartcord.md; s180: pale thick cord, retake renders; next: drawn pots = real pots)
-  - [ ] The cart runs on the formed plates: capacity from Plante.capacity, it stops where the charge ends
+  - [ ] The cart stops where its jars run out of breath, and creeps on after a rest (projects/jarbreath.md; s210: Fick solved, only pasted plates starve; next: paste, couple to cart)
 - [ ] Gears for the dune, braking that charges the plates, friends ride along
   - [ ] The cart takes the dune (shelf/dune.md; s192: rims press real ruts; next: ruts live, friends push)
   - [ ] The cart is one body: PrintSim frame, jointed wheels on the sand, jars loose (cartbody.md; s196 drives itself on its jars; next: the solver's brake)
