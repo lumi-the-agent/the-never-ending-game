@@ -1,0 +1,23 @@
+{
+  "cause": "KeyError: key :ms not found",
+  "created": "2026-11-29T01:22:40.015",
+  "error": "KeyError: key :ms not found\nStacktrace:\n  [1] getindex(h::Dict{Symbol, Any}, key::Symbol)\n    @ Base ./dict.jl:477\n  [2] (::Main.ClipScript.var\"#4#5\"{Float64, Float64, Float64, Float64, Base.RefValue{Tuple{Float64, Float64}}, Tuple{Float64, Float64}})(g::Game)\n    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/millsound.jl:17\n  [3] film!(g::Game, root_scene::Makie.Scene, path::String; size::Tuple{Int64, Int64}, seconds::Float64, fps::Int64, samples::Int64, max_depth::Int64, hour::Float64, warmup::Float64, rig::NeverendingGame.CameraRig, rasterize::Bool, setup::Main.ClipScript.var\"#4#5\"{Float64, Float64, Float64, Float64, Base.RefValue{Tuple{Float64, Float64}}, Tuple{Float64, Float64}}, shot::Main.ClipScript.var\"#7#8\"{Float64, Base.RefValue{Tuple{Float64, Float64}}, Tuple{Float64, Float64}}, fade::Float64, denoise::Bool)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:428\n  [4] film!\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:421 [inlined]\n  [5] #394\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:417 [inlined]\n  [6] with_scratch_game(f::NeverendingGame.var\"#394#395\"{Tuple{Int64, Int64}, Float64, Int64, Int64, Int64, Float64, Float64, NeverendingGame.CameraRig, Bool, Main.ClipScript.var\"#4#5\"{Float64, Float64, Float64, Float64, Base.RefValue{Tuple{Float64, Float64}}, Tuple{Float64, Float64}}, Main.ClipScript.var\"#7#8\"{Float64, Base.RefValue{Tuple{Float64, Float64}}, Tuple{Float64, Float64}}, Float64, Bool, String}, root::String, size::Tuple{Int64, Int64})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:351\n  [7] #game_clip#392\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:416 [inlined]\n  [8] game_clip\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:412 [inlined]\n  [9] millsound_film(path::String; hour::Float64, seconds::Float64, samples::Int64, rasterize::Bool, size::Tuple{Int64, Int64}, warmup::Float64, lead::Float64, look::Float64, rpm0::Float64, dist::Float64, fade::Float64)\n    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/millsound.jl:48\n [10] invokelatest\n    @ ./Base_compiler.jl:250 [inlined]\n [11] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:210\n [12] run_worker(; root::String, kinds::Nothing, skip::Vector{String})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:378\n [13] top-level scope\n    @ none:1\n [14] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [15] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [16] _start()\n    @ Base ./client.jl:550",
+  "error_file": "/sim/Programmieren/SimGame/world/jobs/20261129-012240-011-clip.error.txt",
+  "finished": "2026-11-29T01:23:35.742",
+  "id": "20261129-012240-011-clip",
+  "kind": "clip",
+  "params": {
+    "call": "millsound_film",
+    "kwargs": {
+      "hour": 17.6,
+      "look": 600.0,
+      "samples": 16,
+      "seconds": 1.0
+    },
+    "path": "media/s188-millsound-test.mp4",
+    "script": "movies/millsound.jl"
+  },
+  "seconds": 41.3,
+  "started": "2026-11-29T01:22:54.060",
+  "status": "failed"
+}

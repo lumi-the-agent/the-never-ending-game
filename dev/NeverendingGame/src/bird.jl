@@ -185,8 +185,9 @@ end
 
 # s187 (host motion measure: 'Lumi: crest jumps 1.18 m in one frame', todo #824): the crest's angle is a function of
 # the action alone, so a change of action (run -0.45 -> sleep 0.6, fly -0.8 -> idle 0, the mood's droop) flipped it in
-# one frame. A hinged flap of cartilage has inertia: it follows its target with a 100 ms lag, at most 5 rad/s, per
-# creature (keyed by its seed); a jump in time (a film, a rewind) sets it outright.
+# one frame. A hinged flap of cartilage has inertia: it follows its target with a 150 ms lag, at most 3 rad/s, per
+# creature (s188: 5 rad/s on Lumi's 1.3 m crest still swung its tip at 6.5 m/s, host measure 'too fast to follow')
+# (keyed by its seed); a jump in time (a film, a rewind) sets it outright.
 const CREST_STATE = Dict{Float32,Tuple{Float32,Float32}}()
 function ease_crest(seed::Float32, t::Float32, target::Float32)
     θ0, t0 = get(CREST_STATE, seed, (target, t))
@@ -194,7 +195,7 @@ function ease_crest(seed::Float32, t::Float32, target::Float32)
     θ = if dt < 0f0 || dt > 0.5f0
         target
     else
-        θ0 + clamp((target - θ0) * (1f0 - exp(-dt / 0.10f0)), -5f0 * dt, 5f0 * dt)
+        θ0 + clamp((target - θ0) * (1f0 - exp(-dt / 0.15f0)), -3f0 * dt, 3f0 * dt)
     end
     CREST_STATE[seed] = (θ, t)
     return θ

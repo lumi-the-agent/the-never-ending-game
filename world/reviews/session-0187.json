@@ -1,0 +1,36 @@
+{
+  "addressed": true,
+  "findings": [
+    {
+      "evidence": "Between 25%, 50% and 75% the camera is fixed and only the sail angle changes. The storyboard shows the same steady rotation with nothing else moving. Meanwhile windmill.jl step! integrates Q_aero(U, Ω) from WIND[:ms] at the hub, which is a link to the previous post's gust field that the film doesn't use.",
+      "severity": "medium",
+      "suggestion": "Film a gust: start with the meadow grass bowing upwind and cut to the sails speeding up a few seconds later, or press K and show the sails reefing and slowing. Overlay the rpm from the keys line.",
+      "what": "Nothing in the film shows the rotor is solved rather than spun at a constant speed. The sails turn evenly for 8 s, no gust visibly crosses the meadow, the grass and sails never respond together, and there's no reefing or gear change. A viewer can't tell this apart from a prop with a rotate! loop.",
+      "where": "sails-by-the-pots, storyboard frames 2-16 and the frames at 25/50/75"
+    },
+    {
+      "evidence": "step! subtracts G*Mill.step!(dyn, G*Ω, Ecell, h) from the rotor torque every frame, and wm_jar! runs Plante.form every 2 s. No mesh for a gear, dynamo or jar exists in wm_build!/wm_rotor_plots!.",
+      "severity": "medium",
+      "suggestion": "Draw the brake wheel on the windshaft inside the cap, a pinion and shaft down to the drum dynamo, and the jar with visible bubbles when it gasses, all driven by the solved Ω and current. Then the next post can show it and the caption can say it works.",
+      "what": "The caption calls the cog wheel and dynamo the next step, but the code already runs them by default. Since none of it is drawn, the shaft's load and the jar's charge are invisible. The brown disc at the foot of the trestle looks like the cog wheel, yet it sits about 3 m below the windshaft with nothing connecting the two.",
+      "where": "plugins/windmill.jl:285 (G = WM_GEARS[get!(WM, :gear, 2)] → 6:1 meshed) and the 50% frame (disc by the trestle)"
+    },
+    {
+      "evidence": "The pots take up roughly 120×20 px of a 960×540 frame, partly behind the trestle legs.",
+      "severity": "low",
+      "suggestion": "Use a lower, closer angle from the pot side, or dolly down from the sails to the pots, so both can be read.",
+      "what": "The clay pots in the title are tiny and half hidden behind the trestle and the orange post frame. The mill's upper half fills the shot while the subject of the title is a row of brown dots.",
+      "where": "sails-by-the-pots, frames at 25/50/75"
+    }
+  ],
+  "fun": 3,
+  "fun_why": "Pleasant to look at once. The reef key, gear key, coil overheating and fizzing jar are what you'd come back for, but the post shows none of them: no gust arriving, no change in speed, no load.",
+  "real": 6,
+  "real_change": "Simulated: the rotor obeys J dΩ/dt = Q_aero - Q_bearing - G·Q_dynamo. Q_aero is blade-element momentum (Mill.torque) at the wind speed the island's shared gust field gives at the hub's x, y and height. J and the mass are summed from the same whips, bars and canvas that are drawn. The bearing friction comes from the shaft's weight. The cap slowly yaws into the mean wind. K changes the reef, which rebuilds both the BEM rotor and the mesh. 5 changes the gear ratio (out, 6:1, 10:1, 16:1), and at the default 6:1 the drum dynamo (Mill.Dynamo) is already loading the shaft. Every 2 s it feeds a Planté lead jar (Plante.form) that charges or gasses and tracks coil heating. Only drawn: the rotor's pose (rotate!/translate! from φ), the generated body asset, and the camera. No cog wheel, dynamo or jar is drawn anywhere, so the coupling exists only in numbers and events.",
+  "real_why": "BEM torque at the shared gust field, inertia summed from the drawn parts, bearing friction, and a dynamo load feeding Tafel-kinetics plate formation make a genuine coupled simulation someone could build on. It is still one mill with its sail geometry, friction coefficients and gear ratios typed in.",
+  "summary": "A tidy, well-lit post mill turning its four lattice sails on the meadow above the beach, with the clay pots at its foot. It shows what the caption says and nothing is broken. But all you watch for 8 seconds is a windmill prop turning at a steady speed, and none of the real engineering behind it shows up on screen.",
+  "superseded_by": "perfectionist-0187.json",
+  "surprise": 3,
+  "surprise_why": "To a viewer, a windmill turning in the breeze is one more building with a moving part, on an island that already has wind, a land yacht and turning wheels. The BEM rotor tied to the gust field is a real new idea, but the film never shows it.",
+  "verdict": "pass"
+}

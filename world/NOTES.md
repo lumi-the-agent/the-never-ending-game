@@ -1804,3 +1804,15 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   module Dict keyed by c.seed (per creature) holding (angle, t), lag + rate cap (crest: 100 ms, 5 rad/s), set outright
   when t jumps (films, rewinds). 12 rad/s still measured 0.33 m snaps on a crest that long; 5 rad/s = 10 of 10 well.
   Wings (animate(::Wing)) and other Birdy parts have the same shape of code: check them the same way when flagged.
+- (s188) A clip `setup` runs BEFORE any system has stepped: `Main.WIND[:ms]` (the gust field) does not exist yet
+  (KeyError :ms, two jobs failed). Step once first: `Base.invokelatest(NG.step_systems!, g, 1/30)` (movies/millsound.jl).
+- (s188) Sound from a solver in a film: the plugin logs at its substep rate while `WINDMILL[:rec]` is set (the shot sets it
+  on its first call, so the log starts with the film, not the warmup); after game_clip the script synthesizes from the
+  log and muxes with ffmpeg `-t seconds`. Motor.step! at 16 kHz costs ~1 us a substep: 0.3-0.4 ms a frame (s187's
+  3.7 ms guess was wrong). Offline study of a mill + drum: physics/millsound.jl run/synth/wav.
+- (s188) Crest/limb easing limits are in rad/s, but the host's "too fast" measure is the TIP's m/s: Lumi's crest is
+  ~1.3 m long, so 5 rad/s = 6.5 m/s. Size the angular limit by the part's length (bird.jl ease_crest now 3 rad/s).
+- (s188) A 1 s test clip's seconds_per_frame (20 s) includes the first-frame compile; long films run ~10 s/frame at
+  960x540 x 24 spp. Plan max_minutes from that: setup+warmup ~6 min, then frames x 10 s.
+- (s188) Julia string "...$b!" interpolates a variable named `b!` (UndefVarError, the system switched itself off):
+  write "$(b)!" whenever a `!` follows an interpolated name.

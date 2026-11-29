@@ -1,0 +1,47 @@
+camera now Camera: follow mode=follow
+shot cam1a t=554092.4
+shot cam1b t=554096.5
+camera now Camera: orbit mode=orbit
+shot cam2a t=554099.8
+shot cam2b t=554103.9
+camera now Camera: free mode=fixed
+shot cam3a t=554107.3
+shot cam3b t=554111.4
+shot fly-start t=554117.4
+fly start: jump=NeverendingGame.JumpIn, flies=GeometryBasics.Point{3, Float32}[[-7.4668064, 0.46587718, 3.1683397], [-8.075628, 3.498166, 2.7525275], [-11.815102, 2.9341426, 2.4236288], [9.610435, -3.7746208, 2.71756], [-10.715566, -11.074615, 2.300056], [-0.39030075, 6.106622, 2.6635067], [-5.559906, -12.844878, 2.11632], [-12.019954, 11.116299, 2.5163212]], caught=Bool[0, 0, 0, 0, 0, 0, 0, 0], state=ready, t=0.0, t_state=0.6, score=0, lumi=1, spark_at=Float32[0.0, 0.0, -50.0], spark_t=99.59999999999997, flash=0.0
+shot fly-10 t=554131.8
+shot fly-20 t=554146.2
+shot fly-30 t=554160.7
+shot fly-end t=554170.8
+fly end: jump=NeverendingGame.JumpIn, flies=GeometryBasics.Point{3, Float32}[[-9.127177, 0.80852586, 3.1683397], [-9.22001, 4.4290795, 2.7525275], [-11.815102, 2.9341426, 2.4236288], [9.610435, -3.7746208, 2.71756], [-10.715566, -11.074615, 2.300056], [-0.39030075, 6.106622, 2.6635067], [-5.559906, -12.844878, 2.11632], [-13.049238, 11.193017, 2.5163212]], caught=Bool[0, 1, 0, 0, 0, 0, 0, 0], state=playing, t=53.33333333333287, t_state=53.33333333333287, score=1, lumi=1, spark_at=Float32[-8.895376, 4.7308097, 2.7405546], spark_t=32.1666666666674, flash=0.0
+shot hide-start t=554175.6
+hide start: jump=NeverendingGame.JumpIn, lumi=1, hiders=Int32[6, 7, 2, 3], spots=GeometryBasics.Point{3, Float32}[[2.7407396, 5.7962337, 2.1456237], [-8.059257, -6.1973286, 1.8002949], [-4.57552, -11.533456, 1.3004466], [10.780637, 3.9649503, 2.26087]], found=Bool[0, 0, 0, 0], giggle_at=[3.5, 6.0, 8.5, 11.0], last_giggle=0, heard=Bool[0, 0, 0, 0], state=ready, t=0.0, t_state=0.6, flash=0.0
+shot hide-10 t=554189.9
+shot hide-20 t=554204.3
+shot hide-30 t=554218.8
+shot hide-end t=554228.9
+hide end: jump=NeverendingGame.JumpIn, lumi=1, hiders=Int32[6, 7, 2, 3], spots=GeometryBasics.Point{3, Float32}[[2.7407396, 5.7962337, 2.1456237], [-8.059257, -6.1973286, 1.8002949], [-4.57552, -11.533456, 1.3004466], [10.780637, 3.9649503, 2.26087]], found=Bool[1, 0, 0, 0], giggle_at=[13.461919913804593, 63.045102977497365, 58.164912977585956, 55.029271676330346], last_giggle=4, heard=Bool[1, 1, 1, 1], state=playing, t=53.33333333333287, t_state=53.33333333333287, flash=0.0
+shot berry-start t=554233.7
+berry start: jump=NeverendingGame.JumpIn, berries=Vector{Main.Plugin_berry_race.Berry}, rivals=Int32[6, 2, 8], rival_score=[0, 0, 0], target=[0, 0, 0], state=ready, t=0.0, t_state=0.6, score=0, lumi=1, pop_at=Float32[0.0, 0.0, -50.0], pop_t=99.59999999999997, flash=0.0
+shot berry-10 t=554248.1
+shot berry-20 t=554262.4
+shot berry-30 t=554277.0
+shot berry-end t=554288.5
+berry end: jump=NeverendingGame.JumpIn, berries=Vector{Main.Plugin_berry_race.Berry}, rivals=Int32[6, 2, 8], rival_score=[1, 2, 0], target=[11, 0, 4], state=playing, t=54.76666666666612, t_state=54.76666666666612, score=0, lumi=1, pop_at=Float32[1.8538507, 4.8999414, 2.6914206], pop_t=40.90000000000024, flash=0.0
+shot jump-start t=554293.3
+jump start: id=1
+shot jump-10 t=554307.7
+shot jump-key1 t=554315.4
+shot jump-key2 t=554317.4
+shot jump-key3 t=554319.4
+shot jump-key4 t=554321.4
+shot jump-key5 t=554323.4
+shot jump-key6 t=554325.4
+shot jump-key7 t=554327.4
+shot jump-key8 t=554329.4
+shot jump-key9 t=554331.4
+shot jump-key10 t=554333.5
+shot jump-key11 t=554335.5
+shot jump-key12 t=554337.5
+shot jump-key13 t=554339.5
+jump end: id=1

@@ -1,228 +1,230 @@
 {
- "verdict": "needs_work",
- "summary": "Next to session 20 the island has come far: generated trees, creatures with faces, a beach with a pier, warm night light. Next to s181 nothing a player notices has changed, and the newest posts are a near-static jar and a film the author knew was broken. I played all four mini games for a minute each. Firefly catch, Hide and seek and Berry race are the same template (find N things in 60 s, 'Press R to play again'), fireflies are invisible at noon, and Jump in is a 20-key wall of text over the lower third of the view, with none of the ~20 sessions of electric machines in it.",
- "scores": {
-  "lighting": {
-   "score": 4,
-   "why": "Noon sun with hard shadows and nothing else, in every camera mode and in the traced still at the pots. Rain falls three times in 20 minutes from a clear blue sky with full-strength sun shadows. The sea's horizon is a flat grey band under the sky. Night (s181) has the stone lantern."
+  "addressed": true,
+  "engine": [],
+  "findings": [
+    {
+      "category": "wow",
+      "done_when": "Both posts' films have a typical frame change above 0.002 over their middle 80%, and a strip shows the planks landing and the plate visibly changing colour.",
+      "evidence": "reviews/motion/perfectionist-0184/planks-that-stop-in-the-air-overview.jpg, plante-swaps-the-leads-overview.jpg",
+      "severity": "high",
+      "suggestion": "Replace the planks film with the fixed drop: three boards falling, tipping, rocking and settling, filmed low and side-on with a slow-motion beat on the first contact. For Plante, show the plates change: gas bubbling off one plate, the brown PbO2 film growing, Lumi's beak moving the lead, with a time-lapse counter. Don't post a film where nothing moves.",
+      "title": "Posts show nothing happening: frozen planks and a static jar went out as films",
+      "todo": 787,
+      "what": "'Planks that stop in the air' was posted although the author knew nothing moves in it: 7 s of boards hanging still, with a black shadow over half the frame. In 'Swap the leads' the jar never visibly changes over 7.5 s (typical frame change 0.0000), and the lead swap the caption promises can't be seen. Both films are the weakest things on Lumi's pages.",
+      "where": "world/site posts plante-swaps-the-leads, planks-that-stop-in-the-air"
+    },
+    {
+      "category": "fun",
+      "done_when": "A FakeInteraction run in Jump in flips the cart's switch and the cart moves at least 1 m, a key places a plank that lands on the sand, and both appear in 'Things to try'.",
+      "evidence": "reviews/p184/play/g1_0_start.png, g2_4.png, g4_4.png, play/log.txt",
+      "severity": "high",
+      "suggestion": "Give Jump in one machine verb chain: walk to the pot row, press a key to add a pot (the voltage rises on a meter), throw the cart's switch and ride it, and drop planks that the BodySolver lands. Make the finished road a high score: how far the cart got today. Then the mini games have something to win toward.",
+      "title": "Hand the machine to the player: crank, switch, load the cart in Jump in",
+      "todo": 643,
+      "what": "I played Jump in for 80 s. Twenty-plus verbs (X sneeze, J swallow, T storm, Z rewind...) are on the key card, but none of them reaches the motor, cart, pots, jar or coil that about 20 sessions and every recent post were about. The other three mini games share one template (collect N in 60 s, then 'Press R to play again') with no unlock and no reason to play twice.",
+      "where": "Jump in; plugins firefly_catch, hideseek, berry_race"
+    },
+    {
+      "category": "props",
+      "done_when": "A screenshot from 6 m shows planks, a roof and a lens barrel with no flat untextured face. The overview no longer shows a black-and-white cube.",
+      "evidence": "reviews/p184/obscura.png, reviews/p184/blackbox.png, reviews/p184/orbit_far.png",
+      "severity": "high",
+      "suggestion": "Build it as a hut: plank walls with gaps sealed by tar, a thatched or shingled roof, a brass lens barrel, a curtained door. Inside, keep the white wall so the traced image still lands upside down. Or generate the shell as an asset and keep only the lens and the wall procedural.",
+      "title": "Camera obscura is a bare 3 m box with a grey square for a lens",
+      "todo": null,
+      "what": "The camera obscura on the south-west meadow is a plain brown Rect3f with a flat grey square on its face. From the overview it reads as a black-and-white cube on the shore, the most obviously placeholder object on the island.",
+      "where": "plugins/obscura.jl, around (-14.1, -10.5)"
+    },
+    {
+      "category": "materials",
+      "done_when": "A traced still at 64 spp of the pot row shows specular copper, glazed rims and translucent liquid in the jar, and you can tell each material without the caption.",
+      "evidence": "reviews/p184/traced_machine.png, reviews/motion/perfectionist-0184/plante-swaps-the-leads-overview.jpg",
+      "severity": "high",
+      "suggestion": "Give the pots glazed rims with a coat, wet dark clay where the brine seeps, and blue copper sulphate with transmission and a meniscus. Use metallic copper strips with tarnish noise and wood-grain textures on the planks. Make the jar's acid a clear transmissive volume so the plates show through, with PbO2 as dark brown rough metal against grey lead.",
+      "title": "Machine row in plain matte: clay pots, brown boards, lead as grey sticks",
+      "todo": 743,
+      "what": "Traced at noon, the six pots are uniform matte red-brown cylinders and the plank road and cart are one flat brown. In the Plante jar the electrolyte is an opaque brown fill and the lead plates are grey bars. Copper, iron, lead and wet clay should be the showcase of a path tracer, and none of them reads as itself.",
+      "where": "plugins/irondrum.jl pots, plugins/cartcord.jl, the Plante jar"
+    },
+    {
+      "category": "fun",
+      "done_when": "A screenshot at noon during the game shows at least 3 fireflies, each at least 6 px across.",
+      "evidence": "reviews/p184/play/g2_2.png, g2_4.png",
+      "severity": "medium",
+      "suggestion": "Make the fireflies glowing emissive bugs with a light trail that is visible by day too (or dim the meadow into a dusky glade for the game), with a burst of light and a chime on a catch.",
+      "title": "Firefly catch at noon: no firefly can be seen, the game is a blind walk",
+      "todo": 796,
+      "what": "I played it at 12:29: 2 of 8 caught in 60 s, no firefly visible in any shot. The only feedback is the HUD's 'nearest 8 m to your left'.",
+      "where": "plugins/firefly_catch.jl"
+    },
+    {
+      "category": "lighting",
+      "done_when": "A screenshot during rain shows a grey or overcast sky and soft or no shadows, or a visible rainbow when the sun is out. An orbit screenshot shows the sea meeting the sky with no visible band or step.",
+      "evidence": "reviews/p184/cam_free_2.png, cam_orbit_1.png, blackbox.png, obscura.png",
+      "severity": "medium",
+      "suggestion": "Tie the sun's intensity, shadow softness, cloud cover and fog to the rain. If a sun shower is meant, play it up with a rainbow and puddles that shine. Either way, make the weather a lighting state rather than particles over noon.",
+      "title": "Rain falls from a clear blue sky, and the sea ends at a grey band",
+      "todo": null,
+      "what": "At 12:19 and again at 12:36, rain streaks fall over the island and sea while the sky is clear blue, the sun casts hard shadows and the clouds are small white puffs; creatures 'sit in the rain, nose up' in full sunshine. In orbit and high views the sea stops at a hard flat grey-blue band below the sky, which reads as the edge of a plane.",
+      "where": "plugins/showers.jl / storm.jl with the sky and sun"
+    },
+    {
+      "category": "animation",
+      "done_when": "live_motion reports 10 of 10 moving well, and Lumi's crest and beak make no single-frame move over 5 cm.",
+      "evidence": "live_motion: reviews/p184/motion (9 of 10 moving well; Lumi vibrating)",
+      "severity": "medium",
+      "suggestion": "Find the competing writers of Lumi's heading and head pose (gait, emotes, look-at) and blend them through one critically damped spring.",
+      "title": "Lumi vibrates: body, beak and face turn back 9 times a second",
+      "todo": 809,
+      "what": "The live motion measure flags Lumi alone: its body, beak and face reverse direction 9 times a second. The main character shivers while every other creature moves well.",
+      "where": "plugins/birdbody.jl / gait.jl"
+    },
+    {
+      "category": "ui",
+      "done_when": "The Jump in start screenshot shows no text cut off and no HUD over more than 15% of the 3D view.",
+      "evidence": "reviews/p184/play/g1_0_start.png",
+      "severity": "medium",
+      "suggestion": "Show five core keys as small keycaps, like the other mini games do. Show the place-bound verbs only when Lumi stands at that place, with a world-space prompt there.",
+      "title": "Jump in key card: 8 lines of shortcuts cover the view, cut off at the edges",
+      "todo": 748,
+      "what": "When Jump in starts, a dark card with eight lines of key bindings covers the lower third of the 3D view. Lines are cut at both edges ('splashes)', 'L knocks or'), and it names verbs that do nothing visible near Lumi.",
+      "where": "Jump in HUD"
+    }
+  ],
+  "process": "The author is deep in plumbing that a player never sees. This session went to continuous collision for planks in PrintSim's BodySolver: real and worthwhile for goal 3, but its only visible output was a film posted knowing it was broken. Six projects are marked 'doing' at once (EM fields, field coil, Plante, plank solver, windmill, winch), and the session ended by shelving the cord cart for a new windmill project that starts with a weather model. That is project hopping, not finishing. I played all four mini games and compared the progress shots: session 20 to 181 is a real leap, but 181 to 184 is identical to a player. Goals: 1 (cool interactions) has not moved in many sessions. Nothing new can be played, and the machine is still not in the player's hands (#643). 2 (a path traced video to be proud of) has not been released. 3 (physics) is moving slowly and honestly underneath. 4 and 7 (rendering, materials) stalled: the machine row is plain matte. 5 (Lumi's garden) moves through posts, but they are weak, and no wish was touched this session. 6: Lumi itself vibrates. 8 (radical ideas): the last ten posts are one recipe. Next session: finish one thing end to end. Put the cart's switch and the plank drop in the player's hands, and film the landing planks properly before starting the windmill.",
+  "scores": {
+    "animation": {
+      "score": 5,
+      "why": "The live measure gives 9 of 10 moving well, but Lumi itself vibrates: body, beak and face turn back 9 times a second. Both new films are nearly frozen (typical frame change 0.0000-0.0001), so there is no motion to judge in what was published."
+    },
+    "camera": {
+      "score": 3,
+      "why": "Follow: Lumi is framed in the middle third, but often against tree trunks, and the motion strip of Lumi was 24 frames of a tree crown. Orbit: a pleasant slow arc, but the sea ends at a hard grey band under the sky, a visible horizon seam. Free works. In the films, 'Planks' is shot from grass height with a black shadow over half the frame and 'Plante' is a locked-off close-up where nothing changes."
+    },
+    "creatures": {
+      "score": 5,
+      "why": "Up close the cast reads well and has not changed this session. Gloop wears a ring of pastel beads that hovers about 30 cm above its head in every shot, detached. Lumi's yellow silhouette is the best thing on the island."
+    },
+    "fun": {
+      "score": 3,
+      "why": "Played all four through FakeInteraction for about a minute each. Firefly catch: 2 of 8 at noon, and no firefly can be seen; the HUD's 'nearest 8 m to your left' does all the work. Hide and seek: 2 of 4 found by following the giggle distance, the most game-like of the four. Berry race: the critters win 3-0 and the tip says 'hold Shift'. All three end on the same dark panel with 'Press R to play again' and nothing to unlock. Jump in has 20+ verbs (sneeze, swallow, storm, rewind) on a text card, but none of them touches the motor, cart, pots, jar or coil that every post is about. There is no reason to play twice."
+    },
+    "lighting": {
+      "score": 4,
+      "why": "Noon sun with hard shadows and nothing else, in every camera mode and in the traced still at the pots. Rain falls three times in 20 minutes from a clear blue sky with full-strength sun shadows. The sea's horizon is a flat grey band under the sky. Night (s181) has the stone lantern."
+    },
+    "materials": {
+      "score": 4,
+      "why": "The Plante jar's glass is a real transmissive cylinder, which is a step up, but what is inside is a flat brown fill with grey sticks for lead. The clay pots are plain matte red, the cart and road are uniform brown, and the camera obscura is a plain box. Nothing shows off coat, sheen, subsurface or thin film."
+    },
+    "performance": {
+      "score": 9,
+      "why": "Frame median 5.1 ms and p95 10.6 ms at 30 fps, with every system under 1 ms."
+    },
+    "props": {
+      "score": 4,
+      "why": "The cart (spoked wheels, gears) and winch wheel are real builds, but the plank road still stands on legs like a row of benches. The pots are stamped cylinders and the obscura hut is a 3 m Rect3f with a grey square for a lens."
+    },
+    "style": {
+      "score": 4,
+      "why": "Toy-clay creatures and trees next to brown primitive machines and a bare box hut: two worlds that do not share a look."
+    },
+    "ui": {
+      "score": 4,
+      "why": "The sidebar is unchanged and readable. In Jump in the key card covers the lower third of the 3D view with eight lines of shortcuts, cut off at both edges ('splashes)', 'L knocks or'). The mini game HUDs are clear one-liners, and the end panels are tidy but identical."
+    },
+    "world": {
+      "score": 4,
+      "why": "The island layout has not changed since s181: meadow, house, pond, beach with the machine row. The camera obscura reads from the overview as a black-and-white cube on the west shore. The rain-under-sun mismatch breaks the weather."
+    },
+    "wow": {
+      "score": 2,
+      "why": "The latest three posts: a static jar whose lead swap is invisible at film scale, a deliberately posted film of boards that never move, and the cart again. Nobody would forward any of them. It is the same machine-diorama recipe for the tenth time."
+    }
   },
-  "materials": {
-   "score": 4,
-   "why": "The Plante jar's glass is a real transmissive cylinder, which is a step up, but what is inside is a flat brown fill with grey sticks for lead. The clay pots are plain matte red, the cart and road are uniform brown, and the camera obscura is a plain box. Nothing shows off coat, sheen, subsurface or thin film."
-  },
-  "world": {
-   "score": 4,
-   "why": "The island layout has not changed since s181: meadow, house, pond, beach with the machine row. The camera obscura reads from the overview as a black-and-white cube on the west shore. The rain-under-sun mismatch breaks the weather."
-  },
-  "props": {
-   "score": 4,
-   "why": "The cart (spoked wheels, gears) and winch wheel are real builds, but the plank road still stands on legs like a row of benches. The pots are stamped cylinders and the obscura hut is a 3 m Rect3f with a grey square for a lens."
-  },
-  "creatures": {
-   "score": 5,
-   "why": "Up close the cast reads well and has not changed this session. Gloop wears a ring of pastel beads that hovers about 30 cm above its head in every shot, detached. Lumi's yellow silhouette is the best thing on the island."
-  },
-  "animation": {
-   "score": 5,
-   "why": "The live measure gives 9 of 10 moving well, but Lumi itself vibrates: body, beak and face turn back 9 times a second. Both new films are nearly frozen (typical frame change 0.0000-0.0001), so there is no motion to judge in what was published."
-  },
-  "fun": {
-   "score": 3,
-   "why": "Played all four through FakeInteraction for about a minute each. Firefly catch: 2 of 8 at noon, and no firefly can be seen; the HUD's 'nearest 8 m to your left' does all the work. Hide and seek: 2 of 4 found by following the giggle distance, the most game-like of the four. Berry race: the critters win 3-0 and the tip says 'hold Shift'. All three end on the same dark panel with 'Press R to play again' and nothing to unlock. Jump in has 20+ verbs (sneeze, swallow, storm, rewind) on a text card, but none of them touches the motor, cart, pots, jar or coil that every post is about. There is no reason to play twice."
-  },
-  "wow": {
-   "score": 2,
-   "why": "The latest three posts: a static jar whose lead swap is invisible at film scale, a deliberately posted film of boards that never move, and the cart again. Nobody would forward any of them. It is the same machine-diorama recipe for the tenth time."
-  },
-  "camera": {
-   "score": 3,
-   "why": "Follow: Lumi is framed in the middle third, but often against tree trunks, and the motion strip of Lumi was 24 frames of a tree crown. Orbit: a pleasant slow arc, but the sea ends at a hard grey band under the sky, a visible horizon seam. Free works. In the films, 'Planks' is shot from grass height with a black shadow over half the frame and 'Plante' is a locked-off close-up where nothing changes."
-  },
-  "ui": {
-   "score": 4,
-   "why": "The sidebar is unchanged and readable. In Jump in the key card covers the lower third of the 3D view with eight lines of shortcuts, cut off at both edges ('splashes)', 'L knocks or'). The mini game HUDs are clear one-liners, and the end panels are tidy but identical."
-  },
-  "style": {
-   "score": 4,
-   "why": "Toy-clay creatures and trees next to brown primitive machines and a bare box hut: two worlds that do not share a look."
-  },
-  "performance": {
-   "score": 9,
-   "why": "Frame median 5.1 ms and p95 10.6 ms at 30 fps, with every system under 1 ms."
-  }
- },
- "findings": [
-  {
-   "severity": "high",
-   "category": "wow",
-   "title": "Posts show nothing happening: frozen planks and a static jar went out as films",
-   "todo": 787,
-   "what": "'Planks that stop in the air' was posted although the author knew nothing moves in it: 7 s of boards hanging still, with a black shadow over half the frame. In 'Swap the leads' the jar never visibly changes over 7.5 s (typical frame change 0.0000), and the lead swap the caption promises can't be seen. Both films are the weakest things on Lumi's pages.",
-   "where": "world/site posts plante-swaps-the-leads, planks-that-stop-in-the-air",
-   "evidence": "reviews/motion/perfectionist-0184/planks-that-stop-in-the-air-overview.jpg, plante-swaps-the-leads-overview.jpg",
-   "suggestion": "Replace the planks film with the fixed drop: three boards falling, tipping, rocking and settling, filmed low and side-on with a slow-motion beat on the first contact. For Plante, show the plates change: gas bubbling off one plate, the brown PbO2 film growing, Lumi's beak moving the lead, with a time-lapse counter. Don't post a film where nothing moves.",
-   "done_when": "Both posts' films have a typical frame change above 0.002 over their middle 80%, and a strip shows the planks landing and the plate visibly changing colour."
-  },
-  {
-   "severity": "high",
-   "category": "fun",
-   "title": "Hand the machine to the player: crank, switch, load the cart in Jump in",
-   "todo": 643,
-   "what": "I played Jump in for 80 s. Twenty-plus verbs (X sneeze, J swallow, T storm, Z rewind...) are on the key card, but none of them reaches the motor, cart, pots, jar or coil that about 20 sessions and every recent post were about. The other three mini games share one template (collect N in 60 s, then 'Press R to play again') with no unlock and no reason to play twice.",
-   "where": "Jump in; plugins firefly_catch, hideseek, berry_race",
-   "evidence": "reviews/p184/play/g1_0_start.png, g2_4.png, g4_4.png, play/log.txt",
-   "suggestion": "Give Jump in one machine verb chain: walk to the pot row, press a key to add a pot (the voltage rises on a meter), throw the cart's switch and ride it, and drop planks that the BodySolver lands. Make the finished road a high score: how far the cart got today. Then the mini games have something to win toward.",
-   "done_when": "A FakeInteraction run in Jump in flips the cart's switch and the cart moves at least 1 m, a key places a plank that lands on the sand, and both appear in 'Things to try'."
-  },
-  {
-   "severity": "high",
-   "category": "props",
-   "title": "Camera obscura is a bare 3 m box with a grey square for a lens",
-   "todo": null,
-   "what": "The camera obscura on the south-west meadow is a plain brown Rect3f with a flat grey square on its face. From the overview it reads as a black-and-white cube on the shore, the most obviously placeholder object on the island.",
-   "where": "plugins/obscura.jl, around (-14.1, -10.5)",
-   "evidence": "reviews/p184/obscura.png, reviews/p184/blackbox.png, reviews/p184/orbit_far.png",
-   "suggestion": "Build it as a hut: plank walls with gaps sealed by tar, a thatched or shingled roof, a brass lens barrel, a curtained door. Inside, keep the white wall so the traced image still lands upside down. Or generate the shell as an asset and keep only the lens and the wall procedural.",
-   "done_when": "A screenshot from 6 m shows planks, a roof and a lens barrel with no flat untextured face. The overview no longer shows a black-and-white cube."
-  },
-  {
-   "severity": "high",
-   "category": "materials",
-   "title": "Machine row in plain matte: clay pots, brown boards, lead as grey sticks",
-   "todo": 743,
-   "what": "Traced at noon, the six pots are uniform matte red-brown cylinders and the plank road and cart are one flat brown. In the Plante jar the electrolyte is an opaque brown fill and the lead plates are grey bars. Copper, iron, lead and wet clay should be the showcase of a path tracer, and none of them reads as itself.",
-   "where": "plugins/irondrum.jl pots, plugins/cartcord.jl, the Plante jar",
-   "evidence": "reviews/p184/traced_machine.png, reviews/motion/perfectionist-0184/plante-swaps-the-leads-overview.jpg",
-   "suggestion": "Give the pots glazed rims with a coat, wet dark clay where the brine seeps, and blue copper sulphate with transmission and a meniscus. Use metallic copper strips with tarnish noise and wood-grain textures on the planks. Make the jar's acid a clear transmissive volume so the plates show through, with PbO2 as dark brown rough metal against grey lead.",
-   "done_when": "A traced still at 64 spp of the pot row shows specular copper, glazed rims and translucent liquid in the jar, and you can tell each material without the caption."
-  },
-  {
-   "severity": "medium",
-   "category": "fun",
-   "title": "Firefly catch at noon: no firefly can be seen, the game is a blind walk",
-   "todo": 796,
-   "what": "I played it at 12:29: 2 of 8 caught in 60 s, no firefly visible in any shot. The only feedback is the HUD's 'nearest 8 m to your left'.",
-   "where": "plugins/firefly_catch.jl",
-   "evidence": "reviews/p184/play/g2_2.png, g2_4.png",
-   "suggestion": "Make the fireflies glowing emissive bugs with a light trail that is visible by day too (or dim the meadow into a dusky glade for the game), with a burst of light and a chime on a catch.",
-   "done_when": "A screenshot at noon during the game shows at least 3 fireflies, each at least 6 px across."
-  },
-  {
-   "severity": "medium",
-   "category": "lighting",
-   "title": "Rain falls from a clear blue sky, and the sea ends at a grey band",
-   "todo": null,
-   "what": "At 12:19 and again at 12:36, rain streaks fall over the island and sea while the sky is clear blue, the sun casts hard shadows and the clouds are small white puffs; creatures 'sit in the rain, nose up' in full sunshine. In orbit and high views the sea stops at a hard flat grey-blue band below the sky, which reads as the edge of a plane.",
-   "where": "plugins/showers.jl / storm.jl with the sky and sun",
-   "evidence": "reviews/p184/cam_free_2.png, cam_orbit_1.png, blackbox.png, obscura.png",
-   "suggestion": "Tie the sun's intensity, shadow softness, cloud cover and fog to the rain. If a sun shower is meant, play it up with a rainbow and puddles that shine. Either way, make the weather a lighting state rather than particles over noon.",
-   "done_when": "A screenshot during rain shows a grey or overcast sky and soft or no shadows, or a visible rainbow when the sun is out. An orbit screenshot shows the sea meeting the sky with no visible band or step."
-  },
-  {
-   "severity": "medium",
-   "category": "animation",
-   "title": "Lumi vibrates: body, beak and face turn back 9 times a second",
-   "todo": 809,
-   "what": "The live motion measure flags Lumi alone: its body, beak and face reverse direction 9 times a second. The main character shivers while every other creature moves well.",
-   "where": "plugins/birdbody.jl / gait.jl",
-   "evidence": "live_motion: reviews/p184/motion (9 of 10 moving well; Lumi vibrating)",
-   "suggestion": "Find the competing writers of Lumi's heading and head pose (gait, emotes, look-at) and blend them through one critically damped spring.",
-   "done_when": "live_motion reports 10 of 10 moving well, and Lumi's crest and beak make no single-frame move over 5 cm."
-  },
-  {
-   "severity": "medium",
-   "category": "ui",
-   "title": "Jump in key card: 8 lines of shortcuts cover the view, cut off at the edges",
-   "todo": 748,
-   "what": "When Jump in starts, a dark card with eight lines of key bindings covers the lower third of the 3D view. Lines are cut at both edges ('splashes)', 'L knocks or'), and it names verbs that do nothing visible near Lumi.",
-   "where": "Jump in HUD",
-   "evidence": "reviews/p184/play/g1_0_start.png",
-   "suggestion": "Show five core keys as small keycaps, like the other mini games do. Show the place-bound verbs only when Lumi stands at that place, with a world-space prompt there.",
-   "done_when": "The Jump in start screenshot shows no text cut off and no HUD over more than 15% of the 3D view."
-  }
- ],
- "todos": [
-  {
-   "id": 167,
-   "action": "done",
-   "why": "live_screenshot worked repeatedly this review"
-  },
-  {
-   "id": 795,
-   "action": "drop",
-   "why": "duplicate of #809 (Lumi's crest/beak snaps), kept in finding"
-  },
-  {
-   "id": 781,
-   "action": "drop",
-   "why": "duplicate of #812: Planté forming is the accumulator"
-  },
-  {
-   "id": 811,
-   "action": "keep",
-   "why": "plante plugin is still absent from the sandbox's plugin list; fold its fix into #812"
-  },
-  {
-   "id": 797,
-   "action": "drop",
-   "why": "live_motion now flags only Lumi; Truffle moves well"
-  },
-  {
-   "id": 681,
-   "action": "keep",
-   "why": "not rechecked; glass and kiln still primitives in earlier traced shots"
-  },
-  {
-   "id": 689,
-   "action": "keep",
-   "why": "night fireflies not rechecked this review (noon)"
-  },
-  {
-   "id": 749,
-   "action": "keep",
-   "why": "not rechecked; yacht follow-cam slab unverified"
-  },
-  {
-   "id": 759,
-   "action": "keep",
-   "why": "creature-prop overlaps still possible: creatures sheet shows a wheelbarrow handle against Sir Sniffsalot"
-  },
-  {
-   "id": 783,
-   "action": "keep",
-   "why": "pond still reads as a light opaque sheet from the overview"
-  },
-  {
-   "id": 770,
-   "action": "keep",
-   "why": "land yacht sail unchanged"
-  },
-  {
-   "id": 750,
-   "action": "keep",
-   "why": "midday still has no light but the sun (traced still at the pots)"
-  },
-  {
-   "id": 636,
-   "action": "keep",
-   "why": "moon halo not rechecked (noon)"
-  },
-  {
-   "id": 810,
-   "action": "keep",
-   "why": "tops board not rechecked"
-  },
-  {
-   "id": 806,
-   "action": "keep",
-   "why": "plank road still on legs like benches (reviews/p184/machine.png)"
-  },
-  {
-   "id": 779,
-   "action": "keep",
-   "why": "live_motion strip of Lumi was 24 frames of a tree crown (reviews/p184/motion/motion-strip.png)"
-  }
- ],
- "engine": [],
- "process": "The author is deep in plumbing that a player never sees. This session went to continuous collision for planks in PrintSim's BodySolver: real and worthwhile for goal 3, but its only visible output was a film posted knowing it was broken. Six projects are marked 'doing' at once (EM fields, field coil, Plante, plank solver, windmill, winch), and the session ended by shelving the cord cart for a new windmill project that starts with a weather model. That is project hopping, not finishing. I played all four mini games and compared the progress shots: session 20 to 181 is a real leap, but 181 to 184 is identical to a player. Goals: 1 (cool interactions) has not moved in many sessions. Nothing new can be played, and the machine is still not in the player's hands (#643). 2 (a path traced video to be proud of) has not been released. 3 (physics) is moving slowly and honestly underneath. 4 and 7 (rendering, materials) stalled: the machine row is plain matte. 5 (Lumi's garden) moves through posts, but they are weak, and no wish was touched this session. 6: Lumi itself vibrates. 8 (radical ideas): the last ten posts are one recipe. Next session: finish one thing end to end. Put the cart's switch and the plank drop in the player's hands, and film the landing planks properly before starting the windmill."
+  "summary": "Next to session 20 the island has come far: generated trees, creatures with faces, a beach with a pier, warm night light. Next to s181 nothing a player notices has changed, and the newest posts are a near-static jar and a film the author knew was broken. I played all four mini games for a minute each. Firefly catch, Hide and seek and Berry race are the same template (find N things in 60 s, 'Press R to play again'), fireflies are invisible at noon, and Jump in is a 20-key wall of text over the lower third of the view, with none of the ~20 sessions of electric machines in it.",
+  "superseded_by": "perfectionist-0187.json",
+  "todos": [
+    {
+      "action": "done",
+      "id": 167,
+      "why": "live_screenshot worked repeatedly this review"
+    },
+    {
+      "action": "drop",
+      "id": 795,
+      "why": "duplicate of #809 (Lumi's crest/beak snaps), kept in finding"
+    },
+    {
+      "action": "drop",
+      "id": 781,
+      "why": "duplicate of #812: Planté forming is the accumulator"
+    },
+    {
+      "action": "keep",
+      "id": 811,
+      "why": "plante plugin is still absent from the sandbox's plugin list; fold its fix into #812"
+    },
+    {
+      "action": "drop",
+      "id": 797,
+      "why": "live_motion now flags only Lumi; Truffle moves well"
+    },
+    {
+      "action": "keep",
+      "id": 681,
+      "why": "not rechecked; glass and kiln still primitives in earlier traced shots"
+    },
+    {
+      "action": "keep",
+      "id": 689,
+      "why": "night fireflies not rechecked this review (noon)"
+    },
+    {
+      "action": "keep",
+      "id": 749,
+      "why": "not rechecked; yacht follow-cam slab unverified"
+    },
+    {
+      "action": "keep",
+      "id": 759,
+      "why": "creature-prop overlaps still possible: creatures sheet shows a wheelbarrow handle against Sir Sniffsalot"
+    },
+    {
+      "action": "keep",
+      "id": 783,
+      "why": "pond still reads as a light opaque sheet from the overview"
+    },
+    {
+      "action": "keep",
+      "id": 770,
+      "why": "land yacht sail unchanged"
+    },
+    {
+      "action": "keep",
+      "id": 750,
+      "why": "midday still has no light but the sun (traced still at the pots)"
+    },
+    {
+      "action": "keep",
+      "id": 636,
+      "why": "moon halo not rechecked (noon)"
+    },
+    {
+      "action": "keep",
+      "id": 810,
+      "why": "tops board not rechecked"
+    },
+    {
+      "action": "keep",
+      "id": 806,
+      "why": "plank road still on legs like benches (reviews/p184/machine.png)"
+    },
+    {
+      "action": "keep",
+      "id": 779,
+      "why": "live_motion strip of Lumi was 24 frames of a tree crown (reviews/p184/motion/motion-strip.png)"
+    }
+  ],
+  "verdict": "needs_work"
 }

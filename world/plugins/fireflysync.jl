@@ -14,7 +14,7 @@ Base.include(FYP, joinpath(@__DIR__, "..", "physics", "fireflies.jl"))
 const FY_N = 300
 const FY_SPOT = (-4f0, 13f0)
 const FY_HIDE = Point3f(0, 0, -50)
-const FY_SIZE = 0.075f0
+const FY_SIZE = 0.02f0     # s188 (perfectionist-0187: 15 cm cream discs that lit nothing): a 2 cm lantern of a beetle
 const FY_AUTO_EVERY = 120.0     # seconds between Lumi's own lantern rounds
 const FY_AUTO_LEN = 18.0
 const FY_BEAT = 0.55            # Lumi's own beat
@@ -32,8 +32,10 @@ function fy_build!(game)
     FY[:sw] = FYP.ff_swarm(FY_SPOT, FY_N; spread = (8f0, 5f0), seed = 3, ground = gr)
     ball = GeometryBasics.normal_mesh(GeometryBasics.Tessellation(GeometryBasics.Sphere(Point3f(0), 1f0), 6))
     FY[:plot] = meshscatter!(game.stage.scene, fill(FY_HIDE, FY_N); marker = ball, markersize = zeros(Float32, FY_N),
-        color = RGBf(0.8, 1.0, 0.35), shading = Makie.NoShading,
-        material = NG.Hikari.Emission(color = (0.8, 1.0, 0.35), strength = 6.0), name = :fireflysync)
+        color = RGBf(0.6, 1.0, 0.15), shading = Makie.NoShading,
+        # the same light from a 14x smaller surface (strength x (0.075/0.02)^2); luciferin's 560 nm yellow-green, not
+        # the cream that every channel above 1 turned it into (NOTES s175)
+        material = NG.Hikari.Emission(color = (0.45, 1.0, 0.08), strength = 84.0), name = :fireflysync)
     FY[:lamp] = meshscatter!(game.stage.scene, [FY_HIDE]; marker = ball, markersize = [0f0],
         color = RGBf(1.0, 0.72, 0.35), shading = Makie.NoShading,
         material = NG.Hikari.Emission(color = (1.0, 0.72, 0.35), strength = 12.0), name = :fireflylamp)

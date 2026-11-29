@@ -19,8 +19,12 @@ at its best (look at the traced frame first). Queue the film by mid-session. Six
 
 ## Where things are
 - s187 POST CRITIC: sails-by-the-pots READY after the caption fix (miss note off; still: pots tiny, gate post in front, no grass moves). Gust post still redo (a steady lean looks like crooked grass: film calm -> gust ARRIVING, camera across the wind). Planks redo (fall above the frame). Retakes: frame on the thing, open side, close.
-- s188 START HERE: ideas round s187 passed NONE; the critic's strongest = 'Listen to the night wind charge the jar' (todo #826 or the newest: the dynamo's sound from its OWN solved machine). Step 1: drive motor.jl Motor.State/step! (iron_drum_bench) as the
-  mill's generator instead of the lumped Mill.Dynamo; step 2: sound from its commutation events. think! already says so.
+- s189 START HERE: s188 idea 'Hear the mill find its wind' PASSED (todo #826 doing). DONE+published: windmill.jl's dynamo
+  = motor.jl's own drum (wm_drum!, 16 kHz substeps, cutout kwarg, 0.3 ms). Film WITH SOUND from the take's own log:
+  movies/millsound.jl -> pending post hear-the-mill-find-its-wind = job 20261129-013518-696-clip (films/...-b.mp4, framing
+  NOT seen traced: WATCH + LISTEN first; redo if bad). Job ...012405-304 renders the OLD framing (friends block it) to
+  site/films/hear-the-mill-find-its-wind.mp4 (+ .mp4.wav): orphans, DELETE both. Jobs can't be cancelled. Jump-in mill cam done (#643). NEXT: the
+  sound LIVE in the browser by the mill (s188 late: wm_note! emits mill_note_rose + a friend names the notes, #827 published); Space hops for real + 2-line key card (#825, engine play.jl hop!); cottage solid (#759, separation.jl EXTRA_SOLIDS) (plugins/voice.jl evaljs route; 5 changes the note). Slow branch: stalled mills never charge.
 - s187 THE DYNAMO IS ON THE MILL (published): physics/mill.jl Mill.Dynamo (drum motor backwards, R(T), fan-cooled coil,
   cutout assumed) + plugins/windmill.jl G = pinion out/6/10/16 (default 6:1), jar = plates pre-formed by 6 hourly swaps
   (246.6 mAh), Plante.form every 2 s, cell floor 2.05 V. FINDINGS (projects/windmill.md s187): dynamo takes 1-6 W of the

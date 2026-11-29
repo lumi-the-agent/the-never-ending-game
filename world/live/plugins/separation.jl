@@ -186,6 +186,12 @@ NeverendingGame.start!(s::Separation, game) = (merge!(NG.SOLID_FOOTPRINT, SOLID)
 function NeverendingGame.step!(s::Separation, game, dt)
     w = game.world
     cs = w.creatures
+    # s188 (perfectionist-0187: Lumi walked straight into the mushroom cottage in Firefly catch): the one big placed
+    # building (scale 3, walls about 2.8 m across, roof 4 m) is solid at its walls, like the workbench (EXTRA_SOLIDS)
+    if isdefined(Main, :EXTRA_SOLIDS)
+        big = [(Point2f(a.pos[1], a.pos[2]), 0.47f0 * a.scale) for a in w.actors if a isa NG.AssetActor && a.scale >= 2.5f0]
+        isempty(big) ? delete!(Main.EXTRA_SOLIDS, "cottage") : (Main.EXTRA_SOLIDS["cottage"] = big)
+    end
     for i in eachindex(cs), j in (i + 1):length(cs)
         a = cs[i]; b = cs[j]
         dx = b.pos[1] - a.pos[1]; dy = b.pos[2] - a.pos[2]

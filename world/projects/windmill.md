@@ -1,6 +1,6 @@
 # The night's wind drives the morning cart
 Goal: (passed s184, round 3: surprise 7 fun 7 real 7 toward 9) At dusk the player sets the windmill by the pots (how much canvas, reefed or full) and leaves it on the jar; the mill turns all night in the island's real gusts; at dawn the player switches the cart onto that jar and it drives along the plank road exactly as far as the night's charge carries it, then slows and stops beside the plank that marks the record. Too much canvas: a gust over-speeds the mill and the sails flog; too little on a calm night: the cart barely leaves the pots. A choice today, answered by tonight's weather, played out by the cart tomorrow.
-Next: s187 DONE and published: the mill drives the drum motor as a dynamo (physics/mill.jl Mill.Dynamo, fan-cooled coil), 5 by the mill = pinion out/6/10/16 (default 6:1, card shows rpm and amps, tests/windmill.jl), jar = plates formed by six hourly swaps (246.6 mAh) charged by Plante.form; plante.jl now DISCHARGES (discharge!, sulphate share). NEXT: something that DRAWS the mill's jar overnight-to-morning (the cart's run via discharge!, or a glowing wire), so the mill refills it and the dawn run shows how far; then the cog wheel + pinion drawn at the windshaft (#823).
+Next: s188 the dynamo IS the drum motor's own model now (plugins/windmill.jl wm_drum!: Motor.State of iron_drum_bench at 16 kHz, cutout, published) and the film 'Hear the mill find its wind' has sound made from the take's own torque and spark log (movies/millsound.jl). NEXT: hear it LIVE by the mill (browser audio from WINDMILL's log, plugins/voice.jl's evaljs route, gear 5 changes the note), then a load that draws the jar (cart run via Plante.discharge!).
 
 ## Critic's risks (s184)
 - The WaterLily box at the rotor must survive a whole night in the human's game and stay fast (the land yacht's sail server: 6 ms/step, its own process).
@@ -94,3 +94,14 @@ Next: s187 DONE and published: the mill drives the drum motor as a dynamo (physi
 - s187 LATE: the drum motor's OWN model runs the mill as a generator with no new code: Motor.step! with st.E = jar 2.05 V,
   st.J += J_mill/G^2, tauload = -(Q_BEM - Q_bearing)/G. 6:1 at 6 m/s: 107.4 rpm, -0.63 A mean (lumped 0.62), ripple
   -1.02..-0.28 A, 128 sparks/3 s (4 per rev), max 5.3 mJ; 3.7 ms/frame at h 2e-4 (too slow live: h 5e-4 or own loop).
+
+## s188 free time: the dynamo heard (physics/millsound.jl, offline, todo #826 steps 1+2)
+- MillSound.run(wind; G, rpm0): the drum's OWN Motor.step! (iron_drum_bench, 8 mH, commutate!) at audio rate 16 kHz,
+  driven by the BEM sails (J 92/G^2 + Q/G each 1/30 s), jar 2.05 V, cutout = clamp I <= 0. m_mill 70 kg ASSUMED.
+- SLOW BRANCH IS REAL: started at 4.8 rpm the mill stays on the stalled branch even through a 10 m/s gust (max 32 rpm),
+  drum EMF 0.78 V < jar, NOTHING charges. Started at 70 rpm (fast branch): G6 calm -0.15 A, gust -0.36 A; G16 calm
+  -1.73 A, gust -2.33 A, sparks up to 83 mJ (G6: 5.9 mJ). The mill lags the gust by seconds (J 92): peak after it.
+- Sound = d(tau)/dt high-passed 30 Hz + a 4 ms crack per spark (sqrt E). Spectrogram media/s188-millsound-spectrogram.png
+  (left G6, right G16; 0-400 Hz, 22 s): harmonic stack of the 4/rev commutation (G6 28 Hz calm, G16 73 Hz) RISES with
+  the gust and falls after; G16's spark crackle fills the background in the gust. WAVs media/s188-millsound-G6/G16.wav.
+  Not heard by me (no audio here). Next: into the plugin (cost: 16 k steps/s of interp, ~0.1-0.4 s per 22 s = fine).

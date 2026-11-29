@@ -226,7 +226,7 @@ end
 Advance the rotor by `dt` seconds in substeps of at most `h`: contact -> circuit (L dI/dt = s E + emf - R I) ->
 torque -> Coulomb friction -> θ.
 """
-function step!(st::State, b::Build, dt; h = 2e-4, τload = 0.0)
+function step!(st::State, b::Build, dt; h = 2e-4, τload = 0.0, cutout = false)
     n = max(1, ceil(Int, dt / h)); h = dt / n
     for _ in 1:n
         s, kind = st.on ? (b.drum ? (drum_open(b, st.θ) ? (0, :open) : (1, :closed)) : circuit_sign(b, st.θ)) : (0, :open)
@@ -239,6 +239,9 @@ function step!(st::State, b::Build, dt; h = 2e-4, τload = 0.0)
             s != st.s_prev && (st.I = 0.0)
             emf = interp(st.ke, st.θ) * st.ω                  # motional EMF along the turn
             st.I = (st.I + h / st.L * (s * st.E + emf)) / (1 + h * st.Rloop / st.L)   # implicit in I
+            # s188 the mill's cutout: driven past its no-load speed the drum charges the cell (I < 0); the relay opens
+            # before the cell can drive the coil (I > 0), at zero current, so no spark
+            cutout && st.I > 0 && (st.I = 0.0)
         end
         st.s_prev = s
         s != 0 && b.drum && b.commutate && b.brush_w > b.gap && commutate!(st, b, h)

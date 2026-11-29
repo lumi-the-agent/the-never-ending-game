@@ -17,6 +17,13 @@ const WM = Main.WINDMILL
 isdefined(@__MODULE__, :mo_wood) || Base.include(@__MODULE__, joinpath(@__DIR__, "..", "physics", "motorlook.jl"))
 isdefined(@__MODULE__, :Mill) || Base.include(@__MODULE__, joinpath(@__DIR__, "..", "physics", "mill.jl"))
 isdefined(@__MODULE__, :Plante) || Base.include(@__MODULE__, joinpath(@__DIR__, "..", "physics", "plante.jl"))
+isdefined(@__MODULE__, :Motor) || Base.include(@__MODULE__, joinpath(@__DIR__, "..", "physics", "motor.jl"))
+# s188 the dynamo is the drum motor's OWN model (motor.jl iron_drum_bench: the FEM torque per angle, 8 mH, four
+# segments under 30 deg copper brushes, commutate!'s sparks), stepped at audio rate WM_FS: the sails seen from the drum
+# are an inertia J/G^2 and a torque Q/G, the jar is the loop's EMF, a cutout keeps the jar from driving the coil.
+# Mill.Dynamo keeps only the coil's heat (fan-cooled by its spin). Each substep's torque is the stator's shake: when
+# WM[:rec] is set, the plugin logs it with the sparks, and the film's sound is made from that log (movies/millsound.jl).
+const WM_FS = 16020                   # substeps per second (534 per 30 fps frame): L/R of the loop is 3 ms
 # s187 the dynamo: the oak cog wheel on the windshaft drives the drum motor run backwards (Mill.Dynamo) at G times the
 # sails' speed, into a pair of lead plates in acid (Plante.form: the current where dynamo and cell agree, split by
 # Tafel kinetics into formed layer or gas). 5 near the mill: pinion out -> 6:1 -> 10:1 -> 16:1. Solved s187: the
@@ -270,13 +277,42 @@ function NG.step!(::WindmillSys, game, dt)
     get(WM, :plates, nothing) isa Tuple{Plante.Plate,Plante.Plate} || delete!(WM, :plates)
     dyn = WM[:dyn]
     Ecell = get!(WM, :Ecell, 2.1)
-    h = dt / 4
-    for _ in 1:4
-        Q = WM[:bem] === nothing ? 0.0 : first(Mill.torque(WM[:bem]..., U, Ω))
-        Qd = G > 0 ? G * Mill.step!(dyn, G * Ω, Ecell, h) : (Mill.step!(dyn, 0.0, Ecell, h); 0.0)
-        Ω = max(0.0, Ω + h * (Q - Qd - Qb * (Ω > 1e-3 ? 1 : min(1.0, Q / Qb))) / J)
+    aero(Ωm) = WM[:bem] === nothing ? 0.0 : first(Mill.torque(WM[:bem]..., U, Ωm))
+    bearing(Ωm, Q) = Ωm > 1e-3 ? Qb : clamp(Q, 0.0, Qb)     # the neck bearing holds a stopped shaft up to Qb
+    n = max(1, round(Int, dt * WM_FS)); hs = dt / n
+    rec = get(WM, :rec, nothing)
+    if G == 0
+        for _ in 1:4
+            Q = aero(Ω)
+            Ω = max(0.0, Ω + dt / 4 * (Q - bearing(Ω, Q)) / J)
+        end
+        Mill.step!(dyn, 0.0, Ecell, dt)                      # the coil cools, no current
+        rec === nothing || append!(rec[:τ], zeros(Float32, n))
+    else
+        b, st = wm_drum!(G, J, Ω)
+        st.E = Ecell
+        st.Rloop = Mill.coil_R(dyn) + 2b.R_contact + 0.15        # hot coil + brushes + the jar's acid and cords
+        haskey(WM, :rec) && !haskey(rec, :t0) && (rec[:t0] = st.t; rec[:fs] = 1 / hs)
+        Isum = 0.0; I2 = 0.0; τload = 0.0; q = max(1, n ÷ 4)
+        for k in 1:n
+            if (k - 1) % q == 0                                  # the sails' torque four times a frame
+                Ωm = max(st.ω / G, 0.0); Q = aero(Ωm)
+                τload = -(Q - bearing(Ωm, Q)) / G
+            end
+            Motor.step!(st, b, hs; h = hs, τload, cutout = true)
+            Isum += st.I; I2 += st.I^2
+            rec === nothing || push!(rec[:τ], Float32(st.τ))
+        end
+        st.ω < 0 && (st.ω = 0.0)
+        rec === nothing || append!(rec[:sparks], [(t - rec[:t0], E) for (t, E) in st.sparks])
+        WM[:sparks_frame] = length(st.sparks); empty!(st.sparks)
+        Ω = st.ω / G
+        # the coil's heat from the current it really carried this frame; the drum's spin fans it
+        dyn.I = -Isum / n
+        dyn.T += dt * (I2 / n * Mill.coil_R(dyn) - Mill.coil_h(dyn, st.ω) * dyn.A * (dyn.T - 15.0)) / dyn.C
     end
     WM[:Ω] = Ω; WM[:U] = U
+    wm_note!(w, G)
     WM[:φ] = mod(WM[:φ] + Ω * dt, 2π)
     wm_jar!(w, G * dyn.ke * Ω, dyn, dt)
     wm_pose!(gz)
@@ -286,6 +322,7 @@ function NG.step!(::WindmillSys, game, dt)
            hypot(me.pos[1] - WM_AT[1], me.pos[2] - WM_AT[2]) < 4.0
     WM[:near] = near
     isdefined(Main, :LOCAL_KEYS) && (Main.LOCAL_KEYS["windmill"] = wm_keys_line)
+    isdefined(Main, :LOCAL_CAMS) && (Main.LOCAL_CAMS["windmill"] = wm_place_view)
     down = WM_KEY in game.keys_down; was = get(WM, :key_was, false); WM[:key_was] = down
     if near && down && !was
         WM[:reef] = WM[:reef] % length(WM_REEFS) + 1
@@ -299,6 +336,80 @@ function NG.step!(::WindmillSys, game, dt)
         NG.emit!(w, G == 0 ? :pinion_lifted : :pinion_meshed; gear = G, rpm = round(Ω * 60 / 2π; digits = 1),
                  wind = round(U; digits = 1))
     end
+    return nothing
+end
+
+"""
+The drum as the mill's dynamo at gear `G`: built once (its FEM torque table read from disk), its inertia plus the
+sails' J/G^2, its speed G times the windshaft's whenever the gear changes.
+"""
+function wm_drum!(G, J, Ω)
+    d = get(WM, :drum, nothing)
+    if !(d isa Tuple{Motor.Build,Motor.State,Float64,Int})
+        b = Motor.iron_drum_bench()
+        st = Motor.State(b; ω0 = G * Ω)
+        WM[:drum] = d = (b, st, st.J, 0)
+    end
+    b, st, Jd, Gd = d
+    st.J = Jd + J / G^2                                   # J changes with the reef
+    if Gd != G
+        st.ω = G * Ω
+        WM[:drum] = (b, st, Jd, G)
+    end
+    return b, st
+end
+
+"""
+While Lumi stands at the mill (K reefs, 5 gears) the follow camera frames the whole mill from upwind and to Lumi's
+side: all four sails, the post and the pots at its foot, so a reef or a gear change is seen, not just read.
+"""
+function wm_place_view(game)
+    get(WM, :near, false) || return nothing
+    c = NG.creature(game.world, "Lumi"); c === nothing && return nothing
+    yaw = WM[:yaw]; yaw === nothing && return nothing
+    dx, dy = cos(yaw), sin(yaw)                             # downwind
+    px, py = -dy, dx
+    hx = WM_AT[1] + WM_HUBX * dx; hy = WM_AT[2] + WM_HUBX * dy
+    s = sign((c.pos[1] - WM_AT[1]) * px + (c.pos[2] - WM_AT[2]) * py); s == 0 && (s = 1.0)
+    ux, uy = -0.75dx + 0.66s * px, -0.75dy + 0.66s * py
+    n = hypot(ux, uy); ux /= n; uy /= n
+    gz = get(WM, :gz, 0.0)
+    eye = Point3f(hx + 9.0ux, hy + 9.0uy, gz + 2.2)
+    target = Point3f(0.5(hx + WM_AT[1]), 0.5(hy + WM_AT[2]), gz + 2.5)
+    return eye, target
+end
+
+const WM_NOTES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
+"The note nearest `f` Hz (A4 = 440), as a musician names it."
+wm_notename(f) = (n = round(Int, 12 * log2(f / 440) + 69); string(WM_NOTES[mod(n, 12)+1], fld(n, 12) - 1))
+
+"""
+The mill sings (s188): the drum's commutation note is 4 ticks a turn at its OWN solved speed, f = 4 omega / 2 pi. When
+it climbs two semitones or more within 6 s (a gust taking the sails, or the pinion moved up a gear) the nearest friend
+awake within 12 m hears it and names the notes. Once in 90 s at most.
+"""
+function wm_note!(w, G)
+    d = get(WM, :drum, nothing)
+    f = (G > 0 && d isa Tuple) ? 4 * d[2].ω / 2π : 0.0
+    hist = get!(WM, :note_hist, Tuple{Float64,Float64}[])
+    push!(hist, (w.t, f))
+    filter!(x -> w.t - x[1] <= 6.0, hist)
+    f < 20 && return nothing
+    lo = minimum(last, hist)
+    (lo < 20 || f / lo < 2^(2 / 12)) && return nothing
+    w.t - get(WM, :note_said, -Inf) < 90 && return nothing
+    WM[:note_said] = w.t
+    empty!(hist)
+    a, b = wm_notename(lo), wm_notename(f)
+    NG.emit!(w, :mill_note_rose; from_hz = round(lo; digits = 1), to_hz = round(f; digits = 1), from = a, to = b,
+             gear = G, rpm = round(WM[:Ω] * 30 / π; digits = 1), amps = round(WM[:dyn].I; digits = 2))
+    best = nothing; bd = 12.0
+    for c in w.creatures
+        c.action === :sleep && continue
+        dd = hypot(c.pos[1] - WM_AT[1], c.pos[2] - WM_AT[2])
+        dd < bd && (best = c; bd = dd)
+    end
+    best === nothing || NG.say!(w, best, a == b ? "The mill's humming higher!" : "The mill went from $(a) up to $(b)!"; duration = 3.0)
     return nothing
 end
 
@@ -363,6 +474,8 @@ function NG.stop!(::WindmillSys, game)
         haskey(p.attributes, :name) && startswith(string(p.attributes[:name][]), "windmill_") && delete!(game.stage.scene, p)
     end
     delete!(WM, :built)
+    isdefined(Main, :LOCAL_CAMS) && delete!(Main.LOCAL_CAMS, "windmill")
 end
 
 register!(WindmillSys())
+

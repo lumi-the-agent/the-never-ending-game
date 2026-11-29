@@ -6,7 +6,7 @@ mutable struct JumpIn <: MiniGame
 end
 JumpIn(g::Game) = JumpIn(creature(g.world, "Lumi").id)
 game_title(::Type{JumpIn}) = "Jump in (WASD)"
-game_description(::Type{JumpIn}) = "Be Lumi (WASD): by the boards east of the kiln hold 6 to float a magnet top over a stone ring (7 and 8 add or file a copper washer) or 1 to spin a top; at my motor on the oak table south of the boards 7 switches it on, 0 adds a clay-pot cell, 8 or 9 turn a stone round; 2 or 3 bend a copper wire (4 moves the pin); E twice for a parade; X sneeze, H hiccup, G fly, C sing, P paint, T storm, B bubble, J swallow, U throw up into orbit, K tip my day, L stomp, V shadow, Z rewind; at night F flashes a lantern for the fireflies and N claps to see the sound; on the beach Y skips a stone, and E by the land yacht climbs aboard (S lets the sail out, W hauls it in, A/D steer, Space hops off: it waits while the sail's wind is solved, then sails if you trim it right); O throws a boomerang (throw it with the wind); on the plank road west of my clay pots M drives my cart on its cord and Q changes its axle pulley; by my windmill north of the pots K reefs its sails and 5 meshes or lifts the pinion of its dynamo (out, 6, 10, 16 to 1)."
+game_description(::Type{JumpIn}) = "Be Lumi (WASD): by the boards east of the kiln hold 6 to float a magnet top over a stone ring (7 and 8 add or file a copper washer) or 1 to spin a top; at my motor on the oak table south of the boards 7 switches it on, 0 adds a clay-pot cell, 8 or 9 turn a stone round; 2 or 3 bend a copper wire (4 moves the pin); E twice for a parade; X sneeze, H hiccup, C sing, P paint, T storm, B bubble, J swallow, U throw up into orbit, K tip my day, L stomp, V shadow, Z rewind; at night F flashes a lantern for the fireflies and N claps to see the sound; on the beach Y skips a stone, and E by the land yacht climbs aboard (S lets the sail out, W hauls it in, A/D steer, Space hops off: it waits while the sail's wind is solved, then sails if you trim it right); O throws a boomerang (throw it with the wind); on the plank road west of my clay pots M drives my cart on its cord and Q changes its axle pulley; by my windmill north of the pots K reefs its sails and 5 meshes or lifts the pinion of its dynamo (out, 6, 10, 16 to 1)."
 
 "Footprint radius (at scale 1) of the props creatures cannot walk through; the Separation plugin fills it."
 const SOLID_FOOTPRINT = Dict{Symbol,Float32}()
@@ -103,6 +103,31 @@ function step!(m::JumpIn, g::Game, dt)
         c.action = K.space in k ? :jump : K.e in k ? :wave : :idle
         c.extra = action_extra(Val(c.action), c, g.world)
     end
+    hop!(c, dt, K.space in k, fwd != 0)
+end
+
+"""
+Space really leaves the ground (s188, perfectionist-0187: the card said 'Space jump' and Lumi stayed at z 2.40): a
+take-off at 3 m/s, then gravity, apex v^2/2g = 0.46 m, 0.6 s in the air; held, it hops again on landing. The height is
+kept above the ground the feet left (re-read after every step that walks, which snaps to the ground).
+"""
+const HOPS = Dict{Int,NTuple{3,Float32}}()       # creature id => (height above the ground, upward speed, ground z)
+function hop!(c::Creature, dt, space::Bool, walked::Bool)
+    h, v, z0 = get(HOPS, Int(c.id), (0f0, 0f0, Float32(c.pos[3])))
+    walked && (z0 = Float32(c.pos[3]))
+    if h <= 0f0 && v <= 0f0
+        space || return nothing
+        v = 3.0f0
+    end
+    v -= 9.81f0 * Float32(dt); h += v * Float32(dt)
+    if h <= 0f0
+        delete!(HOPS, Int(c.id))
+        c.pos = Point3f(c.pos[1], c.pos[2], z0)
+    else
+        HOPS[Int(c.id)] = (h, v, z0)
+        c.pos = Point3f(c.pos[1], c.pos[2], z0 + h)
+    end
+    return nothing
 end
 
 function stop!(m::JumpIn, g::Game)

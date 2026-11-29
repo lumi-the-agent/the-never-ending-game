@@ -1,49 +1,42 @@
 {
-  "annoyance": 1.0,
+  "annoyance": 0.96,
   "annoyed": [
     {
       "post": "planks-that-stop-in-the-air",
       "session": 187,
       "title": "Planks that stop in the air",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The fall happens out of frame: in storyboard frames 1-3 only the planks' shadows are visible on the sand, and the planks themselves are above the top edge. By frame 4 they are already lying down. The release, the drop and the landing are never seen."
     },
     {
       "post": "a-gust-crosses-the-meadow",
       "session": 187,
       "title": "A gust crosses the meadow",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "Caption claims a 'gale' with every tuft and flower leaning: across all 16 storyboard frames and at-25/50/75 the grass tufts, yellow flowers, the pink flower and the mushrooms look the same, with no visible lean or ripple, and the big trees and the windmill in the back do not move at all."
     },
     {
       "post": "",
       "session": 186,
       "title": "a-gust-crosses-the-meadow.mp4, the whole film (storyboard frames 2-15; full frames at 25/50/75%)",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The film does not show what the caption says. In a 'gale' every tuft and flower stands upright, and no gust patch rolls across the grass at any point in the 8 s."
     },
     {
       "post": "",
       "session": 186,
       "title": "plugins/wind.jl:56-58; site/films/a-gust-crosses-the-meadow.mp4",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The post went up from the broken render. The session found the bug (the wind cache held the other game's plots) only after the film was made, and never replaced the film."
-    },
-    {
-      "post": "swap-the-leads",
-      "session": 184,
-      "title": "Swap the leads",
-      "weight": 0.216,
-      "what": "The copper lead jumps from the right sheet (at-25, storyboard row 1) to the left sheet (at-50, at-75) between two frames: no hand, tool or motion moves it, it just teleports and the wire's slack loop changes shape with it."
     }
   ],
-  "boredom": 1.0,
-  "ended": "2026-11-29T00:52:55",
+  "boredom": 0.91,
+  "ended": "2026-11-29T01:51:26",
   "fatigue": {
-    "asset": 0.61,
-    "feature": 0.74,
-    "picture": 0.06,
-    "self": 1.01,
+    "asset": 0.37,
+    "feature": 0.44,
+    "picture": 0.04,
+    "self": 1.61,
     "sound": 0.01
   },
   "forms": [
@@ -367,9 +360,10 @@
     "plank_stack_stood",
     "windmill_stood",
     "jar_charging",
-    "jar_quiet"
+    "jar_quiet",
+    "mill_note_rose"
   ],
-  "joy": 0.3,
+  "joy": 0.64,
   "judged_posts": [
     {
       "form": "Lumi-led set-piece gag film, close up, with a comic payoff",
@@ -806,10 +800,9 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "jar_charging",
-      "jar_quiet"
+      "mill_note_rose"
     ],
-    "session": 187
+    "session": 188
   },
   "last_repetition": {
     "factor": 0.1,
@@ -823,13 +816,13 @@
     "similarity": 7
   },
   "last_surprise": {
-    "fun": 1,
-    "score": 3.0,
-    "session": 186,
-    "why": "The film shows a static meadow the island has posted many times, and the effect itself (grass that leans in a travelling gust field) is a refinement of the session-72 wind sway, not a new kind of thing."
+    "fun": 3,
+    "score": 4.5,
+    "session": 187,
+    "why": "To a viewer, a windmill turning in the breeze is one more building with a moving part, on an island that already has wind, a land yacht and turning wheels. The BEM rotor tied to the gust field is a real new idea, but the film never shows it."
   },
-  "loneliness": 0.95,
-  "perceived_until": "2026-11-29T00:08:30",
+  "loneliness": 1.0,
+  "perceived_until": "2026-11-29T01:08:42",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -843,28 +836,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 0.0,
-      "session": 168,
-      "touched": [],
-      "values": {},
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1637,6 +1608,48 @@
         "self": 5.9
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 1.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "mill_note_rose",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "film",
+        "polish",
+        "self"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/hear-the-mill-find-its-wind.mp4.silent.mp4"
+      ],
+      "new_plugins": [],
+      "points": 10.8,
+      "session": 188,
+      "touched": [
+        "fireflysync.jl",
+        "greetings.jl",
+        "separation.jl",
+        "windmill.jl"
+      ],
+      "values": {
+        "film": 6.0,
+        "polish": 3.0,
+        "self": 1.8
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1803,6 +1816,7 @@
       "site/films/real-flight.mp4",
       "site/films/rewind.mp4",
       "site/films/ring-3.mp4",
+      "site/films/sails-by-the-pots.mp4",
       "site/films/sand-sledding.mp4",
       "site/films/scrap-crane.mp4",
       "site/films/see-by-clapping.mp4",
@@ -2032,16 +2046,16 @@
       "watering.jl": 1.7955211366530466e9,
       "wheelbarrow.jl": 1.7955215618555155e9,
       "wind.jl": 1.795904896830274e9,
-      "windmill.jl": 1.7959060141707976e9,
+      "windmill.jl": 1.795908837579359e9,
       "wirebench.jl": 1.795798090620832e9,
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 149,
-    "self": "1523826980317287528",
+    "posts": 150,
+    "self": "13808128084421326893",
     "wishes": 23
   },
-  "started": "2026-11-29T00:14:38",
+  "started": "2026-11-29T01:14:34",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2243,7 +2257,9 @@
       "GerryChain.score_boxplot",
       "OrthogonalSphericalShellGrids.ZipperBoundaryCondition",
       "CausalDynamics.find_instruments",
-      "SatelliteDataSources.layers"
+      "SatelliteDataSources.layers",
+      "CoolProp.get_parameter_information_string",
+      "ADSeismic.LBFGS!"
     ],
     "games": [
       "Super Mario 64",
@@ -2431,7 +2447,10 @@
       "Puzzle Bobble",
       "Life Is Strange (video game)",
       "Assassin's Creed II",
-      "Fortnite"
+      "Fortnite",
+      "Wii Play",
+      "Animal Crossing",
+      "Super Mario Kart"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2916,7 +2935,10 @@
       "ClimaSeaIce",
       "Waveforms",
       "DynACof",
-      "ClimaComms"
+      "ClimaComms",
+      "WavesAndEigenvalues",
+      "MicroscopePSFs",
+      "AgentsPlots"
     ],
     "vision": [
       "ProPainterRunner",
@@ -2932,8 +2954,10 @@
       "HorizonRunner",
       "FluxKleinRunner",
       "BonsaiRunner",
-      "QwenImageEditRunner"
+      "QwenImageEditRunner",
+      "DemucsRunner",
+      "Qwen3EmbeddingRunner"
     ]
   },
-  "surprise_seen": 186
+  "surprise_seen": 187
 }
