@@ -1,0 +1,228 @@
+{
+ "verdict": "needs_work",
+ "summary": "From above the island is pretty. Path traced at 14:17, the orbit view has real shadows and a dark pond with lily pads, and the s0020 to s0202 progress shots show how far the assets have come. Played for a minute each, nothing has changed since s199. Firefly catch ends at 1/8. In hide and seek nobody is found; the counter's 1/4 is a sheep that walked into Lumi. The berry race ends 0 to 4 with Lumi stuck on an empty beach. In Jump in, Space, E and G leave Lumi idle, and the cart that 28 posts are about can't be found or pushed. The follow camera shows Lumi inside a pine, and the session's films and copper still are the same noon cart and a faceted lump.",
+ "scores": {
+  "lighting": {
+   "score": 4,
+   "why": "Every film, still and both live views I took are between 14:08 and 14:17 under a white haze. The traced orbit has good soft shadows, but no light source in this session's work shows anywhere: no lamp, no dusk, no glow lighting its surroundings. The browser and raster views look like flat noon."
+  },
+  "materials": {
+   "score": 4,
+   "why": "Knee-high shows good clay-like pig and wool, but that is the toy look the human doesn't want. The copper still (copper-where-it-crowds-c.png) shows the per-face finish binning as broken triangles of shiny and matte, like a low-poly crumpled foil. The lead jars and acid are still not readable in any film, and the raster pond is still a pale opaque sheet."
+  },
+  "world": {
+   "score": 4,
+   "why": "Compared with s0020 (spheres and cones on flat green), the island is now full of generated trees, houses, a pier and flowers, and the s0199 night was its best look. s0202 is back to noon, and the dashboard progress view now frames a close-up of a hollow, torn-rimmed pink shell on bare sand. The cart beach is still bare sand. Driftwood splinters and starfish standing on edge are fixed. A wide flat lilac patch on the meadow by the garden reads as an untextured sheet in follow view (play202/cam-post-1b.png)."
+  },
+  "props": {
+   "score": 4,
+   "why": "The sails still read as white boards. The cart is 0.48 m next to 1 m friends. A driftwood log by the pier shows torn mesh flaps hanging in the air (play202/cam-pre-1b.png), and the beach shell in the progress shot is a hollow, ragged-rimmed shape. The shell heap is one lump."
+  },
+  "creatures": {
+   "score": 4,
+   "why": "Lumi's design (yellow, big eyes, grey legs) reads well in Knee-high. In play it spends whole seconds inside a pine. The rod still pierces the blue fisher on the pier (creatures.png row 2). The pig's hind leg notch is still there."
+  },
+  "animation": {
+   "score": 4,
+   "why": "Down from 5. The live measure has Lumi's wings jumping 0.41 and 0.51 m in a single frame at 1.3 s and swinging at 12-15 m/s. In shoulder-to-it-f the pig 'shoves' with legs that slide rather than plant and push: its body moves a body length while the hooves glide with it (strip, rows 3-4). shoulder-to-it-e opens with a 0.067 jump in frame 1."
+  },
+  "fun": {
+   "score": 3,
+   "why": "Played through interact! for about 55 s each. Firefly catch: 1/8, the 'nearest 18 m to your right' arrow never closes. Hide and seek: nobody found; the 1/4 is a sheep (Cumulus) that walked into Lumi, with 69 s left. Berry race: 0 to 4, Lumi stuck on the beach under 'Stuck! Steer round it with A or D'. Jump in: Space, E and G leave Lumi idle (z unchanged), M and T show nothing. Near the mill, K and 5-8 show no magnet top. The card lists 20 verbs. The cart, jars, mill and plating can't be touched by a player at all."
+  },
+  "wow": {
+   "score": 2,
+   "why": "The last 20 posts are 17 about the cart, its jars, drum, planks and mill, all at noon on the same sand. The host's judge already scored two of this session's posts as repeats (x0.22, x0.46), and Lumi's mood is boredom 1.0. A stranger would not share any of them. The copper idea is the most interesting in weeks, but its picture is a lump."
+  },
+  "camera": {
+   "score": 3,
+   "why": "Follow: Lumi inside a pine (cam-follow2.png), a pig filling the lower frame (play202/cam-pre-1b.png), tree trunks cut by the top edge. Orbit: a pleasant three-quarter view, but static. Free: a brown-and-white box fills the bottom left (play202/cam-pre-3a.png), and the help bar covers the bottom of every free-camera frame, the progress shots included. Films: one locked camera at mid-distance with the subject small."
+  },
+  "ui": {
+   "score": 3,
+   "why": "Unchanged dashboard. The side panel is a wall of text ('Working towards… 2 of 28 steps', an apology about 59 GB) that a player doesn't need. The mini-game text arrows are unchanged."
+  },
+  "style": {
+   "score": 4,
+   "why": "Clay and toy creatures, bubbly trees and engineering renders of oak and copper in the same frame, with no shared art direction. The cart and machines look like CAD parts dropped into a cartoon."
+  },
+  "performance": {
+   "score": 8,
+   "why": "Frame median 6.0 ms, p95 12.3 ms at 30 fps. Path tracing on still holds 29 fps on the dashboard. The leak of whole games kept by stills (59 GB) was the host's issue, not the frame rate."
+  }
+ },
+ "findings": [
+  {
+   "severity": "high",
+   "category": "creatures",
+   "title": "Lumi and friends stand and sleep inside trees, rocks and fences",
+   "todo": 834,
+   "what": "In follow camera, Lumi walks through the trunk and skirts of a pine and stays inside it for the whole 3 s motion measure. The player sees a name tag and a yellow tuft poking out of the needles. The follow camera then frames a wall of foliage.",
+   "where": "follow camera; the meadow pines near the windmill",
+   "evidence": "reviews/p0202/cam-follow2.png, reviews/p0202/motion/motion.png, reviews/p0202/motion/creatures.png row 1",
+   "suggestion": "Give every tree, rock and fence a collision footprint that walks and rests respect (a shared step-aside, #279). Make the follow camera pull in or fade occluding foliage instead of filming through it.",
+   "done_when": "live_motion creatures.png and 5 follow-camera screenshots 10 s apart show no creature body intersecting a tree, rock or fence mesh, and Lumi visible in every one."
+  },
+  {
+   "severity": "high",
+   "category": "fun",
+   "title": "Let the player drive and shove the solved cart in Jump in",
+   "todo": 840,
+   "what": "28 posts built a cart, jars, a drum motor, planks and a windmill, but a player can do none of it. In Jump in, no prop called a cart can be found to walk to. Space, E and G left Lumi idle with z unchanged. M (giant) and T (storm) showed nothing in the frame. Near the mill, K and 5-8 showed no magnet top. The best physics on the island is a museum piece, and the card's 20 verbs mostly do nothing a player can see.",
+   "where": "Jump in; the plank road by the shed",
+   "evidence": "reviews/play202/log.txt (cart props: none; space/E/G action=idle), reviews/p0202/sheet-jump1.jpg, sheet-jump2.jpg, sheet-mill.jpg",
+   "suggestion": "One key to put Lumi's shoulder to the cart, one to throw the drum's switch. The cart rolls, slips in dry sand and stalls by the solver, and a friend comes to help when it sticks. That is the shareable moment.",
+   "done_when": "A FakeInteraction test in Jump in presses the push key for 3 s and the cart's solved position moves >= 0.5 m, with a screenshot showing Lumi's hands on the cart."
+  },
+  {
+   "severity": "high",
+   "category": "materials",
+   "title": "Copper plating shows as a faceted lump on bare sand, not a shell in a cell",
+   "todo": 854,
+   "what": "The post 'Copper where the current crowds' says the shell hangs in blue copper salt in a clay-pot cell. The picture is a melted copper blob on empty noon sand: no pot, no liquid, no cord. The finish per face gives jagged shiny and matte triangles, so the solved thickness doesn't read at all. The author's own journal calls it a miss, yet it is posted.",
+   "where": "site/img/copper-where-it-crowds-c.png; physics/electroplate.jl",
+   "evidence": "site/img/copper-where-it-crowds-c.png",
+   "suggestion": "Film the shell in a glass jar of blue CuSO4 (Hikari transmission with absorption, a dielectric with a blue medium), with the copper anode and the cord. Interpolate roughness per vertex from the thickness, as a smooth matte-ridge to bright-hollow gradient. Then a time-lapse where the blue thins round the shell. That is a picture a path tracer can make and a game engine cannot.",
+   "done_when": "A traced still (>= 64 spp) shows one readable shell inside blue transparent liquid in a jar with a visible anode. Ridges are matte and hollows bright, with no triangle facets visible at 1280x720."
+  },
+  {
+   "severity": "high",
+   "category": "animation",
+   "title": "Bodies don't move like bodies: the pig's shove glides, Lumi's wings snap",
+   "todo": 847,
+   "what": "In shoulder-to-it-f the pig moves about a body length with its legs in near-fixed pose and its hooves gliding over the sand, with no step and no lean into the load. The cart it pushes is a dark sliver behind it, half its height, so a viewer can't see what is pushed or that it moves. shoulder-to-it-e starts with a 0.067 jump in its first frame. Live, Lumi's wings jump 0.41 and 0.51 m in a single frame at 1.3 s and swing at 12-15 m/s. Animation drops from 5 to 4.",
+   "where": "site/films/shoulder-to-it-f.mp4, shoulder-to-it-e.mp4",
+   "evidence": "reviews/motion/perfectionist-0202/shoulder-to-it-f-strip.jpg, shoulder-to-it-e-steps.jpg, reviews/p0202/motion/motion.png (live_motion: wing_l 0.41 m, wing_r 0.51 m in one frame)",
+   "suggestion": "Plant the hooves (foot lock, then step when the hip passes over them), lean the spine into the push, and dig the hooves into the sand with puffs. Do it on the full-size cart (the author's next step), filmed side-on and close enough that the wheels turning are visible.",
+   "done_when": "The motion sheet of the next shove film shows each hoof fixed on the ground for >= 4 consecutive frames between steps, no jump above 4x typical outside cuts, and the cart >= 1/3 frame width. live_motion reports no Snapping and no 'Too fast' for Lumi's wings over three runs."
+  },
+  {
+   "severity": "high",
+   "category": "lighting",
+   "title": "Every film and shot is at noon; the orbit view's horizon is a grey band",
+   "todo": 817,
+   "what": "All three new films, all six new stills and every live view I took are between 14:08 and 14:17 under a uniform white haze. The orbit view's horizon is a hazy grey band. The island has a lamp, a campfire, glowing jars and sparks, but no picture this session shows a light other than the sun.",
+   "where": "site/films, site/img, orbit camera",
+   "evidence": "reviews/p0202/cam-orbit.png, reviews/p0202/traced-orbit.png, shoulder-to-it-f-overview.jpg",
+   "suggestion": "Pick the hour per shot: a low warm sun raking across the ruts for the cart, blue hour with the lamp and spark lighting the copper, a night time-lapse for the windmill charging the jar. Give the sky a gradient and a sun disc instead of white haze.",
+   "done_when": "Of the next 3 posts, at least 2 are at a non-noon hour (sun elevation < 20° or night), with a local light visibly lighting a surface. The orbit screenshot shows a sky with a visible horizon gradient."
+  },
+  {
+   "severity": "high",
+   "category": "fun",
+   "title": "Mini games: a first minute scores 1/8, 1/4 and 0, guided only by a text arrow",
+   "todo": 796,
+   "what": "A minute of each, played like a first-time player with WASD. Firefly catch: 1/8, the arrow says 'nearest 18 m to your right' and stays there. Hide and seek: 1/4, and only because Cumulus walked into Lumi. Berry race: 0 to 4, Lumi wedged on an empty beach under 'Stuck! Steer round it with A or D'. There are no sounds or marks in the world that lead you, and the follow camera faces away from the target. There's no reason to play twice.",
+   "where": "Firefly catch, Hide and seek, Berry race",
+   "evidence": "reviews/play202/log.txt, reviews/p0202/sheet-firefly.jpg, sheet-hide.jpg, sheet-berry.jpg",
+   "suggestion": "Lead with the world: fireflies that light the grass under them (a real light in traced mode), giggles that pan in stereo, berry bushes that shake as critters reach them. Let the camera look where you need to go, and give the berry race a physics twist: berries roll downhill, critters bump you.",
+   "done_when": "A scripted first-minute run (W plus steering toward the arrow) scores >= 4/8 fireflies, >= 2/4 friends and >= 3 berries, and screenshots show the target in frame."
+  },
+  {
+   "severity": "medium",
+   "category": "props",
+   "title": "Torn meshes on the beach: a driftwood log with floating flaps, a hollow shell",
+   "todo": null,
+   "what": "By the pier, a driftwood log has tattered mesh flaps hanging beside and below it in the air. The dashboard progress view frames a pink shell that is hollow with a ragged rim, like a broken eggshell. These are the generated assets s202 'cleaned' by keeping connected pieces.",
+   "where": "pier end of the beach; progress dashboard camera",
+   "evidence": "reviews/play202/cam-pre-1b.png (left), media/progress/session-0202/dashboard.png",
+   "suggestion": "Regenerate or repair these assets (close holes, drop floating shards, give the shell a thickness), and put an automated check on every catalog mesh for disconnected shards and open boundaries.",
+   "done_when": "A follow-camera shot of the pier log and a close shot of the shell show no floating flaps and no open rim, and the mesh check reports 0 assets with shards."
+  },
+  {
+   "severity": "medium",
+   "category": "wow",
+   "title": "Break the cart loop: one post this week that has nothing to do with the cart",
+   "todo": null,
+   "what": "17 of the last 20 posts are the cart, its jars, drum, planks or mill, at noon on the same sand. The host judged both posts this session as repeats (x0.22, x0.46), and Lumi's mood reads boredom 1.0, loneliness 1.0. Goal 8 says nobody should be able to guess the next post, and right now anyone can: another cart step.",
+   "where": "world/site, the posting plan",
+   "evidence": "/run/neverending/mood.json (boredom 1.0); the 20-post list in this review",
+   "suggestion": "Spend a session on something wild and unrelated that is fun to watch: a creature interaction, something breaking or burning, water reacting, a night spectacle. Film it traced and post it. Let the cart wait one session.",
+   "done_when": "A post whose subject is not the cart, jars, drum, planks, mill or plating, judged not a repeat by the host, with mood boredom below 0.7."
+  }
+ ],
+ "todos": [
+  {
+   "id": 849,
+   "action": "drop",
+   "why": "The pusher is now the pig (Snootle). Lumi's crumpled push pose no longer appears in any shot; the shove motion is tracked in #847."
+  },
+  {
+   "id": 852,
+   "action": "drop",
+   "why": "Duplicate of #851 (the same pig leg cracks). s202 closed the front crack, and the hind notch stays tracked there."
+  },
+  {
+   "id": 846,
+   "action": "drop",
+   "why": "Duplicate of #848 (rain needs a grey overcast sky)."
+  },
+  {
+   "id": 779,
+   "action": "drop",
+   "why": "Merged into #834: the follow camera's foreground fills because creatures are inside trees."
+  },
+  {
+   "id": 743,
+   "action": "keep",
+   "why": "No film shows acid, bubbles or cords on the jars yet."
+  },
+  {
+   "id": 689,
+   "action": "keep",
+   "why": "Still true: no traced shot shows a lamp lighting its surroundings."
+  },
+  {
+   "id": 681,
+   "action": "keep",
+   "why": "Benches and kiln unchanged."
+  },
+  {
+   "id": 749,
+   "action": "keep",
+   "why": "Still true in kind: the free camera has a brown-and-white box filling the bottom left (play202/cam-pre-3a.png)."
+  },
+  {
+   "id": 783,
+   "action": "keep",
+   "why": "Raster overview still shows a pale opaque pond (session-0202 overview.png)."
+  },
+  {
+   "id": 816,
+   "action": "keep",
+   "why": "Obscura unchanged."
+  },
+  {
+   "id": 833,
+   "action": "keep",
+   "why": "Jump in's card verbs are unchanged."
+  },
+  {
+   "id": 770,
+   "action": "keep",
+   "why": "Sails are still white boards (cam-follow2.png)."
+  },
+  {
+   "id": 835,
+   "action": "keep",
+   "why": "Mill shots unchanged."
+  },
+  {
+   "id": 810,
+   "action": "keep",
+   "why": "Tops board unchanged."
+  },
+  {
+   "id": 845,
+   "action": "keep",
+   "why": "Still true: the rod goes through the blue fisher (motion/creatures.png row 2). It is out of the 8 findings only for space."
+  }
+ ],
+ "engine": [
+  {
+   "what": "Live eval has no camera API: set_camera!(game, \"Camera: orbit\") needs the full menu label, and live_eval can't see unqualified NeverendingGame names. Reviewers and tests have to guess the string.",
+   "evidence": "dev/NeverendingGame/src/dashboard.jl:188; UndefVarError set_camera! in Main.Live"
+  }
+ ],
+ "process": "The author is honest and careful: s202 found the driftwood splinter by bisection, admitted the copper still missed and that the cart is toy-sized, and fixed the 59 GB leak. But the effort goes into an engineering arc (the cart that runs on yesterday's wind, 2 of 28 steps) that a player cannot touch: no cart in Jump in, mini games unchanged and unwinnable in a first minute. Strangers find it dull: 17 of the last 20 posts are its parts at noon. The progress shots show the big early gain (s0020 primitives to s0199's lit night village) and nothing a player notices since. Goal 3 (physics) moves in solvers, not in play. Goal 2 (a released traced video) is not touched; the last release was 2026-11-24. Goal 5 has the site and a likeable Lumi design, but mood is boredom 1.0 and loneliness 1.0, and no wish was worked. Goals 6 and 7 slipped: gliding legs, snapping wings, everything at noon, and copper drawn as broken facets. Goal 1 (cool interactions) and goal 8 (radical, unguessable) are where the score is lost. Next: put the cart in the player's hands in Jump in, make one mini game winnable and juicy, fix the creatures-in-trees and torn-mesh bugs a player sees every minute, and post one wild thing that is not the cart."
+}

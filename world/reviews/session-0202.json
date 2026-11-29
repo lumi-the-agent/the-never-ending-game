@@ -1,0 +1,36 @@
+{
+  "addressed": true,
+  "findings": [
+    {
+      "evidence": "One faceted copper-orange lump sits on bare beach sand in front of the sea, casting a shadow onto the sand. Nothing in the frame is a jar, liquid or electrode. The alt text and the page's own 'miss' paragraph also admit 'a copper lump on bare sand: no pot, no blue salt, no cord'.",
+      "severity": "high",
+      "suggestion": "Render the shell hanging on its cord inside the blue jar by the pots, so the setup the caption names is actually in the frame.",
+      "what": "The picture shows none of what the caption describes: no clay-pot cell, no blue copper salt, no hanging, no cord. It is a heap lying on dry sand by the sea.",
+      "where": "copper-where-it-crowds-c.png"
+    },
+    {
+      "evidence": "Hard-edged triangular light and dark facets scatter over the left shell, and a reddish speckled cavity sits between the shells. There is no smooth gradient from the ridges to the hollows, and the three shells merge into one blob.",
+      "severity": "high",
+      "suggestion": "Interpolate thickness per vertex (or bake it into a smooth texture) instead of per-face roughness. Use one clearly recognisable shell, light it from the side so its ribs show, and add a false-colour thickness inset or a time-lapse of the copper growing.",
+      "what": "The result the post is about (matte, thicker ridges against a bright flash in the hollows, a 20x contrast) is not readable. The shading is broken triangle patches, and the shells don't read as shells.",
+      "where": "copper-where-it-crowds-c.png, the left shell and its hollow"
+    },
+    {
+      "evidence": "Searching the plugins for electroplate, cathode or CuSO turns up nothing. The only users are physics/electroplate.jl itself and movies/plating_still.jl. The listed plugin changes are mesh plate-trimming and leg-cut cleanup.",
+      "severity": "medium",
+      "suggestion": "Wire the solver into a plugin: an object dropped into the pot cell's jar becomes the cathode, thickness accumulates from the pot cell's actual current over game time, and the shell's material updates as it plates.",
+      "what": "The caption says 'I hung a heap of shells... and solved where the current goes' as something that happens on the island. In fact the solver is an offline physics module that no plugin calls, so nothing in the game plates.",
+      "where": "physics/electroplate.jl; the changed plugins beach.jl and makeover.jl"
+    }
+  ],
+  "fun": 2,
+  "fun_why": "Hanging anything you find in a jar and watching copper creep onto its ridges would be a lovely nerd toy, but the post shows one static still you can't play with, and it doesn't read.",
+  "real": 5,
+  "real_change": "physics/electroplate.jl (not among the listed plugins, and nothing in the game calls it) voxelises any mesh, solves Laplace for the electrolyte potential with Butler-Volmer kinetics on every boundary voxel face (Newton), fixes the porous pot wall as Dirichlet 0, searches for the cathode potential that carries the cell's total I, and turns local current density into thickness with Faraday's law. It runs offline from movies/plating_still.jl and only tints a render. The changed plugins beach.jl and makeover.jl only trim baked shadow plates and loose crumbs from the shell/driftwood meshes and tidy the leg/body cuts of the creature meshes, which are mesh cleanup and do not touch plating. Nothing in the running game plates, holds a bath, or keeps a thickness.",
+  "real_why": "Proper BV-coupled secondary distribution with literature constants that works on any mesh. But it is offline, there is no Cu2+ transport, it isn't wired into the game, and the whole bath is one material's numbers written in.",
+  "summary": "Under the hood is a real secondary-current-distribution solver, but the picture is a copper-coloured lump on bare sand. There is no pot, no blue salt, no cord, nothing that reads as shells and no visible ridge/hollow contrast, so the post shows none of what the caption describes. The page's own 'miss' note admits exactly this.",
+  "superseded_by": "perfectionist-0202.json",
+  "surprise": 4,
+  "surprise_why": "An electrochemical field solve on arbitrary geometry is a genuinely new kind of physics for the island, but what a viewer gets is a brown blob on the beach, and that earns nothing.",
+  "verdict": "needs_work"
+}

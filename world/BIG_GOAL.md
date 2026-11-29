@@ -12,7 +12,8 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
 - [x] Done: potcell.jl six pots drive the bench (s159); pots sag and recover (s180); iron drum rotor, sparks, L 8 mH (s172-175); winch on oak cogs (s176); sand keeps ruts and planks rest on it (s160); stick force in damp sand (s171); fence wind in 3D (s161-162); sail force and telltales from the solved flow (s163-164)
 - [ ] A circuit solver from what touches what, with cells that polarise (projects/circuit.md; s189: physics/circuit.jl solves any wiring; next: plante cells, contact nodes)
 - [ ] The clay-pot cell: copper in blue salt inside a kiln-fired porous pot, iron in brine outside; copper grows on the plate, the blue fades
-  - [ ] Copper grows where the current crowds (projects/electroplate.md; s202: current solved over a shell; next: Cu2+ transport, GPU)
+  - [ ] Copper grows where the current crowds (electroplate.md; s203: one scallop solved, in a blue jar; next: Cu2+, GPU)
+  - [ ] Throw the pots that turn the wheel (projects/pottery.md; s203: passed; next: clay wall in MPM folds)
   - [ ] The friends carry the pots, cords clip by contact, the motor winds their berry basket (projects/friends-battery.md)
 - [ ] The bench motor runs on four clay pots, turning the potter's wheel
 - [ ] An iron-cored wound stator (electromagnet): the motor gets strong enough for a wheel

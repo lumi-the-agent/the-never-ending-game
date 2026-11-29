@@ -2872,17 +2872,17 @@
     },
     {
       "created": "2026-11-23T11:40:08.229",
-      "detail": "ArgumentError: Mantle: this device is retired (`retire!`, `reset_device!`, or the process is exiting), so nothing is allocated on it. Allocate on the device `reset_device!` returned.\nStacktrace:\n  [1] refuseretired\n    @ /sim/Programmieren/SimGame/dev/Mantle/src/runtime/lifecycle.jl:98 [inlined]\n  [2] #acquire!#17\n    @ /sim/Programmieren/SimGame/dev/Mantle/src/memory/pool.jl:443 [inlined]\n  [3] acquire!\n    @ /sim/Programmieren/SimGame/dev/Mantle/src/memory/pool.jl:440 [inlined]\n  [4] copy_buffer!(direction::Symbol, managed::Mantle.VkManagedBuffer, host_ptr::Ptr{UInt8}, nbytes::Int64; offset::Int64)\n    @ Mantle /sim/Programmieren/SimGame/dev/Mantle/src/vulkan/runtime/memory.jl:669\n  [5] copy_buffer!\n    @ /sim/Programmieren/SimGame/dev/Mantle/src/vulkan/runtime/memory.jl:603 [inlined]\n  [6] #download_typed!#574\n    @ /sim/Programmieren/SimGame/dev/Mantle/src/vulkan/runtime/memory.jl:710 [inlined]\n  [7] download_typed!\n    @ /sim/Programmieren/SimGame/dev/Mantle/src/vulkan/runtime/memory.jl:709 [inlined]\n  [8] Array(src::Mantle.LavaArray{Hikari.EnvironmentLight{Hikari.RGBSpectrum, Hikari.EnvironmentMap{Hikari.RGBSpectrum, Raycore.TextureRef{Mantle.LavaArray{Hikari.RGBSpectrum, 2}, Hikari.RGBSpectrum, 2, 1}, Hikari.Distribution2D{Raycore.TextureRef{Mantle.LavaArray{Float32, 1}, Float32, 1, 3}, Raycore.TextureRef{Mantle.LavaArray{Float32, 2}, Float32, 2, 2}}}}, 1})\n    @ Mantle /sim/Programmieren/SimGame/dev/Mantle/src/vulkan/array/lavaarray.jl:199\n  [9] map(f::Type{Array}, t::Tuple{Mantle.LavaArray{Hikari.EnvironmentLight{Hikari.RGBSpectrum, Hikari.EnvironmentMap{Hikari.RGBSpectrum, Raycore.TextureRef{Mantle.LavaArray{Hikari.RGBSpectrum, 2}, Hikari.RGBSpectrum, 2, 1}, Hikari.Distribution2D{Raycore.TextureRef{Mantle.LavaArray{Float32, 1}, Float32, 1, 3}, Raycore.TextureRef{Mantle.LavaArray{Float32, 2}, Float32, 2, 2}}}}, 1}, Mantle.LavaArray{Hikari.SunLight{Hikari.RGBIlluminantSpectrum}, 1}, Mantle.LavaArray{Hikari.DiffuseAreaLight{Hikari.RGBSpectrum}, 1}})\n    @ Base ./tuple.jl:360\n [10] Hikari.BVHLightSampler(lights::Raycore.MultiTypeSet{Mantle.LavaDevice}; scene_radius::Float32)\n    @ Hikari /sim/Programmieren/SimGame/dev/Hikari/src/lights/bvh-light-sampler.jl:303\n [11] BVHLightSampler\n    @ /sim/Programmieren/SimGame/dev/Hikari/src/lights/bvh-light-sampler.jl:292 [inlined]\n [12] refresh_lights!(vp::Hikari.VolPath, scene::Hikari.Scene{Mantle.BatchedTLAS{Raycore.Triangle{Hikari.TriangleMeta}, Mantle.LavaDevice, Mantle.LavaBLAS}, Raycore.MultiTypeSet{Mantle.LavaDevice}, Raycore.MultiTypeSet{Mantle.LavaDevice}, Raycore.MultiTypeSet{Mantle.LavaDevice}, Mantle.LavaArray{Hikari.MediumInterfaceIdx, 1}, Base.RefValue{Tuple{Raycore.Bounds3, GeometryBasics.Sphere{Float32}}}})\n    @ Hikari /sim/Programmieren/SimGame/dev/Hikari/src/integrators/volpath/volpath.jl:208\n [13] (::Hikari.var\"#notify_lights_changed##0#notify_lights_changed##1\"{Hikari.Scene{Mantle.BatchedTLAS{Raycore.Triangle{Hikari.TriangleMeta}, Mantle.LavaDevice, Mantle.LavaBLAS}, Raycore.Multi",
+      "detail": "MethodError: no method matching push!(::Pair{Bool, Makie.AbstractPlot}, ::Makie.Mesh{Tuple{GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}})\nThe function `push!` exists, but no method is defined for this combination of argument types.\n\nClosest candidates are:\n  push!(::Any, ::Any, !Matched::Any)\n   @ Base abstractarray.jl:3563\n  push!(::Any, ::Any, !Matched::Any, !Matched::Any...)\n   @ Base abstractarray.jl:3564\n  push!(!Matched::Base.Nowhere, ::Any)\n   @ Base array.jl:1862\n  ...\n\nStacktrace:\n  [1] notify_onplot(scene::Makie.Scene, plot::Makie.Mesh{Tuple{GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/interfaces.jl:223\n  [2] plot!(scene::Makie.Scene, plot::Makie.Mesh{Tuple{GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/interfaces.jl:233\n  [3] _create_plot!(F::Function, attributes::Dict{Symbol, Any}, scene::Makie.Scene, args::GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position,), Tuple{Vector{GeometryBasics.Point{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/figureplotting.jl:575\n  [4] mesh!(::Makie.Scene, ::Vararg{Any}; kw::@Kwargs{color::Vector{ColorTypes.RGBA{Float32}}, shading::Makie.ShadingAlgorithm, transparency::Bool, name::Symbol})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/recipes.jl:465\n  [5] show_rainbow!(s::Main.Plugin_showers.Shower, game::Game)\n    @ Main.Plugin_showers /sim/Programmieren/SimGame/world/plugins/showers.jl:283\n  [6] step!(s::Main.Plugin_showers.Shower, game::Game, dt::Float64)\n    @ Main.Plugin_showers /sim/Programmieren/SimGame/world/plugins/showers.jl:365\n  [7] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [8] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [9] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.",
       "est_minutes": 15.0,
       "id": 206,
       "kind": "fix",
       "priority": 1,
-      "result": "Closed at 2026-11-23T11:44:33.808: plugin showers loaded cleanly.\nHappened again at 2026-11-26T13:08:51.561.\nClosed at 2026-11-26T13:09:58.856: plugin showers loaded cleanly.",
+      "result": "Closed at 2026-11-23T11:44:33.808: plugin showers loaded cleanly.\nHappened again at 2026-11-26T13:08:51.561.\nClosed at 2026-11-26T13:09:58.856: plugin showers loaded cleanly.\nHappened again at 2026-11-29T15:25:34.752.\nClosed at 2026-11-29T15:25:47.281: plugin showers loaded cleanly.",
       "source": "system",
       "spent_minutes": 0.0,
       "status": "dropped",
       "title": "system:showers.Shower failed in step! and was switched off",
-      "updated": "2026-11-26T13:09:58.856"
+      "updated": "2026-11-29T15:25:47.281"
     },
     {
       "created": "2026-11-23T11:46:12.193",
@@ -8897,12 +8897,12 @@
       "id": 636,
       "kind": "review",
       "priority": 2,
-      "result": "s132 re-check: 8 s after skip_to_hour!(22.5) the orbit view reads as night (media/s132-night-2230-orbit.png): dark sky, warm pools only round the cottage lamps, crowns dim. The bright crowns in the first shot were 3 s after the skip. Left open for two things in that orbit shot: the left tree crowns still look sunlit yellow-green, and a huge pale white sphere fills the left edge close to the camera (not an instanced plot with markersize > 0.4 projecting there: look at mesh plots, moon*, snow_*, frost_shell; perfectionist-0130 saw two such white spheres in path tracing).\ns132: (1) 22:31 reads as night once the light settles (media/s132-night-2230-orbit.png). (2) A huge pale white ball near the camera at the left edge of that orbit view, not a cloud (nearest puff 52 m) and not an instanced plot near the camera: maybe a friend riding the ring past the camera. (3) The human's 23:30 follow view (media/s132-live-dash-text.png) has a big yellow-green disc at the right edge: find it (lantern glow? nightglow halo near the camera?).\ns132: (1) 22:31 reads as night once the light settles (media/s132-night-2230-orbit.png). (2) A huge pale white ball near the camera at the left edge of the orbit view: not a cloud (nearest 52 m), not an instanced plot near the camera at the time I looked; maybe a ring rider. (3) The yellow-green hard-edged disc in the human's 23:30 view (media/s132-live-dash-text.png): most likely a firefly flash at the lens. fireflysync.jl now skips flies within 1.2 m of the camera and grows them in to 2 m (published; not seen happen again yet). Done when an orbit and a follow view at night show no blob larger than a creature at the edges.",
+      "result": "s132 re-check: 8 s after skip_to_hour!(22.5) the orbit view reads as night (media/s132-night-2230-orbit.png): dark sky, warm pools only round the cottage lamps, crowns dim. The bright crowns in the first shot were 3 s after the skip. Left open for two things in that orbit shot: the left tree crowns still look sunlit yellow-green, and a huge pale white sphere fills the left edge close to the camera (not an instanced plot with markersize > 0.4 projecting there: look at mesh plots, moon*, snow_*, frost_shell; perfectionist-0130 saw two such white spheres in path tracing).\ns132: (1) 22:31 reads as night once the light settles (media/s132-night-2230-orbit.png). (2) A huge pale white ball near the camera at the left edge of that orbit view, not a cloud (nearest puff 52 m) and not an instanced plot near the camera: maybe a friend riding the ring past the camera. (3) The human's 23:30 follow view (media/s132-live-dash-text.png) has a big yellow-green disc at the right edge: find it (lantern glow? nightglow halo near the camera?).\ns132: (1) 22:31 reads as night once the light settles (media/s132-night-2230-orbit.png). (2) A huge pale white ball near the camera at the left edge of the orbit view: not a cloud (nearest 52 m), not an instanced plot near the camera at the time I looked; maybe a ring rider. (3) The yellow-green hard-edged disc in the human's 23:30 view (media/s132-live-dash-text.png): most likely a firefly flash at the lens. fireflysync.jl now skips flies within 1.2 m of the camera and grows them in to 2 m (published; not seen happen again yet). Done when an orbit and a follow view at night show no blob larger than a creature at the edges.\nSuperseded by perfectionist-0202.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "The moon halo is drawn as visible concentric rings",
-      "updated": "2026-11-29T06:10:41.204"
+      "updated": "2026-11-29T14:54:52.101"
     },
     {
       "created": "2026-11-27T02:53:32.160",
@@ -10899,12 +10899,12 @@
       "id": 779,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0202: Merged into #834: the follow camera's foreground fills because creatures are inside trees.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Foreground props and creatures fill the follow and progress cameras",
-      "updated": "2026-11-29T11:20:13.886"
+      "updated": "2026-11-29T14:54:52.101"
     },
     {
       "created": "2026-11-28T12:04:21.859",
@@ -11076,17 +11076,17 @@
     },
     {
       "created": "2026-11-28T16:29:09.412",
-      "detail": "DomainError with Inf:\nsin(x) is only defined for finite x.\nStacktrace:\n  [1] sin_domain_error(x::Float32)\n    @ Base.Math ./special/trig.jl:28\n  [2] sin(x::Float32)\n    @ Base.Math ./special/trig.jl:39\n  [3] qrotation(axis::GeometryBasics.Vec{3, Float32}, theta::Float32)\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/utilities/quaternions.jl:43\n  [4] ck_draw!(w::NeverendingGame.World)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/plugins/cartcord.jl:201\n  [5] step!(::Main.Plugin_cartcord.CartCordSys, game::Game, dt::Float64)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/plugins/cartcord.jl:307\n  [6] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [7] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [8] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [9] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n [10] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [11] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:334\n [12] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:409\n [13] top-level scope\n    @ none:1\n [14] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [15] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [16] _start()\n    @ Base ./client.jl:550",
+      "detail": "DomainError with Inf:\nsin(x) is only defined for finite x.\nStacktrace:\n  [1] sin_domain_error(x::Float32)\n    @ Base.Math ./special/trig.jl:28\n  [2] sin(x::Float32)\n    @ Base.Math ./special/trig.jl:39\n  [3] #_growend!##0\n    @ ./array.jl:1154\n  [4] iterate\n    @ ./range.jl:921 [inlined]\n  [5] skip_deleted\n    @ ./dict.jl:688 [inlined]\n  [6] iterate\n    @ ./dict.jl:703 [inlined]\n  [7] mergeleft!\n    @ /sim/Programmieren/SimGame/dev/Makie/Makie/src/attributes.jl:140\n  [8] ck_draw!(w::NeverendingGame.World)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/live/plugins/cartcord.jl:201\n  [9] step!(::Main.Plugin_cartcord.CartCordSys, game::Game, dt::Float64)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/live/plugins/cartcord.jl:307\n [10] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [11] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n [12] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n [13] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n [14] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [15] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n [16] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:475\n [17] top-level scope\n    @ none:1\n [18] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [19] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [20] _start()\n    @ Base ./client.jl:550",
       "est_minutes": 15.0,
       "id": 792,
       "kind": "fix",
       "priority": 1,
-      "result": "Closed at 2026-11-28T16:29:43.719: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:45.176.\nClosed at 2026-11-28T16:29:55.716: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:57.163.\nClosed at 2026-11-28T16:30:18.441: plugin cartcord loaded cleanly.\nHappened again at 2026-11-29T05:23:21.635.\nClosed at 2026-11-29T05:34:13.970: plugin cartcord loaded cleanly.",
+      "result": "Closed at 2026-11-28T16:29:43.719: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:45.176.\nClosed at 2026-11-28T16:29:55.716: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:57.163.\nClosed at 2026-11-28T16:30:18.441: plugin cartcord loaded cleanly.\nHappened again at 2026-11-29T05:23:21.635.\nClosed at 2026-11-29T05:34:13.970: plugin cartcord loaded cleanly.\nHappened again at 2026-11-29T15:39:43.614.\nClosed at 2026-11-29T15:40:38.411: plugin cartcord loaded cleanly.",
       "source": "system",
       "spent_minutes": 0.0,
       "status": "dropped",
       "title": "system:cartcord.CartCordSys failed in step! and was switched off",
-      "updated": "2026-11-29T05:34:13.970"
+      "updated": "2026-11-29T15:40:38.411"
     },
     {
       "created": "2026-11-28T16:37:01.611",
@@ -11132,17 +11132,17 @@
     },
     {
       "created": "2026-11-28T17:39:23.559",
-      "detail": "perfectionist-0199 [fun, medium]: A first-time player (W, then A/D to look around) gets Firefly 0/8 at 31 s left, Hide and seek 1/4 (by accident), and a Berry race lost 0:2, stuck at the sea's edge. There is no in-world cue (glow trail, sound direction, giggling bush), and no reason to replay: R just resets to 'ready'.\nWhere: firefly_catch, hideseek, berry_race\nSuggestion: Lead with the world, not the HUD: fireflies drift toward Lumi's lantern when it is close, a hidden friend's bush shakes and giggles in stereo, berries glint. Make each a physics toy (fireflies caught in a real jar that then lights the house). Keep a best score on a board on the island.\nDone when: A scripted naive minute (W 3 s, turn 0.6 s, repeat) scores at least 2 fireflies, 2 friends and 1 berry, and a screenshot shows an in-world cue toward the target.\nEvidence: world/reviews/play199/log.txt; firefly-8.png, hide-9-end.png, berry-8.png",
+      "detail": "perfectionist-0202 [fun, high]: A minute of each, played like a first-time player with WASD. Firefly catch: 1/8, the arrow says 'nearest 18 m to your right' and stays there. Hide and seek: 1/4, and only because Cumulus walked into Lumi. Berry race: 0 to 4, Lumi wedged on an empty beach under 'Stuck! Steer round it with A or D'. There are no sounds or marks in the world that lead you, and the follow camera faces away from the target. There's no reason to play twice.\nWhere: Firefly catch, Hide and seek, Berry race\nSuggestion: Lead with the world: fireflies that light the grass under them (a real light in traced mode), giggles that pan in stereo, berry bushes that shake as critters reach them. Let the camera look where you need to go, and give the berry race a physics twist: berries roll downhill, critters bump you.\nDone when: A scripted first-minute run (W plus steering toward the arrow) scores >= 4/8 fireflies, >= 2/4 friends and >= 3 berries, and screenshots show the target in frame.\nEvidence: reviews/play202/log.txt, reviews/p0202/sheet-firefly.jpg, sheet-hide.jpg, sheet-berry.jpg",
       "est_minutes": 30.0,
       "id": 796,
       "kind": "review",
-      "priority": 2,
+      "priority": 1,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Mini games: a first minute scores 0 in all three, guided only by a text arrow",
-      "updated": "2026-11-29T11:20:13.886"
+      "title": "Mini games: a first minute scores 1/8, 1/4 and 0, guided only by a text arrow",
+      "updated": "2026-11-29T14:54:52.101"
     },
     {
       "created": "2026-11-28T17:39:23.559",
@@ -11426,17 +11426,17 @@
     },
     {
       "created": "2026-11-28T22:29:14.543",
-      "detail": "perfectionist-0196 [lighting, medium]: Every film made this session and both screenshot sets are at noon. In raster orbit a pale grey strip sits above the sea horizon. In traced orbit the clouds are grainy grey balls and flat dark ellipses lie on the sea.\nWhere: orbit camera; all cart films\nSuggestion: Film the cart and the mill at golden hour or dusk, with the clay lamp as a real point light. Blend the sky gradient into the sea with haze. Use volumetric or textured clouds that cast soft shadows instead of dark discs.\nDone when: The next two films are not at noon (sun elevation < 20 deg), and an orbit screenshot shows no grey band or dark discs on the sea.\nEvidence: reviews/p0196/cam_orbit.png; reviews/p0196/traced_orbit.png",
+      "detail": "perfectionist-0202 [lighting, high]: All three new films, all six new stills and every live view I took are between 14:08 and 14:17 under a uniform white haze. The orbit view's horizon is a hazy grey band. The island has a lamp, a campfire, glowing jars and sparks, but no picture this session shows a light other than the sun.\nWhere: site/films, site/img, orbit camera\nSuggestion: Pick the hour per shot: a low warm sun raking across the ruts for the cart, blue hour with the lamp and spark lighting the copper, a night time-lapse for the windmill charging the jar. Give the sky a gradient and a sun disc instead of white haze.\nDone when: Of the next 3 posts, at least 2 are at a non-noon hour (sun elevation < 20° or night), with a local light visibly lighting a surface. The orbit screenshot shows a sky with a visible horizon gradient.\nEvidence: reviews/p0202/cam-orbit.png, reviews/p0202/traced-orbit.png, shoulder-to-it-f-overview.jpg",
       "est_minutes": 30.0,
       "id": 817,
       "kind": "review",
-      "priority": 2,
+      "priority": 1,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Every film and shot is at noon; the orbit view's horizon is a grey band",
-      "updated": "2026-11-29T08:45:54.907"
+      "updated": "2026-11-29T14:54:52.101"
     },
     {
       "created": "2026-11-28T22:50:44.925",
@@ -11664,7 +11664,7 @@
     },
     {
       "created": "2026-11-29T03:36:19.288",
-      "detail": "perfectionist-0199 [creatures, high]: Two of the twelve creature close-ups in live_motion show only tree canopy and trunk, because the creature is inside the tree. A third shows a sleeper sunk into a pine.\nWhere: sleep and wander spots (beds / sleepers / separation)\nSuggestion: Clearance-test every bed and wander target against prop bounds using the bodies' real radii, and give sleepers real places: nests, hollows, the house.\nDone when: live_motion's creatures sheet shows all 10 creatures unobstructed, with no prop mesh crossing a creature's bounding box.\nEvidence: world/reviews/p199/motion/creatures.png rows 1-2",
+      "detail": "perfectionist-0202 [creatures, high]: In follow camera, Lumi walks through the trunk and skirts of a pine and stays inside it for the whole 3 s motion measure. The player sees a name tag and a yellow tuft poking out of the needles. The follow camera then frames a wall of foliage.\nWhere: follow camera; the meadow pines near the windmill\nSuggestion: Give every tree, rock and fence a collision footprint that walks and rests respect (a shared step-aside, #279). Make the follow camera pull in or fade occluding foliage instead of filming through it.\nDone when: live_motion creatures.png and 5 follow-camera screenshots 10 s apart show no creature body intersecting a tree, rock or fence mesh, and Lumi visible in every one.\nEvidence: reviews/p0202/cam-follow2.png, reviews/p0202/motion/motion.png, reviews/p0202/motion/creatures.png row 1",
       "est_minutes": 30.0,
       "id": 834,
       "kind": "review",
@@ -11674,7 +11674,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Lumi and friends stand and sleep inside trees, rocks and fences",
-      "updated": "2026-11-29T11:20:13.886"
+      "updated": "2026-11-29T14:54:52.101"
     },
     {
       "created": "2026-11-29T03:36:19.288",
@@ -11748,7 +11748,7 @@
     },
     {
       "created": "2026-11-29T05:04:25.715",
-      "detail": "perfectionist-0199 [fun, high]: Eight sessions built a solved cart with a drum motor on lead jars, and a player cannot reach it. Jump in's card (17 verbs) has no cart. In my run Space/E/G left Lumi 'idle', and at the mill K and 5 changed nothing visible.\nWhere: Jump in; cartcord / shove / windmill plugins\nSuggestion: Put the solved cart in Jump in: walk Lumi behind it and hold a key to shove (a real solved force, with Lumi's push pose), a throttle key for the drum motor, the charge drawn on the jars themselves (acid level, bubbles), ruts that stay. Let it run off the planks and bog down; that failure is the game.\nDone when: A FakeInteraction run in Jump in moves the cart more than 2 m by player input, and a screenshot shows Lumi pushing it with ruts behind.\nEvidence: world/reviews/play199/log.txt; jump-1-walk.png, mill-3-later.png; it-drives-itself-overview.jpg",
+      "detail": "perfectionist-0202 [fun, high]: 28 posts built a cart, jars, a drum motor, planks and a windmill, but a player can do none of it. In Jump in, no prop called a cart can be found to walk to. Space, E and G left Lumi idle with z unchanged. M (giant) and T (storm) showed nothing in the frame. Near the mill, K and 5-8 showed no magnet top. The best physics on the island is a museum piece, and the card's 20 verbs mostly do nothing a player can see.\nWhere: Jump in; the plank road by the shed\nSuggestion: One key to put Lumi's shoulder to the cart, one to throw the drum's switch. The cart rolls, slips in dry sand and stalls by the solver, and a friend comes to help when it sticks. That is the shareable moment.\nDone when: A FakeInteraction test in Jump in presses the push key for 3 s and the cart's solved position moves >= 0.5 m, with a screenshot showing Lumi's hands on the cart.\nEvidence: reviews/play202/log.txt (cart props: none; space/E/G action=idle), reviews/p0202/sheet-jump1.jpg, sheet-jump2.jpg, sheet-mill.jpg",
       "est_minutes": 15.0,
       "id": 840,
       "kind": "review",
@@ -11758,7 +11758,7 @@
       "spent_minutes": 0.0,
       "status": "doing",
       "title": "Let the player drive and shove the solved cart in Jump in",
-      "updated": "2026-11-29T11:20:13.886"
+      "updated": "2026-11-29T14:54:52.101"
     },
     {
       "created": "2026-11-29T06:10:41.204",
@@ -11837,26 +11837,26 @@
       "id": 846,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0202: Duplicate of #848 (rain needs a grey overcast sky).",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "The island says it is raining under a clear noon sky",
-      "updated": "2026-11-29T08:45:54.907"
+      "updated": "2026-11-29T14:54:52.101"
     },
     {
       "created": "2026-11-29T09:06:13.466",
-      "detail": "s197: physics/shove.jl planar cart (plank/sand per rim, drum+belt+jars) stalls 4.1 cm deep off the plank end at x 0.784 (51 N needed, 17.8 N at the rim). Done when: in Jump in, E throws the switch, the cart drives off the planks and stalls in its rut, hold Q and Lumi (drawn, leaning) pushes it out; screenshots of stuck, pushing, free; frame time < 33 ms.",
+      "detail": "perfectionist-0202 [animation, high]: In shoulder-to-it-f the pig moves about a body length with its legs in near-fixed pose and its hooves gliding over the sand, with no step and no lean into the load. The cart it pushes is a dark sliver behind it, half its height, so a viewer can't see what is pushed or that it moves. shoulder-to-it-e starts with a 0.067 jump in its first frame. Live, Lumi's wings jump 0.41 and 0.51 m in a single frame at 1.3 s and swing at 12-15 m/s. Animation drops from 5 to 4.\nWhere: site/films/shoulder-to-it-f.mp4, shoulder-to-it-e.mp4\nSuggestion: Plant the hooves (foot lock, then step when the hip passes over them), lean the spine into the push, and dig the hooves into the sand with puffs. Do it on the full-size cart (the author's next step), filmed side-on and close enough that the wheels turning are visible.\nDone when: The motion sheet of the next shove film shows each hoof fixed on the ground for >= 4 consecutive frames between steps, no jump above 4x typical outside cuts, and the cart >= 1/3 frame width. live_motion reports no Snapping and no 'Too fast' for Lumi's wings over three runs.\nEvidence: reviews/motion/perfectionist-0202/shoulder-to-it-f-strip.jpg, shoulder-to-it-e-steps.jpg, reviews/p0202/motion/motion.png (live_motion: wing_l 0.41 m, wing_r 0.51 m in one frame)",
       "est_minutes": 120.0,
       "id": 847,
-      "kind": "feature",
+      "kind": "review",
       "priority": 1,
       "result": "s198: shove() with a push (physics/data/shove-s198-push.jls): stalls x 0.784 t 4.03, Lumi pushes (force falls with speed, 0 at 1.2 m/s), hooves hold 76-117 N, cart rolls out at 0.7 m/s. Pusher drawn in movies/cartbody_still.jl (pusher=true, :push lean atan(Fp/mg) 16 deg) but Lumi faces AWAY from the cart (yaw + pi did not change it) and is 4x the cart's height: site/img/one-push-c.png, posted as a failure (pending/my-back-to-the-cart.json). Not done: Jump in, film, real push body.\ns199: engine :push body (bird.jl push_leg: thigh/shaft/foot IK, feet flat behind, breast to the deck; species.jl :push), heading bug fixed (DRAWN_YAW snap), pusher placed per frame + follow camera in movies/cartbody_still.jl. Traced still site/img/push-legs-s199.png (64 spp), film job 20261129-104959-520-clip (pending post shoulder-to-it). Published. Not yet in Jump in: next.\ns199: engine :push body (bird.jl push_leg: thigh/shaft/foot IK, feet flat and PLANTED through the stance (foot x within 4 mm over 0.38 m of travel), breast to the deck; species.jl :push), heading bug fixed (DRAWN_YAW snap), pusher per frame + follow camera in movies/cartbody_still.jl. Post 'Shoulder to it' up with site/img/push-legs-s199.png; fixed pose raster media/s199/push-legs-f.png; b still + film jobs 20261129-105354-575/-771 to swap in. Published. Next: Jump in.\ns201: four-legged :push fixed in species.jl pose_parts! (pitch about the hips' middle, hip_height per anchor, QUAD_HIP_GIVE, every leg aimed hoof -> posed hip): Snootle STANDS on four legs with its snout on the jars (raster media/s201/snoot-push-c.png, -e.png; traced 16 spp media/s201/snoot-push-d-traced.png). Retake film job 20261129-132832-423-clip -> site/films/shoulder-to-it-f.mp4 (static cam, cart clear of the shed). Published. Not done: the cart is a toy next to a 1 m friend (grow + re-solve it), Jump in.",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Shove it out of its own rut: the stalled cart in Jump in, the pusher drawn leaning, hooves that slide past their grip (projects/shove.md)",
-      "updated": "2026-11-29T10:54:05.763"
+      "title": "Bodies don't move like bodies: the pig's shove glides, Lumi's wings snap",
+      "updated": "2026-11-29T14:54:52.101"
     },
     {
       "created": "2026-11-29T10:08:27.707",
@@ -11879,12 +11879,12 @@
       "id": 849,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0202: The pusher is now the pig (Snootle). Lumi's crumpled push pose no longer appears in any shot; the shove motion is tracked in #847.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Lumi's push pose: a crumpled spiky blob on top of a hidden cart",
-      "updated": "2026-11-29T11:20:13.886"
+      "updated": "2026-11-29T14:54:52.101"
     },
     {
       "created": "2026-11-29T10:55:25.859",
@@ -11921,12 +11921,12 @@
       "id": 852,
       "kind": "build",
       "priority": 3,
-      "result": "",
+      "result": "perfectionist-0202: Duplicate of #851 (the same pig leg cracks). s202 closed the front crack, and the hind notch stays tracked there.",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Snootle's legs join the body cleanly: no dark cracks where the makeover leg meshes meet the belly",
-      "updated": "2026-11-29T13:47:02.556"
+      "updated": "2026-11-29T14:54:52.101"
     },
     {
       "created": "2026-11-29T14:07:47.491",
@@ -11944,17 +11944,17 @@
     },
     {
       "created": "2026-11-29T14:14:38.647",
-      "detail": "s202 idea passed (like 3, real 7, toward 9). Step 1 done: physics/electroplate.jl secondary current distribution (Laplace + Butler-Volmer, CHOLMOD, 26 s), physics/data/electroplate-s202.jls, movies/plating_still.jl. Next: Cu2+ transport, GPU solve (Mantle), the jar in the game by the motor bench, a time-lapse film. Done when: in the sandbox a shell hung in the pot plates rim-first while the bench motor runs, a traced film shows the uneven thickness map.",
+      "detail": "perfectionist-0202 [materials, high]: The post 'Copper where the current crowds' says the shell hangs in blue copper salt in a clay-pot cell. The picture is a melted copper blob on empty noon sand: no pot, no liquid, no cord. The finish per face gives jagged shiny and matte triangles, so the solved thickness doesn't read at all. The author's own journal calls it a miss, yet it is posted.\nWhere: site/img/copper-where-it-crowds-c.png; physics/electroplate.jl\nSuggestion: Film the shell in a glass jar of blue CuSO4 (Hikari transmission with absorption, a dielectric with a blue medium), with the copper anode and the cord. Interpolate roughness per vertex from the thickness, as a smooth matte-ridge to bright-hollow gradient. Then a time-lapse where the blue thins round the shell. That is a picture a path tracer can make and a game engine cannot.\nDone when: A traced still (>= 64 spp) shows one readable shell inside blue transparent liquid in a jar with a visible anode. Ridges are matte and hollows bright, with no triangle facets visible at 1280x720.\nEvidence: site/img/copper-where-it-crowds-c.png",
       "est_minutes": 15.0,
       "id": 854,
-      "kind": "feature",
+      "kind": "review",
       "priority": 1,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Copper grows where the current crowds: a shell plated in the clay-pot cell, thickness from the solved current (projects/electroplate.md)",
-      "updated": "2026-11-29T14:14:38.939"
+      "title": "Copper plating shows as a faceted lump on bare sand, not a shell in a cell",
+      "updated": "2026-11-29T14:54:52.101"
     },
     {
       "created": "2026-11-29T14:14:38.983",
@@ -11983,6 +11983,62 @@
       "status": "open",
       "title": "Stills that keep a whole Game: cartbody_still, downhill_still, drumspark, magnetgolf, ruts_still, post_stills, tools/lineup, birdposes, leadlook -> NG.with_scratch_game",
       "updated": "2026-11-29T14:37:25.630"
+    },
+    {
+      "created": "2026-11-29T14:54:52.101",
+      "detail": "perfectionist-0202 [props, medium]: By the pier, a driftwood log has tattered mesh flaps hanging beside and below it in the air. The dashboard progress view frames a pink shell that is hollow with a ragged rim, like a broken eggshell. These are the generated assets s202 'cleaned' by keeping connected pieces.\nWhere: pier end of the beach; progress dashboard camera\nSuggestion: Regenerate or repair these assets (close holes, drop floating shards, give the shell a thickness), and put an automated check on every catalog mesh for disconnected shards and open boundaries.\nDone when: A follow-camera shot of the pier log and a close shot of the shell show no floating flaps and no open rim, and the mesh check reports 0 assets with shards.\nEvidence: reviews/play202/cam-pre-1b.png (left), media/progress/session-0202/dashboard.png",
+      "est_minutes": 30.0,
+      "id": 857,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Torn meshes on the beach: a driftwood log with floating flaps, a hollow shell",
+      "updated": "2026-11-29T14:54:52.101"
+    },
+    {
+      "created": "2026-11-29T14:54:52.101",
+      "detail": "perfectionist-0202 [wow, medium]: 17 of the last 20 posts are the cart, its jars, drum, planks or mill, at noon on the same sand. The host judged both posts this session as repeats (x0.22, x0.46), and Lumi's mood reads boredom 1.0, loneliness 1.0. Goal 8 says nobody should be able to guess the next post, and right now anyone can: another cart step.\nWhere: world/site, the posting plan\nSuggestion: Spend a session on something wild and unrelated that is fun to watch: a creature interaction, something breaking or burning, water reacting, a night spectacle. Film it traced and post it. Let the cart wait one session.\nDone when: A post whose subject is not the cart, jars, drum, planks, mill or plating, judged not a repeat by the host, with mood boredom below 0.7.\nEvidence: /run/neverending/mood.json (boredom 1.0); the 20-post list in this review",
+      "est_minutes": 30.0,
+      "id": 858,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Break the cart loop: one post this week that has nothing to do with the cart",
+      "updated": "2026-11-29T14:54:52.101"
+    },
+    {
+      "created": "2026-11-29T15:27:55.399",
+      "detail": "MethodError: no method matching push!(::Pair{Bool, Makie.AbstractPlot}, ::Makie.Mesh{Tuple{GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}})\nThe function `push!` exists, but no method is defined for this combination of argument types.\n\nClosest candidates are:\n  push!(::Any, ::Any, !Matched::Any)\n   @ Base abstractarray.jl:3563\n  push!(::Any, ::Any, !Matched::Any, !Matched::Any...)\n   @ Base abstractarray.jl:3564\n  push!(!Matched::Base.Nowhere, ::Any)\n   @ Base array.jl:1862\n  ...\n\nStacktrace:\n  [1] notify_onplot(scene::Makie.Scene, plot::Makie.Mesh{Tuple{GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/interfaces.jl:223\n  [2] plot!(scene::Makie.Scene, plot::Makie.Mesh{Tuple{GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/interfaces.jl:233\n  [3] _create_plot!(F::Function, attributes::Dict{Symbol, Any}, scene::Makie.Scene, args::GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/figureplotting.jl:575\n  [4] mesh!(::Makie.Scene, ::Vararg{Any}; kw::@Kwargs{color::Vector{ColorTypes.RGB{Float32}}, name::Symbol})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/recipes.jl:465\n  [5] build_garden!(game::Game)\n    @ Main.Plugin_garden /sim/Programmieren/SimGame/world/plugins/garden.jl:144\n  [6] step!(::Main.Plugin_garden.Garden, game::Game, dt::Float64)\n    @ Main.Plugin_garden /sim/Programmieren/SimGame/world/plugins/garden.jl:315\n  [7] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [8] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [9] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n [10] timed_ms\n    @ /sim/",
+      "est_minutes": 15.0,
+      "id": 859,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-29T15:28:16.459: plugin garden loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:garden.Garden failed in step! and was switched off",
+      "updated": "2026-11-29T15:28:16.459"
+    },
+    {
+      "created": "2026-11-29T15:34:36.014",
+      "detail": "Passed s203 (real 7, toward 8). PrintSim FEM can't (StVK only, no plasticity/self-contact/kinematic contacts). MPM: Tesserae 0.7 needs KA<0.10 (fork to dev/Tesserae, lift compat) or MaterialPointSolver. Done when: a traced close film at the wheel in lamp light shows fingertip contact bodies thinning a turning wall, one wall standing, one the solver folds lopsided; fold height checked against potters' ~25-30 cm for 7 mm walls.",
+      "est_minutes": 240.0,
+      "id": 860,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Throw a clay pot on the wheel: the wet wall rises under Lumi's fingertips and folds by its own instability (projects/pottery.md step 1)",
+      "updated": "2026-11-29T15:34:36.014"
     }
   ]
 }

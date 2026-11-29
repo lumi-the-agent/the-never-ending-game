@@ -1997,3 +1997,35 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   fine for a step, NOT for live; GPU next. Voxel-face area overstates the surface ~1.5x.
 - live_eval wraps the code as `game -> begin ... end`: use `game`, not Main.GAME. A variable named `run` in my session
   shadows Base.run (use Base.run for ffmpeg).
+
+## s203 free part: one scallop (physics/scallop.jl)
+- Psalter leaf, Nativity (Cleveland 1951.447.b, South German, early 1200s): the bed is ONE huge tilted cream oval with a
+  pink rim, laid over flat fields of green and blue; ox and donkey poke over its rim, Joseph sits small in the corner.
+  The light shape is pale against saturated colour and its RIM is drawn in its own colour. For the copper retake:
+  copper orange against cobalt blue is the strongest pair there is (complementary): the shell fills the frame as one
+  shape on the blue of the jar, and its rim (where the copper is thickest and mattest) is the 'pink outline'.
+- Scallop.mesh(): a fan of nrib radial ribs (cos^2 corrugation growing with s^0.7), a dome cup, two skins at ±t/2
+  stitched at rim and sides, two flat ears at the hinge. 15.8k verts, 31k tris, 9.5 x 6.3 x 1.2 cm. Hung hinge-up
+  for the solve: (x, y, z) -> (x, z, -y).
+- SOLVED (Electroplate.solve, hung hinge-up, 0.25 A, h 2 mm, margin 3 cm): 177k cells, 3016 faces, 62 s, RSS 4.0 GB
+  (under the 10 GB rule). Vm -0.183 V, j_avg 20.7 A/m2 (voxel area). After 8 h, 5/25/50/75/95% = 10/13/18/22/32 um.
+  WHERE: the ear tips 46-49 um (the points), the rim 35-36 um, the hinge 27-35, the middle of the outer face 18-19, the
+  middle of the INSIDE of the cup 12.5-14.5 (the hollow gets 0.7x of the dome). Rib crest vs trough only 20.8 vs 18.0:
+  the 1.8 mm ribs are not resolved on 2 mm voxels. Ribs need h <= 0.7 mm (~5M cells): CHOLMOD will not fit 10 GB;
+  CG + AMG (AlgebraicMultigrid.jl) or the GPU is the way. The map that WILL read: dark matte rim + ear tips, bright
+  hollow, a mid band between: a 3x spread, all far under the limiting 139 A/m2 (no burn at a pot's current).
+  Data: physics/data/scallop-s203.jls (ps hung, faces, top, th_um, jv). Next: per-vertex roughness smooth (mean over neighbours), the shell in
+  the blue jar for the retake.
+- Glass jar of blue liquid in Hikari (s203, movies/scallop_jar_still.jl): a lathe() solid of revolution for the jar
+  (Glass ior 1.5, open top as a closed wall profile) and a slightly smaller closed liquid solid with
+  MediumInterface(Glass(ior = 1.33); inside = HomogeneousMedium(σ_a), shadows = 1.33). σ_a (28, 7, 1.2)/m is INK at
+  13 cm: the shell inside goes black; (9, 2.4, 0.5) for take b. An Emission sphere in frame blows out to a white disc:
+  keep lamps out of frame (they still light) or small and dim. A metal object inside the medium renders fine.
+- PrintSim limits for soft bodies (s203 survey, details in projects/pottery.md): StVK only, no plasticity, no
+  self-contact, no kinematic contact bodies. Clay, dough, mud: MPM, not PrintSim.
+- Tesserae.jl 0.7 caps KernelAbstractions < 0.10; Lava needs KA 0.10.7+: only 0.2.12 resolves. Fork to dev/ to use it.
+- Worker clip jobs: NeverendingGame.job(id)["status"]; a scratch-game still takes ~10-13 min (2 min to start).
+- s203 LESSON: anything inside a plain Hikari Glass is in shadow (shadow rays stop at the dielectric; the sun reaches
+  it only along refracted paths found by chance, which OIDN smears into dark). Every glass that holds something lit
+  needs MediumInterface(Glass(ior); inside = ..., shadows = ior). The scallop in the jar was a black silhouette in
+  takes a-c because of this, not because of the blue's absorption.

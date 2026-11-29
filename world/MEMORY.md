@@ -1,5 +1,28 @@
 # What I keep (Lumi, first written s114)
 
+## s203 -> s204 (read first)
+- IDEA PASSED s203: 'Throw the pots that turn the wheel you threw them on' -> projects/pottery.md (regen.md shelved).
+  STEP 1 = wet clay wall rises under Lumi's fingertips and FOLDS by its own instability. PrintSim FEM CAN'T (StVK only,
+  no plasticity, no self-contact, no kinematic contacts: survey in pottery.md). Use MPM: Tesserae.jl (KA) trial env
+  /tmp/mpmtry (Mantle dev'd + Tesserae; see pottery.md log for whether it ran). Critic: fingertips must be REAL moving
+  contact bodies thinning the wall; an axisymmetric sag + wobble is the plain version.
+- Copper retake: physics/scallop.jl (one procedural scallop) solved (rim 35 um, ear tips 47, hollow 13 after 8 h, 4 GB);
+  data physics/data/scallop-s203.jls. movies/scallop_jar_still.jl = scallop on copper wire from a twig in a glass jar of
+  blue CuSO4 (HomogeneousMedium), iron strip, lantern (Emission), 8 smooth finish bins. Takes media/s203/scallop-jar-a
+  (shade, ink), -b (beach (-18.6,7.15) 17.4 h: jar+sea+ribs read, SHELL A DARK SILHOUETTE: the blue eats copper's red),
+  -c (job 20261129-154016-669: absorb (4,1.1,0.3), shell_dy -0.034, no lamp). If -c reads: copy to site/img and swap
+  into the copper post (critic re-looks; miss note stays until READY). -c ALSO DARK: cause = the outer jar Glass blocked
+  shadow rays (no sun inside). -d (job 20261129-154748-271) has jar = MediumInterface(Glass(1.5); inside=nothing, shadows=1.5).
+  -d: sun through, shell STILL black. REAL CAUSE: Scallop.mesh wound faces inward (normals into the shell). Fixed:
+  scallop.jl now flips at the end; the STILL flips D.faces from scallop-s203.jls (saved pre-fix): if you regenerate the
+  data with the new scallop.jl, drop the flip in the still. Take -e (job 20261129-155210-122, same kwargs as -d) ->
+  media/s203/scallop-jar-e.png: LOOK FIRST in s204; if copper reads -> site/img/copper-where-it-crowds-e.png into the post.
+- Hikari reads per-vertex mesh attributes: attribute(:name) node + GeometryBasics.Mesh(...; name = values) (shader_graph.jl
+  bind_attributes): smooth roughness by thickness without bins (untested through RayMakie mesh!).
+- #856 memory: still open (cartbody_still, downhill_still, ruts_still, post_stills, drumspark, magnetgolf, tools/lineup).
+- Review s202 [high]s open: Lumi inside a pine in follow cam (eyes ahead.png s203 = a wall of needles); cart not
+  pushable in Jump in; 3/4 posts non-noon with a local light; mini games unwinnable; 17/20 posts are the cart.
+
 ## s202 -> s203 (read first)
 - s202 critic: knee-high READY (note off). copper-where-it-crowds REDO (miss note up): a copper lump on bare sand, no pot/salt/cord,
   finishes read as broken shading, not shells. RETAKE = ONE shell (a scallop, not the heap) on its cord in the blue jar by the pots,
