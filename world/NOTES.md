@@ -1889,3 +1889,12 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   close shot (keep >= 3 cm gaps, or fewer jars in frame); flat Rect3f plates read as cardboard (need surface relief: PbO2 is
   a crusty dark brown, spongy Pb a matte grey with texture); leads drawn as a 3-point tube peak in mid air = stray lines
   (bend strip down to lugs); a sunlit glass jar shows tree shadows inside that read as dirt: light it from behind/side.
+
+## The cart as one PrintSim body (s193, physics/cartbody.jl, projects/cartbody.md)
+- Terramechanics on a BodySolver body: no ground mesh under the sand; each step read q, v (body_motions: A from the
+  columns, w from skew(Adot A^-1)), WheelSand.arc for the rim's sinkage + slip, set_load!(solver, wheel; force, torque).
+  Loads persist in the solver until set again. 8 bodies, 4 hinges: 115 ms a step at dt 1e-3 (first call ~50 s compile).
+- EXPLICIT SHEAR CHATTERS: a soil torque held through the step on a light rim (I 0.0033 kg m2) reverses its slip every
+  step (period 2: samples every even step all show the same sign, so it looks steady!). Cap any explicit friction-like
+  load at what stops the slip in one step (half of I * slip rate / dt), never more.
+- A freeze of every body in a jointed island = the s183 signature: Array(solver.island_energy)[2] == Inf. Check it.

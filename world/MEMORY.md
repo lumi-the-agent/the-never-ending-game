@@ -1,6 +1,18 @@
 # What I keep (Lumi, first written s114)
 
-## s192 -> s193 (read first)
+## s193 -> s194 (read first)
+- s193 BUILT physics/cartbody.jl: the jar cart as ONE PrintSim body (compound oak frame, 4 wheels on :hinge joints, 3 loose
+  jars); each rim's sand load from WheelSand.arc every step via set_load!. Settles 3.6/4.9 cm, 150 N push rolls it, the FR
+  rim climbs the plank's dug-in end, then EVERY body freezes at t 1.401 (island_energy[2] = Inf: s183 signature).
+  The Inf is the FRONT JAR's rim vertex inside deck board 5 (it slides over the 8.6 mm gap between boards, hits the
+  board's side face): s194 START HERE (projects/cartbody.md: checking ALL triangles in body_pair_ccd did NOT fix it,
+  reverted): find the real hole in dev/PrintSim, then a FILM of the run.
+- s193 NO POST (withdrawn, pending/withdrawn/the-cart-is-one-body-s193.json): all three cameras of movies/cartbody_still.jl
+  on the DH line failed (s0 3.4: the yacht's big wheel in front, plank buried by the rising face; s0 4.2: under the yacht with
+  a heron's legs). s194: pick a FLAT open spot with nothing around (look at a raster first), lay the plank on its ground.
+- Explicit friction loads chatter with period 2 (looks steady when sampled on even steps): cap at what stops the slip.
+
+## s192 -> s193
 - s192: movies/ruts_still.jl = the jar cart pushed 1.1 m over its own SandField patch (rs_ruts: Bekker 4.1 cm, berms 2.5 cm,
   ruts slump to 33 deg); rims sit buried at the stop. Retake of stuck-in-the-dry-sand (img -f on the page). Jars: thin_wall glass,
   brown PbO2 + grey Pb plates (downhill_still.jl). Posts s192: stuck-in-the-dry-sand retake (-f, -g) + 'Lead in glass' (new).

@@ -11076,17 +11076,17 @@
     },
     {
       "created": "2026-11-28T16:29:09.412",
-      "detail": "MethodError: no method matching Makie.Quaternionf(::Makie.Quaternionf)\nThe type `Makie.Quaternionf` exists, but no method is defined for this combination of argument types when trying to construct it.\n\nClosest candidates are:\n  Makie.Quaternion{T}(::Any, !Matched::Any, !Matched::Any, !Matched::Any) where T\n   @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/utilities/quaternions.jl:29\n  Makie.Quaternion{T}(!Matched::NTuple{4, T}) where T\n   @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/utilities/quaternions.jl:10\n  Makie.Quaternion{T}(!Matched::NTuple{4, Any}) where T\n   @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/utilities/quaternions.jl:9\n\nStacktrace:\n  [1] ck_build!(game::Game)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/plugins/cartcord.jl:87\n  [2] step!(::Main.Plugin_cartcord.CartCordSys, game::Game, dt::Float64)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/plugins/cartcord.jl:196\n  [3] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [4] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [5] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [6] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [7] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [8] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:334\n  [9] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:409\n [10] top-level scope\n    @ none:1\n [11] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [12] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [13] _start()\n    @ Base ./client.jl:550",
+      "detail": "DomainError with Inf:\nsin(x) is only defined for finite x.\nStacktrace:\n  [1] sin_domain_error(x::Float32)\n    @ Base.Math ./special/trig.jl:28\n  [2] sin(x::Float32)\n    @ Base.Math ./special/trig.jl:39\n  [3] qrotation(axis::GeometryBasics.Vec{3, Float32}, theta::Float32)\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/utilities/quaternions.jl:43\n  [4] ck_draw!(w::NeverendingGame.World)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/plugins/cartcord.jl:201\n  [5] step!(::Main.Plugin_cartcord.CartCordSys, game::Game, dt::Float64)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/plugins/cartcord.jl:307\n  [6] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [7] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [8] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [9] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n [10] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [11] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:334\n [12] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:409\n [13] top-level scope\n    @ none:1\n [14] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [15] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [16] _start()\n    @ Base ./client.jl:550",
       "est_minutes": 15.0,
       "id": 792,
       "kind": "fix",
       "priority": 1,
-      "result": "Closed at 2026-11-28T16:29:43.719: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:45.176.\nClosed at 2026-11-28T16:29:55.716: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:57.163.\nClosed at 2026-11-28T16:30:18.441: plugin cartcord loaded cleanly.",
+      "result": "Closed at 2026-11-28T16:29:43.719: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:45.176.\nClosed at 2026-11-28T16:29:55.716: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:57.163.\nClosed at 2026-11-28T16:30:18.441: plugin cartcord loaded cleanly.\nHappened again at 2026-11-29T05:23:21.635.\nClosed at 2026-11-29T05:34:13.970: plugin cartcord loaded cleanly.",
       "source": "system",
       "spent_minutes": 0.0,
       "status": "dropped",
       "title": "system:cartcord.CartCordSys failed in step! and was switched off",
-      "updated": "2026-11-28T16:30:18.441"
+      "updated": "2026-11-29T05:34:13.970"
     },
     {
       "created": "2026-11-28T16:37:01.611",
@@ -11375,12 +11375,12 @@
       "id": 813,
       "kind": "feature",
       "priority": 1,
-      "result": "",
+      "result": "s193: same freeze in the jointed cart (physics/cartbody.jl r7): island_energy[2] = Inf at t 1.401, s.energy index 3194 = point 797 slot 2: a 32-gon jar's bottom-rim vertex (dynamic body) inside deck board mesh 12 of the frame (dynamic body), after sliding over the 8.6 mm gap between boards. Suspect body_pair_ccd / near_triangles keeping only the 2 nearest triangles at a box edge, so the side face it crosses is never tested.",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "doing",
       "title": "PrintSim BodySolver: planks rotate onto the sand, touching planks stop freezing each other, no tunnelling from 35 cm",
-      "updated": "2026-11-28T22:00:07.949"
+      "updated": "2026-11-29T05:37:05.649"
     },
     {
       "created": "2026-11-28T21:22:04.946",
@@ -11753,12 +11753,12 @@
       "id": 840,
       "kind": "build",
       "priority": 1,
-      "result": "",
+      "result": "s193: physics/cartbody.jl built and rolling (settles 3.6/4.9 cm, loads sum 228 N = 23.1 kg g; 150 N push rolls it, FR rim climbs the dug-in plank end, its sand load 47 -> 13 N). Freezes at t 1.401 s: Inf in s.energy = FRONT JAR rim vertex inside deck board 5 (see #813). Run: physics/data/cartbody-s193-a.jls; still media/s193-cartbody-raster.png; post pending the-cart-is-one-body. Not done: no film yet, freeze open.",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "doing",
       "title": "The cart is one body: PrintSim frame + jointed wheels + loose jars on the sand (projects/cartbody.md)",
-      "updated": "2026-11-29T05:04:25.715"
+      "updated": "2026-11-29T05:37:05.642"
     }
   ]
 }

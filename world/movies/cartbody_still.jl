@@ -1,0 +1,105 @@
+# s193 (projects/cartbody.md): the jar cart where PrintSim put it. physics/cartbody.jl solved the cart as one body
+# (oak frame, four wheels on hinge joints, three loose jars; every rim's sand load from Bekker/Janosi each step),
+# pushed 150 N by the friends at a plank dug into the dry sand under its right wheels; the run is in
+# physics/data/cartbody-s193-a.jls. This poses the game's drawn cart (cartcord.jl parts, downhill_still.jl jars) at
+# one solved instant: the frame, each wheel and each jar by its own solved pose, on the beach face.
+include(joinpath(@__DIR__, "downhill_still.jl"))
+using Serialization
+
+"Rotation matrix (orthonormalised) -> Makie quaternion."
+function cb_quat(A)
+    F = svd(A); R = F.U * F.Vt
+    t = R[1, 1] + R[2, 2] + R[3, 3]
+    if t > 0
+        s = 2sqrt(1 + t); w = s / 4; x = (R[3, 2] - R[2, 3]) / s; y = (R[1, 3] - R[3, 1]) / s; z = (R[2, 1] - R[1, 2]) / s
+    elseif R[1, 1] > R[2, 2] && R[1, 1] > R[3, 3]
+        s = 2sqrt(1 + R[1, 1] - R[2, 2] - R[3, 3]); w = (R[3, 2] - R[2, 3]) / s; x = s / 4; y = (R[1, 2] + R[2, 1]) / s; z = (R[1, 3] + R[3, 1]) / s
+    elseif R[2, 2] > R[3, 3]
+        s = 2sqrt(1 + R[2, 2] - R[1, 1] - R[3, 3]); w = (R[1, 3] - R[3, 1]) / s; x = (R[1, 2] + R[2, 1]) / s; y = s / 4; z = (R[2, 3] + R[3, 2]) / s
+    else
+        s = 2sqrt(1 + R[3, 3] - R[1, 1] - R[2, 2]); w = (R[2, 1] - R[1, 2]) / s; x = (R[1, 3] + R[3, 1]) / s; y = (R[2, 3] + R[3, 2]) / s; z = s / 4
+    end
+    Makie.Quaternionf(x, y, z, w)
+end
+
+function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics", "data", "cartbody-s193-a.jls"),
+                        size = (1280, 720), samples = 128, hour = 16.8, rasterize = false, side = 1.0, s0 = 3.4,
+                        origin = DH_O, head = DH_HEAD, eye_off = (0.95, -0.05, 0.26), look = (-0.30, 0.0, 0.04))
+    R = deserialize(run)
+    k = argmin([abs(p[1] - t) for p in R.poses[1]])
+    C0 = [0.0, 0.0, 0.10 - 0.035]                           # the cart's axle middle at rest in the solve (sink 0.035)
+    g = NG.Game(NG.game_root(); quiet = true)
+    w = g.world
+    NG.skip_to_hour!(w, hour)
+    root_scene = Scene(; size)
+    scene = Scene(root_scene; viewport = Rect2i(0, 0, size...), lights = NG.stage_lights(w))
+    cam3d!(scene)
+    g.stage = NG.Stage(scene, w; show_names = false)
+    for _ in 1:3
+        Base.invokelatest(NG.step_systems!, g, 1 / 30)
+    end
+    G = Ref{Any}(nothing)
+    # a body's drawn mesh in cart-local coordinates goes where its solved pose (p, A) puts it
+    world(qg, cg, body) = begin
+        _, p0, _ = R.poses[body][1]; _, p, A = R.poses[body][k]
+        (qg * cb_quat(A), cg + qg * Vec3f(p + A * (C0 - p0) - C0))
+    end
+    solved(qg, cg) = (G[] = (qg, cg); world(qg, cg, 1))
+    _, _ = Base.invokelatest(pose_jar_cart!, g; side, s0, origin = Tuple(origin), head, sink = 0.035, solved)
+    qg, cg = G[]
+    sc = scene; CK = Main.CARTCORD
+    for p in copy(sc.plots)
+        startswith(string(get(p.attributes, :name, Observable(:x))[]), "dhsand_") && delete!(sc, p)
+    end
+    # wheels: bodies 2..5 at hubs FL (+x,+y), FR (+x,-y), RL, RR; the drawn wheel sits at its local hub p
+    for (wh, pl) in CK[:wheels]
+        b = 2 + (pl[1] > 0 ? 0 : 2) + (pl[2] > 0 ? 0 : 1)
+        _, p, A = R.poses[b][k]
+        Makie.rotate!(wh, qg * cb_quat(A)); Makie.translate!(wh, cg + qg * Vec3f(p - C0))
+    end
+    # jars 6..8 at x -0.235, -0.105, 0.025: glass and plates by their jar's own pose
+    for p in sc.plots
+        nm = string(get(p.attributes, :name, Observable(:x))[])
+        m = match(r"^dh_(jar|plate)(\d)", nm)
+        m === nothing && continue
+        q, c = world(qg, cg, 5 + parse(Int, m.captures[2]))
+        Makie.rotate!(p, q); Makie.translate!(p, c)
+    end
+    # the plank, dug in at its near end as in the solve, laid on the island's own ground (the beach face is not the
+    # solve's flat plane: s193's first raster had the plank's far end buried under the rising terrain)
+    gzw(P) = Float64(NG.ground(w.island, (Float32(P[1]), Float32(P[2])))[3])
+    for (x0, x1, yc, zn, zf) in R.planks
+        a = cg + qg * Vec3f(Vec3(x0, yc, 0.0) - C0); b = cg + qg * Vec3f(Vec3(x1, yc, 0.0) - C0)
+        Pn = Vec3(a[1], a[2], gzw(a) + zn); Pf = Vec3(b[1], b[2], gzw(b) + zf)
+        u = normalize(Pf - Pn); ey = Vec3{Float64}(qg * Vec3f(0, 1, 0)); v = normalize(ey - dot(ey, u) * u); n = cross(u, v)
+        L = norm(Pf - Pn)
+        pl = mesh!(sc, GeometryBasics.normal_mesh(Rect3f(Point3f(-L / 2, -0.06, -0.01), Vec3f(L, 0.12, 0.02)));
+                   color = RGBf(0.56, 0.42, 0.27), material = NG.Hikari.Principled(base_color = (0.56, 0.42, 0.27), roughness = 0.7), name = :cb_plank)
+        Makie.rotate!(pl, cb_quat(hcat(u, v, n))); Makie.translate!(pl, Point3f((Pn + Pf) / 2 + 0.01n))
+    end
+    # the camera low on the side of the right wheels, looking along the cart to the plank
+    d = (cos(head), sin(head)); px, py = -d[2] * side, d[1] * side
+    c0 = (origin[1] + s0 * d[1], origin[2] + s0 * d[2])
+    gc = NG.ground(w.island, (Float32(c0[1]), Float32(c0[2])))[3]
+    ex, ey = c0[1] + eye_off[1] * px + eye_off[2] * d[1], c0[2] + eye_off[1] * py + eye_off[2] * d[2]
+    ge = NG.ground(w.island, (Float32(ex), Float32(ey)))[3]
+    eye = Point3f(ex, ey, max(ge, gc) + eye_off[3])
+    target = Point3f(c0[1] + look[1] * d[1] + look[2] * px, c0[2] + look[1] * d[2] + look[2] * py, gc + look[3])
+    NG.sync!(g.stage, w); NG.sync_actors!(g)
+    foreach(p -> (p.visible[] = false), g.stage.overlay.plots)
+    NG.sync_sun!(g.stage, w)
+    rig = NG.CameraRig(; mode = :fixed); rig.eye = eye; rig.target = target
+    NG.update_camera!(rig, w, scene, 0.0; snap = true)
+    if rasterize
+        screen = RayMakie.Screen(root_scene; visible = false, rasterize = true)
+        img = Makie.colorbuffer(screen)
+        close(screen)
+    else
+        screen, oidn = NG.traced_screen(root_scene; denoise = true, max_depth = 8)
+        img = Makie.colorbuffer(screen; samples)
+        close(screen)
+        NG.release_denoiser!(oidn)
+    end
+    Makie.save(path, img)
+    (; path, t = R.poses[1][k][1])
+end

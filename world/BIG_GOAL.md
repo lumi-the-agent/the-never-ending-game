@@ -33,4 +33,4 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
   - [ ] The cart runs on the formed plates: capacity from Plante.capacity, it stops where the charge ends
 - [ ] Gears for the dune, braking that charges the plates, friends ride along
   - [ ] The cart takes the dune (projects/dune.md; s192: rims press real ruts; next: ruts live, friends push)
-  - [ ] The cart is one body: PrintSim frame, jointed wheels on the sand, jars loose (projects/cartbody.md; next: build it)
+  - [ ] The cart is one body: PrintSim frame, jointed wheels on the sand, jars loose (cartbody.md; s193 built, rolls; next: freeze)

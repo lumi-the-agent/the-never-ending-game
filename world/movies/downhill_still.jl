@@ -10,7 +10,7 @@ const DH_O = (1.0, -14.72)
 const DH_HEAD = deg2rad(-160.0)
 
 "Pose the cart on the slope with jars aboard; returns (eye, target) for the still."
-function pose_jar_cart!(g; s0 = 3.4, side = 1.0, origin = DH_O, head = DH_HEAD, sink = 0.0, cam = (1.55, 0.55, 0.75))
+function pose_jar_cart!(g; s0 = 3.4, side = 1.0, origin = DH_O, head = DH_HEAD, sink = 0.0, cam = (1.55, 0.55, 0.75), solved = nothing)
     # s191: any line (`origin`, compass `head`), the wheels `sink` metres into the sand (physics/steer.jl: WheelSand's
     # sinkage at each rim's load), the cart rolled by the ground under its left and right wheels
     w = g.world; sc = g.stage.scene; CK = Main.CARTCORD
@@ -25,6 +25,7 @@ function pose_jar_cart!(g; s0 = 3.4, side = 1.0, origin = DH_O, head = DH_HEAD, 
     β = atan(gxy(p0[1] + 0.16 * ly[1], p0[2] + 0.16 * ly[2]) - gxy(p0[1] - 0.16 * ly[1], p0[2] - 0.16 * ly[2]), 0.32)
     q = Makie.qrotation(Vec3f(0, 0, 1), ψ) * Makie.qrotation(Vec3f(0, 1, 0), Float32(α)) * Makie.qrotation(Vec3f(1, 0, 0), Float32(β))
     c = Point3f(p0[1], p0[2], gz(s0) + 0.10f0 - Float32(sink))  # the cart's middle at axle height (wheel r 0.10)
+    solved === nothing || ((q, c) = solved(q, c))             # s193: the frame where PrintSim put it (cartbody_still.jl)
     for p in CK[:parts]
         Makie.rotate!(p, q); Makie.translate!(p, c)
     end

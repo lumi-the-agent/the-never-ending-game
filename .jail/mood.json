@@ -5,59 +5,59 @@
       "post": "lead-in-glass",
       "session": 192,
       "title": "Lead in glass",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The glass jars clip into each other: the left jar's right wall and the middle jar's left wall overlap around the middle of the picture, so two glass bodies occupy the same space."
     },
     {
       "post": "a-lamp-to-work-by",
       "session": 192,
       "title": "A lamp to work by",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The light contradicts the caption's 'at dusk': the top left of the picture is bright sunlit sand with hard, crisp palm-leaf shadows, and the grass on the right is lit yellow-green. It reads as midday with the camera in the shade, not as dusk."
     },
     {
       "post": "my-land-yacht",
       "session": 192,
       "title": "My land yacht",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The four wheels are plain solid discs stuck to the sides of the deck, with no axle or hub joining them to it. In the picture they look like barrel lids leaned against a plank."
     },
     {
       "post": "where-the-brushes-let-go",
       "session": 192,
       "title": "Where the brushes let go",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The caption claims one blue mark, where the lower brush lets go, but there are two: one at the lower brush and one at the upper brush."
     },
     {
       "post": "copper-on-iron",
       "session": 191,
       "title": "Copper on iron",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "Caption says 'two iron cores' with 'two hundred turns a side', but the picture shows only one copper coil (right of centre, in front of the arch); the second core and coil are not visible anywhere."
     },
     {
       "post": "hear-the-mill-find-its-wind",
       "session": 191,
       "title": "Hear the mill find its wind",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "Close-up half (storyboard frames 1–8, the 25% frame): you can't tell what the gearing is. The '48-cog oak wheel' looks like a coil of rope at the edge of the shaft. No iron pinion can be told apart from anything else, and nothing shows a six-times speed-up."
     },
     {
       "post": "",
       "session": 191,
       "title": "stuck-in-the-dry-sand-d.png, the front wheel in the lower middle",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The caption says the thin rims sink in and the cart won't roll. The picture shows neither: the front wheel stands on a clean, flat sand surface with its shadow beside it. There is no rut, no sand heaped ahead of the rim, the rim isn't buried at all, and as a still it can't show a cart failing to roll."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T05:06:58",
+  "ended": "2026-11-29T06:00:32",
   "fatigue": {
-    "asset": 0.05,
-    "feature": 0.66,
-    "picture": 1.61,
-    "self": 0.21,
+    "asset": 0.03,
+    "feature": 0.4,
+    "picture": 1.97,
+    "self": 0.13,
     "sound": 0.01
   },
   "forms": [
@@ -387,7 +387,7 @@
     "sand_probe_start",
     "sand_probe"
   ],
-  "joy": 0.03,
+  "joy": 0.01,
   "judged_posts": [
     {
       "form": "Lumi-led set-piece gag film, close up",
@@ -841,13 +841,13 @@
     "similarity": 7
   },
   "last_surprise": {
-    "fun": 2,
-    "score": 2.5,
-    "session": 191,
-    "why": "Wheel-in-sand terramechanics has been on the island since s157 (cart_climb, stuck.jl, the land yacht). This session wraps one more call to it in a speech bubble, and the post is a still of a cart the island has shown many times."
+    "fun": 1,
+    "score": 1.0,
+    "session": 192,
+    "why": "Fixing a material so a jar the island already has renders as glass instead of a black tin is a fix, not anything new to watch."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T04:20:17",
+  "perceived_until": "2026-11-29T05:07:27",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -861,43 +861,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 1.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "commutator_spark",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "film",
-        "polish"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/films/drum-sparks.mp4"
-      ],
-      "new_plugins": [],
-      "points": 7.0,
-      "session": 173,
-      "touched": [
-        "irondrum.jl"
-      ],
-      "values": {
-        "film": 6.0,
-        "polish": 1.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1711,6 +1674,35 @@
         "post": 2.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 2.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "picture"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/the-cart-is-one-body-b.png",
+        "site/img/the-cart-is-one-body-c.png"
+      ],
+      "new_plugins": [],
+      "points": 0.3,
+      "session": 193,
+      "touched": [],
+      "values": {
+        "picture": 0.3
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1949,6 +1941,7 @@
       "site/img/kite.png",
       "site/img/land-yacht-on-the-beach.png",
       "site/img/lanterns.png",
+      "site/img/lead-in-glass.png",
       "site/img/leaves-jump.png",
       "site/img/leaves-lumi.png",
       "site/img/leaves-maple.png",
@@ -1968,6 +1961,9 @@
       "site/img/still-my-shadow.png",
       "site/img/stranger-ashore.png",
       "site/img/stuck-in-the-dry-sand-d.png",
+      "site/img/stuck-in-the-dry-sand-e.png",
+      "site/img/stuck-in-the-dry-sand-f.png",
+      "site/img/stuck-in-the-dry-sand-g.png",
       "site/img/tag-traced.png",
       "site/img/the-brushes-break.png",
       "site/img/thought-traced.png",
@@ -2111,16 +2107,16 @@
       "watering.jl": 1.7955211366530466e9,
       "wheelbarrow.jl": 1.7955215618555155e9,
       "wind.jl": 1.795904896830274e9,
-      "windmill.jl": 1.7959176174688642e9,
+      "windmill.jl": 1.7959238768100462e9,
       "wirebench.jl": 1.795798090620832e9,
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 149,
+    "posts": 150,
     "self": "3731971450705666956",
     "wishes": 23
   },
-  "started": "2026-11-29T04:26:44",
+  "started": "2026-11-29T05:13:32",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2332,7 +2328,9 @@
       "Arborist.solve",
       "MeshArrays.GridLoad",
       "AstroPlot.mosaic",
-      "PhoXonic.compute_wilson_spectrum"
+      "PhoXonic.compute_wilson_spectrum",
+      "CliffordAlgebras.∧",
+      "FourLeafMLE.test_data_genericity"
     ],
     "games": [
       "Super Mario 64",
@@ -2535,7 +2533,10 @@
       "Gauntlet (1985 video game)",
       "Freespace 2",
       "The Stanley Parable",
-      "Diablo (video game)"
+      "Diablo (video game)",
+      "Metal Gear Solid V: The Phantom Pain",
+      "The Elder Scrolls",
+      "Command & Conquer (1995 video game)"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2622,7 +2623,10 @@
       "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo",
       "https://www.bbc.co.uk/news/articles/c84gnq3qq9rno",
       "https://www.bbc.co.uk/news/articles/cqkgr4g5nrnlo",
-      "https://www.bbc.co.uk/news/articles/cm752q30q5leo"
+      "https://www.bbc.co.uk/news/articles/cm752q30q5leo",
+      "https://www.bbc.co.uk/news/articles/cm62pnnv5q4po",
+      "https://www.bbc.co.uk/news/articles/c6wy4wkkd97no",
+      "https://www.bbc.co.uk/news/articles/cmd7122nrnygo"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3035,14 +3039,19 @@
       "Minesweeper",
       "Beamlines",
       "MusicProcessing",
-      "UnicodeREPL"
+      "UnicodeREPL",
+      "CLIMAParameters",
+      "AutoGainCtrl",
+      "BlobTracking"
     ],
     "vision": [
       "HorizonRunner",
       "QwenImageEditRunner",
       "NeuralLUTRunner",
-      "BonsaiRunner"
+      "BonsaiRunner",
+      "DemucsRunner",
+      "Hunyuan3DRunner"
     ]
   },
-  "surprise_seen": 191
+  "surprise_seen": 192
 }
