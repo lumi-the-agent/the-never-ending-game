@@ -1,0 +1,127 @@
+# Reviewer's play session (perfectionist 0190): every mini game for about a minute, like a person.
+module Play190
+using NeverendingGame
+const NG = NeverendingGame
+const FI = NG.fake_interaction()
+const M = NG.Makie
+const K = M.Keyboard
+const DIR = "/sim/Programmieren/SimGame/world/reviews/play190"
+const LOG = String[]
+
+note(s) = (push!(LOG, s); open(joinpath(DIR, "log.txt"), "a") do io; println(io, s); end)
+
+function shot(g, name)
+    mkpath(DIR)
+    g.screen === nothing && return
+    M.save(joinpath(DIR, name * ".png"), M.colorbuffer(g.screen))
+end
+
+click(g, name) = NG.interact!(g, [FI.MouseTo(NG.ui_pos(g, name)), FI.LeftClick(), FI.Wait(0.3)])
+
+function choose(g, option)
+    menu = g.dash.play_menu
+    name = menu.selection[] === nothing ? string(menu.prompt[]) : string(menu.selection[])
+    NG.interact!(g, [FI.MouseTo(NG.ui_pos(g, name)), FI.LeftClick(), FI.Wait(0.4),
+                     FI.Lazy(_ -> FI.MouseTo(NG.ui_option_pos(g, name, option))), FI.LeftClick(), FI.Wait(0.3)])
+end
+
+hold(g, k, s) = NG.interact!(g, [FI.KeyPress(k; duration = s)])
+press(g, k) = NG.interact!(g, [FI.KeyPress(k), FI.Wait(0.3)])
+
+mstate(g) = g.minigame === nothing ? "none" :
+    string(NG.game_title(typeof(g.minigame)), " state=", hasproperty(g.minigame, :state) ? g.minigame.state : "-",
+           " score=", hasproperty(g.minigame, :score) ? g.minigame.score : "-")
+
+function wander(g, tag, secs)
+    # a person: forward, look around, turn, forward again
+    t = 0.0; i = 0
+    while t < secs
+        i += 1
+        hold(g, K.w, 3.0); t += 3
+        hold(g, isodd(i) ? K.a : K.d, 0.6); t += 0.6
+        i % 4 == 0 && shot(g, "$tag-$(i)")
+    end
+end
+
+function play_game(g, option, tag)
+    choose(g, option); click(g, "Play")
+    NG.wait_seconds(g, 1.0); shot(g, "$tag-0-start")
+    note("$tag start: $(mstate(g))")
+    wander(g, tag, 50)
+    shot(g, "$tag-9-end")
+    note("$tag after ~55 s: $(mstate(g))")
+    press(g, K.r); NG.wait_seconds(g, 1); note("$tag after R: $(mstate(g))"); shot(g, "$tag-replay")
+    click(g, "Stop")
+end
+
+function jumpin(g)
+    g.dash.play_menu.i_selected[] = 0
+    click(g, "Play"); NG.wait_seconds(g, 1)
+    note("jumpin start: $(mstate(g))"); shot(g, "jump-0")
+    c = NG.creature(g.world, "Lumi")
+    p0 = c.pos
+    hold(g, K.w, 3); note("W 3 s moved $(round(sqrt(sum(abs2, c.pos .- p0)); digits=2)) m"); shot(g, "jump-1-walk")
+    press(g, K.space); NG.wait_seconds(g, 0.3); shot(g, "jump-2-space"); note("space: action=$(c.action) z=$(c.pos[3])")
+    press(g, K.e); NG.wait_seconds(g, 1.0); shot(g, "jump-3-e"); note("E: action=$(c.action)")
+    press(g, K.g); NG.wait_seconds(g, 1.5); shot(g, "jump-4-g"); note("G: action=$(c.action) z=$(c.pos[3])")
+    hold(g, K.w, 2); shot(g, "jump-5-gw")
+    press(g, K.g); NG.wait_seconds(g, 2)
+    press(g, K.x); NG.wait_seconds(g, 1.0); shot(g, "jump-6-x"); note("X sneeze")
+    # to the mill
+    try
+        mill = only(p for p in g.world.props if occursin("windmill", string(p.kind)) || occursin("mill", string(p.kind)))
+        note("mill prop at $(mill.pos)")
+    catch e
+        note("no single mill prop: $(e)")
+    end
+    wm = get(g.plugins, "windmill", nothing)
+    if wm !== nothing
+        nm = string.(names(wm.mod; all = true))
+        note("windmill mod names: " * first(join(filter(n -> !startswith(n, "#"), nm), ", "), 600))
+    end
+    press(g, K.m); NG.wait_seconds(g, 2); shot(g, "jump-7-giant"); note("M giant")
+    hold(g, K.w, 2); press(g, K.m); NG.wait_seconds(g, 2)
+    press(g, K.t); NG.wait_seconds(g, 6); shot(g, "jump-8-storm"); note("T storm")
+    wander(g, "jump-w", 20)
+    note("jumpin end: $(mstate(g))")
+    click(g, "Stop")
+end
+
+function mill_visit(g, millpos)
+    g.dash.play_menu.i_selected[] = 0
+    click(g, "Play"); NG.wait_seconds(g, 1)
+    c = NG.creature(g.world, "Lumi")
+    c.pos = NG.ground(g.world.island, (millpos[1] + 4.0f0, millpos[2] + 1.0f0))
+    NG.wait_seconds(g, 2); shot(g, "mill-0")
+    press(g, K.k); NG.wait_seconds(g, 1.5); shot(g, "mill-1-k"); note("mill K")
+    press(g, K.k); NG.wait_seconds(g, 1.5)
+    press(g, K._5); NG.wait_seconds(g, 1.5); shot(g, "mill-2-5"); note("mill 5")
+    NG.wait_seconds(g, 4); shot(g, "mill-3-later")
+    for k in (K._6, K._7, K._8)
+        press(g, k); NG.wait_seconds(g, 1.5)
+    end
+    shot(g, "mill-4-top")
+    click(g, "Stop")
+end
+
+function run_all(g)
+    rm(joinpath(DIR, "log.txt"); force = true)
+    for (opt, tag) in (("Firefly catch", "firefly"), ("Hide and seek", "hide"), ("Berry race", "berry"))
+        try
+            play_game(g, opt, tag)
+        catch e
+            note("$tag FAILED: " * first(sprint(showerror, e), 600))
+            g.minigame === nothing || NG.stop_minigame!(g)
+        end
+    end
+    try; jumpin(g); catch e; note("jumpin FAILED: " * first(sprint(showerror, e), 600)); g.minigame === nothing || NG.stop_minigame!(g); end
+    try
+        mp = (5.0f0, -12.9f0)
+        note("mill pos $(mp)")
+        mill_visit(g, mp)
+    catch e
+        note("mill FAILED: " * first(sprint(showerror, e), 600)); g.minigame === nothing || NG.stop_minigame!(g)
+    end
+    note("DONE")
+end
+end

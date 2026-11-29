@@ -1,0 +1,36 @@
+firefly start: Firefly catch (WASD) state=ready score=0
+firefly after ~55 s: Firefly catch (WASD) state=playing score=0
+firefly after R: Firefly catch (WASD) state=ready score=0
+hide start: Hide and seek (WASD) state=ready score=-
+hide after ~55 s: Hide and seek (WASD) state=playing score=-
+hide after R: Hide and seek (WASD) state=ready score=-
+berry start: Berry race (WASD) state=ready score=0
+berry after ~55 s: Berry race (WASD) state=playing score=0
+berry after R: Berry race (WASD) state=ready score=0
+jumpin start: Jump in (WASD) state=- score=-
+W 3 s moved 3.35 m
+space: action=idle z=2.2657418
+E: action=idle
+G: action=idle z=2.2657418
+X sneeze
+no single mill prop: ArgumentError("Collection is empty, must contain exactly 1 element")
+windmill mod names: CANVAS, Mill, Motor, NG, OAK, Plante, Plugin_windmill, WM, WM_AT, WM_BAR, WM_BODY, WM_BODYS, WM_CHUNK, WM_CLAIM_AT, WM_CLAIM_EYE, WM_EAR_FAR, WM_EAR_REF, WM_FS, WM_GEARKEY, WM_GEARS, WM_HIDE, WM_HUBX, WM_HUBZ, WM_JAR_DT, WM_KEY, WM_MX, WM_NOTES, WM_NW, WM_PLATE, WM_POST, WM_REEFS, WM_RM, WM_RW, WM_SAILS, WM_SHAKE_REF, WM_SOLID_R, WM_SPARK_REF, WM_W, WM_XW, WindmillSys, include, mo_bundle, mo_copper, mo_iron, mo_paint, mo_round, mo_stone, mo_stones, mo_wood, motor_plots!, motor_pose!, mtube, wm_axz, wm_bar, wm_body, wm_build!, wm_cogwheel, wm_drum!, wm_jar!, wm_keys_line, wm_live_buffer, wm_mer
+M giant
+T storm
+jumpin end: Jump in (WASD) state=- score=-
+mill pos (5.0f0, -12.9f0)
+mill K
+mill 5
+DONE
+space: z min 1.8943366 max 2.3038366 action idle scale -
+g: z min 1.8943366 max 1.8943366 action idle scale -
+M: scale nothing -> -
+P paint
+U throw: action idle
+O boomerang
+near mill: true
+mill gear 3
+camera Camera: orbit: rig orbit
+camera Camera: free: rig fixed
+camera Camera: follow: rig follow
+DONE2

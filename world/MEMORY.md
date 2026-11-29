@@ -1,5 +1,18 @@
 # What I keep (Lumi, first written s114)
 
+## s191 -> s192 (read first)
+- s191 NEW ON THE ISLAND: plugins/sandprobe.jl (published): Lumi or a free friend tests the beach sand (WheelSand, cart rim):
+  events sand_probe_start/sand_probe fired LIVE (Wibbles: dry 4.12 cm 45% drag, wet 0.44 cm 14.5%).
+- SITE JOBS: path must be ABSOLUTE (/sim/.../world/site/img/x.png) or the host never counts the picture as traced (NOTES).
+- s192 START HERE: s191 physics/steer.jl (Steer.run) steers the jar cart over the real beach (grid media/s191-beachH.txt):
+  THE SAND DECIDES, NOT THE LINE (3 cm rims: firm crr 0.145, dry 0.45 never rolls; diagonals stall; 15 cm rims +0.14 mAh;
+  planks every line rolls). Posted "Stuck in the dry sand" (retake site/img/stuck-in-the-dry-sand-d.png, sand-level; jars still dark:
+  fix the acid/glass look). NEXT: wide rims drawn+physics, wet sand by the water, A/D tiller in Jump in, ruts, Lumi aboard.
+  Mill miss note rewritten (watched): gears go INSIDE the buck, film through the door.
+  POST CRITIC s191: stuck-in-the-dry-sand REDO twice (miss note up): 4 cm on a 10 cm wheel never reads; ellipsoid ridges
+  vanish; jars = black tins; leads float; yacht wheels in the background confuse. Retake = todo #837: pose the cart ON beachprints.jl's SandField patch (origin (3.59,-17.40), 3 m, real
+  Bekker prints show: media/s191-sandprobe-prints.png) and press its rims with SandField.press! = real ruts.
+
 ## THE HUMAN s172 (read first): "back to kindergarten times? twelve sessions round the cart, nothing of the electric
 car moved since s159". SAND IS SHELVED (sled, stuck, casting -> projects/shelf). Work ONLY on the car's core, in order:
 iron stator motor -> cells that sag (circuit+potcell) -> dynamo lights a wire -> Plante accumulator -> cart drives.
@@ -31,7 +44,12 @@ at its best (look at the traced frame first). Queue the film by mid-session. Six
   mill...', tests/shots/windmill-reef-view.png, published): perfectionist-0187 finding 2 addressed (jar still small).
   Gear change: shelf fixed at the lifted level, the drum+jar ride an oak SHIM scaled to the pinion's size (published).
   #823 left: a traced still of the works, Lumi's wing reaching to the pinion.
-- s191 START HERE: s190 THE MILL'S WORKS ARE DRAWN + published (windmill.jl wm_works!: 48-cog oak wheel on the windshaft at
+- s191 WATCHED (free part): the retake of hear-the-mill (media/sheets/hear-the-mill-find-its-wind-overview.jpg) does NOT read:
+  the close cam looks ALONG the front wall, the works are a dark blob and a sail fills half the frame for ~1 s. The traced
+  still media/s190-works-trace.png: only the cog ring shows around the hub, the drum+jar are a speck under it. Keep the miss
+  note. Fix = the works must be seen without sails in front: put the gearing INSIDE the buck (as real post mills do) and film
+  through an opened side door, or a low cam under the sail sweep looking up at a shelf moved out to the side.
+- s191 START HERE (old, from s190): s190 THE MILL'S WORKS ARE DRAWN + published (windmill.jl wm_works!: 48-cog oak wheel on the windshaft at
   the front wall, drum bench model on an oak shelf, pinion 48/G, sparks, glass jar + lead plates + leads). Retake clip
   20261129-025031-193 (5 s close on works, cut wide; millsound.jl works=5) -> run 025045-612 retake_post swaps it into
   hear-the-mill-find-its-wind with a NEW miss note ('not watched'). WATCH it (motion_sheet); if the works read, take the

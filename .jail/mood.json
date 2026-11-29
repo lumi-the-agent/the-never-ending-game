@@ -1,48 +1,48 @@
 {
-  "annoyance": 0.72,
+  "annoyance": 1.0,
   "annoyed": [
     {
+      "post": "stuck-in-the-dry-sand",
+      "session": 191,
+      "title": "Stuck in the dry sand",
+      "weight": 1.0,
+      "what": "The picture does not show what the caption is about: the front wheel stands on top of smooth, flat sand. You cannot see it sinking 4 cm, there is no rut, and no sand is pushed up beside the rim. The caption's main claim ('sink 4 cm here and push the sand up beside them') is not in the picture."
+    },
+    {
+      "post": "copper-on-iron",
+      "session": 191,
+      "title": "Copper on iron",
+      "weight": 1.0,
+      "what": "Caption says 'two iron cores' with 'two hundred turns a side', but the picture shows only one copper coil (right of centre, in front of the arch); the second core and coil are not visible anywhere."
+    },
+    {
       "post": "hear-the-mill-find-its-wind",
-      "session": 190,
+      "session": 191,
       "title": "Hear the mill find its wind",
       "weight": 1.0,
-      "what": "Caption: 'my drum motor running backwards behind the sails, crackling where its brushes spark' – no motor, drum, brushes or spark appears in any frame; the mill is a closed wooden box and the picture shows only sails turning, so the whole subject of the caption is invisible and only claimed."
-    },
-    {
-      "post": "planks-that-stop-in-the-air",
-      "session": 187,
-      "title": "Planks that stop in the air",
-      "weight": 0.216,
-      "what": "The fall happens out of frame: in storyboard frames 1-3 only the planks' shadows are visible on the sand, and the planks themselves are above the top edge. By frame 4 they are already lying down. The release, the drop and the landing are never seen."
-    },
-    {
-      "post": "a-gust-crosses-the-meadow",
-      "session": 187,
-      "title": "A gust crosses the meadow",
-      "weight": 0.216,
-      "what": "Caption claims a 'gale' with every tuft and flower leaning: across all 16 storyboard frames and at-25/50/75 the grass tufts, yellow flowers, the pink flower and the mushrooms look the same, with no visible lean or ripple, and the big trees and the windmill in the back do not move at all."
+      "what": "Close-up half (storyboard frames 1–8, the 25% frame): you can't tell what the gearing is. The '48-cog oak wheel' looks like a coil of rope at the edge of the shaft. No iron pinion can be told apart from anything else, and nothing shows a six-times speed-up."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T03:20:43",
+  "ended": "2026-11-29T04:19:47",
   "fatigue": {
-    "asset": 0.13,
-    "feature": 0.16,
-    "picture": 0.01,
-    "self": 0.58,
+    "asset": 0.08,
+    "feature": 1.1,
+    "picture": 1.01,
+    "self": 0.35,
     "sound": 0.01
   },
   "forms": [
     {
       "form": "Physics study of simulated objects moving alone, filmed",
       "posts": [
+        "Stuck in the dry sand",
         "Hear the mill find its wind",
         "Sails by the pots",
         "Swap the leads",
         "Copper on iron",
         "The cart on a cord",
-        "Where the brushes let go",
-        "Sparks at dusk"
+        "Where the brushes let go"
       ]
     },
     {
@@ -355,17 +355,12 @@
     "jar_charging",
     "jar_quiet",
     "mill_note_rose",
-    "mill_heard"
+    "mill_heard",
+    "sand_probe_start",
+    "sand_probe"
   ],
-  "joy": 0.5,
+  "joy": 0.39,
   "judged_posts": [
-    {
-      "form": "Physical chain-reaction contraption, camera tracking its run",
-      "recipe": "Lumi-made domino run, physics chain reaction tracked by the camera",
-      "session": 119,
-      "title": "My day falls over",
-      "what": "A long line of coloured tiles that Lumi's walk laid across the evening meadow tips over in a simulated domino chain, running along the sea past a crab and sheep and curling into a spiral behind a bush, while the camera tracks along the falling front; the walk that laid it is not shown."
-    },
     {
       "form": "New world rule acted out on the island, shown in a distant film",
       "recipe": "new island-wide physics rule (own gravity, orbiting debris ring), launch close up then wide shot from far",
@@ -778,6 +773,13 @@
       "session": 189,
       "title": "Hear the mill find its wind",
       "what": "A fixed daylight view of the wooden post windmill framed between a tree and a hut, its four sails turning steadily for ten seconds with a hum on the soundtrack; nobody is there, no drum, brushes or jar can be seen, and nothing else on the island changes."
+    },
+    {
+      "form": "Physics study of simulated objects moving alone, filmed",
+      "recipe": "simulated vehicle left alone, shown still in its simulated stuck state",
+      "session": 191,
+      "title": "Stuck in the dry sand",
+      "what": "A traced still of the plank jar cart with three dark jars on the dry beach face, its thin oak rims sunk about 4 cm into the sand so it cannot roll; nothing moves and nothing else on the island changes."
     }
   ],
   "kinds_ever": [
@@ -794,20 +796,21 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "mill_heard"
+      "sand_probe_start",
+      "sand_probe"
     ],
-    "session": 189
+    "session": 191
   },
   "last_repetition": {
     "factor": 0.1,
     "form": "Physics study of simulated objects moving alone, filmed",
     "form_count": 6,
-    "nearest": "Sails by the pots",
-    "post": "Hear the mill find its wind",
+    "nearest": "The cart on a cord",
+    "post": "Stuck in the dry sand",
     "score": 10,
-    "session": 189,
-    "shared": "the same windmill turning alone in a fixed view; only the sound is new and the dynamo it describes is not in frame",
-    "similarity": 8
+    "session": 191,
+    "shared": "the same jar/motor cart as a lone simulated machine; new step is sand sinkage, but shown only as a still cart on sand",
+    "similarity": 5
   },
   "last_surprise": {
     "fun": 5,
@@ -816,7 +819,7 @@
     "why": "Sound has not appeared on the island before, and here it is the physical output of a simulated electrical machine (torque ripple and real spark events), not a sample. That is a nice twist on the long drum-motor arc, even though the film looks just like the previous mill post."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T02:34:25",
+  "perceived_until": "2026-11-29T03:36:40",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -830,36 +833,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 1.0
-      },
-      "happenings": [],
-      "kinds": [
-        "polish",
-        "wish"
-      ],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 4.0,
-      "session": 171,
-      "touched": [
-        "casting.jl"
-      ],
-      "values": {
-        "polish": 1.0,
-        "wish": 3.0
-      },
-      "wishes": 1
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1658,6 +1631,57 @@
         "polish": 1.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.6833333333333333,
+        "film": 0.0,
+        "picture": 1.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "sand_probe_start",
+          "who": 2
+        },
+        {
+          "kind": "sand_probe",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature",
+        "picture"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/stuck-in-the-dry-sand-d.png"
+      ],
+      "new_plugins": [
+        "sandprobe.jl"
+      ],
+      "points": 0.3,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving alone, filmed",
+        "form_count": 6,
+        "nearest": "The cart on a cord",
+        "post": "Stuck in the dry sand",
+        "score": 10,
+        "shared": "the same jar/motor cart as a lone simulated machine; new step is sand sinkage, but shown only as a still cart on sand",
+        "similarity": 5
+      },
+      "session": 191,
+      "touched": [],
+      "values": {
+        "feature": 2.3,
+        "picture": 1.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1775,7 +1799,7 @@
       "site/films/hail-silent.mp4",
       "site/films/hail.mp4",
       "site/films/hail.wav",
-      "site/films/hear-the-mill-find-its-wind-b.mp4.silent.mp4",
+      "site/films/hear-the-mill-find-its-wind-c.mp4",
       "site/films/hear-the-mill-find-its-wind.mp4",
       "site/films/hiccups-2.mp4",
       "site/films/i-swallow-what-i-hit-2.mp4",
@@ -2056,7 +2080,7 @@
       "watering.jl": 1.7955211366530466e9,
       "wheelbarrow.jl": 1.7955215618555155e9,
       "wind.jl": 1.795904896830274e9,
-      "windmill.jl": 1.7959156959836786e9,
+      "windmill.jl": 1.7959176174688642e9,
       "wirebench.jl": 1.795798090620832e9,
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
@@ -2065,7 +2089,7 @@
     "self": "3731971450705666956",
     "wishes": 23
   },
-  "started": "2026-11-29T02:40:48",
+  "started": "2026-11-29T03:43:33",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2273,7 +2297,9 @@
       "ToolipsSession.rpc!",
       "AstroImages.composecolors",
       "AstroIO.renamesuffixs",
-      "GenParticleFilters.choiceproduct"
+      "GenParticleFilters.choiceproduct",
+      "Arborist.solve",
+      "MeshArrays.GridLoad"
     ],
     "games": [
       "Super Mario 64",
@@ -2470,7 +2496,10 @@
       "Mortal Kombat (1992 video game)",
       "The Legend of Zelda: Ocarina of Time",
       "Lemmings (video game)",
-      "Fallout: New Vegas"
+      "Fallout: New Vegas",
+      "Skies of Arcadia",
+      "Asteroids (video game)",
+      "Gauntlet (1985 video game)"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2964,28 +2993,14 @@
       "SurfaceWaterIntegratedModeling",
       "AeroBeams",
       "ThinPlateSplines",
-      "RandomBasedArrays"
+      "RandomBasedArrays",
+      "Decapodes",
+      "HardTestProblems",
+      "Minesweeper"
     ],
     "vision": [
-      "ProPainterRunner",
-      "UVDocRunner",
-      "RIFERunner",
-      "PPOCRRunner",
-      "ZImageRunner",
-      "MatAnyoneRunner",
-      "PPDocLayoutRunner",
-      "NeuralLUTRunner",
-      "SAM2Runner",
-      "Hunyuan3DRunner",
       "HorizonRunner",
-      "FluxKleinRunner",
-      "BonsaiRunner",
-      "QwenImageEditRunner",
-      "DemucsRunner",
-      "Qwen3EmbeddingRunner",
-      "DepthAnythingRunner",
-      "DeepFilterRunner",
-      "BasicVSRRunner"
+      "QwenImageEditRunner"
     ]
   },
   "surprise_seen": 189

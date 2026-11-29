@@ -10,21 +10,43 @@ const DH_O = (1.0, -14.72)
 const DH_HEAD = deg2rad(-160.0)
 
 "Pose the cart on the slope with jars aboard; returns (eye, target) for the still."
-function pose_jar_cart!(g; s0 = 3.4, side = 1.0)
+function pose_jar_cart!(g; s0 = 3.4, side = 1.0, origin = DH_O, head = DH_HEAD, sink = 0.0, cam = (1.55, 0.55, 0.75))
+    # s191: any line (`origin`, compass `head`), the wheels `sink` metres into the sand (physics/steer.jl: WheelSand's
+    # sinkage at each rim's load), the cart rolled by the ground under its left and right wheels
     w = g.world; sc = g.stage.scene; CK = Main.CARTCORD
-    d = (cos(DH_HEAD), sin(DH_HEAD))
-    at(s) = (Float32(DH_O[1] + s * d[1]), Float32(DH_O[2] + s * d[2]))
+    d = (cos(head), sin(head))
+    at(s) = (Float32(origin[1] + s * d[1]), Float32(origin[2] + s * d[2]))
     gz(s) = Float64(NG.ground(w.island, at(s))[3])
-    α = atan(gz(s0 + 0.25) - gz(s0 - 0.25), 0.5)              # rise per metre along the heading (negative: downhill)
+    gxy(x, y) = Float64(NG.ground(w.island, (Float32(x), Float32(y)))[3])
+    α = atan(gz(s0 + 0.24) - gz(s0 - 0.24), 0.48)             # rise per metre along the heading (negative: downhill)
     ψ = Float32(atan(-d[2], -d[1]))                            # the cart's +x points back up the hill
-    q = Makie.qrotation(Vec3f(0, 0, 1), ψ) * Makie.qrotation(Vec3f(0, 1, 0), Float32(α))
     p0 = at(s0)
-    c = Point3f(p0[1], p0[2], gz(s0) + 0.10f0)                 # the cart's middle at axle height (wheel r 0.10)
+    ly = (d[2], -d[1])                                         # the cart's +y on the ground
+    β = atan(gxy(p0[1] + 0.16 * ly[1], p0[2] + 0.16 * ly[2]) - gxy(p0[1] - 0.16 * ly[1], p0[2] - 0.16 * ly[2]), 0.32)
+    q = Makie.qrotation(Vec3f(0, 0, 1), ψ) * Makie.qrotation(Vec3f(0, 1, 0), Float32(α)) * Makie.qrotation(Vec3f(1, 0, 0), Float32(β))
+    c = Point3f(p0[1], p0[2], gz(s0) + 0.10f0 - Float32(sink))  # the cart's middle at axle height (wheel r 0.10)
     for p in CK[:parts]
         Makie.rotate!(p, q); Makie.translate!(p, c)
     end
     for (wh, p) in CK[:wheels]
         Makie.rotate!(wh, q); Makie.translate!(wh, c + q * Vec3f(p))
+    end
+    # s191: a rim sunk `sink` into loose sand has shoved that sand up beside and ahead of it (Bekker's bulldozing): a
+    # low ridge round each wheel's foot, as much sand as the rim displaced, so the sinkage reads above the surface
+    for p in copy(sc.plots)
+        startswith(string(get(p.attributes, :name, Observable(:x))[]), "dhsand_") && delete!(sc, p)
+    end
+    if sink > 0
+        sandm = NG.Hikari.Principled(base_color = (0.80, 0.68, 0.49), roughness = 0.95)
+        for (k, (_, p)) in enumerate(CK[:wheels])
+            foot = c + q * Vec3f(p[1], p[2], -0.10f0 + Float32(sink))     # where the sand's surface meets the rim
+            for (dx, ax, nm) in ((0.0f0, Vec3f(0.085, 0.032, 0.022), "side"), (-0.06f0, Vec3f(0.04, 0.03, 0.026), "front"))
+                m = mesh!(sc, GeometryBasics.normal_mesh(Sphere(Point3f(0), 1.0f0)); color = RGBf(0.80, 0.68, 0.49), material = sandm,
+                          name = Symbol("dhsand_", nm, k))
+                Makie.scale!(m, ax); Makie.rotate!(m, q)
+                Makie.translate!(m, foot + q * Vec3f(dx * sign(p[1] == 0 ? 1 : 1), 0, -0.006f0))
+            end
+        end
     end
     mc = c + q * Vec3f(0.195, 0, 0.126)
     Makie.rotate!(CK[:drum], q); Makie.translate!(CK[:drum], mc)
@@ -52,8 +74,7 @@ function pose_jar_cart!(g; s0 = 3.4, side = 1.0)
     lugs = Point3f[]
     for (k, x) in enumerate((-0.235f0, -0.105f0, 0.025f0))
         b = Point3f(x, 0, deck)
-        for (m, mat, col, nm) in ((Cylinder(b, b + Point3f(0, 0, 0.17), 0.06f0), glass, RGBAf(0.85, 0.95, 0.9, 0.3), "jar"),
-                                  (Cylinder(b + Point3f(0, 0, 0.004), b + Point3f(0, 0, 0.13), 0.055f0), acid, RGBAf(0.8, 0.9, 0.85, 0.3), "acid"))
+        for (m, mat, col, nm) in ((Cylinder(b, b + Point3f(0, 0, 0.17), 0.06f0), glass, RGBAf(0.85, 0.95, 0.9, 0.3), "jar"),)   # s191: no nested acid dielectric (jars rendered black)
             p = mesh!(sc, GeometryBasics.normal_mesh(m); color = col, material = mat, transparency = true, name = Symbol("dh_", nm, k))
             Makie.rotate!(p, q); Makie.translate!(p, c)
         end
@@ -86,12 +107,13 @@ function pose_jar_cart!(g; s0 = 3.4, side = 1.0)
     end
     # the camera across the slope, a little downhill and above: the cart big, the slope and the sea beyond it
     px, py = -d[2] * side, d[1] * side
-    eye = Point3f(c[1] + 1.55f0 * px + 0.55f0 * d[1], c[2] + 1.55f0 * py + 0.55f0 * d[2], c[3] + 0.75f0)
+    eye = Point3f(c[1] + Float32(cam[1]) * px + Float32(cam[2]) * d[1], c[2] + Float32(cam[1]) * py + Float32(cam[2]) * d[2], c[3] + Float32(cam[3]))
     target = Point3f(c[1] + 0.25f0 * d[1], c[2] + 0.25f0 * d[2], c[3] + 0.05f0)
     return eye, target
 end
 
-function downhill_still(path; size = (1280, 720), samples = 128, hour = 16.5, rasterize = false, side = 1.0)
+function downhill_still(path; size = (1280, 720), samples = 128, hour = 16.5, rasterize = false, side = 1.0, s0 = 3.4,
+                        origin = DH_O, head = DH_HEAD, sink = 0.0, cam = (1.55, 0.55, 0.75))
     g = NG.Game(NG.game_root(); quiet = true)
     w = g.world
     NG.skip_to_hour!(w, hour)
@@ -102,7 +124,7 @@ function downhill_still(path; size = (1280, 720), samples = 128, hour = 16.5, ra
     for _ in 1:3
         Base.invokelatest(NG.step_systems!, g, 1 / 30)
     end
-    eye, target = Base.invokelatest(pose_jar_cart!, g; side)
+    eye, target = Base.invokelatest(pose_jar_cart!, g; side, s0, origin = Tuple(origin), head, sink, cam = Tuple(cam))
     NG.sync!(g.stage, w); NG.sync_actors!(g)
     foreach(p -> (p.visible[] = false), g.stage.overlay.plots)
     NG.sync_sun!(g.stage, w)

@@ -1864,3 +1864,14 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   the beach hut and the pier. Before choosing a line, test it against EXTRA_SOLIDS, props and every plugin's *_AT/*_SPOT.
 - (s190) The worker runs ONE job at a time: a 10 s film at 24 spp takes ~45 min and blocks every still behind it. Queue
   the session's post picture BEFORE a long retake, or the post cannot be looked at in the same session.
+- s191 (post critic, 'Stuck in the dry sand'): a claim the picture must carry (wheels sunk 4 cm) needs the camera AT the
+  thing (ground level, under a metre from the wheel) and on the open side: props near the cart (agave, big shells on the
+  beach) fill the foreground from 1-1.5 m. Glass jar with a second dielectric (acid) inside at max_depth 8 renders BLACK:
+  keep one glass shell and the plates. A still cannot show "it does not move": caption only what one frame shows.
+- s191 live_eval returns a STRING (repr) and has no NG/Serialization in scope: write numbers to a text file in
+  world/media and readdlm them in the agent session (media/s191-beachH.txt).
+- s191 HOST CHECK OF SITE PICTURES (dev/NeverendingHost/src/site.jl traced_pictures): a picture counts only when a done
+  trace/clip job's params "path" is the ABSOLUTE world/site path (startswith world/site/), samples >= 64, file not
+  touched after the job finished. `submit_job(:clip; path = "site/img/x.png")` (relative) NEVER counts: always pass
+  joinpath(NG.game_root()... ) i.e. "/sim/Programmieren/SimGame/world/site/img/x.png". s191 re-queued 6 with absolute
+  paths; took 3 posts off (iron sticks before/after, hot glass, woodcut: no job left; backup media/s191-index-backup.html).

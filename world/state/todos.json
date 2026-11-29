@@ -959,12 +959,12 @@
       "id": 69,
       "kind": "fix",
       "priority": 1,
-      "result": "perfectionist-0046: A frame timeout from 2026-11-22; frames now run at 2.6 ms median and 4.5 ms p95 through four minutes of driven play.\nHappened again at 2026-11-24T10:26:28.817.\nperfectionist-0070: A Bonito evaljs timeout last seen 12 hours ago; frames now run at 3.4 ms median, and it would refile if it came back\nHappened again at 2026-11-25T06:16:16.603.\nperfectionist-0082: Not seen since 2026-11-24 10:26. Frames ran at 5.6 ms through four minutes of driven play; the system files it again if it comes back.\nHappened again at 2026-11-25T23:44:03.876.\nperfectionist-0106: Frames 3.6 ms median / 6.3 ms p95 through four minutes of driven mini games; no timeout in this review.\nHappened again at 2026-11-29T02:04:58.448.",
+      "result": "perfectionist-0046: A frame timeout from 2026-11-22; frames now run at 2.6 ms median and 4.5 ms p95 through four minutes of driven play.\nHappened again at 2026-11-24T10:26:28.817.\nperfectionist-0070: A Bonito evaljs timeout last seen 12 hours ago; frames now run at 3.4 ms median, and it would refile if it came back\nHappened again at 2026-11-25T06:16:16.603.\nperfectionist-0082: Not seen since 2026-11-24 10:26. Frames ran at 5.6 ms through four minutes of driven play; the system files it again if it comes back.\nHappened again at 2026-11-25T23:44:03.876.\nperfectionist-0106: Frames 3.6 ms median / 6.3 ms p95 through four minutes of driven mini games; no timeout in this review.\nHappened again at 2026-11-29T02:04:58.448.\nperfectionist-0190: an old, unspecific timeout; frames run at 5.5 ms idle now, and the performance finding covers the real drops",
       "source": "system",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "A frame failed: Timed out",
-      "updated": "2026-11-29T02:04:58.448"
+      "updated": "2026-11-29T03:36:19.288"
     },
     {
       "created": "2026-11-23T00:14:23.578",
@@ -10283,12 +10283,12 @@
       "id": 735,
       "kind": "feature",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0190: the same as #829 (wire the jars, a circuit from what touches what)",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Circuit from what touches what + a cell of two metals in sea water",
-      "updated": "2026-11-27T21:25:59.206"
+      "updated": "2026-11-29T03:36:19.288"
     },
     {
       "created": "2026-11-27T21:33:58.602",
@@ -10390,7 +10390,7 @@
     },
     {
       "created": "2026-11-27T23:15:34.123",
-      "detail": "perfectionist-0184 [materials, high]: Traced at noon, the six pots are uniform matte red-brown cylinders and the plank road and cart are one flat brown. In the Plante jar the electrolyte is an opaque brown fill and the lead plates are grey bars. Copper, iron, lead and wet clay should be the showcase of a path tracer, and none of them reads as itself.\nWhere: plugins/irondrum.jl pots, plugins/cartcord.jl, the Plante jar\nSuggestion: Give the pots glazed rims with a coat, wet dark clay where the brine seeps, and blue copper sulphate with transmission and a meniscus. Use metallic copper strips with tarnish noise and wood-grain textures on the planks. Make the jar's acid a clear transmissive volume so the plates show through, with PbO2 as dark brown rough metal against grey lead.\nDone when: A traced still at 64 spp of the pot row shows specular copper, glazed rims and translucent liquid in the jar, and you can tell each material without the caption.\nEvidence: reviews/p184/traced_machine.png, reviews/motion/perfectionist-0184/plante-swaps-the-leads-overview.jpg",
+      "detail": "perfectionist-0190 [materials, high]: A traced still at 12:26 shows trees, grass, crab, log and stones all in matte or plastic under one sun. The mill's copper, glass jar and lead, the obvious path tracing showpieces, are never seen traced. The land yacht's sail is a flat white slab.\nWhere: the mill's works, the machine row, the land yacht\nSuggestion: Brushed copper with a coat, a glass jar with transmission and acid with bubbles, dull lead, oiled oak, and canvas with light through it. The lamp as a point light, sparks as emitters lighting the copper.\nDone when: A 64+ spp traced still of the mill's works where copper, glass and canvas each read as themselves, and a glow visibly lights a neighbouring surface.\nEvidence: reviews/p190-traced.png, reviews/play190/firefly-8.png",
       "est_minutes": 15.0,
       "id": 743,
       "kind": "review",
@@ -10399,8 +10399,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Machine row in plain matte: clay pots, brown boards, lead as grey sticks",
-      "updated": "2026-11-28T22:29:14.543"
+      "title": "Traced island is all diffuse plastic at noon: make the mill's works the showpiece",
+      "updated": "2026-11-29T03:36:19.288"
     },
     {
       "created": "2026-11-27T23:41:03.582",
@@ -10493,12 +10493,12 @@
       "id": 750,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0190: the same as #830 (traced night lit like noon); keep #830",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Path traced night is lit like noon: bright ground, hard shadows at 3 am",
-      "updated": "2026-11-29T01:08:21.441"
+      "updated": "2026-11-29T03:36:19.288"
     },
     {
       "created": "2026-11-28T00:43:20.946",
@@ -10661,12 +10661,12 @@
       "id": 762,
       "kind": "fix",
       "priority": 3,
-      "result": "s161: fallback spot fixed in movies/sandtest.jl (dune grass tuft at (3.49, -15.90) + 1.5 m; the worker has no Main.BEACH). Resubmitted as 20261128-030555-606-clip -> media/s161/sandtest-b.mp4 (after the worker restart, so 4:2:0). Look at it next session.",
+      "result": "s161: fallback spot fixed in movies/sandtest.jl (dune grass tuft at (3.49, -15.90) + 1.5 m; the worker has no Main.BEACH). Resubmitted as 20261128-030555-606-clip -> media/s161/sandtest-b.mp4 (after the worker restart, so 4:2:0). Look at it next session.\nperfectionist-0190: a camera in a test script nobody watches; plumbing",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "Sand look test films from under the island: fix movies/sandtest.jl's camera",
-      "updated": "2026-11-29T02:59:03.048"
+      "updated": "2026-11-29T03:36:19.288"
     },
     {
       "created": "2026-11-28T03:50:10.853",
@@ -11006,7 +11006,7 @@
     },
     {
       "created": "2026-11-28T13:55:51.807",
-      "detail": "perfectionist-0187 [wow, high]: This session's three films: the windmill turning evenly at noon, a gust that cannot be seen in the grass (the camera tracks Gloop), and planks filmed from sand height with half the frame empty sand and a bench in front. The funny real result (the dynamo takes 2 W of 100, the oak bearing eats the rest) is not in any of them.\nWhere: world/site posts s185-187, movies/\nSuggestion: Film the joke at dusk: a gust spins the mill up, Lumi shoves the gear to 16:1, the coil glows and smokes, the jar fizzes, and the meter barely moves. Cut between a wide shot and a close-up of the cog wheel, with the subject filling the frame.\nDone when: The next post's film has a typical change between frames of at least 0.003, at least one cut, a light other than the sun, and the subject at least 25% of the frame height in every overview frame.\nEvidence: reviews/motion/perfectionist-0187/*-overview.jpg; the planks film's typical change between frames is 0.0003",
+      "detail": "perfectionist-0190 [wow, high]: Neither mill film shows its subject. 'Hear the mill find its wind' is a locked side-on wide shot at noon; no frame shows the cog wheel, drum, brushes or jar. The retake hear-the-mill-find-its-wind-c.mp4.silent.mp4 is broken (ffprobe: moov atom not found). The in-game K view proves a better frame exists.\nWhere: site/films/hear-the-mill-find-its-wind*.mp4\nSuggestion: At dusk, with the oil lamp as a real light: a macro on the brushes sparking against the copper, the jar bubbling behind them; a gust hits, the pinion speeds up, the hum rises; pull back along the leads to the sails. Traced, two cuts, a moving camera. Check every worker output with ffprobe before it reaches the site.\nDone when: A posted film where the brushes and jar fill more than a third of the frame for at least 3 s, not at noon, and ffprobe reads every file in site/films.\nEvidence: reviews/motion/perfectionist-0190/hear-the-mill-find-its-wind-overview.jpg; reviews/play190/b-mill-k1.png",
       "est_minutes": 15.0,
       "id": 787,
       "kind": "review",
@@ -11015,8 +11015,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Posts show a part on sand at noon: film a moment, lit and framed",
-      "updated": "2026-11-29T01:08:21.441"
+      "title": "Film the mill's works close and lit: dynamo, sparks, jar fizzing, wind changing",
+      "updated": "2026-11-29T03:36:19.288"
     },
     {
       "created": "2026-11-28T13:55:52.049",
@@ -11132,17 +11132,17 @@
     },
     {
       "created": "2026-11-28T17:39:23.559",
-      "detail": "perfectionist-0184 [fun, medium]: I played it at 12:29: 2 of 8 caught in 60 s, no firefly visible in any shot. The only feedback is the HUD's 'nearest 8 m to your left'.\nWhere: plugins/firefly_catch.jl\nSuggestion: Make the fireflies glowing emissive bugs with a light trail that is visible by day too (or dim the meadow into a dusky glade for the game), with a burst of light and a chime on a catch.\nDone when: A screenshot at noon during the game shows at least 3 fireflies, each at least 6 px across.\nEvidence: reviews/p184/play/g2_2.png, g2_4.png",
+      "detail": "perfectionist-0190 [fun, high]: About 55 s of naive play in each: Firefly catch 0/8 (green discs at noon), Hide and seek 0/4 ('a giggle 16 m to your right'), Berry race 0 against the critters' 2, ending stuck at the shore ('Stuck! Steer round it'). Nothing in the world points the way, and there is nothing new to see on a second play.\nWhere: firefly_catch, hideseek, berry_race\nSuggestion: Make the cues physical: giggles from where the hider is (directional audio, rustling bushes), fireflies at dusk with real light, and berries that glint. Give a reason to replay (the critters learn your route, a new spot each round). Better: retire one and build a game on the physics Lumi already has (race the mill's wind, charge the jar, stack the planks).\nDone when: A UI test that plays with W/A/D only, steering by what is on screen, finds at least 2 in each game within 60 s, and a screenshot shows the cue in the world, not in the HUD.\nEvidence: reviews/play190/firefly-8.png, hide-8.png, berry-8.png, log.txt",
       "est_minutes": 30.0,
       "id": 796,
       "kind": "review",
-      "priority": 2,
+      "priority": 1,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Firefly catch at noon: no firefly can be seen, the game is a blind walk",
-      "updated": "2026-11-28T22:29:14.543"
+      "title": "Mini games: a first play scores 0 in all three, guided only by a text arrow",
+      "updated": "2026-11-29T03:36:19.288"
     },
     {
       "created": "2026-11-28T17:39:23.559",
@@ -11426,7 +11426,7 @@
     },
     {
       "created": "2026-11-28T22:29:14.543",
-      "detail": "perfectionist-0184 [lighting, medium]: At 12:19 and again at 12:36, rain streaks fall over the island and sea while the sky is clear blue, the sun casts hard shadows and the clouds are small white puffs; creatures 'sit in the rain, nose up' in full sunshine. In orbit and high views the sea stops at a hard flat grey-blue band below the sky, which reads as the edge of a plane.\nWhere: plugins/showers.jl / storm.jl with the sky and sun\nSuggestion: Tie the sun's intensity, shadow softness, cloud cover and fog to the rain. If a sun shower is meant, play it up with a rainbow and puddles that shine. Either way, make the weather a lighting state rather than particles over noon.\nDone when: A screenshot during rain shows a grey or overcast sky and soft or no shadows, or a visible rainbow when the sun is out. An orbit screenshot shows the sea meeting the sky with no visible band or step.\nEvidence: reviews/p184/cam_free_2.png, cam_orbit_1.png, blackbox.png, obscura.png",
+      "detail": "perfectionist-0190 [lighting, medium]: Both films, all my play shots and the traced still are flat noon. In the orbit camera the sea ends at a hard grey band under the sky. The traced night is still lit like noon (#830).\nWhere: sky/haze, movies\nSuggestion: Blend the sea into the sky with real aerial perspective, fix the traced night, and film the mill at blue hour with the lamp and sparks as the only warm light.\nDone when: An orbit screenshot with no visible seam at the horizon, and a traced still at 03:00 with a dark sky and the lamp lighting the drum.\nEvidence: reviews/play190/cam-orbit-b.png, reviews/p190-traced.png",
       "est_minutes": 30.0,
       "id": 817,
       "kind": "review",
@@ -11435,8 +11435,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Rain falls from a clear blue sky, and the sea ends at a grey band",
-      "updated": "2026-11-28T22:29:14.543"
+      "title": "Every film and shot is at noon; the orbit view's horizon is a grey band",
+      "updated": "2026-11-29T03:36:19.288"
     },
     {
       "created": "2026-11-28T22:50:44.925",
@@ -11647,6 +11647,90 @@
       "status": "doing",
       "title": "Downhill fills the jar: the cart on three lead jars rolls down a road laid across the beach face, the drum charges them (projects/dune.md)",
       "updated": "2026-11-29T02:59:06.775"
+    },
+    {
+      "created": "2026-11-29T03:36:19.288",
+      "detail": "perfectionist-0190 [fun, high]: Playing Jump in, I pressed each key on the card. Space hops 0.41 m and K/5 work at the mill. After X, P and U, nothing visible happened within 1–2 s: no friend blown over, no paint on the grass after 2 s of walking with P on, and U only showed the line 'Iron drum: 4.5 turns a second on six clay pots!'. No plugin binds Keyboard.p. The spray can that paints whatever it hits (human goal 3) does not exist.\nWhere: plugins/greetings.jl HINT_SHORT, play.jl game_description, Jump in key handling\nSuggestion: Take every dead verb off the card today. Then build P as goal 3's real spray can: particles from Lumi's beak that hit the surfaces they meet and leave paint in a texture that stays, on grass, rocks, friends and the mill.\nDone when: Each key on the card changes something visible within 0.5 s in a UI test with a screenshot per key, and P leaves paint on the ground that is still there 60 s later.\nEvidence: reviews/play190/jump-6-x.png, b-paint.png, b-throw.png, play190/log.txt",
+      "est_minutes": 30.0,
+      "id": 833,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Jump in's card advertises verbs that do nothing: P paint, X sneeze, U throw",
+      "updated": "2026-11-29T03:36:19.288"
+    },
+    {
+      "created": "2026-11-29T03:36:19.288",
+      "detail": "perfectionist-0190 [creatures, high]: In Jump in, Lumi stands inside a round bush in two of my shots. The creatures sheet shows a crab through a spotted mushroom and Truffle's legs over the pier's edge. Truffle snaps 0.38 m in one frame at 11.3 m/s.\nWhere: separation / solid props, pier walking\nSuggestion: Make bushes and mushroom clusters solid like the mill post (a radius from each mesh), keep walkers on the pier's footprint, and cap step speed.\nDone when: live_motion: 10 of 10 moving well; 30 s of Jump in wandering with screenshots every 3 s shows Lumi never overlapping a bush.\nEvidence: reviews/play190/jump-6-x.png, jump-7-giant.png; reviews/motion/p190-live/creatures.png, motion.png",
+      "est_minutes": 30.0,
+      "id": 834,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Lumi and friends stand inside bushes and mushrooms, legs off the pier",
+      "updated": "2026-11-29T03:36:19.288"
+    },
+    {
+      "created": "2026-11-29T03:36:19.288",
+      "detail": "perfectionist-0190 [animation, medium]: In 'Sails by the pots' the sails move almost half of their 90-degree symmetry each frame. Played back they judder and seem to slow or reverse, in a film captioned 'turns slowly'.\nWhere: plugins/windmill.jl rotor speed, mill films\nSuggestion: Real post mills turn at 10–20 rpm (2.5–5 degrees per frame). Check the rotor speed against CCBlade's tip speed ratio, or blur the sails' motion in the trace.\nDone when: The motion sheet of a mill film shows a sail turning under 15 degrees between consecutive frames.\nEvidence: reviews/motion/perfectionist-0190/sails-by-the-pots-steps.jpg frames 5–8",
+      "est_minutes": 30.0,
+      "id": 835,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Mill sails strobe: about 45 degrees per frame on four sails reads as a stopped wheel",
+      "updated": "2026-11-29T03:36:19.288"
+    },
+    {
+      "created": "2026-11-29T03:36:19.288",
+      "detail": "perfectionist-0190 [performance, medium]: Idle at 5.5 ms per frame, but in play the HUD showed 23–25 fps in the mini games, 19 fps in Jump in and 11 fps at the mill's K view. The author's own shots also show 12 fps there.\nWhere: windmill / irondrum systems, the mill camera view\nSuggestion: Profile the K view: the windmill's 534 solver substeps per frame, sound chunks, and rebuilding the cog wheel's plots. Cull what is behind the camera.\nDone when: live_status frame p95 under 33 ms while Jump in holds the mill's K view for 10 s.\nEvidence: reviews/play190/b-mill-k1.png (11 fps), jump-7-giant.png (19 fps); tests/shots/windmill-reef-view.png (12 fps)",
+      "est_minutes": 30.0,
+      "id": 836,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Frame rate falls to 11 fps when K cuts to the mill, 19–25 fps in play",
+      "updated": "2026-11-29T03:36:19.288"
+    },
+    {
+      "created": "2026-11-29T04:12:14.997",
+      "detail": "s191 post missed twice: 4 cm sinkage drawn as small ellipsoid ridges does not read. Deform the beach heightfield/sand under each rim (sinkage from physics/steer.jl, deeper where the driven wheels slipped), whole cart in frame, no other wheeled thing near, jars as clear glass with grey plates (no black), leads clipped to lugs. movies/downhill_still.jl pose_jar_cart!(...; sink).",
+      "est_minutes": 15.0,
+      "id": 837,
+      "kind": "feature",
+      "priority": 3,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The sand gives way under the cart: wheels sink into the terrain itself and leave ruts as deep as WheelSand says (retake of 'Stuck in the dry sand')",
+      "updated": "2026-11-29T04:12:14.997"
+    },
+    {
+      "created": "2026-11-29T04:12:15.226",
+      "detail": "media/eyes/session-0191/motion.png: Lumi standing in the pond among bubbles, eyes closed, body yawing back and forth. Find the action (bath/splash/sulk) driving the yaw and smooth it; done when live_motion shows Lumi moving well.",
+      "est_minutes": 15.0,
+      "id": 838,
+      "kind": "feature",
+      "priority": 3,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Lumi in the pond turns back and forth 8 times a second (host motion measure s191: body, beak, face vibrating; beak snaps 0.53 m)",
+      "updated": "2026-11-29T04:12:15.226"
     }
   ]
 }

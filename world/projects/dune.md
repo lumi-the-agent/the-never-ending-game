@@ -1,7 +1,7 @@
 # The cart takes the dune
 
 Goal: (passed s190 'Downhill fills the jar', round 2: surprise 5 fun 6 real 7 toward 8) Push the empty cart up the dune's back and let it roll down with the switch closed: the drum runs as a dynamo, brakes the cart and charges the jar; switch open, it rolls fast and charges nothing. The player finds the slope and gear where the cart arrives slow and the jar gains most: a steep run pushes hard and the jar fizzes (Tafel split into gas), a gentle one stores. Earlier goal (s178): the cart takes the dune on the plank road.
-Next: s190 physics/downhill.jl: full jars fizz (16%: 28% kept), half-drained drink (97%) and brake harder; the real SE beach face (20-25%, 7 m) SLIPS THE BELT and the cart swims. NEXT: a road laid diagonally across the face (survey headings for a 6-10% line 10+ m long), then the cart on jars in the game (cartcord.jl Sim with Downhill's jar_step! as its source, jars drawn on the deck, switch in Jump in), and a film: the same road with the jar full (bubbles, fast) and low (quiet, slow).
+Next: (retake #837) pose the jar cart on beachprints.jl's SandField patch (3.59,-17.40, 3 m) and press its rims into it with SandField.press! for real ruts. s191 physics/steer.jl STEERS the jar cart (tiller -> kingpin -> path over the real ground, Downhill.roll along it, WheelSand's rolling loss and sideways grip per wheel). THE SAND DECIDES, NOT THE LINE: 3 cm oak rims sink 4 mm in firm sand (crr 0.145) and 4 cm in dry (crr 0.45): only straight down on firm sand rolls (-0.99 mAh), diagonals stall and the motor drains the jars. 15 cm rims on firm sand: straight +0.14 mAh, diagonal -0.64. On planks (crr 0.02) every line rolls (straight +0.17, diagonal +0.12) at 2.6 m/s. NEXT: wide sand rims as a part Lumi makes (cartcord drawn wheels 15 cm), wet/dry sand from height above the water, then live steering in Jump in (A/D tiller) with ruts from sinkage.
 
 ## Why the critic did not pass it yet (s178)
 real 6: 'it brakes itself' takes the player's hand off the moment most fun to judge; laying planks must be real building
@@ -97,3 +97,11 @@ deeper. NEXT: start them part-drained (after a level run), then the same fan; th
   movies/downhill_still.jl pose_jar_cart! ended inside them). The survey sampled only the ground: next, survey headings
   that also clear every structure (beachhut, pier, workshop, props: EXTRA_SOLIDS and the plugins' *_AT/*_SPOT), then pose
   the jar cart there (movies/downhill_still.jl: cart pitched by the ground, three jars in series on the deck) and look.
+
+- s191 STEER (physics/steer.jl, Steer.run(G, start, heading, tiller; soil, bw)): beach grid G from the sandbox
+  (media/s191-beachH.txt, -9..7 x -24..-8 every 0.25 m; solids media/s191-beachS.txt; beach hut box x -3.9..-2.0,
+  y -16.4..-14.6). The SE face is only ~1 m tall over 4-5 m (20-25%), water at y -19.5 for x 2..6. Cart 23.1 kg with 3 jars
+  (4.2 kg each), centre of mass 0.22 m, track 0.32: tipping needs 36 deg, never on this beach; sideways the sand gives
+  3-4x what the cross slope asks (worst 30%). Rolling loss is everything: firm sand 3 cm rims crr 0.145, 8 cm 0.110,
+  15 cm 0.089; dry 0.45 / 0.33 / 0.27 (never rolls). A shallower line is a smaller grade against the same sand loss: it
+  stalls. Planks make the line a choice. Still: site/img/stuck-in-the-dry-sand.png (cart sunk 4.1 cm at (4,-16.3)).

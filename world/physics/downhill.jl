@@ -46,8 +46,9 @@ end
 The cart let go at rest on a steady `slope` (negative = downhill) with its drum on `n` jars (circuit `on`) or open.
 """
 function roll(slope; n = 3, on = true, seconds = 20.0, dt = 2e-4, gear = 6.0, r_p = 0.015, r_a = 0.04, T0 = 40.0,
-              drain = 0.0, ground = Float64[], dg = 0.5)
-    s = CartCord.Sim(; L_cord = 0.5, F_clip = 1e9, on, cart = CartCord.Cart(; slope, ground, dg), belt = CartCord.Belt(; r_p, r_a, gear, T0))
+              drain = 0.0, ground = Float64[], dg = 0.5, m = 10.6, crr = 0.02)
+    # s191: m (the jars' own mass aboard, steer.jl) and crr (the sand's rolling loss, WheelSand.towed) can be given
+    s = CartCord.Sim(; L_cord = 0.5, F_clip = 1e9, on, cart = CartCord.Cart(; slope, ground, dg, m, crr), belt = CartCord.Belt(; r_p, r_a, gear, T0))
     s.cord.L = 1e3                                    # no cord: the jars ride on the cart (a short lead's copper only)
     js = jars(n)
     for (p, q) in js                                  # part-drained first: 0.5 A until `drain` of what it held is gone
@@ -61,6 +62,7 @@ function roll(slope; n = 3, on = true, seconds = 20.0, dt = 2e-4, gear = 6.0, r_
     drawn = 0.0; stored = 0.0; gas = 0.0
     Rjar = s.st.Rw + 2s.b.R_contact
     xend = isempty(ground) ? Inf : (length(ground) - 1) * dg - 0.3
+    xs = Float64[]; vs = Float64[]; tnext = 0.0
     while s.t < seconds && s.cart.x < xend               # a real road ends where its samples do (the waterline)
         s.st.E = V; s.st.Rloop = Rjar
         CartCord.step!(s, dt)                         # its pot bookkeeping is overwritten next line: no pots here
@@ -68,10 +70,11 @@ function roll(slope; n = 3, on = true, seconds = 20.0, dt = 2e-4, gear = 6.0, r_
         V, st_, g_ = jar_step!(js, I, dt)
         I > 0 && (drawn += I * dt)
         stored += st_; gas += g_
+        s.t >= tnext && (push!(xs, s.cart.x); push!(vs, s.cart.v); tnext += 0.05)
     end
     held1 = sum(Plante.held(p, q, AREA) for (p, q) in js) / n
     (; slope, n, on, gear, t = s.t, v = s.cart.v, x = s.cart.x, I = s.st.I, drawn, stored, gas, dheld_mAh = 1e3 * (held1 - held0),
-       slipping = s.belt.slipping, events = s.events)
+       slipping = s.belt.slipping, events = s.events, xs, vs)
 end
 
 function survey(; n = 3, seconds = 20.0, drain = 0.0, gears = (6.0, 10.0))
