@@ -1,0 +1,22 @@
+{"ideas": [
+{"title": "Drive it on the jars",
+ "goal": "Close the switch and the cart drives itself off the plank and up the dune on its three lead jars: you choose how many plates are formed and how the load sits, and it grinds to a stop exactly where the charge says, so the next build is a different answer",
+ "toward": "the big goal's core: the cart 'drives because the parts do, and stops when the charge runs out', on the solved body for the first time",
+ "idea": "The drum motor becomes a joint motor on the solved rear axle: its torque is k times the current that physics/circuit.jl solves from the jars' Plante EMF and internal resistance minus the motor's own back-EMF from the axle's solved spin; the jars drain by that current (Plante.discharge!), the sand under each rim answers by Bekker and Janosi; the wheels slip and dig when the torque beats the sand's shear",
+ "form": "a mechanic on the solved cart in Jump in (switch with E) and a traced film of the cart slowing to a stop on the dune face"},
+{"title": "Brake on the way down, and climb on what you caught",
+ "goal": "Roll the loaded cart down one dune face with a lever: pull it and the drum dynamo brakes the rear axle and charges the jars; pull too hard and the rims lock and plough. What you caught decides whether it gets over the next crest",
+ "toward": "braking that charges the plates, and a charge that changes the next climb (road: gears, braking that charges the plates)",
+ "idea": "The same joint motor run as a generator: the lever sets the field resistance, the circuit solver gives the charging current from the axle's solved spin, its torque brakes the axle, Plante.charge! fills the jars; lock-up comes from the Janosi shear limit under the rim, not a threshold. The jars' charge carries into the climb on the next face in the same run",
+ "form": "a lever in Jump in; a traced film down one face and up the next"},
+{"title": "Lumi loads the jars with its own wings",
+ "goal": "Lumi lifts each 4 kg jar onto the deck with both wings: grip too lightly and it slips through, set it half on the rail and it tips; the player steers where it goes down",
+ "toward": "Lumi building its cart part by part with hands that really hold (the big goal's 'Lumi builds an electric cart from what the island has')",
+ "idea": "Lumi's wing tips as PrintSim bodies on joint motors (PD torques with a strength limit) in the same solve as the jar and the deck; the grip is contact friction, the jar's weight pulls the wings down and Lumi's body leans back because its joints carry the load",
+ "form": "Lumi's body in the solver; a traced film of the lift"},
+{"title": "Tie the load down with a real cord",
+ "goal": "Wind a cord round the jars and the rail before a run: slack and they still walk, wrapped twice round the rail it holds by friction alone; the friends then pull the same cord to tow the cart up the dune",
+ "toward": "the big goal's dune climb with the friends pulling, and a general rope the whole island can use",
+ "idea": "A cord as a chain of short PrintSim capsule bodies on ball joints; its grip on the rail is contact friction over the wrap (the capstan effect comes out of the solve), its tension is read from the joints",
+ "form": "a craft step in Jump in and a traced film of the tow"}
+]}

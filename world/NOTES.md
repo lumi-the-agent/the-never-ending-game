@@ -1905,3 +1905,10 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
 - PrintSim body_gap's sign (pseudonormals) is the closed mesh's ONLY at the closest face. Any second face kept for a
   vertex can call it inside while it is outside. Gaps between boxes (deck boards 8.6 mm apart) catch polygon rims whose
   corner spacing (32-gon r 6 cm: 11.8 mm) is wider than the gap: a corner drops in and meets a side face.
+- (s195) PrintSim BodySolver body-body CCD had a hole: body_ccd_bound! returned early when the POINT's own travel was
+  under a quarter band, so a still point (a cart's deck edge) was never checked against ANOTHER body sweeping through
+  it (a tipping jar's base): vertices ended inside, barrier Inf, island frozen. Fixed: the early return only skips static
+  targets, and a body-pair cap also lowers the sweeping body's island bound. Diagnose a BodySolver freeze in 1 minute:
+  e = Array(s.energy); entry = idx - nbodies; point = (entry-1) ÷ SLOTS + 1, slot = (entry-1) % SLOTS + 1; then
+  contacts.mesh[slot, point], colliders.point_owner[point], points, point_normal (s195 projects/cartbody.md).
+- (s195) A worker still of a solved run (cartbody_still, 960x540, 64 spp) took 80 s: look at a traced frame BEFORE a film.

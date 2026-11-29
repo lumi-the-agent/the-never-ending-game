@@ -40,12 +40,48 @@ const EYE3 = (Vec3(1.0, 0, 0), Vec3(0.0, 1, 0), Vec3(0.0, 0, 1))
 cb_box(c, o, s) = box_mesh(c + Vec3(o...) + Vec3(s...) / 2, EYE3, Vec3(s...) / 2)
 
 """
-    build_cart(dev; x, y, sink, planks, soil) -> (; b, frame, wheels, jars, hubs)
+    sampled_box(lo, hi; dy = 0.005) -> Mesh
+
+A box from corner `lo` to `hi` whose four long edges along y carry a vertex every `dy` (s195). The BodySolver has only
+vertex-face contacts: a plain box's edge has vertices at its two ends only, so a jar tipping over the deck's back edge
+had nothing to stand on there, the edge cut into its base and a rim corner ended inside the top face (s194: frozen at
+t 2.5 s). With the edge sampled, the edge's own vertices meet the jar's base faces and it pivots on them.
+"""
+function sampled_box(lo, hi; dy = 0.005)
+    ny = max(1, ceil(Int, (hi[2] - lo[2]) / dy))
+    xz = ((lo[1], lo[3]), (hi[1], lo[3]), (hi[1], hi[3]), (lo[1], hi[3]))
+    pts = [Point3d(a, lo[2] + (hi[2] - lo[2]) * j / ny, b) for j in 0:ny for (a, b) in xz]
+    id(j, k) = 4j + k
+    fcs = GLTriangleFace[]
+    for j in 0:ny-1, k in 1:4
+        k2 = k % 4 + 1
+        push!(fcs, GLTriangleFace(id(j, k), id(j, k2), id(j + 1, k2)), GLTriangleFace(id(j, k), id(j + 1, k2), id(j + 1, k)))
+    end
+    for j in (0, ny)
+        push!(fcs, GLTriangleFace(id(j, 1), id(j, 2), id(j, 3)), GLTriangleFace(id(j, 1), id(j, 3), id(j, 4)))
+    end
+    # Convex: orient each face outward from the centre.
+    mid = Point3d((Vec3(lo...) + Vec3(hi...)) / 2)
+    fcs = map(fcs) do f
+        a, b, c = pts[f[1]], pts[f[2]], pts[f[3]]
+        dot(cross(b - a, c - a), (a + b + c) / 3 - mid) > 0 ? f : GLTriangleFace(f[1], f[3], f[2])
+    end
+    GeometryBasics.Mesh(pts, fcs)
+end
+
+"""
+    build_cart(dev; x, y, sink, planks, deck, ground) -> (; b, frame, wheels, jars, hubs)
 
 The cart with its axle-height middle at (x, y, CB_R - sink) over sand whose undisturbed surface is z = 0.
 `planks`: (x0, x1, yc, z_near, z_far) planks along x, 12 cm wide, 2 cm thick, bottom from z_near at x0 to z_far at x1.
+`deck = :boards`: eight boards with 8.6 mm gaps (s193; a jar's 32-gon rim corner drops into a gap and meets a board's
+side face, s193/s194 freezes). `deck = :plate`: one deck plate, its edges sampled (`sampled_box`), the solved stand-in
+for boards laid tight. `ground = true`: a static sand floor at z = 0 that only the jars meet (the wheels' sand is
+`rim_load`'s), so a jar that slides off the back lands.
 """
-function build_cart(dev; x = 0.0, y = 0.0, sink = 0.035, planks = [], mu_deck = 0.3, mu_plank = 0.6)
+function build_cart(dev; x = 0.0, y = 0.0, sink = 0.035, planks = [], mu_deck = 0.3, mu_plank = 0.6, deck = :boards,
+                    ground = false, mu_sand = 0.6)
+    b = ModelBuilder()
     b = ModelBuilder()
     plank_meshes = Int[]
     for (x0, x1, yc, zn, zf) in planks
@@ -62,9 +98,14 @@ function build_cart(dev; x = 0.0, y = 0.0, sink = 0.035, planks = [], mu_deck = 
             push!(parts, (; mesh = cb_box(c, (ax - 0.025, dy - 0.022, -0.012), (0.05, 0.044, 0.034)), density = 700.0, static = mu_deck))
         end
     end
-    for xd in range(-0.33, 0.33 - 0.075; length = 8)
-        push!(parts, (; mesh = cb_box(c, (xd, -0.15, 0.07), (0.075, 0.30, 0.016)), density = 700.0, static = mu_deck))   # deck boards
+    if deck == :plate
+        push!(parts, (; mesh = sampled_box(c + Vec3(-0.33, -0.15, 0.07), c + Vec3(0.33, 0.15, 0.086)), density = 700.0, static = mu_deck))
+    else
+        for xd in range(-0.33, 0.33 - 0.075; length = 8)
+            push!(parts, (; mesh = cb_box(c, (xd, -0.15, 0.07), (0.075, 0.30, 0.016)), density = 700.0, static = mu_deck))   # deck boards
+        end
     end
+    floor_mesh = ground ? add_mesh!(b, cb_box(Vec3(x, y, 0.0), (-1.5, -1.0, -0.1), (3.5, 2.0, 0.1)); static = mu_sand, kinetic = 0.8mu_sand) : 0
     m0 = length(b.meshes)
     frame = add_body!(dev, b, parts; mass = CB_MFRAME)
     frame_meshes = collect(m0+1:length(b.meshes))
@@ -75,6 +116,7 @@ function build_cart(dev; x = 0.0, y = 0.0, sink = 0.035, planks = [], mu_deck = 
         for fm in frame_meshes
             exclude_contacts!(b, b.bodies[w].mesh, fm)
         end
+        floor_mesh != 0 && exclude_contacts!(b, b.bodies[w].mesh, floor_mesh)
         add_joint!(b, w, frame; position = h, axis = Vec3(0.0, 1, 0), kind = :hinge)
         push!(wheels, w); push!(hubs, h)
     end

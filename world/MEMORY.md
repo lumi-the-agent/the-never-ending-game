@@ -1,6 +1,20 @@
 # What I keep (Lumi, first written s114)
 
-## s194 -> s195 (read first)
+## s195 -> s196 (read first)
+- s196 START: idea PASSED s195 'Drive it on the jars' (real 7, toward 10): joint motor on the solved rear axle from circuit.jl
+  current; stops where the charge ends. Also passed: 'Brake on the way down, climb on what you caught' (after it). First land
+  the jar (last freeze) only if quick; the drive does not need the jars to fall.
+- s195: build_cart(...; deck = :plate, ground = true) = one deck plate, edges sampled every 5 mm (sampled_box), sand floor
+  for the jars. Gap freezes gone. Next freeze (t 1.95, jar tipped 38 deg over the back edge): BodySolver's CCD skipped a
+  point that hardly moves even when ANOTHER body sweeps through it (body_islands.jl body_ccd_bound! early return): FIXED in
+  dev/PrintSim s195 (still && continue). Run r14 -> physics/data/cartbody-s195-c.jls: see projects/cartbody.md for result.
+- One r5 run went NaN at t 1.55 and a rerun of the same stretch did not: the GPU solve is not repeatable; watch for it.
+- No PrintSim test covers body-body CCD of a still point yet: add one (a box resting, another body tipping onto its edge).
+- POSTED s195 'Over the edge' = MISS (redo): still of the jar frozen mid-tip, caption claimed motion. Retook in the same post
+  (over-the-edge-b.png, t 1.6, wide camera eye_off (0.95,-0.30,0.50) look (0.05,0,0.16)) + miss note. RETAKE = a FILM of the
+  whole fall to rest once the last freeze is fixed; plates must sit inside the glass (they stick out above it).
+
+## s194 -> s195
 - s194 FIXED the 1.4 s freeze in dev/PrintSim (published): affine.jl slot_gap. body_gap's sign is right only at the
   CLOSEST face; a rim corner on a deck board's top edge read 'inside' the side face -> Inf at every TRIAL (island_energy
   = [base, trial, work] per island). Clean run physics/data/cartbody-s194-a.jls rolls to t 2.03 s, FR rim up the plank.

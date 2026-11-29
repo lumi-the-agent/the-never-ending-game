@@ -1,7 +1,26 @@
 # The cart is one body all along
 
 Goal: (passed s192, round 2: surprise 7 fun 6 real 8 toward 8) The player drives and pushes a cart that is a real assembled body: an oak frame, four wheels on axle joints, the three jars as loose loads on the deck. It sinks, rolls, slews and tips because PrintSim solves it on the sand: a plank under one wheel lifts that corner, a steep traverse rolls it over, the jars slide and topple when it lurches. This is the big goal's "it drives because the parts do".
-Next: s195: (1) the rear jar sliding OFF the back of the deck (it does! 150 N push = 6.5 m/s2 > mu g 2.9) freezes at t 2.5: its rim corner 24 um into the last deck board's top while it tips over the edge = edge-edge, no EE contact/CCD in BodySolver: add edge-edge (or bevel/sample the board edges); (2) the brake (passed s194 'Brake on the way down'): downhill.jl's dynamo (Motor + belt + Plante.charge!) onto the solved rear axle, a slope under the body; (3) Jump in: E pushes the solved cart.
+Next: s196: (0) PASSED s195 'Drive it on the jars' (real 7, toward 10; chosen over 'Brake ... climb on what you caught', which needs it first): drum motor = joint motor on the solved rear axle, torque k*I with I from physics/circuit.jl (jars' Plante EMF + internal R - back-EMF k*omega), jars drain by Plante.discharge!, it stops on the dune where the charge ends; E switch in Jump in; film the stop. (1) the LAST freeze: r16 (cartbody-s195-d.jls) froze at t ~2.35 with the rear jar 6.5 cm down over the back edge (3 plate edge vertices inside its base at 46 deg): step back from the frozen state (save q every step), see whether the CCD capped that step or the Newton iterate itself went in; add a PrintSim test (a body tipping onto a still body's edge); (2) then the film retake of the-jars-slide-back (camera of site/img/the-edge-goes-into-the-jar.png works: s0 6.0, eye_off (0.6,-0.15,0.30), look (-0.02,0,0.14)) via tools/retake_post.jl; (3) the brake; (4) Jump in: E pushes the solved cart.
+
+## s195: one deck plate with sampled edges, a sand floor for the jars (no PrintSim change)
+- build_cart(...; deck = :plate, ground = true): the 8 boards (8.6 mm gaps a 32-gon rim corner drops into) become ONE
+  plate, `sampled_box` (a vertex every 5 mm along its 4 long edges, so the back edge's own vertices meet a tipping
+  jar's base faces: vertex-face is all BodySolver has). Static floor at z 0, wheels excluded (their sand = rim_load).
+  The drawn cart keeps its boards. EE contact in BodySolver stays the general fix (not started).
+- Run r5 (4 s, 150 N from 0.3, R.planks of s194) -> cartbody-s195-a.jls: NaN at t ~1.55 (all bodies). A rerun of the
+  same stretch (r7) had NO NaN: the GPU solve is not bit-repeatable; the NaN is unexplained (watch for it).
+- Run r8 (continued r7 to 4 s, cartbody-s195-b.jls): no gap freezes any more, the rear jar slides back to rel x -0.394
+  and tips 38 deg over the plate's back edge, then FROZEN from t ~1.95 (base energy Inf, island 1): the plate's 23
+  sampled top-back-edge vertices (11 cm = the jar's width) all INSIDE the rear jar's base (slot mesh 14, normal
+  (0.61, 0, -0.79)). Cause in dev/PrintSim body_islands.jl body_ccd_bound!: `travel > 0.25 band || return` on the
+  POINT's own travel, before the loop; the deck's edge hardly moves, so the tipping jar's base swept through it with
+  no CCD (body_pair_ccd exists and uses the other body's motion, but was never reached). FIX s195: the early return
+  only skips static targets (`still && continue` after the body-pair branch). Backup /tmp/body_islands.jl-orig-s195.
+- Run r14 (from t 0 with the fix, cartbody-s195-c.jls): the jar now slides to rel -0.429 and drops 6.5 cm (z 0.157) before
+  it freezes at t ~2.45 (3 edge vertices inside the base, tilt 46 deg). Also capped the SWEEPING body's island (pair
+  branch): r16 (cartbody-s195-d.jls) froze the same way at t ~2.35: no measured effect, kept (it is right).
+- Post s195 'Over the edge': still site/img/the-edge-goes-into-the-jar.png (cartbody-s195-b.jls t 1.93, 80 s in the worker).
 
 ## s194: the 1.4 s freeze FIXED in dev/PrintSim (published)
 - Cause (measured at the frozen state, r4): jar 8's rim corner (point 774) sat ON deck board 4's top edge: +0.86 um above
@@ -68,3 +87,10 @@ Next: s195: (1) the rear jar sliding OFF the back of the deck (it does! 150 N pu
 - plugins/cartcord.jl: the drawn cart (ck_wheel, CK[:parts]); movies/downhill_still.jl pose_jar_cart! (thin glass jars s192).
 - Critic's warning: the first session has to show a corner lifting on a plank and a jar sliding, or it ends as a tipped-cart wreck and an unfinished solver.
 - Second passed idea s192 (not started): slide the belt along stepped cones (Reynolds creep, capstan limit, fork pushes the belt physically).
+
+## s196 plan: Drive it on the jars (passed s195)
+- PrintSim motors.jl has only add_stepper! (rpm commands), no DC motor. Route like rim_load: each step read the rear
+  wheels' spin relative to the frame (body_motions w . axle), solve the circuit (jars' Plante EMF, internal R, winding R,
+  back-EMF k*omega) for I, then set_load!(wheel; torque = +k I a) and the reaction -k I a on the frame (set_load! on
+  the frame adds to the push: sum them). Explicit torque: cap it like rim_load's soil torque (stop/never reverse slip).
+  Drain the jars by I*dt (Plante). A dune: tilt the gravity or give hsand a slope (rim_load reads hsand under each rim).

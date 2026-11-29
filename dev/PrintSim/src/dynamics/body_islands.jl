@@ -289,7 +289,10 @@ function body_ccd_bound!(bound, q, base, model, C, one, σ::Float32, island)
         p1 = affine_point(q, body, u, one[1])
         travel = norm(approximate(p1) - approximate(p0))
         band = RANGE * σ
-        travel > 0.25f0 * band || return nothing
+        # A point that hardly moves can still be swept by another moving body (s195: a cart's deck edge stood still
+        # while a tipping jar's base swung down through it; the early return skipped that pair, 23 edge vertices
+        # ended inside the base, the barrier went Inf and the island froze). Only static targets need own travel.
+        still = travel <= 0.25f0 * band
         target = 0.5f0 * band
         cap = 1.0f0
         for mesh in Int32(1):Int32(C.meshes)
@@ -297,9 +300,13 @@ function body_ccd_bound!(bound, q, base, model, C, one, σ::Float32, island)
             (mesh == own || C.excluded[own, mesh] != 0 || model.dynamic_mesh[mesh] == 0x02) && continue
             other == body && continue
             if other != 0 && model.fixed[other] == 0x00
-                cap = min(cap, body_pair_ccd(q, base, model, C, one, mesh, other, p0, p1, travel, band, target))
+                # The sweeping body may be in another island: cap its step too, not only this point's body's.
+                pc = body_pair_ccd(q, base, model, C, one, mesh, other, p0, p1, travel, band, target)
+                pc < 1.0f0 && (Atomix.@atomic :monotonic min(bound[island_of(island, other)], reinterpret(UInt32, max(pc, 0.0f0))))
+                cap = min(cap, pc)
                 continue
             end
+            still && continue
             box_distance2(approximate(p1), C.lo[C.root[mesh]], C.hi[C.root[mesh]]) > (travel + band)^2 && continue
             t1, _, t2, _ = near_triangles(C, mesh, p1, travel + band)
             for candidate in Int32(1):Int32(2)

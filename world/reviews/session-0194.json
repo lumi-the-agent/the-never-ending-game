@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "A cart with three loose glass jars is pushed off by an invisible 150 N force, rolls about half a metre away from the camera, and the jars stay put until the last frame, when the rear jar tips over the back edge and the film cuts mid-fall. Only that last instant shows what the title promises, and the post admits the solver stops right there.",
+ "real_change": "The session changed no plugins, so I had no new code to check. Going by the film: the cart's frame, four wheels and three jars move as separate bodies, the wheels turn as the cart moves forward, and the rear jar falls behind as the cart speeds up, which points to real contact and inertia rather than a keyframed jar. The push has no source in the scene; it is a force applied in code. The copper leads look drawn: they stretch between the jars and the box and up out of frame without hanging or swinging.",
+ "surprise": 4,
+ "surprise_why": "Loose cargo that lags behind a cart because of its own inertia is a real step up from the earlier cart posts, but it shows up in one tilt in the last 0.3 s and the island has rolled this cart several times already.",
+ "fun": 3,
+ "fun_why": "For about 4.8 s a cart drifts away with nothing pushing it and nothing happening on its deck; the one interesting moment, the jar going over, is cut off before it lands, so there is nothing to watch again for.",
+ "real": 5,
+ "real_why": "Wheels on their own axles, a body pushed by a force and cargo held only by contact look like a real multibody simulation, but it fails at the point where it gets interesting (the solver stops when the jar leans past the edge), and with no code changed this session I could not confirm more than one setup.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The film stops in the middle of the event it is named after. The rear jar is caught half tipped over the back edge and the film ends there: it never falls, never lands and never comes back to rest, so the motion has no ending.",
+   "where": "the-cart-rolls-as-one-body-b, last storyboard frame / final frame at 5.1 s",
+   "evidence": "In the final frame the rear jar leans about 25\u00b0 backwards past the deck edge, over the rear axle. Every earlier frame shows the jars standing still on the deck. The caption itself says this is 'where my solver still stops'.",
+   "suggestion": "Fix the solver so it gets through the lean, and show the jar sliding, tipping and landing in the sand (or being caught by a rail on the deck) before you post it under this title."
+  },
+  {
+   "severity": "medium",
+   "what": "The cart starts rolling with nothing in the picture to cause it, and it barely gets anywhere. Seen from this angle the 'unseen push' looks like the cart drifting off on its own, and from the default camera it moves only about a cart length away and to the side.",
+   "where": "the-cart-rolls-as-one-body-b, storyboard frames 1-16",
+   "evidence": "The 25%, 50% and 75% frames differ only by a small shift up and to the right; there is no friend, rope or slope behind the cart. A black blob of some cropped foreground object also sits at the bottom of every frame.",
+   "suggestion": "Have a friend or the drum motor push the cart where we can see it, or put it on a slope. Frame the shot from the side so the jars' backward slide on the deck is big in the picture, and take the stray object out of the foreground."
+  },
+  {
+   "severity": "medium",
+   "what": "The jar parts look half drawn. The copper leads are straight lines that run from the jar tops up and out of frame into the air, and the dark plates stand taller than the glass. When the rear jar tips, its plates and glass also seem to pass through the rear frame and wheel.",
+   "where": "the-cart-rolls-as-one-body-b-at-25.jpg and the final frame",
+   "evidence": "At 25% orange lines run from the jars to the upper left and attach to nothing visible. The black plates stick out above every jar's rim. In the last frame the tipped jar overlaps the rear wheel and axle beam.",
+   "suggestion": "Make the leads cables that sag and follow the jars as they move, size the plates to fit inside the glass, and give the jar a collider against the cart's frame and wheels."
+  }
+ ],
+ "addressed": true,
+ "response": "s195: not fixed yet. The film can only end with the jar landing once the solve gets past the tip; s195 fixed the deck gaps and one CCD hole (the jar now drops 6.5 cm over the edge) but it still freezes at t 2.35. The retake (friend pushing, close camera of site/img/the-edge-goes-into-the-jar.png, leads hidden) goes into the same post when a run lands the jar (todo: The cart's rear jar lands)."
+}

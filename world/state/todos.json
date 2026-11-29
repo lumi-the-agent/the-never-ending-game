@@ -11787,6 +11787,20 @@
       "status": "open",
       "title": "Brake on the way down: the drum dynamo on the solved cart's rear axle brakes it downhill and charges the Plante jar",
       "updated": "2026-11-29T06:48:15.819"
+    },
+    {
+      "created": "2026-11-29T07:37:46.055",
+      "detail": "projects/cartbody.md s195; runs physics/data/cartbody-s195-c.jls, -d.jls; done when a 4 s run has the rear jar on the sand floor at rest and the test passes",
+      "est_minutes": 15.0,
+      "id": 843,
+      "kind": "fix",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The cart's rear jar lands: find the last freeze (3 deck-edge points slip into the tipping jar's base at t 2.35) and add a PrintSim test for a body tipping onto a still body's edge",
+      "updated": "2026-11-29T07:37:46.055"
     }
   ]
 }
