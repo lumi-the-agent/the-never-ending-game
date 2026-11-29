@@ -70,6 +70,20 @@ the wheel slides past the finger while the finger pushes it aside and carries it
     return vn < 0 ? v - vn * n : v
 end
 
+"""
+The force the clay puts on a fingertip this step: the momentum tip_bc takes out of the grid nodes inside it, per dt,
+reversed (what the tip does to the clay, the clay does to the tip). Call after step! (grid holds vⁿ, f, m).
+"""
+@inline function tip_push(x, m, vn, f, mi, dt, ω, zw, rw, c, rt, vt)
+    vtrial = wheel_bc(x, vn + (f * mi) * dt, ω, zw, rw)
+    return (m / dt) * (vtrial - tip_bc(x, vtrial, c, rt, vt))
+end
+function tip_reaction(grid, dt, prm, c, vt)
+    (; ω, zw, rw, rt) = prm
+    return reduce(+, tip_push.(grid.x, grid.m, grid.vⁿ, grid.f, grid.m⁻¹, dt, ω, zw, rw, Ref(c), rt, Ref(vt));
+                  init = zero(Vec{3,T}))
+end
+
 function step!(grid, ps, weights, dt, prm)
     (; G, K, τy, ηp, ω, zw, rw, gz, c1, c2, v1, v2, rt) = prm
     update!(weights, ps, grid.x)
@@ -79,7 +93,7 @@ function step!(grid, ps, weights, dt, prm)
         f[i]  = @∑ -V[p] * σ[p] * ∇w[ip] + w[ip] * m[p] * Vec(zero(T), zero(T), gz)
         m⁻¹[i] = inv(m[i]) * !iszero(m[i])
         vⁿ[i]  = wheel_bc(x[i], mv[i] * m⁻¹[i], ω, zw, rw)
-        v[i]   = tip_bc(tip_bc(wheel_bc(x[i], vⁿ[i] + (f[i] * m⁻¹[i]) * dt, ω, zw, rw), c1, rt, v1), c2, rt, v2)
+        v[i]   = tip_bc(x[i], tip_bc(x[i], wheel_bc(x[i], vⁿ[i] + (f[i] * m⁻¹[i]) * dt, ω, zw, rw), c1, rt, v1), c2, rt, v2)
     end
     @G2P grid=>i ps=>p weights=>ip begin
         v[p] += @∑ w[ip] * (v[i] - vⁿ[i])
@@ -102,10 +116,10 @@ rising at u m/s to ztop: the wall turns through the pinch and is thinned and car
 """
 function clay_wall(; H = 0.24, wall = 0.005, dthick = 0.0012, R = 0.045, h = 0.0025, rpm = 90.0, t_end = 1.6,
                    every = 0.04, ρ = 1800.0, G = 6e4, K = 4e5, τy = 1500.0, ηp = 60.0, ramp = 0.15,
-                   out = nothing, pull = nothing)
+                   out = nothing, pull = nothing, margin = 0.06, react = false)
     T = ClayWall.T
     zw = T(2h)                                             # the wheel head's top: two cells of floor below
-    ext = R + wall + 0.06
+    ext = R + wall + margin                                # room round the pot: clay flung past it would freeze
     mesh = CartesianMesh(T, T(h), (-ext, ext), (-ext, ext), (0, zw + H + 0.04))
     grid = generate_grid(ClayWall.GridProp, mesh)
     ps = generate_particles(ClayWall.ParticleProp, grid.x)
@@ -125,7 +139,7 @@ function clay_wall(; H = 0.24, wall = 0.005, dthick = 0.0012, R = 0.045, h = 0.0
     gg, pg, wg = mantle(grid), mantle(ps), mantle(weights)
     c = sqrt((K + 4G / 3) / ρ)
     dt = T(0.4h / (c + ω * (R + wall)))
-    frames = Matrix{Float32}[]; times = Float64[]; tipframes = Any[]
+    frames = Matrix{Float32}[]; times = Float64[]; tipframes = Any[]; reactions = Any[]
     far = Vec{3,T}(10, 10, 10); still = zero(Vec{3,T})
     function tipsat(t)
         (; gap, rt, t_close, u, z0, ztop) = pull
@@ -150,12 +164,15 @@ function clay_wall(; H = 0.24, wall = 0.005, dthick = 0.0012, R = 0.045, h = 0.0
         c1, c2, v1, v2, rt = tips(t, dt)
         prm = (; G = T(G), K = T(K), τy = T(τy), ηp = T(ηp), ω, zw, rw = T(0.15), gz, c1, c2, v1, v2, rt)
         ClayWall.step!(gg, pg, wg, dt, prm)
+        if react && pull !== nothing                       # the clay's push on each fingertip (N), every step
+            push!(reactions, (t, ClayWall.tip_reaction(gg, dt, prm, c1, v1), ClayWall.tip_reaction(gg, dt, prm, c2, v2)))
+        end
         t += dt; steps += 1
     end
     snap!()
     KA.synchronize(Mantle.Device())
     prm = (; H, wall, dthick, R, h, rpm, ρ, G, K, τy, ηp, dt, steps, seconds = time() - t0, zw)
-    r = (; frames, times, prm, n, tipframes, pull)
+    r = (; frames, times, prm, n, tipframes, pull, reactions)
     out === nothing || serialize(out, r)
     return r
 end

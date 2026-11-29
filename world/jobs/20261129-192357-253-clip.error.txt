@@ -1,0 +1,72 @@
+KeyError: key Base.PkgId(Base.UUID("98f94333-fa9f-48a9-ad80-1c66397b2b38"), "Tensorial") not found
+Stacktrace:
+  [1] getindex
+    @ ./dict.jl:477 [inlined]
+  [2] macro expansion
+    @ ./lock.jl:376 [inlined]
+  [3] root_module(key::Base.PkgId)
+    @ Base ./loading.jl:2636
+  [4] deserialize_module(s::Serialization.Serializer{IOStream})
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:1031
+  [5] handle_deserialize(s::Serialization.Serializer{IOStream}, b::Int32)
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:933
+  [6] deserialize(s::Serialization.Serializer{IOStream})
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:851
+  [7] deserialize_datatype(s::Serialization.Serializer{IOStream}, full::Bool)
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:1543
+  [8] handle_deserialize(s::Serialization.Serializer{IOStream}, b::Int32)
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:904
+  [9] deserialize(s::Serialization.Serializer{IOStream})
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:851
+ [10] handle_deserialize(s::Serialization.Serializer{IOStream}, b::Int32)
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:911
+ [11] deserialize(s::Serialization.Serializer{IOStream})
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:851
+ [12] (::Serialization.var"#deserialize_tuple##0#deserialize_tuple##1"{Serialization.Serializer{IOStream}})(i::Int64)
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:1010
+ [13] ntupleany(f::Serialization.var"#deserialize_tuple##0#deserialize_tuple##1"{Serialization.Serializer{IOStream}}, n::Int64)
+    @ Base ./ntuple.jl:45
+ [14] deserialize_tuple(s::Serialization.Serializer{IOStream}, len::Int64)
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:1010
+ [15] handle_deserialize(s::Serialization.Serializer{IOStream}, b::Int32)
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:894
+ [16] deserialize_fillarray!(A::Vector{Any}, s::Serialization.Serializer{IOStream})
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:1404
+ [17] deserialize_array(s::Serialization.Serializer{IOStream})
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:1396
+ [18] handle_deserialize(s::Serialization.Serializer{IOStream}, b::Int32)
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:902
+ [19] deserialize(s::Serialization.Serializer{IOStream}, t::DataType)
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:1658
+ [20] handle_deserialize(s::Serialization.Serializer{IOStream}, b::Int32)
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:915
+ [21] deserialize(s::Serialization.Serializer{IOStream})
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:851
+ [22] handle_deserialize(s::Serialization.Serializer{IOStream}, b::Int32)
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:957
+ [23] deserialize
+    @ ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:851 [inlined]
+ [24] deserialize(s::IOStream)
+    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:838
+ [25] open(f::typeof(Serialization.deserialize), args::String; kwargs::@Kwargs{})
+    @ Base ./io.jl:412
+ [26] open
+    @ ./io.jl:409 [inlined]
+ [27] deserialize
+    @ ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:848 [inlined]
+ [28] clay_wall_film(path::String; data::String, at::Tuple{Float64, Float64}, eye_off::Tuple{Float64, Float64, Float64}, look::Tuple{Float64, Float64, Float64}, size::Tuple{Int64, Int64}, samples::Int64, hour::Float64, fps::Int64, hold::Int64, stride::Int64, clay::Tuple{Float64, Float64, Float64}, clay_rough::Float64, wood_color::Tuple{Float64, Float64, Float64}, rpm::Float64)
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/clay_wall_film.jl:18
+ [29] invokelatest
+    @ ./Base_compiler.jl:250 [inlined]
+ [30] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:211
+ [31] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:370
+ [32] top-level scope
+    @ none:1
+ [33] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [34] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:283
+ [35] _start()
+    @ Base ./client.jl:550

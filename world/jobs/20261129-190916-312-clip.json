@@ -1,0 +1,45 @@
+{
+  "cause": "failed process: Process(`timeout 600 ffmpeg -y -loglevel error -framerate 24 -i /tmp/jl_3AkVNX/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart /sim/Programmieren/SimGame/world/media/s206/clay-preview.mp4`, ProcessExited(254)) [254]\n",
+  "created": "2026-11-29T19:09:16.312",
+  "error": "failed process: Process(`timeout 600 ffmpeg -y -loglevel error -framerate 24 -i /tmp/jl_3AkVNX/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart /sim/Programmieren/SimGame/world/media/s206/clay-preview.mp4`, ProcessExited(254)) [254]\n\nStacktrace:\n  [1] pipeline_error\n    @ ./process.jl:597 [inlined]\n  [2] run(::Cmd; wait::Bool)\n    @ Base ./process.jl:512\n  [3] run\n    @ ./process.jl:509 [inlined]\n  [4] clay_wall_film(path::String; data::String, at::Tuple{Float64, Float64}, eye_off::Tuple{Float64, Float64, Float64}, look::Tuple{Float64, Float64, Float64}, size::Tuple{Int64, Int64}, samples::Int64, hour::Float64, fps::Int64, hold::Int64, stride::Int64, clay::Tuple{Float64, Float64, Float64}, clay_rough::Float64, wood_color::Tuple{Float64, Float64, Float64}, rpm::Float64)\n    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/clay_wall_film.jl:86\n  [5] invokelatest\n    @ ./Base_compiler.jl:250 [inlined]\n  [6] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:211\n  [7] run_worker(; root::String, kinds::Nothing, skip::Vector{String})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:370\n  [8] top-level scope\n    @ none:1\n  [9] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [10] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [11] _start()\n    @ Base ./client.jl:550",
+  "error_file": "/sim/Programmieren/SimGame/world/jobs/20261129-190916-312-clip.error.txt",
+  "finished": "2026-11-29T19:09:49.270",
+  "id": "20261129-190916-312-clip",
+  "kind": "clip",
+  "params": {
+    "call": "clay_wall_film",
+    "kwargs": {
+      "clay": [
+        0.64,
+        0.55,
+        0.44
+      ],
+      "clay_rough": 0.55,
+      "data": "/sim/Programmieren/SimGame/world/physics/data/clay-wall-s206-c-film.jls",
+      "eye_off": [
+        0.22,
+        -0.42,
+        1.02
+      ],
+      "hold": 1,
+      "hour": 18.3,
+      "look": [
+        0.0,
+        0.0,
+        0.56
+      ],
+      "samples": 16,
+      "stride": 12,
+      "wood_color": [
+        0.25,
+        0.16,
+        0.1
+      ]
+    },
+    "path": "/sim/Programmieren/SimGame/world/media/s206/clay-preview.mp4",
+    "script": "movies/clay_wall_film.jl"
+  },
+  "seconds": 32.8,
+  "started": "2026-11-29T19:09:16.447",
+  "status": "failed"
+}

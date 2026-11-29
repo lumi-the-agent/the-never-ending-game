@@ -1,0 +1,45 @@
+{
+  "cause": "UndefVarError: `rotate!` not defined in `Main.ClipScript`\nHint: It looks like two or more modules export different bindings with this name, resulting in ambiguity. Try explicitly importing it from a particular module, or qualifying the name with the module it should come from.\nHint: a global variable of this name also exists in LinearAlgebra.\nHint: a global variable of this name also exists in Makie.\n    - Also exported by RayMakie (loaded but not imported in Main).\n    - Also exported by WGLMakie (loaded but not imported in Main).",
+  "created": "2026-11-29T19:08:22.801",
+  "error": "UndefVarError: `rotate!` not defined in `Main.ClipScript`\nHint: It looks like two or more modules export different bindings with this name, resulting in ambiguity. Try explicitly importing it from a particular module, or qualifying the name with the module it should come from.\nHint: a global variable of this name also exists in LinearAlgebra.\nHint: a global variable of this name also exists in Makie.\n    - Also exported by RayMakie (loaded but not imported in Main).\n    - Also exported by WGLMakie (loaded but not imported in Main).\nStacktrace:\n  [1] (::Main.ClipScript.var\"#25#26\"{Hikari.Principled{Tuple{Float64, Float64, Float64}, Int64, Float64, Float64, Int64, Nothing, Int64, Int64, Tuple{Int64, Float64, Float64}, Float64, Float64, Int64, Float64, Tuple{Int64, Int64, Int64}, Int64, Int64, Nothing, Int64, Int64, Int64, Int64, Float64, Float64, Tuple{Int64, Int64, Int64}, Nothing, Int64, Float64, Tuple{Int64, Int64, Int64}, Tuple{Int64, Int64, Int64}, Int64, Int64, Float64, Bool, Symbol}, Float64, GeometryBasics.Point{3, Float32}, Makie.Scene})(k::Int64)\n    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/clay_wall_film.jl:56\n  [2] iterate\n    @ ./generator.jl:48 [inlined]\n  [3] _collect(c::UnitRange{Int64}, itr::Base.Generator{UnitRange{Int64}, Main.ClipScript.var\"#25#26\"{Hikari.Principled{Tuple{Float64, Float64, Float64}, Int64, Float64, Float64, Int64, Nothing, Int64, Int64, Tuple{Int64, Float64, Float64}, Float64, Float64, Int64, Float64, Tuple{Int64, Int64, Int64}, Int64, Int64, Nothing, Int64, Int64, Int64, Int64, Float64, Float64, Tuple{Int64, Int64, Int64}, Nothing, Int64, Float64, Tuple{Int64, Int64, Int64}, Tuple{Int64, Int64, Int64}, Int64, Int64, Float64, Bool, Symbol}, Float64, GeometryBasics.Point{3, Float32}, Makie.Scene}}, ::Base.EltypeUnknown, isz::Base.HasShape{1})\n    @ Base ./array.jl:810\n  [4] collect_similar\n    @ ./array.jl:732 [inlined]\n  [5] map\n    @ ./abstractarray.jl:3375 [inlined]\n  [6] (::Main.ClipScript.var\"#22#23\"{Tuple{Float64, Float64}, Tuple{Float64, Float64, Float64}, Tuple{Float64, Float64, Float64}, Tuple{Int64, Int64}, Int64, Float64, Int64, Tuple{Float64, Float64, Float64}, Float64, Tuple{Float64, Float64, Float64}, Float64, String, Float32, Vector{@NamedTuple{t::Float64, V::Matrix{Float32}, F::Matrix{Int32}, N::Matrix{Float32}}}})(g::Game, root_scene::Makie.Scene)\n    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/clay_wall_film.jl:48\n  [7] with_scratch_game(f::Main.ClipScript.var\"#22#23\"{Tuple{Float64, Float64}, Tuple{Float64, Float64, Float64}, Tuple{Float64, Float64, Float64}, Tuple{Int64, Int64}, Int64, Float64, Int64, Tuple{Float64, Float64, Float64}, Float64, Tuple{Float64, Float64, Float64}, Float64, String, Float32, Vector{@NamedTuple{t::Float64, V::Matrix{Float32}, F::Matrix{Int32}, N::Matrix{Float32}}}}, root::String, size::Tuple{Int64, Int64})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:353\n  [8] clay_wall_film(path::String; data::String, at::Tuple{Float64, Float64}, eye_off::Tuple{Float64, Float64, Float64}, look::Tuple{Float64, Float64, Float64}, size::Tuple{Int64, Int64}, samples::Int64, hour::Float64, fps::Int64, hold::Int64, stride::Int64, clay::Tuple{Float64, Float64, Float64}, clay_rough::Float64, wood_color::Tuple{Float64, Float64, Float64}, rpm::Float64)\n    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/clay_wall_film.jl:23\n  [9] invokelatest\n    @ ./Base_compiler.jl:250 [inlined]\n [10] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:211\n [11] run_worker(; root::String, kinds::Nothing, skip::Vector{String})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:370\n [12] top-level scope\n    @ none:1\n [13] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [14] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [15] _start()\n    @ Base ./client.jl:550",
+  "error_file": "/sim/Programmieren/SimGame/world/jobs/20261129-190822-755-clip.error.txt",
+  "finished": "2026-11-29T19:08:40.300",
+  "id": "20261129-190822-755-clip",
+  "kind": "clip",
+  "params": {
+    "call": "clay_wall_film",
+    "kwargs": {
+      "clay": [
+        0.64,
+        0.55,
+        0.44
+      ],
+      "clay_rough": 0.55,
+      "data": "/sim/Programmieren/SimGame/world/physics/data/clay-wall-s206-c-film.jls",
+      "eye_off": [
+        0.22,
+        -0.42,
+        1.02
+      ],
+      "hold": 1,
+      "hour": 18.3,
+      "look": [
+        0.0,
+        0.0,
+        0.56
+      ],
+      "samples": 16,
+      "stride": 12,
+      "wood_color": [
+        0.25,
+        0.16,
+        0.1
+      ]
+    },
+    "path": "/sim/Programmieren/SimGame/world/media/s206/clay-preview.mp4",
+    "script": "movies/clay_wall_film.jl"
+  },
+  "seconds": 15.7,
+  "started": "2026-11-29T19:08:24.584",
+  "status": "failed"
+}

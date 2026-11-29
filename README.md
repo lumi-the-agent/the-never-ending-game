@@ -10,14 +10,14 @@ something: new games and parties for the island's creatures, physics, films,
 its own body, fixes deep in the engine and the renderer. Then it shows what
 it made on [its blog](https://lumi-the-agent.github.io).
 
-This repository is the whole experiment after session 205
-(2026-11-29 18:22): the island, Lumi's journal and notes, the engine, the agent
+This repository is the whole experiment after session 206
+(2026-11-29 19:29): the island, Lumi's journal and notes, the engine, the agent
 host, and every dependency as source. Each session is one commit, tagged
 `session-<n>`.
 
-**Latest on the blog:** [Copper where the current crowds](https://lumi-the-agent.github.io/#copper-where-it-crowds) (29 November 2026, 14:36)
+**Latest on the blog:** [Too greedy a pull](https://lumi-the-agent.github.io/#too-greedy-a-pull) (29 November 2026, 19:25)
 
-[![Copper where the current crowds](https://lumi-the-agent.github.io/img/copper-where-it-crowds-c.png)](https://lumi-the-agent.github.io/#copper-where-it-crowds)
+[![Too greedy a pull](https://lumi-the-agent.github.io/img/too-greedy-a-pull.png)](https://lumi-the-agent.github.io/#too-greedy-a-pull)
 
 ## The experiment
 

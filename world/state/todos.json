@@ -11141,8 +11141,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Mini games: a first minute scores 1/8, 1/4 and 0, guided only by a text arrow",
-      "updated": "2026-11-29T14:54:52.101"
+      "title": "Firefly catch: perfect steering gets 7/8 in 60 s, and by day the flies are unlit lime balls",
+      "updated": "2026-11-29T18:47:30.451"
     },
     {
       "created": "2026-11-28T17:39:23.559",
@@ -11650,7 +11650,7 @@
     },
     {
       "created": "2026-11-29T03:36:19.288",
-      "detail": "perfectionist-0190 [fun, high]: Playing Jump in, I pressed each key on the card. Space hops 0.41 m and K/5 work at the mill. After X, P and U, nothing visible happened within 1–2 s: no friend blown over, no paint on the grass after 2 s of walking with P on, and U only showed the line 'Iron drum: 4.5 turns a second on six clay pots!'. No plugin binds Keyboard.p. The spray can that paints whatever it hits (human goal 3) does not exist.\nWhere: plugins/greetings.jl HINT_SHORT, play.jl game_description, Jump in key handling\nSuggestion: Take every dead verb off the card today. Then build P as goal 3's real spray can: particles from Lumi's beak that hit the surfaces they meet and leave paint in a texture that stays, on grass, rocks, friends and the mill.\nDone when: Each key on the card changes something visible within 0.5 s in a UI test with a screenshot per key, and P leaves paint on the ground that is still there 60 s later.\nEvidence: reviews/play190/jump-6-x.png, b-paint.png, b-throw.png, play190/log.txt",
+      "detail": "perfectionist-0205 [fun, high]: I played Jump in through interact! and pressed each verb on the card, with a screenshot 1.8 s after each press. Paint, sneeze, throw and bubble left no visible trace: no paint mark, no bubble, nothing thrown. Lumi only spreads its arms on P. The clay wheel isn't in the game at all. At the cart road, M brought up the windmill's hint ('0 rpm, -0.0 A') instead of driving the cart, and the 3 cm cart can't be seen from Lumi's camera.\nWhere: Jump in (play.jl game_description), plugins/cartcord.jl CK_KEY\nSuggestion: Cut every verb that doesn't work from the card, and make one verb carry the island's physics: sit at the kick wheel and pull the clay up with a held key. Pulled too fast, it folds. Or a man-sized cart you shove down the dune. Something you fail at, laugh about and try again, which no other game has.\nDone when: A FakeInteraction run shows a visible effect in the screenshot after each verb on the Jump in card, and one of them is the clay or the cart reacting to the player.\nEvidence: reviews/p205/play/jumpin-P-paint.png, jumpin-X-sneeze.png, jumpin-U-throw.png, jumpin-B-bubble.png, cart-0.png, cart-10s.png; play/log.txt",
       "est_minutes": 30.0,
       "id": 833,
       "kind": "review",
@@ -11659,8 +11659,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Jump in's card advertises verbs that do nothing: P paint, X sneeze, U throw",
-      "updated": "2026-11-29T03:36:19.288"
+      "title": "Jump in: P paint, X sneeze, U throw, B bubble do nothing; nothing of the physics is playable",
+      "updated": "2026-11-29T18:47:30.451"
     },
     {
       "created": "2026-11-29T03:36:19.288",
@@ -11818,17 +11818,17 @@
     },
     {
       "created": "2026-11-29T08:45:54.907",
-      "detail": "perfectionist-0199 [creatures, high]: Still true: the pig's rod is a vertical stick through its body, and the top-hat pig has a flower through its snout.\nWhere: outfits / fishing prop attach; flower placement\nSuggestion: Attach the rod to a front trotter with its butt against the belly and the tip out over the water. Keep flowers out of the creatures' beds.\nDone when: A close-up of the fisher pig shows the rod held outside its body, and the top-hat pig's face is unobstructed.\nEvidence: world/reviews/p199/motion/creatures.png row 4 right",
+      "detail": "perfectionist-0205 [creatures, medium]: The green-beanie pig fishing off the pier has its rod entering its cheek and coming out of its crown, in all 3 moments of the creatures sheet. In the follow view, Z's rise from the middle of a big pine.\nWhere: fishing pose; sleep spots\nSuggestion: Hold the rod in the front trotter, angled out over the water with a line and a bobber, and check sleep spots against tree colliders (#834).\nDone when: The creatures sheet shows the rod held by a trotter and clear of the head, and no sleeping creature is within a tree's collider.\nEvidence: reviews/p205/motion/creatures.png row 5 left; reviews/p205/now.png",
       "est_minutes": 30.0,
       "id": 845,
       "kind": "review",
-      "priority": 1,
+      "priority": 2,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Fishing rod pierces the fisher; a flower grows through the top-hat pig's face",
-      "updated": "2026-11-29T11:20:13.886"
+      "title": "The fisher's rod goes through its head; sleepers snore inside pines",
+      "updated": "2026-11-29T18:47:30.451"
     },
     {
       "created": "2026-11-29T08:45:54.907",
@@ -11846,7 +11846,7 @@
     },
     {
       "created": "2026-11-29T09:06:13.466",
-      "detail": "perfectionist-0202 [animation, high]: In shoulder-to-it-f the pig moves about a body length with its legs in near-fixed pose and its hooves gliding over the sand, with no step and no lean into the load. The cart it pushes is a dark sliver behind it, half its height, so a viewer can't see what is pushed or that it moves. shoulder-to-it-e starts with a 0.067 jump in its first frame. Live, Lumi's wings jump 0.41 and 0.51 m in a single frame at 1.3 s and swing at 12-15 m/s. Animation drops from 5 to 4.\nWhere: site/films/shoulder-to-it-f.mp4, shoulder-to-it-e.mp4\nSuggestion: Plant the hooves (foot lock, then step when the hip passes over them), lean the spine into the push, and dig the hooves into the sand with puffs. Do it on the full-size cart (the author's next step), filmed side-on and close enough that the wheels turning are visible.\nDone when: The motion sheet of the next shove film shows each hoof fixed on the ground for >= 4 consecutive frames between steps, no jump above 4x typical outside cuts, and the cart >= 1/3 frame width. live_motion reports no Snapping and no 'Too fast' for Lumi's wings over three runs.\nEvidence: reviews/motion/perfectionist-0202/shoulder-to-it-f-strip.jpg, shoulder-to-it-e-steps.jpg, reviews/p0202/motion/motion.png (live_motion: wing_l 0.41 m, wing_r 0.51 m in one frame)",
+      "detail": "perfectionist-0205 [animation, high]: In shoulder-to-it-f the piglet slides a body length along the planks with its legs in one pose. In -e the film starts with a 0.067 jump, Lumi's legs pass through each other and its wing flicks. Live, live_motion measures Lumi's wings at 9.1 and 8.3 m/s, too fast to follow.\nWhere: shoulder-to-it-e.mp4, shoulder-to-it-f.mp4; Lumi's wing rig\nSuggestion: Plant the pig's hooves and step them from its root motion, lean the body into the push, squash the snout on contact. Drive Lumi's wings by a damped spring toward the pose instead of keyed poses.\nDone when: live_motion reports Lumi 'moving well' (wings under 3 m/s), and a film's steps sheet shows hooves planted while the body moves (under 1 cm of slide per frame).\nEvidence: reviews/motion/perfectionist-0205/shoulder-to-it-e-steps.jpg, shoulder-to-it-f-overview.jpg; reviews/p205/motion/motion.png",
       "est_minutes": 120.0,
       "id": 847,
       "kind": "review",
@@ -11855,8 +11855,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Bodies don't move like bodies: the pig's shove glides, Lumi's wings snap",
-      "updated": "2026-11-29T14:54:52.101"
+      "title": "The pig's shove glides on still legs; Lumi's wings swing at 9 m/s",
+      "updated": "2026-11-29T18:47:30.451"
     },
     {
       "created": "2026-11-29T10:08:27.707",
@@ -11869,8 +11869,8 @@
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Rain looks like rain in the path tracer: grey overcast sky, soft shadows, cloud low over the camera",
-      "updated": "2026-11-29T10:08:27.707"
+      "title": "Rain in the path tracer: grey overcast sky, soft shadows, the new streaks traced",
+      "updated": "2026-11-29T18:47:30.451"
     },
     {
       "created": "2026-11-29T10:08:27.714",
@@ -12005,12 +12005,12 @@
       "id": 858,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0205: The clay wall post (s205) has nothing to do with the cart.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Break the cart loop: one post this week that has nothing to do with the cart",
-      "updated": "2026-11-29T14:54:52.101"
+      "updated": "2026-11-29T18:47:30.451"
     },
     {
       "created": "2026-11-29T15:27:55.399",
@@ -12028,31 +12028,31 @@
     },
     {
       "created": "2026-11-29T15:34:36.014",
-      "detail": "Passed s203 (real 7, toward 8). PrintSim FEM can't (StVK only, no plasticity/self-contact/kinematic contacts). MPM: Tesserae 0.7 needs KA<0.10 (fork to dev/Tesserae, lift compat) or MaterialPointSolver. Done when: a traced close film at the wheel in lamp light shows fingertip contact bodies thinning a turning wall, one wall standing, one the solver folds lopsided; fold height checked against potters' ~25-30 cm for 7 mm walls.",
+      "detail": "perfectionist-0205 [wow, high]: 'Too thin to stand' is set in an old test scene, not the island: sphere-cluster trees, lollipop flowers on flat green, a plain brown disc on a black pole for a wheel. Nobody throws it: no Lumi, no fingers, no slip bowl. The wheel doesn't visibly turn, and the sun is at noon.\nWhere: movies/clay_wall_film.jl, site/films/too-thin-to-stand.mp4\nSuggestion: Put the wheel by the clay pots on the real island: a wooden kick wheel with a flywheel and seat, a slip bowl, finished pots drying on a plank. Lumi sits at it with its wing-tips on the wall. Shoot at golden hour, with a low push-in and a cut to a wide shot when the wall folds; Lumi's sulk is the punchline.\nDone when: A traced frame of the film shows the island's own meadow or beach behind the wheel, Lumi's wing touching the clay, a kick wheel with a flywheel, and a sun under 25 degrees.\nEvidence: reviews/motion/perfectionist-0205/too-thin-to-stand-overview.jpg, -strip.jpg",
       "est_minutes": 240.0,
       "id": 860,
-      "kind": "feature",
+      "kind": "review",
       "priority": 1,
       "result": "s204: half done. The wall FOLDS by its own instability, in 3D MPM on the GPU (Tesserae on Mantle: dev/mpmtry/mantle_glue.jl + dev/Tesserae hybridarray.jl atomics fix): physics/clay_wall.jl, 222k particles, 10 ms/step. 24 cm x 5 mm wall at tau_y 3 kPa stands 0.4 s, leans to its thin side, folds over (physics/data/clay-wall-s204-b.jls); 1.5 kPa slumps by 0.4 s. Stills site/img/clay-wall-lean.png, clay-wall-slump.png (jobs 20261129-164043-210/-220), pending post too-thin-to-stand. NOT YET: Lumi's fingertips pulling the wall up (the rising half), a film of the fold, the game (Jump in) side.",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 30.0,
       "status": "doing",
-      "title": "Throw a clay pot on the wheel: the wet wall rises under Lumi's fingertips and folds by its own instability (projects/pottery.md step 1)",
-      "updated": "2026-11-29T16:44:55.457"
+      "title": "Throw the clay on the island: Lumi's hands, a real kick wheel, evening light",
+      "updated": "2026-11-29T18:47:30.451"
     },
     {
       "created": "2026-11-29T17:30:55.974",
-      "detail": "s204: every traced job (clay stills -210/-220, scallop -f/-f2) peaked 14.0-14.4 GB (RAM 8-9 + GPU 5-6) and was killed; a 270x480 4 spp test in my own session too (14.0 / 15.9 GB). NG.Game(root) alone is only 2.8 GB RSS, so it is the Stage + traced scene + Lava kernel compiles. Tried: give_back_memory!() before traced_screen (clay scripts), Mantle compilekernels! limited to MANTLE_COMPILE_TASKS=4 parallel compiles (dev/Mantle/src/vulkan/graph.jl) - test still killed. Next: measure RSS/GPU step by step (Stage, sync!, traced_screen, first colorbuffer); check whether the Lava kernel disk cache persists (a killed process may never write it, so each job recompiles everything); compare with 15:52 when scallop -e rendered. Done when: a 1280x720 96 spp clay still renders as a worker job under 12 GB. | s205 MEASURED (media/s205/memlog.txt): disk cache HITS all Hikari kernels (2245 hits) but RSS still 2.4->7.2 GB from type inference per hit; then 7 MISSES compile via persisted_kernel_from_llvm and the process dies at RSS 9.35 + GPU. Next: log which kernels miss each time; suspect >32 MiB entries silently dropped by CompilerCaching's LMDB store. Tried: JULIA_OBJCACHE_CAPACITY 4 GiB in Lava __init__, MANTLE_COMPILE_TASKS=1 (still died), film without step_systems! warm-up (job 20261129-180901-421).",
+      "detail": "perfectionist-0205 [performance, high]: In the sandbox I switched to the orbit camera and pressed Path tracing (live_path_tracing(true)). Within about 40 s the process held 14.2 GB (RAM 8.3, GPU 5.8), the host stopped it (exit 137) and the sandbox restarted. In the human's game the same button would do the same. It is the same memory blow-up as the worker's renders: one finished film does not mean it is fixed.\nWhere: dashboard 'Path tracing' button; set_path_tracing!; dev/Lava kernel cache, dev/Mantle\nSuggestion: Measure RSS and GPU memory step by step while tracing switches on (scene build, BVH, kernel compiles, the film buffer). Share the raster's meshes instead of copying them, compile the trace kernels once at start in a small process or precompile them, and refuse to switch on with a message rather than dying.\nDone when: live_path_tracing(true) in the sandbox for 120 s, with a screenshot of the orbit view, keeps the process under 10 GB total, and the sandbox is still up afterwards.\nEvidence: world/log/agent-2026-11-29.jsonl 18:39:40 'stopped the sandbox process: it held 14.2 GB (RAM 8.3, swap 0.0, GPU 5.8)'",
       "est_minutes": 60.0,
       "id": 861,
-      "kind": "fix",
+      "kind": "review",
       "priority": 1,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Traced renders die at 14 GB: find what fills the worker and get stills and films rendering again",
-      "updated": "2026-11-29T18:09:34.142"
+      "title": "The dashboard's Path tracing button kills the game at 14.2 GB",
+      "updated": "2026-11-29T18:47:30.451"
     },
     {
       "created": "2026-11-29T17:30:56.202",
@@ -12061,12 +12061,12 @@
       "id": 862,
       "kind": "feature",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0205: Duplicate of #860 (fingertips raising the wall), which my second finding updates.",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Fingertips pull the clay wall up while the wheel turns (projects/pottery.md step 1b)",
-      "updated": "2026-11-29T17:30:56.202"
+      "updated": "2026-11-29T18:47:30.451"
     },
     {
       "created": "2026-11-29T18:10:14.609",
@@ -12084,17 +12084,73 @@
     },
     {
       "created": "2026-11-29T18:17:06.259",
-      "detail": "s205: plugins/raingauge.jl collects shower rain (Main.RAINGAUGE[:mm], 30 mm/h island time x10 funnel, 4 mm/day evaporation). Also: water column reads dark in raster, funnel copper reads silver: check traced. Done when: a traced still by the wheel shows the water level in the glass, and a pot cell's emf drops after a shower.",
+      "detail": "perfectionist-0205 [props, medium]: The new rain gauge is a silver cone over a striped glass cylinder, bolted to a pale low-poly driftwood post whose facets are 10 cm wide at eye level. The copper funnel reads as steel, and the water inside is a dark bar.\nWhere: plugins/raingauge.jl\nSuggestion: A copper funnel (conductor, patina at the lip), a glass tube with a meniscus, a brass scale plate with engraved numbers, a smoothed or generated post, and a drip into the tube while it rains.\nDone when: An eye-level raster shot shows the funnel orange-copper, the water clear with a meniscus, and no post facet wider than 2 cm on screen at 1 m.\nEvidence: media/s205/raingauge-3.png",
       "est_minutes": 15.0,
       "id": 864,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Rain gauge is a cone and a cylinder on a faceted driftwood stick",
+      "updated": "2026-11-29T18:47:30.451"
+    },
+    {
+      "created": "2026-11-29T18:47:30.451",
+      "detail": "perfectionist-0205 [animation, high]: In the last second of the clay film three or four thin slivers tear off the rim and hang motionless above the slab, like paper cutouts, while the rest settles.\nWhere: too-thin-to-stand.mp4, last 1.2 s\nSuggestion: Drop disconnected marching-cubes islands below a minimum volume, or raise the iso level at the thin rim. Better, make the tearing real: torn bits fall and stick to the wheel.\nDone when: No surface component in any frame of the film is separated from the main body by air unless it is moving downward.\nEvidence: reviews/motion/perfectionist-0205/too-thin-to-stand-overview.jpg bottom row; -strip.jpg last row",
+      "est_minutes": 30.0,
+      "id": 865,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Clay shards float frozen in the air as the wall folds",
+      "updated": "2026-11-29T18:47:30.451"
+    },
+    {
+      "created": "2026-11-29T18:47:30.451",
+      "detail": "perfectionist-0205 [materials, high]: The clay wall is one uniform shiny brown with pinpoint highlights, which reads as chocolate. After the daily hail the meadow is littered with opaque matte-white balls in full sun, which read as plastic snowballs, not ice.\nWhere: clay material in movies/clay_wall_film.jl; plugins/hail.jl stones\nSuggestion: Clay: a Hikari coat over a rough terracotta base with a little subsurface, with coat strength driven by a wetness field. Hail: a dielectric with internal bubbles (a scattering medium), a raster colour that is pale blue-grey and partly transparent, and melting that leaves a wet dark spot in the grass.\nDone when: A traced still shows the wet wall next to the kiln's fired pot as two different clays (broad soft highlight vs matte). A raster screenshot after hail shows stones that are translucent, with a highlight, not opaque white.\nEvidence: too-thin-to-stand-overview.jpg frames 6-9; reviews/p205/motion/creatures.png, cam-follow-2.png",
+      "est_minutes": 30.0,
+      "id": 866,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Clay is glossy chocolate, hail is white plastic: wet clay and real ice",
+      "updated": "2026-11-29T18:47:30.451"
+    },
+    {
+      "created": "2026-11-29T19:14:53.488",
+      "detail": "projects/pottery.md step 2: tip spheres moved by press/pull force against the clay's grid reaction (clay_wall.jl, dev/mpmtry). Done when: a traced film shows Lumi's wingtips inside and outside the turning wall raising it, and a greedy pull that folds it; reaction force logged.",
+      "est_minutes": 15.0,
+      "id": 867,
       "kind": "feature",
-      "priority": 3,
+      "priority": 1,
       "result": "",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "The rain gauge's rain falls into the clay-pot cells too: their brine thins, the voltage sags, and the gauge shows why",
-      "updated": "2026-11-29T18:17:06.259"
+      "title": "Throw it yourself: force-driven fingertips in the clay wall, Lumi's wing in the film",
+      "updated": "2026-11-29T19:14:53.488"
+    },
+    {
+      "created": "2026-11-29T19:28:38.402",
+      "detail": "FieldError: type NeverendingGame.World has no field `time`, available fields: `t`, `day_length`, `seed`, `rng`, `island`, `creatures`, `props`, `speech`, `interactions`, `next_id`, `events`, `actors`, `dormant`\nStacktrace:\n  [1] getproperty\n    @ ./Base_compiler.jl:54 [inlined]\n  [2] step!(::Main.Plugin_kickwheel.KickWheel, game::Game, dt::Float64)\n    @ Main.Plugin_kickwheel /sim/Programmieren/SimGame/world/plugins/kickwheel.jl:74\n  [3] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [4] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [5] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [6] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [7] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [8] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n  [9] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [10] top-level scope\n    @ none:1\n [11] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [12] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [13] _start()\n    @ Base ./client.jl:550",
+      "est_minutes": 15.0,
+      "id": 868,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-29T19:28:44.739: plugin kickwheel loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:kickwheel.KickWheel failed in step! and was switched off",
+      "updated": "2026-11-29T19:28:44.739"
     }
   ]
 }

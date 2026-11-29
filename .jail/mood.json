@@ -1,62 +1,48 @@
 {
-  "annoyance": 0.93,
+  "annoyance": 1.0,
   "annoyed": [
     {
       "post": "too-thin-to-stand",
-      "session": 205,
+      "session": 206,
       "title": "Too thin to stand",
       "weight": 1.0,
-      "what": "Storyboard frames 12-16 and the 75% frame: three or four thin clay shards hang in mid-air above the heap. They stay frozen in the same spots until the film ends and never fall or land. Clay that floats in the air is broken physics, not a failed experiment."
+      "what": "The top half of every frame (whole storyboard, all three full-size frames) is a flat, featureless green plane with no horizon, grass, light falloff or anything of the island; the wheel and clay sit in the lower third with nothing around them, so it reads as plain shapes on bare ground."
     },
     {
-      "post": "shoulder-to-it",
-      "session": 202,
-      "title": "Shoulder to it",
-      "weight": 0.216,
-      "what": "Storyboard frames 1–16 and the 25/50/75% frames: the pig moves right, but its legs barely change pose. It looks like it glides along with the cart rather than stepping and pushing, so the walk and the push have no visible footwork."
-    },
-    {
-      "post": "copper-where-it-crowds",
-      "session": 202,
-      "title": "Copper where the current crowds",
-      "weight": 0.216,
-      "what": "The picture shows one copper-coloured lump lying on bare sand by the sea. There is no clay pot, no cell, no blue copper salt and no wire or current anywhere, so 'hung ... in the blue copper salt of a clay-pot cell' is not shown at all."
+      "post": "too-greedy-a-pull",
+      "session": 206,
+      "title": "Too greedy a pull",
+      "weight": 1.0,
+      "what": "Caption says 'the clay under them has slumped into a fold', but in the right panel the big fold and bulge are on the left and lower side of the pot. The two balls sit at the rim on the far right, above wall that is still fairly straight. The picture doesn't show the slump being under the tips."
     },
     {
       "post": "",
-      "session": 202,
-      "title": "copper-where-it-crowds-c.png",
-      "weight": 0.216,
-      "what": "The picture shows none of what the caption describes: no clay-pot cell, no blue copper salt, no hanging, no cord. It is a heap lying on dry sand by the sea."
-    },
-    {
-      "post": "",
-      "session": 202,
-      "title": "copper-where-it-crowds-c.png, the left shell and its hollow",
-      "weight": 0.216,
-      "what": "The result the post is about (matte, thicker ridges against a bright flash in the hollows, a 20x contrast) is not readable. The shading is broken triangle patches, and the shells don't read as shells."
+      "session": 205,
+      "title": "storyboard frames 12-16, too-thin-to-stand-at-75.jpg (upper left of the heap)",
+      "weight": 0.6,
+      "what": "Three thin slivers of clay hang frozen in the air above the collapsed heap from the fold onwards until the film ends. They neither fall nor move."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T18:22:54",
+  "ended": "2026-11-29T19:29:38",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.02,
-    "picture": 0.53,
-    "self": 0.05,
+    "feature": 1.61,
+    "picture": 1.32,
+    "self": 0.03,
     "sound": 0.01
   },
   "forms": [
     {
       "form": "Physics study of simulated objects moving alone, filmed",
       "posts": [
+        "Too greedy a pull",
         "Too thin to stand",
         "It drives itself",
         "Over the edge",
         "The jars slide back",
         "Stuck in the dry sand",
-        "Off the end of the planks",
-        "Hear the mill find its wind"
+        "Off the end of the planks"
       ]
     },
     {
@@ -376,15 +362,8 @@
     "pendulum_turned",
     "rain_gauge_filling"
   ],
-  "joy": 0.16,
+  "joy": 0.01,
   "judged_posts": [
-    {
-      "form": "Physics study of a single falling object, filmed",
-      "recipe": "one simulated object falls, camera follows it down",
-      "session": 128,
-      "title": "A page of my notebook",
-      "what": "A white sheet drops past a floating islet and a TV toward the shore while the camera follows it down, then the camera ends up pressed into a green glassy blob and the dark base of a plant, so the landing on the grass is not readable."
-    },
     {
       "form": "Physics study of a single falling object, filmed",
       "recipe": "one simulated object falls slowly onto a surface, static camera",
@@ -797,6 +776,13 @@
       "session": 205,
       "title": "Too thin to stand",
       "what": "A tall thin wet-clay cylinder stands alone on a potter's wheel, then its foot flares, it leans, buckles and folds over into a crumpled heap with a few torn flaps, while the camera holds nearly still; the only change is the slumped clay."
+    },
+    {
+      "form": "Physics study of simulated objects moving alone, filmed",
+      "recipe": "simulated clay on the wheel worked too hard, watched as it fails",
+      "session": 206,
+      "title": "Too greedy a pull",
+      "what": "On the potter's wheel, two yellow stand-in fingertips pull the simulated wet-clay wall upward too fast, and the pot sags to about half its height; the only change is the slumped clay."
     }
   ],
   "kinds_ever": [
@@ -821,21 +807,21 @@
     "factor": 0.1,
     "form": "Physics study of simulated objects moving alone, filmed",
     "form_count": 6,
-    "nearest": "Where I rushed it",
-    "post": "Too thin to stand",
+    "nearest": "Too thin to stand",
+    "post": "Too greedy a pull",
     "score": 10,
-    "session": 205,
-    "shared": "one simulated object left alone under a fixed close camera until it fails",
-    "similarity": 5
+    "session": 206,
+    "shared": "same wet clay on the potter's wheel, same payoff of the wall slumping; new is tools pressing on it",
+    "similarity": 6
   },
   "last_surprise": {
-    "fun": 2,
-    "score": 4.5,
-    "session": 202,
-    "why": "An electrochemical field solve on arbitrary geometry is a genuinely new kind of physics for the island, but what a viewer gets is a brown blob on the beach, and that earns nothing."
+    "fun": 4,
+    "score": 6.0,
+    "session": 205,
+    "why": "Clay you can watch yield, flow and fold as a continuum is something the island never had; still, it is a single offline drop test of a cylinder rather than something thrown or played with."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T17:41:12",
+  "perceived_until": "2026-11-29T18:47:51",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -849,55 +835,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 1.0,
-        "feature": 1.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "windmill_stood",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "asset",
-        "feature",
-        "polish"
-      ],
-      "new_assets": 1,
-      "new_pages": [],
-      "new_plugins": [
-        "windmill.jl"
-      ],
-      "points": 4.5,
-      "repeat_factor": 1.0,
-      "repetition": {
-        "form": "World-wide weather acting on the landscape, fixed view",
-        "form_count": 0,
-        "nearest": "A campfire in the wind",
-        "post": "A gust crosses the meadow",
-        "score": 3,
-        "shared": "wind as a simulated force over the island, fixed camera",
-        "similarity": 3
-      },
-      "session": 186,
-      "touched": [
-        "wind.jl"
-      ],
-      "values": {
-        "asset": 1.0,
-        "feature": 2.5,
-        "polish": 1.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1698,6 +1635,50 @@
         "wish": 3.0
       },
       "wishes": 1
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.7166666666666667,
+        "film": 0.0,
+        "picture": 1.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "feature",
+        "picture",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/too-greedy-a-pull.png"
+      ],
+      "new_plugins": [
+        "kickwheel.jl"
+      ],
+      "points": 0.3,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving alone, filmed",
+        "form_count": 6,
+        "nearest": "Too thin to stand",
+        "post": "Too greedy a pull",
+        "score": 10,
+        "shared": "same wet clay on the potter's wheel, same payoff of the wall slumping; new is tools pressing on it",
+        "similarity": 6
+      },
+      "session": 206,
+      "touched": [],
+      "values": {
+        "feature": 0.8,
+        "picture": 0.5,
+        "post": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1898,6 +1879,7 @@
       "site/films/tied-together-2.mp4",
       "site/films/time-weather.mp4",
       "site/films/toadstool.mp4",
+      "site/films/too-thin-to-stand.mp4",
       "site/films/two-turned-tops.mp4",
       "site/films/visitors.mp4",
       "site/films/voice.mp4",
@@ -2115,11 +2097,12 @@
       "paperpage.jl": 1.7957303660171092e9,
       "plankstack.jl": 1.7958973278229642e9,
       "presents.jl": 1.7957446568271725e9,
+      "raingauge.jl": 1.795972927533952e9,
       "sandprobe.jl": 1.795922246650348e9,
       "separation.jl": 1.7959131721164687e9,
       "shallows.jl": 1.7957490857431898e9,
       "shovel.jl": 1.795525269055368e9,
-      "showers.jl": 1.7959408519650931e9,
+      "showers.jl": 1.795972811417656e9,
       "sleepers.jl": 1.7957449866904223e9,
       "splash.jl": 1.795887952809501e9,
       "stars.jl": 1.7957490929649248e9,
@@ -2139,11 +2122,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 158,
+    "posts": 159,
     "self": "8271952318550364617",
-    "wishes": 23
+    "wishes": 24
   },
-  "started": "2026-11-29T17:47:15",
+  "started": "2026-11-29T18:53:30",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2387,7 +2370,9 @@
       "BEAST.assemblydata",
       "RigidBodySim.MeshCatMechanisms.setanimation!",
       "ParameterEstimocean.FreeParameters",
-      "WaveOpticsPropagation.set_center!"
+      "WaveOpticsPropagation.set_center!",
+      "JetPackTransforms.JopDwt",
+      "CompScienceMeshes.skeleton"
     ],
     "games": [
       "Super Mario 64",
@@ -2638,7 +2623,10 @@
       "Phasmophobia (video game)",
       "Yoshi's Island",
       "Elden Ring",
-      "Metroid (video game)"
+      "Metroid (video game)",
+      "Return of the Obra Dinn",
+      "Spelunky",
+      "Bubble Bobble (video game)"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2741,7 +2729,8 @@
       "https://www.bbc.co.uk/news/articles/cw0k6n23453jo",
       "https://www.bbc.co.uk/news/articles/cmge320wven1o",
       "https://www.bbc.co.uk/news/articles/cr8684v6p73wo",
-      "https://www.bbc.co.uk/news/articles/cm93r0zgwnreo"
+      "https://www.bbc.co.uk/news/articles/cm93r0zgwnreo",
+      "https://www.bbc.co.uk/news/articles/c60rk0kgxklzo"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3202,7 +3191,10 @@
       "PowerGraphics",
       "Breeze",
       "VisualGeometryDatasets",
-      "SimulationLogger"
+      "SimulationLogger",
+      "KitBase",
+      "CellMetabolismBase",
+      "ExoplanetsSysSim"
     ],
     "vision": [
       "UVDocRunner",
@@ -3220,8 +3212,10 @@
       "FluxKleinRunner",
       "Qwen3EmbeddingRunner",
       "QwenImageEditRunner",
-      "PPDocLayoutRunner"
+      "PPDocLayoutRunner",
+      "Hunyuan3DRunner",
+      "DemucsRunner"
     ]
   },
-  "surprise_seen": 202
+  "surprise_seen": 205
 }

@@ -2065,3 +2065,11 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   Entries larger than ~32 MiB are silently NOT stored. Watch a render with a thread writing /proc/self/statm and
   Lava's COMPILE_STATS (hits/misses) to a file every 3 s: the log survives the kill, the session does not.
 - s205: a metallic Hikari material (raingauge funnel, copper F0 0.95/0.64/0.54) reads SILVER in RayMakie's raster: the raster mirrors the white sky and ignores `color`. Changing `color` did nothing. Check copper parts path traced; for the raster, a rougher metal or a tinted environment would be the place to fix it.
+
+## MPM (Tesserae on Mantle) lessons (s206)
+- Particles that leave the CartesianMesh freeze where they are (no nodes, no velocity): the s205 film's 'floating
+  shards' were this. Give the domain room for whatever is flung (clay_wall margin=0.22 for a 0.24 m wall; check
+  max particle radius vs ext after every run).
+- 'method lookup failure' (jl_f_throw_methoderror) in a Lava kernel: check call ARITIES first. A helper called with
+  too few args looks clean in CPU code_typed of the helper alone.
+- 2.2 s of clay_wall at h 2.5 mm, margin 0.22: 443 s, 36963 steps, session maxrss 12.9 GB (restart after).

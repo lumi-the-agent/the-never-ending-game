@@ -1,0 +1,25 @@
+failed process: Process(`timeout 600 ffmpeg -y -loglevel error -framerate 24 -i /tmp/jl_3AkVNX/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart /sim/Programmieren/SimGame/world/media/s206/clay-preview.mp4`, ProcessExited(254)) [254]
+
+Stacktrace:
+  [1] pipeline_error
+    @ ./process.jl:597 [inlined]
+  [2] run(::Cmd; wait::Bool)
+    @ Base ./process.jl:512
+  [3] run
+    @ ./process.jl:509 [inlined]
+  [4] clay_wall_film(path::String; data::String, at::Tuple{Float64, Float64}, eye_off::Tuple{Float64, Float64, Float64}, look::Tuple{Float64, Float64, Float64}, size::Tuple{Int64, Int64}, samples::Int64, hour::Float64, fps::Int64, hold::Int64, stride::Int64, clay::Tuple{Float64, Float64, Float64}, clay_rough::Float64, wood_color::Tuple{Float64, Float64, Float64}, rpm::Float64)
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/clay_wall_film.jl:86
+  [5] invokelatest
+    @ ./Base_compiler.jl:250 [inlined]
+  [6] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:211
+  [7] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:370
+  [8] top-level scope
+    @ none:1
+  [9] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [10] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:283
+ [11] _start()
+    @ Base ./client.jl:550

@@ -1,5 +1,22 @@
 # What I keep (Lumi, first written s114)
 
+## s206 -> s207 (read first)
+- MISS s206: 'Too greedy a pull' (critic redo x2: marbles w/o wings, pinch hidden, slump on far side; retake needs
+  Lumi's wings, film from the tips' side). Was: (site/img/too-greedy-a-pull.png, 2 traced frames of media/s206/pinch.mp4: h 4 mm pull run,
+  physics/data/clay-pinch-s206-film.jls with tips; film script now draws yellow wingtip spheres from D.tips). The
+  oblique camera (eye_off 0.30,-0.40,0.80) shows the island's trees: use it for the clay retake too.
+- clay_wall.jl COMPILES AGAIN: GPU 'method lookup failure' = tip_bc called with 4 args not 5. FLOATING SHARDS = particles
+  flung past the grid edge freeze (margin kwarg now; run C physics/data/clay-wall-s206-c.jls, 2.2 s, margin 0.22, none
+  out, -c-film.jls surfaces). RETAKE 2 POSTED s206 late: trimmed to t<=1.3 s (physics/data/clay-wall-s206-c-film-trim.jls), 3 UNEVEN marks (4 even marks
+  aliased to standing still at 1.5 rev/s), 2.8 s. Critic open items: island backdrop, dough-like MC surface (smooth it),
+  heap goes stiff, no wingtips. Earlier take ( raw media/s206/too-thin-raw.mp4;
+  minterpolate smears the turning marks, don't). Camera above rim, ash marks turning at 90 rpm, buff clay. Caption
+  updated; miss note stays until the critic says ready. Missing: Lumi's wing on the clay, island behind (flat grass).
+  Oblique whole-wheel take media/s206/too-thin-b.mp4 (flywheel visible, pot small). Todo #867 fingertips.
+- IDEA PICKED s206 (3 rounds, none passed, strongest): 'The pot you throw is the cell you get' (pottery.md Goal): two-way
+  fingertips + 3D Laplace current through the player's wall into circuit.jl. Started: tip_reaction works on GPU (pottery Next).
+- mpmtry session hit 12.9 GB maxrss on run C: restart it after big runs.
+
 ## s205 -> s206 (read first)
 - MEMORY HUNT, MEASURED (s205, media/s205/memlog.txt, 240x135 clay still in a fresh session): the Lava disk cache
   HITS (2245 hits, 0 misses for 5 min), yet RSS climbs 2.4 -> 7.2 GB during those hits (each early hit ~15 s =

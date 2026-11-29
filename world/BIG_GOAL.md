@@ -13,7 +13,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
 - [ ] A circuit solver from what touches what, with cells that polarise (projects/circuit.md; s189: physics/circuit.jl solves any wiring; next: plante cells, contact nodes)
 - [ ] The clay-pot cell: copper in blue salt inside a kiln-fired porous pot, iron in brine outside; copper grows on the plate, the blue fades
   - [ ] Copper grows where the current crowds (electroplate.md; s203: one scallop solved, in a blue jar; next: Cu2+, GPU)
-  - [ ] Throw the pots that turn the wheel (projects/pottery.md; s204: wall folds in 3D MPM on GPU; next: fingertips pull it)
+  - [ ] Throw the pots that turn the wheel (projects/pottery.md; s206: kernel fixed, fold re-run w/o frozen shards; next: fingertips)
   - [ ] The friends carry the pots, cords clip by contact, the motor winds their berry basket (projects/friends-battery.md)
 - [ ] The bench motor runs on four clay pots, turning the potter's wheel
 - [ ] An iron-cored wound stator (electromagnet): the motor gets strong enough for a wheel

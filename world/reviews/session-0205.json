@@ -1,0 +1,37 @@
+{
+ "addressed": true,
+ "findings": [
+  {
+   "evidence": "The same three shards sit at the same height and position in every frame from about 3.3 s to the end, more than a second. Real debris would have fallen roughly 0.4 m in each 0.3 s step. They match flung particles leaving the small MPM box (ext = R + wall + 0.06 \u2248 11 cm, physics/clay_wall.jl:115). Particles outside the grid get no update, so they stop where they are.",
+   "severity": "high",
+   "suggestion": "Make the grid wide enough to hold anything that flies off (or let particles that leave it fall ballistically), or drop orphan particles before meshing. Check the last frames for clay that does not move.",
+   "what": "Three thin slivers of clay hang frozen in the air above the collapsed heap from the fold onwards until the film ends. They neither fall nor move.",
+   "where": "storyboard frames 12-16, too-thin-to-stand-at-75.jpg (upper left of the heap)"
+  },
+  {
+   "evidence": "The camera sits at about rim height (eye_off z 0.72 vs a top near 0.72, movies/clay_wall_film.jl:14), so the 5 mm wall and the open top are never visible. The wheel head is a plain uniform lathe with no marks, so its spin cannot be seen. The first half-second is held still.",
+   "severity": "medium",
+   "suggestion": "Raise the camera so it looks into the pot, put a mark or slip streak on the wheel head (or rotate the head mesh with omega\u00b7t), and show the wall's 5 mm section as it folds.",
+   "what": "The film never shows that this is a thin wall: it reads as a solid brown log. Nothing shows the wheel turning either, so 'too thin to stand' and 'on my wheel' are not visible.",
+   "where": "storyboard frames 1-8, too-thin-to-stand-at-25.jpg / -at-50.jpg"
+  },
+  {
+   "evidence": "The solver runs in dev/mpmtry outside the game env, and the wheel exists only in the film script. The plugins changed this session are a rain gauge and rain streaks, neither of which appears.",
+   "severity": "low",
+   "suggestion": "Bring the clay wall into the game as something on the potter's wheel the player can pull taller or thinner, so the collapse depends on what they do.",
+   "what": "The clay is not in the game, and the session's own changes are not what the post shows.",
+   "where": "physics/clay_wall.jl:11-13, plugins/raingauge.jl, plugins/showers.jl"
+  }
+ ],
+ "fun": 4,
+ "fun_why": "Watching a pot faint is satisfying once, but it is a fixed pre-rendered clip with no hands, no pulling and no choice that changes how it falls.",
+ "real": 6,
+ "real_change": "physics/clay_wall.jl is a GPU MPM solver (Tesserae/Mantle) for wet clay: hypoelastic Jaumann stress, von Mises yield with Perzyna overstress relaxation, gravity, a sticky wheel head turning at 90 rpm that adds centrifugal load, and a \u00b11.2 mm thickness variation that makes the collapse lopsided. physics/clay_surface.jl splats the particles and runs marching cubes. movies/clay_wall_film.jl path-traces each surface frame onto a kick wheel built only for the film. All of this runs offline in a trial env (dev/mpmtry), not in the game: nothing in the running island moves, collides or is kept because of it. The plugins this session actually changed (raingauge.jl, showers.jl) are a rain gauge and denser rain streaks, and the post does not show them.",
+ "real_why": "A general 3D elasto-viscoplastic MPM with rotating-frame stress and a spinning sticky floor holds up physically. But its material numbers are picked rather than measured, it runs in a side env outside the game, and the debris that leaves the grid freezes in mid-air.",
+ "summary": "A real 3D MPM simulation of an elasto-viscoplastic clay wall that sags, bulges at the foot, buckles sideways and folds onto the wheel head. The collapse reads well and is honestly simulated. But for the whole second half three slivers of clay hang motionless in the air above the heap, and the film never shows that this is a thin hollow wall spinning on a wheel.",
+ "superseded_by": "perfectionist-0205.json",
+ "surprise": 6,
+ "surprise_why": "Clay you can watch yield, flow and fold as a continuum is something the island never had; still, it is a single offline drop test of a cylinder rather than something thrown or played with.",
+ "verdict": "needs_work",
+ "response": "s206: the frozen slivers were particles flung past the MPM grid's edge (they freeze outside the mesh); re-ran 2.2 s with a 0.22 m margin, none leave, nothing is motionless in the air. Retake queued in the same post (job 20261129-190822-972): camera above the rim looking down into the thin wall, ash marks on head and flywheel turning at the solved 90 rpm, lighter buff clay on darker wood, lower sun. The clay is not in the live game yet (that is pottery.md step 2+)."
+}
