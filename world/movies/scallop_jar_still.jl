@@ -40,7 +40,8 @@ const NBIN = 8
 function scallop_jar_still(path; data = joinpath(@__DIR__, "..", "physics", "data", "scallop-s203.jls"),
                            at = (6.15, -13.35), eye_off = (0.05, -0.34, 0.15), look = (0.0, 0.0, 0.075),
                            size = (1280, 720), samples = 64, hour = 17.9, lamp = 10.0,
-                           absorb = (9.0, 2.4, 0.5), lamp_at = (0.17, -0.06, 0.13), lamp_r = 0.022, shell_dy = 0.0)
+                           absorb = (9.0, 2.4, 0.5), lamp_at = (0.17, -0.06, 0.13), lamp_r = 0.022, shell_dy = 0.0,
+                           shell_dz = 0.0, rough = (0.12, 0.62))
     D = deserialize(data)
     NG.with_scratch_game(NG.game_root(), size) do g, root_scene
     w = g.world
@@ -68,7 +69,7 @@ function scallop_jar_still(path; data = joinpath(@__DIR__, "..", "physics", "dat
     # the scallop, hung hinge-up: its cup's hollow faces the camera (-y), the bottom of the fan 2.5 cm off the floor
     ps = D.ps; faces = D.faces
     cy = (minimum(p -> p[2], ps) + maximum(p -> p[2], ps)) / 2
-    pw = [P(p[1], p[2] - cy + shell_dy, p[3] + 0.025) for p in ps]
+    pw = [P(p[1], p[2] - cy + shell_dy, p[3] + 0.025 + shell_dz) for p in ps]
     th = Float64.(D.th_um)
     nb = [Int[] for _ in ps]
     for f in faces, a in Tuple(f), b in Tuple(f); a != b && push!(nb[a], b); end
@@ -86,9 +87,9 @@ function scallop_jar_still(path; data = joinpath(@__DIR__, "..", "physics", "dat
         u = (b - 0.5) / NBIN
         col = (0.97 - 0.25u, 0.70 - 0.27u, 0.60 - 0.30u)
         mesh!(scene, GeometryBasics.Mesh(pw, fs; normal = ns); color = RGBf(col...), name = Symbol("plate_", b),
-              material = NG.Hikari.Principled(base_color = col, metallic = 1.0, roughness = 0.12 + 0.5u))
+              material = NG.Hikari.Principled(base_color = col, metallic = 1.0, roughness = rough[1] + (rough[2] - rough[1]) * u))
     end
-    hinge = maximum(p -> p[3], ps) + 0.025
+    hinge = maximum(p -> p[3], ps) + 0.025 + shell_dz
     copper = NG.Hikari.Principled(base_color = (0.95, 0.62, 0.50), metallic = 1.0, roughness = 0.25)
     mesh!(scene, rod(P(0, 0, hinge - 0.004), P(0, 0, H + 0.008), 0.0007); color = RGBf(0.9, 0.55, 0.4),
           name = :plate_wire, material = copper)

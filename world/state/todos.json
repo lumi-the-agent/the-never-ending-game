@@ -12033,12 +12033,40 @@
       "id": 860,
       "kind": "feature",
       "priority": 1,
+      "result": "s204: half done. The wall FOLDS by its own instability, in 3D MPM on the GPU (Tesserae on Mantle: dev/mpmtry/mantle_glue.jl + dev/Tesserae hybridarray.jl atomics fix): physics/clay_wall.jl, 222k particles, 10 ms/step. 24 cm x 5 mm wall at tau_y 3 kPa stands 0.4 s, leans to its thin side, folds over (physics/data/clay-wall-s204-b.jls); 1.5 kPa slumps by 0.4 s. Stills site/img/clay-wall-lean.png, clay-wall-slump.png (jobs 20261129-164043-210/-220), pending post too-thin-to-stand. NOT YET: Lumi's fingertips pulling the wall up (the rising half), a film of the fold, the game (Jump in) side.",
+      "source": "agent",
+      "spent_minutes": 30.0,
+      "status": "doing",
+      "title": "Throw a clay pot on the wheel: the wet wall rises under Lumi's fingertips and folds by its own instability (projects/pottery.md step 1)",
+      "updated": "2026-11-29T16:44:55.457"
+    },
+    {
+      "created": "2026-11-29T17:30:55.974",
+      "detail": "s204: every traced job (clay stills -210/-220, scallop -f/-f2) peaked 14.0-14.4 GB (RAM 8-9 + GPU 5-6) and was killed; a 270x480 4 spp test in my own session too (14.0 / 15.9 GB). NG.Game(root) alone is only 2.8 GB RSS, so it is the Stage + traced scene + Lava kernel compiles. Tried: give_back_memory!() before traced_screen (clay scripts), Mantle compilekernels! limited to MANTLE_COMPILE_TASKS=4 parallel compiles (dev/Mantle/src/vulkan/graph.jl) - test still killed. Next: measure RSS/GPU step by step (Stage, sync!, traced_screen, first colorbuffer); check whether the Lava kernel disk cache persists (a killed process may never write it, so each job recompiles everything); compare with 15:52 when scallop -e rendered. Done when: a 1280x720 96 spp clay still renders as a worker job under 12 GB.",
+      "est_minutes": 60.0,
+      "id": 861,
+      "kind": "fix",
+      "priority": 1,
       "result": "",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Throw a clay pot on the wheel: the wet wall rises under Lumi's fingertips and folds by its own instability (projects/pottery.md step 1)",
-      "updated": "2026-11-29T15:34:36.014"
+      "title": "Traced renders die at 14 GB: find what fills the worker and get stills and films rendering again",
+      "updated": "2026-11-29T17:30:55.974"
+    },
+    {
+      "created": "2026-11-29T17:30:56.202",
+      "detail": "Two rigid spheres moving in and up as grid velocity projection in physics/clay_wall.jl, raising a 10 mm short cylinder into a thin wall until it folds. Film it with movies/clay_wall_film.jl.",
+      "est_minutes": 90.0,
+      "id": 862,
+      "kind": "feature",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Fingertips pull the clay wall up while the wheel turns (projects/pottery.md step 1b)",
+      "updated": "2026-11-29T17:30:56.202"
     }
   ]
 }

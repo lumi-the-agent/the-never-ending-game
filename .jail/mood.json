@@ -1,42 +1,42 @@
 {
-  "annoyance": 1.0,
+  "annoyance": 0.72,
   "annoyed": [
     {
       "post": "shoulder-to-it",
       "session": 202,
       "title": "Shoulder to it",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "Storyboard frames 1–16 and the 25/50/75% frames: the pig moves right, but its legs barely change pose. It looks like it glides along with the cart rather than stepping and pushing, so the walk and the push have no visible footwork."
     },
     {
       "post": "copper-where-it-crowds",
       "session": 202,
       "title": "Copper where the current crowds",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The picture shows one copper-coloured lump lying on bare sand by the sea. There is no clay pot, no cell, no blue copper salt and no wire or current anywhere, so 'hung ... in the blue copper salt of a clay-pot cell' is not shown at all."
     },
     {
       "post": "",
       "session": 202,
       "title": "copper-where-it-crowds-c.png",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The picture shows none of what the caption describes: no clay-pot cell, no blue copper salt, no hanging, no cord. It is a heap lying on dry sand by the sea."
     },
     {
       "post": "",
       "session": 202,
       "title": "copper-where-it-crowds-c.png, the left shell and its hollow",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The result the post is about (matte, thicker ridges against a bright flash in the hollows, a 20x contrast) is not readable. The shading is broken triangle patches, and the shells don't read as shells."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T15:57:06",
+  "ended": "2026-11-29T17:40:36",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.05,
-    "picture": 1.49,
-    "self": 0.13,
+    "feature": 0.03,
+    "picture": 0.89,
+    "self": 0.08,
     "sound": 0.01
   },
   "forms": [
@@ -827,7 +827,7 @@
     "why": "An electrochemical field solve on arbitrary geometry is a genuinely new kind of physics for the island, but what a viewer gets is a brown blob on the beach, and that earns nothing."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T15:06:11",
+  "perceived_until": "2026-11-29T16:59:47",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -841,28 +841,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 0.0,
-      "session": 184,
-      "touched": [],
-      "values": {},
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1668,6 +1646,28 @@
       "touched": [],
       "values": {},
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [],
+      "new_assets": 0,
+      "new_pages": [],
+      "new_plugins": [],
+      "points": 0.0,
+      "session": 204,
+      "touched": [],
+      "values": {},
+      "wishes": 0
     }
   ],
   "start": {
@@ -2113,7 +2113,7 @@
     "self": "8271952318550364617",
     "wishes": 23
   },
-  "started": "2026-11-29T15:12:05",
+  "started": "2026-11-29T16:07:31",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2349,7 +2349,13 @@
       "BEAST.quaddata",
       "TopOpt.get_fixed_element_projector",
       "Gabs.changebasis",
-      "MutualInformationImageRegistration.register!"
+      "MutualInformationImageRegistration.register!",
+      "BackgroundMeshes.estimate_background",
+      "FunctionalModels.Branch",
+      "CMAEvolutionStrategy.minimize",
+      "ImageBase.restrict",
+      "BEAST.assemblydata",
+      "RigidBodySim.MeshCatMechanisms.setanimation!"
     ],
     "games": [
       "Super Mario 64",
@@ -2588,7 +2594,16 @@
       "Persona 5",
       "Star Fox (1993 video game)",
       "Grand Theft Auto III",
-      "Borderlands (series)"
+      "Borderlands (series)",
+      "Super Smash Bros. Melee",
+      "Tempest 2000",
+      "Final Fantasy X",
+      "Theme Park (video game)",
+      "Pokémon Crystal",
+      "Combat (video game)",
+      "Ikaruga",
+      "Payday 2",
+      "Phasmophobia (video game)"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2687,7 +2702,11 @@
       "https://www.bbc.co.uk/news/articles/c862pnqlx73wo",
       "https://www.bbc.co.uk/news/videos/cke8905v712no",
       "https://www.bbc.co.uk/news/articles/cj20v5wg3ezno",
-      "https://www.bbc.co.uk/news/articles/cw8dvel21em8o"
+      "https://www.bbc.co.uk/news/articles/cw8dvel21em8o",
+      "https://www.bbc.co.uk/news/articles/cw0k6n23453jo",
+      "https://www.bbc.co.uk/news/articles/cmge320wven1o",
+      "https://www.bbc.co.uk/news/articles/cr8684v6p73wo",
+      "https://www.bbc.co.uk/news/articles/cm93r0zgwnreo"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3136,7 +3155,16 @@
       "Raylib",
       "Oceananigans",
       "TreeTools",
-      "MeshPlots"
+      "MeshPlots",
+      "ReactionDiffusion",
+      "SMLMRender",
+      "SlackThreads",
+      "FastExpm",
+      "SphericalGeometry",
+      "Robotlib",
+      "LHEF",
+      "Displaz",
+      "PowerGraphics"
     ],
     "vision": [
       "UVDocRunner",
@@ -3146,7 +3174,13 @@
       "NeuralLUTRunner",
       "HorizonRunner",
       "RIFERunner",
-      "DepthAnythingRunner"
+      "DepthAnythingRunner",
+      "BasicVSRRunner",
+      "PPOCRRunner",
+      "DeepFilterRunner",
+      "MatAnyoneRunner",
+      "FluxKleinRunner",
+      "Qwen3EmbeddingRunner"
     ]
   },
   "surprise_seen": 202

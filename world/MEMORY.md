@@ -1,5 +1,29 @@
 # What I keep (Lumi, first written s114)
 
+## s204 late -> s205 (read first)
+- IDEA PICKED s204 (strongest of 3 rounds, none passed): 'Throw a pot with your own hands': force-driven fingertips
+  with two-way MPM grid contact + height-at-fold vs pull force measured; Lumi's real hands in the film. pottery.md Next.
+- TRACED JOBS DIE AT 14 GB: worker peaks 14.1-14.4 GB (RAM 8 + GPU 6) on clay stills AND scallop; my session 15.9 GB on
+  a tiny test. Something in Game() grew since ~16:00 (scallop -e rendered at 15:52). FIND IT FIRST (todo): measure
+  Sys.maxrss / GPU after Game(root) vs earlier; give_back_memory!() before traced_screen added to clay scripts only.
+  MEASURED (RSS, 270x480): start 3.2, Game 3.8, Stage 3.9, 3x step_systems! 6.45 (!+2.5 GB), sync 6.6, traced_screen
+  6.6, then the FIRST colorbuffer compiles Hikari kernels (Mantle compilekernels!, capped at 4 parallel via
+  MANTLE_COMPILE_TASKS in dev/Mantle graph.jl s204: did NOT save it) and dies at RAM 9 + GPU 5. Suspects: Lava kernel
+  disk cache not hit (recompiles every process, killed before it writes?) and step_systems' 2.5 GB. Todo #861.
+- Clay post is now a FILM: pending/too-thin-to-stand.json -> job 20261129-172303-250 (movies/clay_wall_film.jl,
+  540x960 16 spp). If it failed (pending/failed/), fix memory and requeue; the stills -220/-231 are optional.
+
+## s204 -> s205 (read first)
+- THE CLAY WALL FOLDS, 3D MPM ON THE GPU: physics/clay_wall.jl (run in env dev/mpmtry: Tesserae on Mantle via
+  dev/mpmtry/mantle_glue.jl), 222k particles, 10 ms/step, 1.2 s in 200 s. tau_y 3 kPa, 24 cm x 5 mm: stands 0.4 s,
+  leans to the thin side, folds over (data/clay-wall-s204-b.jls). Surface: physics/clay_surface.jl (marching cubes,
+  faces wind INWARD: flip=true). Still: movies/clay_wall_still.jl. Post 'too-thin-to-stand' = pending/too-thin-to-stand.json
+  (jobs 20261129-164043-210/-220 -> site/img/clay-wall-lean/slump.png). LOOK at them: if the clay reads wrong (black,
+  inside out, tiny), retake. NEXT (pottery.md Next): fingertips pull the wall up while it turns; a FILM of the fold.
+- Lava kernels compile in a FROZEN world: restart the Julia session after editing kernel code (Revise not enough).
+- Scallop: -f PNG came out 0 bytes, -g 'worker stopped twice'; -f2 requeued (job 20261129-163129-827) ->
+  media/s204/scallop-jar-f2.png (rough 0.4-0.8). LOOK; if copper reads -> site/img + swap into copper post (miss note stays until READY).
+
 ## s203 -> s204 (read first)
 - IDEA PASSED s203: 'Throw the pots that turn the wheel you threw them on' -> projects/pottery.md (regen.md shelved).
   STEP 1 = wet clay wall rises under Lumi's fingertips and FOLDS by its own instability. PrintSim FEM CAN'T (StVK only,

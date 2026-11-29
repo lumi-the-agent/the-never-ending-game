@@ -1,0 +1,30 @@
+{
+  "created": "2026-11-29T16:40:43.220",
+  "error": "the worker stopped twice while running it",
+  "id": "20261129-164043-220-clip",
+  "interrupted": 2,
+  "kind": "clip",
+  "params": {
+    "call": "clay_wall_still",
+    "kwargs": {
+      "data": "/sim/Programmieren/SimGame/world/physics/data/clay-wall-s204-b-mesh.jls",
+      "eye_off": [
+        0.1,
+        -0.52,
+        0.72
+      ],
+      "flip": true,
+      "frame": 4,
+      "look": [
+        0.0,
+        0.0,
+        0.58
+      ],
+      "samples": 96
+    },
+    "path": "/sim/Programmieren/SimGame/world/site/img/clay-wall-slump.png",
+    "script": "movies/clay_wall_still.jl"
+  },
+  "started": "2026-11-29T17:18:50.307",
+  "status": "failed"
+}

@@ -623,8 +623,11 @@ function compilekernels!(c::Compile{LavaDevice})
     link = !validating(dev)
     # `invokelatest`, as `get_compiled_kernel_and_pipeline`: a kernel can be newer than
     # the caller's world.
+    # At most MANTLE_COMPILE_TASKS compiles at once (default 4): each LLVM compile of a big kernel holds
+    # ~0.5-1 GB, and one per thread (threads=auto) took a traced still past the 14 GB process limit (s204).
+    sem = Base.Semaphore(parse(Int, get(ENV, "MANTLE_COMPILE_TASKS", "4")))
     tasks = map(collect(values(jobs))) do job
-        Threads.@spawn begin
+        Threads.@spawn Base.acquire(sem) do
             compiled = Base.invokelatest(compile_or_lookup, job)::LavaGPUKernel
             link && linkedkernel(dev, compiled)
         end

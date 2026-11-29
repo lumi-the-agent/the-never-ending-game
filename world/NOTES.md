@@ -2029,3 +2029,25 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   it only along refracted paths found by chance, which OIDN smears into dark). Every glass that holds something lit
   needs MediumInterface(Glass(ior); inside = ..., shadows = ior). The scallop in the jar was a black silhouette in
   takes a-c because of this, not because of the blue's absorption.
+
+## MPM on Mantle with Tesserae (s204, projects/pottery.md)
+- Env dev/mpmtry (Mantle + dev/Tesserae with KA compat lifted to 0.10). Device: `include("dev/mpmtry/mantle_glue.jl")`,
+  then `mantle(grid)`, `mantle(particles)`, `mantle(weights)`; `Tesserae.cpu(x)` brings arrays back.
+- Lava's atomics take ONE linear index or exactly N ints for an N-d array. Tesserae's HybridArray `_add!` indexed a
+  3-d flat array with 2 ints (method error inside the kernel, reported as jl_f_throw_methoderror): fixed in
+  dev/Tesserae/src/hybridarray.jl with a linear index (si-1)*ncomp + j.
+- Lava compiles kernels in the world frozen at its __init__ (Lava/src/compiler/frozen_world.jl): after editing code that
+  runs INSIDE a kernel, restart the session; Revise updates the host methods but the kernel keeps the old ones.
+- Grid boundary conditions go inside the @P2G block as an @inline function of x[i] (wheel_bc in physics/clay_wall.jl):
+  a host loop over grid.v[i] is scalar indexing on the device.
+- Explicit dt: a pure Papanastasiou fluid needs dt ~ rho h^2 / eta_max (1e-7 s): use elasto-viscoplastic (elastic
+  predictor + von Mises return + Perzyna relaxation), dt ~ 0.4 h / c.
+- MarchingCubes.jl surfaces of a splatted density wind their faces inward for our use: pass flip=true to the still.
+- Look before rendering: x-z cutaway silhouettes of the mesh's near half as a Gray matrix (bt_julia_eval shows it).
+
+## Traced render memory (s204)
+- Host kills any process over 14 GB (RAM + GPU). NG.Game(root) alone ~2.8 GB RSS; a traced scratch-game still peaked
+  14.0-14.4 GB (RAM 8-9, GPU 5-6) even at 270x480 4 spp, so it's scene + Lava compiles, not resolution or samples.
+  Don't build a second Game in a session that already rendered (modules never freed). Todo #861 hunts the cause.
+- A film of a changing mesh: one traced scene, `plot[1][] = new_mesh` per frame, colorbuffer, PNGs, ffmpeg
+  (movies/clay_wall_film.jl).
