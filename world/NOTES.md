@@ -1898,3 +1898,10 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   step (period 2: samples every even step all show the same sign, so it looks steady!). Cap any explicit friction-like
   load at what stops the slip in one step (half of I * slip rate / dt), never more.
 - A freeze of every body in a jointed island = the s183 signature: Array(solver.island_energy)[2] == Inf. Check it.
+  island_energy is 3 per island root: [base, TRIAL, work]. Trial Inf + base finite = a contact whose gap goes negative
+  in every trial step though nothing is inside (s194: a second face across a convex edge; fixed by PrintSim slot_gap).
+  Base Inf = a real penetration (s194 second freeze: the contact was never in the set). Decode s.energy index:
+  entry = idx - bodies; point = (entry-1) ÷ SLOTS + 1, slot = (entry-1) % SLOTS + 1; T.mesh/T.triangle[slot, point].
+- PrintSim body_gap's sign (pseudonormals) is the closed mesh's ONLY at the closest face. Any second face kept for a
+  vertex can call it inside while it is outside. Gaps between boxes (deck boards 8.6 mm apart) catch polygon rims whose
+  corner spacing (32-gon r 6 cm: 11.8 mm) is wider than the gap: a corner drops in and meets a side face.

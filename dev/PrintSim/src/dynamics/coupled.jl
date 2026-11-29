@@ -373,7 +373,7 @@ function body_step_bound!(bound, q, base, anchor, model, T, C, one, σ::Float32,
         mesh = T.mesh[slot, i]
         if mesh != 0
             (model.dynamic_mesh[mesh] == 0x02 || model.dynamic_mesh[C.point_owner[i]] == 0x02) && continue
-            gap, normal, _ = body_gap(C, T.triangle[slot, i], C.points[i], one[1])
+            gap, normal, _ = slot_gap(C, T, i, slot, one[1])
             gap >= RANGE * σ && continue
             source, target = model.mesh_body[C.point_owner[i]], model.mesh_body[mesh]
             u, v = model.coordinates[i], T.other[slot, i]

@@ -2,83 +2,90 @@
   "annoyance": 1.0,
   "annoyed": [
     {
+      "post": "the-jars-slide-back",
+      "session": 194,
+      "title": "The jars slide back",
+      "weight": 1.0,
+      "what": "The title says the jars slide back, but in storyboard frames 1-15 the three jars stay in the same place on the deck. Only the last frame shows the rear jar tipping, and the film stops on that tilt. No sliding is ever shown."
+    },
+    {
       "post": "lead-in-glass",
       "session": 192,
       "title": "Lead in glass",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The glass jars clip into each other: the left jar's right wall and the middle jar's left wall overlap around the middle of the picture, so two glass bodies occupy the same space."
     },
     {
       "post": "a-lamp-to-work-by",
       "session": 192,
       "title": "A lamp to work by",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The light contradicts the caption's 'at dusk': the top left of the picture is bright sunlit sand with hard, crisp palm-leaf shadows, and the grass on the right is lit yellow-green. It reads as midday with the camera in the shade, not as dusk."
     },
     {
       "post": "my-land-yacht",
       "session": 192,
       "title": "My land yacht",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The four wheels are plain solid discs stuck to the sides of the deck, with no axle or hub joining them to it. In the picture they look like barrel lids leaned against a plank."
     },
     {
       "post": "where-the-brushes-let-go",
       "session": 192,
       "title": "Where the brushes let go",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The caption claims one blue mark, where the lower brush lets go, but there are two: one at the lower brush and one at the upper brush."
     },
     {
       "post": "copper-on-iron",
       "session": 191,
       "title": "Copper on iron",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Caption says 'two iron cores' with 'two hundred turns a side', but the picture shows only one copper coil (right of centre, in front of the arch); the second core and coil are not visible anywhere."
     },
     {
       "post": "hear-the-mill-find-its-wind",
       "session": 191,
       "title": "Hear the mill find its wind",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Close-up half (storyboard frames 1–8, the 25% frame): you can't tell what the gearing is. The '48-cog oak wheel' looks like a coil of rope at the edge of the shaft. No iron pinion can be told apart from anything else, and nothing shows a six-times speed-up."
     },
     {
       "post": "",
       "session": 191,
       "title": "stuck-in-the-dry-sand-d.png, the front wheel in the lower middle",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The caption says the thin rims sink in and the cart won't roll. The picture shows neither: the front wheel stands on a clean, flat sand surface with its shadow beside it. There is no rut, no sand heaped ahead of the rim, the rim isn't buried at all, and as a still it can't show a cart failing to roll."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T06:00:32",
+  "ended": "2026-11-29T06:55:26",
   "fatigue": {
-    "asset": 0.03,
-    "feature": 0.4,
-    "picture": 1.97,
-    "self": 0.13,
+    "asset": 0.02,
+    "feature": 0.24,
+    "picture": 2.18,
+    "self": 0.08,
     "sound": 0.01
   },
   "forms": [
+    {
+      "form": "Physics study of simulated objects moving alone, filmed",
+      "posts": [
+        "The jars slide back",
+        "Stuck in the dry sand",
+        "Hear the mill find its wind",
+        "Sails by the pots",
+        "Swap the leads",
+        "Copper on iron",
+        "The cart on a cord"
+      ]
+    },
     {
       "form": "New or improved crafted prop shown, nothing happens",
       "posts": [
         "Lead in glass",
         "Planks that stop in the air",
         "A wheel you can see through"
-      ]
-    },
-    {
-      "form": "Physics study of simulated objects moving alone, filmed",
-      "posts": [
-        "Stuck in the dry sand",
-        "Hear the mill find its wind",
-        "Sails by the pots",
-        "Swap the leads",
-        "Copper on iron",
-        "The cart on a cord",
-        "Where the brushes let go"
       ]
     },
     {
@@ -387,15 +394,8 @@
     "sand_probe_start",
     "sand_probe"
   ],
-  "joy": 0.01,
+  "joy": 0.03,
   "judged_posts": [
-    {
-      "form": "Lumi-led set-piece gag film, close up",
-      "recipe": "Lumi body-trick gag, one Lumi-centred close traced film past a friend",
-      "session": 121,
-      "title": "My shadow quits (second try)",
-      "what": "A path-traced film where the camera follows low across the meadow past the pond and Pinchy towards the yellow field while a faint bird-shaped shadow with nobody casting it crosses the grass; nobody reacts and nothing on the island changes."
-    },
     {
       "form": "Lumi-led set-piece gag film, close up",
       "recipe": "failed take of a Lumi body-trick gag film",
@@ -808,6 +808,13 @@
       "session": 192,
       "title": "Lead in glass",
       "what": "A traced close still of the cart's three battery jars after a re-detail: they are now thin clear glass, so you can see the grey lead plate and the dark brown lead peroxide plate inside each one. Nothing moves or happens, and the only change is how the jars look."
+    },
+    {
+      "form": "Physics study of simulated objects moving alone, filmed",
+      "recipe": "simulated cart left alone rolls off, camera watches",
+      "session": 194,
+      "title": "The jars slide back",
+      "what": "From a nearly fixed low view on the sand, the plank cart with three dark glass jars and a box on its deck rolls slowly away from the camera with no visible push; the jars stay bunched at the rear of the deck, and by the end the rear one leans slightly over the back edge, a change that is hard to see."
     }
   ],
   "kinds_ever": [
@@ -831,14 +838,14 @@
   },
   "last_repetition": {
     "factor": 0.1,
-    "form": "New or improved crafted prop shown, nothing happens",
-    "form_count": 2,
-    "nearest": "A wheel you can see through",
-    "post": "Lead in glass",
-    "score": 7,
-    "session": 192,
-    "shared": "the same kind of post: an existing device's part is rebuilt to look more real (solid block to see-through) and shown still, doing nothing new; the jar and lead plates are the ones from Swap the leads",
-    "similarity": 7
+    "form": "Physics study of simulated objects moving alone, filmed",
+    "form_count": 6,
+    "nearest": "The cart on a cord",
+    "post": "The jars slide back",
+    "score": 10,
+    "session": 194,
+    "shared": "the same jar cart rolling slowly on its own across the island",
+    "similarity": 6
   },
   "last_surprise": {
     "fun": 1,
@@ -847,7 +854,7 @@
     "why": "Fixing a material so a jar the island already has renders as glass instead of a black tin is a fix, not anything new to watch."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T05:07:27",
+  "perceived_until": "2026-11-29T06:11:02",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -861,44 +868,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "polish"
-      ],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 0.1,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "Physics study of simulated objects moving alone, filmed",
-        "form_count": 9,
-        "nearest": "Six clay pots",
-        "post": "Sparks at dusk",
-        "score": 10,
-        "shared": "the same pot-powered copper motor running alone on a block, watched close; only the commutator sparks are new",
-        "similarity": 7
-      },
-      "session": 174,
-      "touched": [
-        "irondrum.jl"
-      ],
-      "values": {
-        "polish": 1.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1703,6 +1672,49 @@
         "picture": 0.3
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 1.0,
+        "picture": 1.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "film",
+        "picture",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/the-cart-rolls-as-one-body-b.mp4",
+        "site/img/the-cart-rolls-as-one-body-b.png"
+      ],
+      "new_plugins": [],
+      "points": 0.8,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving alone, filmed",
+        "form_count": 6,
+        "nearest": "The cart on a cord",
+        "post": "The jars slide back",
+        "score": 10,
+        "shared": "the same jar cart rolling slowly on its own across the island",
+        "similarity": 6
+      },
+      "session": 194,
+      "touched": [],
+      "values": {
+        "film": 6.0,
+        "picture": 0.1,
+        "post": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1966,6 +1978,8 @@
       "site/img/stuck-in-the-dry-sand-g.png",
       "site/img/tag-traced.png",
       "site/img/the-brushes-break.png",
+      "site/img/the-cart-is-one-body-b.png",
+      "site/img/the-cart-is-one-body-c.png",
       "site/img/thought-traced.png",
       "site/img/thunderstorm-zap.png",
       "site/img/tune-dance.png",
@@ -2116,7 +2130,7 @@
     "self": "3731971450705666956",
     "wishes": 23
   },
-  "started": "2026-11-29T05:13:32",
+  "started": "2026-11-29T06:17:17",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2330,7 +2344,9 @@
       "AstroPlot.mosaic",
       "PhoXonic.compute_wilson_spectrum",
       "CliffordAlgebras.∧",
-      "FourLeafMLE.test_data_genericity"
+      "FourLeafMLE.test_data_genericity",
+      "NumericalEarth.ocean_simulation",
+      "MuJoCo.load_model"
     ],
     "games": [
       "Super Mario 64",
@@ -2536,7 +2552,10 @@
       "Diablo (video game)",
       "Metal Gear Solid V: The Phantom Pain",
       "The Elder Scrolls",
-      "Command & Conquer (1995 video game)"
+      "Command & Conquer (1995 video game)",
+      "Dune II",
+      "The Walking Dead (video game)",
+      "Overwatch (2016 video game)"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2626,7 +2645,10 @@
       "https://www.bbc.co.uk/news/articles/cm752q30q5leo",
       "https://www.bbc.co.uk/news/articles/cm62pnnv5q4po",
       "https://www.bbc.co.uk/news/articles/c6wy4wkkd97no",
-      "https://www.bbc.co.uk/news/articles/cmd7122nrnygo"
+      "https://www.bbc.co.uk/news/articles/cmd7122nrnygo",
+      "https://www.bbc.co.uk/news/articles/c9m2jz4vnmreo",
+      "https://www.bbc.co.uk/news/articles/cqlym41jnezgo",
+      "https://www.bbc.co.uk/news/videos/cm3eg7ddxqyvo"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3042,7 +3064,10 @@
       "UnicodeREPL",
       "CLIMAParameters",
       "AutoGainCtrl",
-      "BlobTracking"
+      "BlobTracking",
+      "Solaris",
+      "ChargeTransport",
+      "PiecewiseDeterministicMarkovProcesses"
     ],
     "vision": [
       "HorizonRunner",
@@ -3050,7 +3075,9 @@
       "NeuralLUTRunner",
       "BonsaiRunner",
       "DemucsRunner",
-      "Hunyuan3DRunner"
+      "Hunyuan3DRunner",
+      "RIFERunner",
+      "SAM2Runner"
     ]
   },
   "surprise_seen": 192

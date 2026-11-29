@@ -1,0 +1,19 @@
+MethodError: objects of type String are not callable
+The object of type `String` exists, but no method is defined for this combination of argument types when trying to treat it as a callable object.
+Stacktrace:
+ [1] cartbody_still(path::String; t::Float64, run::String, size::Tuple{Int64, Int64}, samples::Int64, hour::Float64, rasterize::Bool, side::Float64, s0::Float64, origin::Tuple{Float64, Float64}, head::Float64, eye_off::Tuple{Float64, Float64, Float64}, look::Tuple{Float64, Float64, Float64}, film::NTuple{61, Int64}, fps::Int64)
+   @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/cartbody_still.jl:121
+ [2] invokelatest
+   @ ./Base_compiler.jl:250 [inlined]
+ [3] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:210
+ [4] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:378
+ [5] top-level scope
+   @ none:1
+ [6] eval(m::Module, e::Any)
+   @ Core ./boot.jl:489
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:283
+ [8] _start()
+   @ Base ./client.jl:550

@@ -448,6 +448,39 @@ function find_body_contacts!(T, C, model, state, anchor, one, σ::Float32, reach
     return nothing
 end
 
+"""
+    slot_gap(C, T, i, slot, one) -> (gap, normal, weights)
+
+The gap of vertex `i`'s contact `slot`. `body_gap`'s sign is the closed mesh's only at the CLOSEST face: a vertex at
+a convex edge can lie behind the plane of the other face it keeps a contact with (s194: a jar's rim corner 0.86 µm
+above a deck board's top face and 0.86 µm behind the plane of its side face). That face then called the vertex
+inside, its barrier was Inf at every trial, no step of the island was ever accepted and all its bodies froze. At a
+convex edge the solid is the intersection of the two half-spaces, so a vertex outside the other face of the same
+mesh is outside the solid: this face carries nothing (gap Inf). Inside a concave corner the solid is their union,
+and the negative gap stands.
+"""
+@inline function slot_gap(C, T, i, slot, one)
+    @inbounds begin
+        triangle = T.triangle[slot, i]
+        p = C.points[i]
+        gap, normal, weights = body_gap(C, triangle, p, one)
+        gap < 0 || return gap, normal, weights
+        mesh = T.mesh[slot, i]
+        a, b, c = corners(C, triangle)
+        face = cross(b - a, c - a)
+        for other in Int32(1):Int32(SLOTS)
+            t = T.triangle[other, i]
+            (other == slot || T.mesh[other, i] != mesh || t == triangle) && continue
+            g, _, _ = body_gap(C, t, p, one)
+            g >= 0 || continue
+            oa, ob, oc = corners(C, t)
+            # Convex edge: the other face lies behind this face's plane.
+            dot((oa - a) + (ob - a) + (oc - a), face) < 0 && return Inf32, normal, weights
+        end
+        return gap, normal, weights
+    end
+end
+
 "One contact's geometry, slip and material, evaluated at the current affine positions."
 @inline body_deformation_slip(::StaticMeshes, C, i, triangle, weights, one) = zero(Vec3f)
 
@@ -456,7 +489,7 @@ end
         mesh = T.mesh[slot, i]
         triangle = T.triangle[slot, i]
         f = C.faces[triangle]
-        gap, normal, weights = body_gap(C, triangle, C.points[i], one)
+        gap, normal, weights = slot_gap(C, T, i, slot, one)
         T.barycentric[slot, i] = weights
         own = C.point_owner[i]
         body, other = model.mesh_body[own], model.mesh_body[mesh]

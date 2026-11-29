@@ -24,9 +24,11 @@ end
 
 function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics", "data", "cartbody-s193-a.jls"),
                         size = (1280, 720), samples = 128, hour = 16.8, rasterize = false, side = 1.0, s0 = 3.4,
-                        origin = DH_O, head = DH_HEAD, eye_off = (0.95, -0.05, 0.26), look = (-0.30, 0.0, 0.04))
+                        origin = DH_O, head = DH_HEAD, eye_off = (0.95, -0.05, 0.26), look = (-0.30, 0.0, 0.04),
+                        film = nothing, fps = 30)
     R = deserialize(run)
-    k = argmin([abs(p[1] - t) for p in R.poses[1]])
+    K = Ref(argmin([abs(p[1] - t) for p in R.poses[1]]))
+    k = K[]
     C0 = [0.0, 0.0, 0.10 - 0.035]                           # the cart's axle middle at rest in the solve (sink 0.035)
     g = NG.Game(NG.game_root(); quiet = true)
     w = g.world
@@ -41,7 +43,7 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
     G = Ref{Any}(nothing)
     # a body's drawn mesh in cart-local coordinates goes where its solved pose (p, A) puts it
     world(qg, cg, body) = begin
-        _, p0, _ = R.poses[body][1]; _, p, A = R.poses[body][k]
+        _, p0, _ = R.poses[body][1]; _, p, A = R.poses[body][K[]]
         (qg * cb_quat(A), cg + qg * Vec3f(p + A * (C0 - p0) - C0))
     end
     solved(qg, cg) = (G[] = (qg, cg); world(qg, cg, 1))
@@ -51,20 +53,40 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
     for p in copy(sc.plots)
         startswith(string(get(p.attributes, :name, Observable(:x))[]), "dhsand_") && delete!(sc, p)
     end
-    # wheels: bodies 2..5 at hubs FL (+x,+y), FR (+x,-y), RL, RR; the drawn wheel sits at its local hub p
-    for (wh, pl) in CK[:wheels]
-        b = 2 + (pl[1] > 0 ? 0 : 2) + (pl[2] > 0 ? 0 : 1)
-        _, p, A = R.poses[b][k]
-        Makie.rotate!(wh, qg * cb_quat(A)); Makie.translate!(wh, cg + qg * Vec3f(p - C0))
-    end
-    # jars 6..8 at x -0.235, -0.105, 0.025: glass and plates by their jar's own pose
+    # s194 film: everything the frame carries (rails, deck, drum, cog, leads) keeps its place relative to the frame
+    wheelplots = Set(first.(CK[:wheels]))
+    isbody(nm) = match(r"^dh_(jar|plate)(\d)", nm) !== nothing
+    qf0, cf0 = world(qg, cg, 1)
+    # s194: the leads are drawn from jar to jar where the jars STARTED; once the solve slides the jars they hang in the
+    # air (the s194 film shows it). Hide them until a lead is drawn from the jars' solved lugs.
     for p in sc.plots
-        nm = string(get(p.attributes, :name, Observable(:x))[])
-        m = match(r"^dh_(jar|plate)(\d)", nm)
-        m === nothing && continue
-        q, c = world(qg, cg, 5 + parse(Int, m.captures[2]))
-        Makie.rotate!(p, q); Makie.translate!(p, c)
+        startswith(string(get(p.attributes, :name, Observable(:x))[]), "dh_lead") && (p.visible[] = false)
     end
+    carried = [(p, inv(qf0) * p.transformation.rotation[], inv(qf0) * (Vec3f(p.transformation.translation[]) - Vec3f(cf0)))
+               for p in sc.plots if !(p in wheelplots) && !isbody(string(get(p.attributes, :name, Observable(:x))[])) &&
+               (p in CK[:parts] || startswith(string(get(p.attributes, :name, Observable(:x))[]), "dh_") ||
+                any(p === CK[s] for s in (:drum, :coil, :pinion, :cog, :pegs, :pulley)))]
+    function pose_bodies!()
+        qf, cf = world(qg, cg, 1)
+        for (p, q, d) in carried
+            Makie.rotate!(p, qf * q); Makie.translate!(p, Vec3f(cf) + qf * d)
+        end
+        # wheels: bodies 2..5 at hubs FL (+x,+y), FR (+x,-y), RL, RR; the drawn wheel sits at its local hub p
+        for (wh, pl) in CK[:wheels]
+            b = 2 + (pl[1] > 0 ? 0 : 2) + (pl[2] > 0 ? 0 : 1)
+            _, p, A = R.poses[b][K[]]
+            Makie.rotate!(wh, qg * cb_quat(A)); Makie.translate!(wh, cg + qg * Vec3f(p - C0))
+        end
+        # jars 6..8 at x -0.235, -0.105, 0.025: glass and plates by their jar's own pose
+        for p in sc.plots
+            nm = string(get(p.attributes, :name, Observable(:x))[])
+            m = match(r"^dh_(jar|plate)(\d)", nm)
+            m === nothing && continue
+            q, c = world(qg, cg, 5 + parse(Int, m.captures[2]))
+            Makie.rotate!(p, q); Makie.translate!(p, c)
+        end
+    end
+    pose_bodies!()
     # the plank, dug in at its near end as in the solve, laid on the island's own ground (the beach face is not the
     # solve's flat plane: s193's first raster had the plank's far end buried under the rising terrain)
     gzw(P) = Float64(NG.ground(w.island, (Float32(P[1]), Float32(P[2])))[3])
@@ -90,6 +112,20 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
     NG.sync_sun!(g.stage, w)
     rig = NG.CameraRig(; mode = :fixed); rig.eye = eye; rig.target = target
     NG.update_camera!(rig, w, scene, 0.0; snap = true)
+    if film !== nothing
+        # one traced take: the cart where the solve put it, frame by frame (poses every 1/30 s in the run file)
+        dir = mktempdir(); n = 0
+        screen, oidn = NG.traced_screen(root_scene; denoise = true, max_depth = 8)
+        for kk in film
+            K[] = kk; pose_bodies!()
+            n += 1
+            Makie.save(joinpath(dir, "f" * lpad(n, 4, '0') * ".png"), Makie.colorbuffer(screen; samples))
+        end
+        close(screen)
+        NG.release_denoiser!(oidn)
+        Base.run(`ffmpeg -y -loglevel error -framerate $fps -i $(joinpath(dir, "f%04d.png")) -c:v libx264 -pix_fmt yuv420p -crf 18 $path`)
+        return (; path, frames = n)
+    end
     if rasterize
         screen = RayMakie.Screen(root_scene; visible = false, rasterize = true)
         img = Makie.colorbuffer(screen)

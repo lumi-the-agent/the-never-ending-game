@@ -277,7 +277,7 @@ function fem_step_bound!(bound, fd, bd, sd, fs, bs, ss, model, affine, index, C,
         friction = false
         if entry <= T.incidence.entries
             point, slot = (entry - Int32(1)) ÷ Int32(SLOTS) + Int32(1), (entry - Int32(1)) % Int32(SLOTS) + Int32(1)
-            gap, normal, _ = body_gap(C, T.triangle[slot, point], C.points[point], one[1])
+            gap, normal, _ = slot_gap(C, T, point, slot, one[1])
             spring = T.spring[slot, point]
             own, other = C.point_owner[point], T.mesh[slot, point]
             friction = T.lagged[slot, point] > 0 &&

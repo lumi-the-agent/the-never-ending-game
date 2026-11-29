@@ -107,7 +107,7 @@ function body_energy_values!(energy, state, inertia, anchor, model, C, T, force,
             mesh = T.mesh[slot, point]
             if mesh != 0
                 own = C.point_owner[point]
-                gap, _, _ = body_gap(C, T.triangle[slot, point], C.points[point], one[1])
+                gap, _, _ = slot_gap(C, T, point, slot, one[1])
                 k = min(C.grip[3, own], C.grip[3, mesh]) * T.area[point]
                 value = normal_potential(gap, k, σ)
                 a, b = model.mesh_body[own], model.mesh_body[mesh]

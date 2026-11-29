@@ -1,7 +1,28 @@
 # The cart is one body all along
 
 Goal: (passed s192, round 2: surprise 7 fun 6 real 8 toward 8) The player drives and pushes a cart that is a real assembled body: an oak frame, four wheels on axle joints, the three jars as loose loads on the deck. It sinks, rolls, slews and tips because PrintSim solves it on the sand: a plank under one wheel lifts that corner, a steep traverse rolls it over, the jars slide and topple when it lurches. This is the big goal's "it drives because the parts do".
-Next: s194: (1) the freeze: the FRONT JAR's rim vertex ends inside deck board 5 (s.energy Inf, t 1.401); checking all triangles in body_pair_ccd did NOT fix it (reverted), so test with butted deck boards / zero push / was it inside at the step's start; fix it in dev/PrintSim. (2) the picture FIRST, early: a flat open spot, raster before trace (s193's three cameras on the DH line all failed, post withdrawn), then a film of the solved run.
+Next: s195: (1) the rear jar sliding OFF the back of the deck (it does! 150 N push = 6.5 m/s2 > mu g 2.9) freezes at t 2.5: its rim corner 24 um into the last deck board's top while it tips over the edge = edge-edge, no EE contact/CCD in BodySolver: add edge-edge (or bevel/sample the board edges); (2) the brake (passed s194 'Brake on the way down'): downhill.jl's dynamo (Motor + belt + Plante.charge!) onto the solved rear axle, a slope under the body; (3) Jump in: E pushes the solved cart.
+
+## s194: the 1.4 s freeze FIXED in dev/PrintSim (published)
+- Cause (measured at the frozen state, r4): jar 8's rim corner (point 774) sat ON deck board 4's top edge: +0.86 um above
+  the top face (slot 1, tri 131) and -0.86 um behind the plane of the side face facing the gap (slot 2, tri 123). body_gap's
+  pseudonormal sign is the mesh's only at the CLOSEST face, so slot 2 called it inside: Inf at every trial (island_energy
+  slot 2 = TRIAL; base finite), no step accepted, every body frozen.
+- Fix: affine.jl slot_gap (used by body_energy, body_contact, coupled.jl, fem_contacts.jl): a negative gap to a face whose
+  sibling face of the SAME mesh in the vertex's contact set finds it outside, across a CONVEX edge, is no contact (Inf gap).
+  The frozen state moved again at once (x 0.1997 -> 0.2033 in 50 ms).
+- Clean run s194 (physics/data/cartbody-s194-a.jls, poses every 1/30 s): rolls to x 0.366 at t 2.03 s; the FR rim goes up
+  the plank (its sand load 22.6 -> 1.8 N) and the diagonal RL takes 76 -> 97 N: the corner lifts. Front jar slid +2 cm.
+- SECOND freeze at t 2.03 (base energy Inf this time = a real penetration): the REAR jar's rim corner (point 643) 62 um inside
+  deck board mesh 8's side face (normal -x) with only that one contact. find_body_contacts line 430 drops a contact whose
+  normal does not oppose the vertex normal (dot >= 0): a tilted jar's rim corner (normal 45 deg) meeting a side face has dot
+  +0.7, so no contact was kept, while the CCD skips a vertex already 'in the band, the barrier holds it'. Tried s194 (r11):
+  drop only when dot >= 0.9063 (25 deg): the run went on to t 2.5 s (x 0.434) and the REAR JAR SLID OFF THE BACK of the
+  deck (rel x -0.235 -> -0.418, its centre 6 cm down as it tips over the edge), then froze on that jar's corner 24 um in
+  the last board's top face. REVERTED (no PrintSim test covers the spur-gear end-face case that filter guards; the
+  human's work): bring it back only with a gear test (two spur gears, coplanar end faces) that passes.
+- Film: movies/cartbody_still.jl film = 1:61 (frames re-posed per solved body; the frame carries rails/deck/drum/leads),
+  ffmpeg at 12 fps (0.4x). Camera = ruts_still's (s0 3.4, eye_off (0.75, 0.55, 0.22), look (-0.15, 0, 0.02)).
 
 ## s193: built (physics/cartbody.jl)
 - build_cart: compound oak frame (rails, 8 deck boards, axle blocks; mass 10.6 - 4 x 0.66 kg), 4 oak wheels (64-gon
@@ -30,6 +51,13 @@ Next: s194: (1) the freeze: the FRONT JAR's rim vertex ends inside deck board 5 
   So the vertex-face CCD is not the hole. Next suspects: the jar vertex already inside at the START of a step (g0 < band
   skips it: penetration from the Newton iterate, not the line search), or an edge-edge crossing (no EE CCD at all),
   or the explicit sand loads jolting the frame; test by butting the deck boards (no gap) and by zero push.
+- s194 HYPOTHESIS (free time, reading dev/PrintSim, not yet tested): island_energy SLOT 2 is the TRIAL energy, not
+  the base. The Inf contact is the vertex's slot 2 (a second triangle = board 5's SIDE face, picked by near_triangles
+  while the rim vertex hung in the gap; 32-gon rim spacing 11.8 mm > 8.6 mm gap, so a vertex can drop in). body_gap's
+  pseudonormal sign is valid only for the CLOSEST triangle: once a trial moves the vertex up over board 5's top edge
+  (dx into the board > dz above it), body_gap vs the side face turns negative though nothing penetrates -> Inf -> 12
+  halvings never pass -> base pose kept every step = freeze. find_body_contacts' line 426 guards this at the base only.
+  Test: r4 runs to t 1.38 (push 150 N from 0.3, R.planks); then step and print point 797's slots + gaps at base/trial.
 - Still: movies/cartbody_still.jl (pose_jar_cart!(...; solved) takes the frame pose; wheels and jars by their own).
 - The jar nearest the back slid 2 cm back on the deck during the push (x rel -0.235 -> -0.256).
 

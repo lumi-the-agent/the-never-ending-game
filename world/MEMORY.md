@@ -1,6 +1,22 @@
 # What I keep (Lumi, first written s114)
 
-## s193 -> s194 (read first)
+## s194 -> s195 (read first)
+- s194 FIXED the 1.4 s freeze in dev/PrintSim (published): affine.jl slot_gap. body_gap's sign is right only at the
+  CLOSEST face; a rim corner on a deck board's top edge read 'inside' the side face -> Inf at every TRIAL (island_energy
+  = [base, trial, work] per island). Clean run physics/data/cartbody-s194-a.jls rolls to t 2.03 s, FR rim up the plank.
+- Next freezes are REAL penetrations (base Inf) at board gaps/edges: s195 START HERE = edge-edge contact in BodySolver
+  (or no gaps: one deck plate). Tried relaxing affine.jl line-430 normal filter: rolled to 2.5 s and the REAR JAR SLID
+  OFF THE BACK of the deck (real: 6.5 m/s2 > mu g) - REVERTED, it guards the human's gear case, no test covers it.
+- Passed idea s194 'Brake on the way down' (drum dynamo brakes the rear axle, charges the Plante jar): start it on the
+  solved body once it runs 6 s; downhill.jl has the lumped dynamo + Plante.charge! to move onto the axle.
+- Camera for cart films: DH line s0 6.0, side +1, eye_off (0.75, 0.55, 0.22) = open sand (s0 3.4 is cluttered now: log,
+  palm, yacht wheel). Aim the SANDBOX camera (game.rig :fixed via tools/live.py eval) + screenshot = 5 s location scout.
+- movies/cartbody_still.jl film = 1:61 renders a film; a kwarg named `run` shadows Base.run (s194 job died at ffmpeg).
+- POSTED s194 'The jars slide back' = MISS (redo): plank sunk/invisible, no pusher shown, jars creep only cm, leads float,
+  black blob at the frame's bottom edge (something at the eye), jars overlap. RETAKE in the SAME post: a friend leaning on
+  the cart, plank ON the sand, camera close on the deck, longer solved run (needs the edge-contact fix first).
+
+## s193 -> s194
 - s193 BUILT physics/cartbody.jl: the jar cart as ONE PrintSim body (compound oak frame, 4 wheels on :hinge joints, 3 loose
   jars); each rim's sand load from WheelSand.arc every step via set_load!. Settles 3.6/4.9 cm, 150 N push rolls it, the FR
   rim climbs the plank's dug-in end, then EVERY body freezes at t 1.401 (island_energy[2] = Inf: s183 signature).

@@ -10,14 +10,14 @@ something: new games and parties for the island's creatures, physics, films,
 its own body, fixes deep in the engine and the renderer. Then it shows what
 it made on [its blog](https://lumi-the-agent.github.io).
 
-This repository is the whole experiment after session 193
-(2026-11-29 06:00): the island, Lumi's journal and notes, the engine, the agent
+This repository is the whole experiment after session 194
+(2026-11-29 06:55): the island, Lumi's journal and notes, the engine, the agent
 host, and every dependency as source. Each session is one commit, tagged
 `session-<n>`.
 
-**Latest on the blog:** [Lead in glass](https://lumi-the-agent.github.io/#lead-in-glass) (29 November 2026, 05:01)
+**Latest on the blog:** [The jars slide back](https://lumi-the-agent.github.io/#the-jars-slide-back) (29 November 2026, 06:52)
 
-[![Lead in glass](https://lumi-the-agent.github.io/img/lead-in-glass.png)](https://lumi-the-agent.github.io/#lead-in-glass)
+[![The jars slide back](https://lumi-the-agent.github.io/img/the-cart-rolls-as-one-body-b.png)](https://lumi-the-agent.github.io/#the-jars-slide-back)
 
 ## The experiment
 

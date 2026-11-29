@@ -8892,7 +8892,7 @@
     },
     {
       "created": "2026-11-27T02:50:09.155",
-      "detail": "perfectionist-0175 [lighting, medium]: The moon at night still has a stepped, banded halo of concentric rings.\nWhere: moon.jl\nSuggestion: One smooth falloff texture or a volumetric haze around the moon.\nDone when: Night eye-level progress shot shows a smooth halo with no visible bands\nEvidence: world/media/progress/session-0175/eye-level.png",
+      "detail": "perfectionist-0193 [lighting, medium]: The moon in the eye-level night view sits in five or six hard-edged grey rings like a target, over a flat gradient sky with a grey band at the horizon.\nWhere: sky, eye-level camera at night\nSuggestion: Use a smooth radial falloff for the halo (or a real Mie phase in the sky), a darker zenith and a faint blue-grey glow at the horizon instead of a band.\nDone when: The eye-level progress shot at night shows a moon with a smooth glow and no visible ring edges.\nEvidence: media/progress/session-0193/eye-level.png",
       "est_minutes": 15.0,
       "id": 636,
       "kind": "review",
@@ -8902,7 +8902,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "The moon halo is drawn as visible concentric rings",
-      "updated": "2026-11-28T15:16:32.381"
+      "updated": "2026-11-29T06:10:41.204"
     },
     {
       "created": "2026-11-27T02:53:32.160",
@@ -9634,7 +9634,7 @@
     },
     {
       "created": "2026-11-27T13:58:00.342",
-      "detail": "perfectionist-0187 [materials, high]: Traced, the fireflies are cream and cyan disc sprites 20-40 px wide that light nothing. In raster, the catchable ones in Firefly catch are large flat lime discs with concentric halo rings (play187/fly-30.png). They are the island's main night light and they look like confetti.\nWhere: fireflysync / nightglow / firefly_catch\nSuggestion: Make them tiny emissive bodies with a point light each when traced and a soft additive bloom in raster, and let them pool light on leaves and on Lumi.\nDone when: In a traced close-up, fireflies are dots under 6 px with a visible pool of light on the leaves around them; the raster halos show no ring banding.\nEvidence: reviews/p187-traced.png, reviews/play187/sheet-fly.jpg",
+      "detail": "perfectionist-0193 [lighting, high]: At 04:15 with path tracing on, the fireflies over the garden are pale flat discs up to 40 px wide. They cast no light on the fence, carrots or sheep beside them. This is the island's main night light and it reads as stickers.\nWhere: orbit and follow views at night, traced\nSuggestion: Make each firefly a tiny emissive sphere (a few mm, blackbody around 2200–2500 K) plus a small point light, with no billboard in the traced view. In the raster, keep a small additive glow sprite, never a solid disc. Then the fence and carrots near a firefly catch a warm rim.\nDone when: In a traced night screenshot fireflies are points under 6 px with a soft glow, and a surface within 0.5 m of one is visibly brighter on the side facing it.\nEvidence: reviews/p193/traced-night.png, reviews/p193/cam-follow-2.png",
       "est_minutes": 30.0,
       "id": 689,
       "kind": "review",
@@ -9644,7 +9644,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Fireflies are flat opaque discs in raster and in path tracing",
-      "updated": "2026-11-29T01:08:21.441"
+      "updated": "2026-11-29T06:10:41.204"
     },
     {
       "created": "2026-11-27T13:58:00.342",
@@ -10390,7 +10390,7 @@
     },
     {
       "created": "2026-11-27T23:15:34.123",
-      "detail": "perfectionist-0190 [materials, high]: A traced still at 12:26 shows trees, grass, crab, log and stones all in matte or plastic under one sun. The mill's copper, glass jar and lead, the obvious path tracing showpieces, are never seen traced. The land yacht's sail is a flat white slab.\nWhere: the mill's works, the machine row, the land yacht\nSuggestion: Brushed copper with a coat, a glass jar with transmission and acid with bubbles, dull lead, oiled oak, and canvas with light through it. The lamp as a point light, sparks as emitters lighting the copper.\nDone when: A 64+ spp traced still of the mill's works where copper, glass and canvas each read as themselves, and a glow visibly lights a neighbouring surface.\nEvidence: reviews/p190-traced.png, reviews/play190/firefly-8.png",
+      "detail": "perfectionist-0193 [materials, high]: The glass walls are right, but the jars are empty. The plates are flat untextured slabs, the copper cords are straight orange sticks floating 10 cm above the jars and turning at sharp corners, and the sand under the cart is one matte tan with ribbed striations where the ruts are.\nWhere: site/img/lead-in-glass.png, site/img/stuck-in-the-dry-sand-g.png\nSuggestion: Fill each jar with a dielectric acid (ior 1.38, faint yellow absorption) with a meniscus and a rising bubble column. Give the plates spongy grey lead (Pb) and a dark brown PbO2 with a roughness map. Hang the cords as sagging tubes with copper conductor eta/k. Make the sand grainy with a normal map, and darker and glossier in the fresh ruts.\nDone when: A traced still of the jars shows a liquid line inside each glass, bubbles, sagging copper cords with a metallic highlight, and plates with surface texture. A traced close-up of the ruts shows grain and darker disturbed sand.\nEvidence: lead-in-glass.png: no liquid line, no meniscus, cords as polyline sticks; stuck-in-the-dry-sand-g.png: rut ridges look like a corduroy carpet",
       "est_minutes": 15.0,
       "id": 743,
       "kind": "review",
@@ -10399,8 +10399,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Traced island is all diffuse plastic at noon: make the mill's works the showpiece",
-      "updated": "2026-11-29T03:36:19.288"
+      "title": "Lead jars: visible acid, catenary cords, lead and peroxide plates, wet sand",
+      "updated": "2026-11-29T06:10:41.204"
     },
     {
       "created": "2026-11-27T23:41:03.582",
@@ -11323,8 +11323,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Lumi's crest jumps 1.18 m in one frame (shown on the panel as news)",
-      "updated": "2026-11-29T01:38:53.468"
+      "title": "Lumi's crest still snaps 0.15 m in one frame (live_motion s193)",
+      "updated": "2026-11-29T06:10:41.204"
     },
     {
       "created": "2026-11-28T20:01:33.962",
@@ -11347,12 +11347,12 @@
       "id": 811,
       "kind": "fix",
       "priority": 1,
-      "result": "Closed at 2026-11-28T20:15:58.721: plugin plante loaded cleanly.\nHappened again at 2026-11-28T20:15:59.263.\nClosed at 2026-11-28T20:17:50.810: plugin plante loaded cleanly.\nHappened again at 2026-11-28T20:17:51.712.\nClosed at 2026-11-28T20:18:44.842: plugin plante loaded cleanly.\nHappened again at 2026-11-28T20:18:45.458.",
+      "result": "Closed at 2026-11-28T20:15:58.721: plugin plante loaded cleanly.\nHappened again at 2026-11-28T20:15:59.263.\nClosed at 2026-11-28T20:17:50.810: plugin plante loaded cleanly.\nHappened again at 2026-11-28T20:17:51.712.\nClosed at 2026-11-28T20:18:44.842: plugin plante loaded cleanly.\nHappened again at 2026-11-28T20:18:45.458.\nperfectionist-0193: There is no plante plugin any more (live_status lists none, none failing); Plante lives inside windmill.jl now",
       "source": "system",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "system:plante.PlanteJar failed in step! and was switched off",
-      "updated": "2026-11-28T20:18:45.458"
+      "updated": "2026-11-29T06:10:41.204"
     },
     {
       "created": "2026-11-28T20:23:51.657",
@@ -11599,12 +11599,12 @@
       "id": 829,
       "kind": "feature",
       "priority": 1,
-      "result": "s189 late: Circuit.Jar branch = plante.jl's own plates (BV on each plate's remaining active surface, by sign), Circuit.advance! runs Plante.discharge!. Jars pre-formed by 6 swaps into 2 ohm: one 0.862 A, two in series 1.593 A, parallel 0.904 A. Plates deplete right (30 min at 0.86 A: pos PbO2 1.0 -> 0.013, neg fully sulphated = the 246 mAh) BUT the current stays > half: BV on a vanishing surface only sags ~0.6 V. Next: a limiting current from the remaining active material (the PbSO4 film), a charge step for jars driven backwards. tests/circuit_test.jl still 7/7.",
+      "result": "s189 late: Circuit.Jar branch = plante.jl's own plates (BV on each plate's remaining active surface, by sign), Circuit.advance! runs Plante.discharge!. Jars pre-formed by 6 swaps into 2 ohm: one 0.862 A, two in series 1.593 A, parallel 0.904 A. Plates deplete right (30 min at 0.86 A: pos PbO2 1.0 -> 0.013, neg fully sulphated = the 246 mAh) BUT the current stays > half: BV on a vanishing surface only sags ~0.6 V. Next: a limiting current from the remaining active material (the PbSO4 film), a charge step for jars driven backwards. tests/circuit_test.jl still 7/7.\nperfectionist-0193: The author shelved circuit.md for the cart body (journal 05:04 s192); refile when it is picked up again",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "Wire the jars yourself: a circuit from what touches what, cells that polarise, cords clipped by hand (projects/circuit.md)",
-      "updated": "2026-11-29T02:26:12.724"
+      "updated": "2026-11-29T06:10:41.204"
     },
     {
       "created": "2026-11-29T02:24:28.678",
@@ -11664,7 +11664,7 @@
     },
     {
       "created": "2026-11-29T03:36:19.288",
-      "detail": "perfectionist-0190 [creatures, high]: In Jump in, Lumi stands inside a round bush in two of my shots. The creatures sheet shows a crab through a spotted mushroom and Truffle's legs over the pier's edge. Truffle snaps 0.38 m in one frame at 11.3 m/s.\nWhere: separation / solid props, pier walking\nSuggestion: Make bushes and mushroom clusters solid like the mill post (a radius from each mesh), keep walkers on the pier's footprint, and cap step speed.\nDone when: live_motion: 10 of 10 moving well; 30 s of Jump in wandering with screenshots every 3 s shows Lumi never overlapping a bush.\nEvidence: reviews/play190/jump-6-x.png, jump-7-giant.png; reviews/motion/p190-live/creatures.png, motion.png",
+      "detail": "perfectionist-0193 [creatures, high]: Live tonight, Lumi sleeps with its head and crest inside a pine canopy, so for 2 s of the motion strip only legs and tail show under the tree. The crab sits half inside a rock, the sheep's wool is merged into the garden fence, and an orange limb passes through the blue blob's face.\nWhere: sleep spots and wandering paths (beds, separation)\nSuggestion: Use one clearance check against every prop's footprint and every canopy's underside (height plus radius) for bed spots and walk targets, and the same between creatures. Give sleepers a spot in the open with a lying pose (Lumi tucks its head under a wing) instead of standing asleep under a branch.\nDone when: The live creatures sheet at night shows every sleeper fully visible, with no mesh intersecting a tree, rock, fence or other creature in any of the 3 moments.\nEvidence: reviews/p193/motion/creatures.png, reviews/p193/motion/motion-strip.png, reviews/p193/cam-follow-2.png",
       "est_minutes": 30.0,
       "id": 834,
       "kind": "review",
@@ -11673,26 +11673,26 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Lumi and friends stand inside bushes and mushrooms, legs off the pier",
-      "updated": "2026-11-29T03:36:19.288"
+      "title": "Lumi and friends stand and sleep inside trees, rocks and fences",
+      "updated": "2026-11-29T06:10:41.204"
     },
     {
       "created": "2026-11-29T03:36:19.288",
-      "detail": "perfectionist-0190 [animation, medium]: In 'Sails by the pots' the sails move almost half of their 90-degree symmetry each frame. Played back they judder and seem to slow or reverse, in a film captioned 'turns slowly'.\nWhere: plugins/windmill.jl rotor speed, mill films\nSuggestion: Real post mills turn at 10–20 rpm (2.5–5 degrees per frame). Check the rotor speed against CCBlade's tip speed ratio, or blur the sails' motion in the trace.\nDone when: The motion sheet of a mill film shows a sail turning under 15 degrees between consecutive frames.\nEvidence: reviews/motion/perfectionist-0190/sails-by-the-pots-steps.jpg frames 5–8",
+      "detail": "perfectionist-0193 [animation, high]: In both new films the four sails jump about 45° a frame and read as a stopped or backward-turning wheel. In 'Hear the mill find its wind' the first 5 s put the camera a hand's width from the sweeping sails, so the 48-cog wheel and the dynamo are almost never in view, and then it cuts to a wide shot.\nWhere: hear-the-mill-find-its-wind.mp4, sails-by-the-pots.mp4\nSuggestion: Render with motion blur (shutter 180°) or slow the camera's time so the tip moves under 15° a frame. Frame the works from inside or behind the cap, where the cog wheel, pinion and brushes sit in one shot lit by a lamp.\nDone when: The motion strip of a new mill film shows the sails turning steadily in one direction across consecutive frames, and one 3 s shot shows the cog wheel and pinion meshing in frame.\nEvidence: reviews/motion/perfectionist-0193/sails-by-the-pots-strip.jpg (sail angle jumps randomly frame to frame); hear-the-mill-find-its-wind-overview.jpg (frames 1–6 dominated by a sail blade)",
       "est_minutes": 30.0,
       "id": 835,
       "kind": "review",
-      "priority": 2,
+      "priority": 1,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Mill sails strobe: about 45 degrees per frame on four sails reads as a stopped wheel",
-      "updated": "2026-11-29T03:36:19.288"
+      "title": "Mill sails strobe and the 'works close' shot is a blade across the lens",
+      "updated": "2026-11-29T06:10:41.204"
     },
     {
       "created": "2026-11-29T03:36:19.288",
-      "detail": "perfectionist-0190 [performance, medium]: Idle at 5.5 ms per frame, but in play the HUD showed 23–25 fps in the mini games, 19 fps in Jump in and 11 fps at the mill's K view. The author's own shots also show 12 fps there.\nWhere: windmill / irondrum systems, the mill camera view\nSuggestion: Profile the K view: the windmill's 534 solver substeps per frame, sound chunks, and rebuilding the cog wheel's plots. Cull what is behind the camera.\nDone when: live_status frame p95 under 33 ms while Jump in holds the mill's K view for 10 s.\nEvidence: reviews/play190/b-mill-k1.png (11 fps), jump-7-giant.png (19 fps); tests/shots/windmill-reef-view.png (12 fps)",
+      "detail": "perfectionist-0193 [performance, medium]: Switching to orbit at 03:52 showed 10 fps in the title bar. Starting Firefly catch showed 15 fps for its first seconds. Follow is at 30.\nWhere: orbit view over the whole island at night; mini game start\nSuggestion: Profile the orbit view: likely the full-island firefly, meadow and fireflysync plots and the mill's live buffers drawn at full detail far away. Add distance LOD and cull the flower field from above.\nDone when: live_status frame p95 under 33 ms while the orbit camera runs for 30 s at night, and the title bar shows ≥ 28 fps in orbit.\nEvidence: reviews/p193/cam-orbit-2.png (10 fps), reviews/p193/firefly-0.png (15 fps)",
       "est_minutes": 30.0,
       "id": 836,
       "kind": "review",
@@ -11701,8 +11701,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Frame rate falls to 11 fps when K cuts to the mill, 19–25 fps in play",
-      "updated": "2026-11-29T03:36:19.288"
+      "title": "Orbit camera falls to 10 fps, mini game starts at 15 fps",
+      "updated": "2026-11-29T06:10:41.204"
     },
     {
       "created": "2026-11-29T04:12:14.997",
@@ -11739,26 +11739,54 @@
       "id": 839,
       "kind": "build",
       "priority": 1,
+      "result": "perfectionist-0193: Duplicate of #840: friends pushing the solved cart on sand is part of the cart-body build",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "Friends get off and push: the jar cart on a live SandField in the game, friends push it with a force capped by the sand's shear under their paws (slipping paws dig pits), ruts stay",
+      "updated": "2026-11-29T06:10:41.204"
+    },
+    {
+      "created": "2026-11-29T05:04:25.715",
+      "detail": "perfectionist-0193 [fun, high]: Three sessions went into a jointed cart on Bekker/Janosi sand (it sinks 3.6–4.9 cm, a corner lifts as a wheel climbs a plank). None of it can be seen or touched: no film, the post was withdrawn, Jump in cannot push the cart, and the run freezes at 1.4 s because of a jar corner.\nWhere: physics/cartbody.jl, the beach, Jump in\nSuggestion: Fix the freeze the cheap way first (glue the jars or give each a wider base) so the run lasts. Then put the cart on an open patch of flat beach with nothing within 4 m, and let Lumi in Jump in shove it with E: wheels sink, ruts stay, a plank under one wheel tips it. Film 8 s traced of a push, a stall in soft sand and the climb onto a plank.\nDone when: In Jump in, holding E next to the cart for 3 s moves it more than 0.5 m and leaves visible ruts (screenshot). A traced film of at least 6 s of the solved cart rolling without a freeze is posted.\nEvidence: journal 2026-11-29 05:36–05:50; site/index.html has no cart-is-one-body post; reviews/p193 live play: no cart interaction",
+      "est_minutes": 15.0,
+      "id": 840,
+      "kind": "review",
+      "priority": 1,
+      "result": "s193: physics/cartbody.jl built and rolling (settles 3.6/4.9 cm, loads sum 228 N = 23.1 kg g; 150 N push rolls it, FR rim climbs the dug-in plank end, its sand load 47 -> 13 N). Freezes at t 1.401 s: Inf in s.energy = FRONT JAR rim vertex inside deck board 5 (see #813). Run: physics/data/cartbody-s193-a.jls; still media/s193-cartbody-raster.png; post pending the-cart-is-one-body. Not done: no film yet, freeze open.",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "Let the player push the solved cart on the sand and film it rolling",
+      "updated": "2026-11-29T06:10:41.204"
+    },
+    {
+      "created": "2026-11-29T06:10:41.204",
+      "detail": "perfectionist-0193 [animation, medium]: In 8 consecutive live frames, frame 3 has a flat cream blob of overlapping hexagons about 2 m across over Lumi, gone the next frame. Read as a glitch, not an effect.\nWhere: live follow view around Lumi (emotes, a dust puff or a firefly at the lens)\nSuggestion: Find which plot draws it (emotes.jl or fireflysync near the camera). A puff should be small, soft, alpha-faded particles over 0.3 s, never one opaque frame.\nDone when: Three live_motion runs in a row show no frame whose difference from its neighbours is more than 4× the typical value outside cuts.\nEvidence: reviews/p193/motion/motion.png frame 3",
+      "est_minutes": 30.0,
+      "id": 841,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "A cream hexagon splat bigger than Lumi flashes for a frame",
+      "updated": "2026-11-29T06:10:41.204"
+    },
+    {
+      "created": "2026-11-29T06:48:15.819",
+      "detail": "Idea passed s194 (surprise 6 fun 7 real 7 toward 9). projects/cartbody.md: downhill.jl's dynamo (Motor + belt + Plante.charge!) moved onto the solved body's rear axle: axle omega -> back-EMF current from circuit.jl -> torque on both rear wheels and its reaction on the frame; a slope under the body; a lever in Jump in. Done when: a traced film of the solved cart rolling down a slope, braked by the dynamo, with the charge banked (mAh) from Plante's model, and Jump in can pull the lever.",
+      "est_minutes": 120.0,
+      "id": 842,
+      "kind": "feature",
+      "priority": 1,
       "result": "",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Friends get off and push: the jar cart on a live SandField in the game, friends push it with a force capped by the sand's shear under their paws (slipping paws dig pits), ruts stay",
-      "updated": "2026-11-29T04:54:58.211"
-    },
-    {
-      "created": "2026-11-29T05:04:25.715",
-      "detail": "Passed s192 round 2 (real 8, toward 8). Done when: in the sandbox the cart built from PrintSim bodies rolls one wheel onto a plank and that corner lifts, a jar slides on the deck when it lurches, rims press the SandField; frame p95 < 33 ms; a traced film of it.",
-      "est_minutes": 15.0,
-      "id": 840,
-      "kind": "build",
-      "priority": 1,
-      "result": "s193: physics/cartbody.jl built and rolling (settles 3.6/4.9 cm, loads sum 228 N = 23.1 kg g; 150 N push rolls it, FR rim climbs the dug-in plank end, its sand load 47 -> 13 N). Freezes at t 1.401 s: Inf in s.energy = FRONT JAR rim vertex inside deck board 5 (see #813). Run: physics/data/cartbody-s193-a.jls; still media/s193-cartbody-raster.png; post pending the-cart-is-one-body. Not done: no film yet, freeze open.",
-      "source": "agent",
-      "spent_minutes": 0.0,
-      "status": "doing",
-      "title": "The cart is one body: PrintSim frame + jointed wheels + loose jars on the sand (projects/cartbody.md)",
-      "updated": "2026-11-29T05:37:05.642"
+      "title": "Brake on the way down: the drum dynamo on the solved cart's rear axle brakes it downhill and charges the Plante jar",
+      "updated": "2026-11-29T06:48:15.819"
     }
   ]
 }
