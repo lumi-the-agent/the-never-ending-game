@@ -70,12 +70,19 @@ function roll(slope; n = 3, on = true, seconds = 20.0, dt = 2e-4, gear = 6.0, r_
     # it slipped, heat_J = what went into the leather instead of the jars.
     slip_t = 0.0; heat = 0.0; slipv = Float64[]
     b_ = s.belt
+    # s201: the belt's force and its tight-side pitch every step (the squeal is synthesised from these, belt_squeal),
+    # and how often it goes from gripping to sliding (stick-slip cycles)
+    Fb = Float64[]; hz = Float64[]; nslip = 0; last_slip = false
     while s.t < seconds && s.cart.x < xend               # a real road ends where its samples do (the waterline)
         s.st.E = V; s.st.Rloop = Rjar
         on && (s.st.on = mod(s.t, period) < duty * period)
         CartCord.step!(s, dt)                         # its pot bookkeeping is overwritten next line: no pots here
         rate = b_.r_p * s.st.ω / b_.gear - b_.r_a * s.cart.v / s.cart.r_w
+        was = last_slip
         b_.slipping && (slip_t += dt; heat += s.Fmax * abs(rate) * dt)
+        b_.slipping && !was && (nslip += 1)
+        last_slip = b_.slipping
+        push!(Fb, b_.F); push!(hz, CartCord.span_hz(b_))
         I = s.st.on ? s.st.I : 0.0
         V, st_, g_ = jar_step!(js, I, dt)
         I > 0 && (drawn += I * dt)
@@ -84,7 +91,7 @@ function roll(slope; n = 3, on = true, seconds = 20.0, dt = 2e-4, gear = 6.0, r_
     end
     held1 = sum(Plante.held(p, q, AREA) for (p, q) in js) / n
     (; slope, n, on, gear, t = s.t, v = s.cart.v, x = s.cart.x, I = s.st.I, drawn, stored, gas, dheld_mAh = 1e3 * (held1 - held0),
-       slipping = s.belt.slipping, events = s.events, xs, vs, duty, slip_s = slip_t, heat_J = heat, slipv)
+       slipping = s.belt.slipping, events = s.events, xs, vs, duty, slip_s = slip_t, heat_J = heat, slipv, Fb, hz, nslip, dt)
 end
 
 function survey(; n = 3, seconds = 20.0, drain = 0.0, gears = (6.0, 10.0))

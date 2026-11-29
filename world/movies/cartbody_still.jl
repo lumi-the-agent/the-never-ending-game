@@ -31,7 +31,7 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
                         size = (1280, 720), samples = 128, hour = 16.8, rasterize = false, side = 1.0, s0 = 3.4,
                         origin = DH_O, head = DH_HEAD, eye_off = (0.95, -0.05, 0.26), look = (-0.30, 0.0, 0.04),
                         film = nothing, fps = 30, pusher = false, push_z = 0.40f0, follow = false, push_part = :body,
-                        watch = true, watch_off = (1.3f0, 0.2f0))
+                        watch = true, watch_off = (1.3f0, 0.2f0), extra = nothing)
     R = deserialize(run)
     K = Ref(argmin([abs(p[1] - t) for p in R.poses[1]]))
     k = K[]
@@ -138,6 +138,8 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
         @info "pusher" Fp = l.Fp lean_deg = rad2deg(θ) t = l.t x = l.x reach maxlog = 3
     end
     pose_bodies!(); place_pusher!()
+    # s201: `extra(w, cart_centre, fwd)` places anything else around the cart (the size lineup)
+    extra === nothing || extra(w, cg + qg * Vec3f(R.poses[1][K[]][2][1] - C0[1], 0, 0), qg * Vec3f(1, 0, 0))
     # the herd blends a new action in from the old one over POSE_BLEND, starting at 0: a single sync! drew the OLD pose
     lm === nothing || empty!(NG.POSE_MEMORY)
     # the plank, dug in at its near end as in the solve, laid on the island's own ground (the beach face is not the

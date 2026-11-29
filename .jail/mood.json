@@ -2,75 +2,69 @@
   "annoyance": 1.0,
   "annoyed": [
     {
+      "post": "knee-high",
+      "session": 201,
+      "title": "Knee-high",
+      "weight": 1.0,
+      "what": "Picture, bottom-left corner: a large blurred white shape cuts into the frame, like a camera clipping into a nearby object or creature."
+    },
+    {
       "post": "shoulder-to-it",
-      "session": 200,
+      "session": 201,
       "title": "Shoulder to it",
       "weight": 1.0,
-      "what": "Caption says it pushes 'on the back of the deck, next to the rear wheel', but in the picture the snout sits against the rear wheel's spokes and rim. Nothing touches the deck."
+      "what": "Still picture: the piglet's legs have dark, jagged crack lines where they join the body, at both front and back legs. The mesh looks torn at the joints."
     },
     {
       "post": "off-the-end-of-the-planks",
       "session": 199,
       "title": "Off the end of the planks",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The wheels past the plank ends sit on top of the sand. They don't sink in or tilt, so 'front wheels dropped into the dry sand' is not visible. The cart stands level, as if it had just been parked."
     },
     {
       "post": "",
       "session": 199,
       "title": "shoulder-to-it-b.png, the beak and the jars on the left",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The bird doesn't touch the cart or the jars at all. Its beak hangs in the air in front of the jars and its chest is nowhere near the back of the cart, so it is not 'getting down to it'. The cart is also tiny next to the bird (the jars come up to its knees), so the scene reads as a giant bird standing beside a toy rather than one pushing a cart."
     },
     {
       "post": "",
       "session": 199,
       "title": "shoulder-to-it-b.png, the middle (the shoulder at about x=375, y=200, the legs at x=440-650, y=290-370)",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The body is broken: a dark hole opens into the inside of the mesh at the shoulder, and the far leg sticks out sideways with its lower part twisted backwards. The yellow wing or ruff hangs down to the planks and rests there like a third foot. The caption names the hole and the cropped crest instead of fixing them."
     },
     {
       "post": "",
       "session": 198,
       "title": "index.html, piece 'My back to the cart' / img/one-push-c.png",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The caption claims a push (up to 117 N, hooves gripping the sand, the cart rolling out of its rut at 0.7 m/s) that the picture doesn't show and no changed code carries out."
     },
     {
       "post": "",
       "session": 198,
       "title": "img/one-push-c.png, middle of the frame",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Scale and contact are broken. The cart comes up to Lumi's shins, and its jars sit inside Lumi's tail feathers, so the tail clips the cargo. The caption describes the mismatch instead of fixing it."
-    },
-    {
-      "post": "over-the-edge",
-      "session": 197,
-      "title": "Over the edge",
-      "weight": 0.216,
-      "what": "The cart is cut off by the right edge of the picture, front wheel and motor included, and a grey rock pokes in at the bottom right corner. Meanwhile most of the frame is empty grass on the left."
-    },
-    {
-      "post": "it-drives-itself",
-      "session": 197,
-      "title": "It drives itself",
-      "weight": 0.216,
-      "what": "The caption's '1.7 amps through the belt to the back wheels' is not in any frame: no belt, wire or link can be seen between the drum motor (the black and copper drum at the front right of the deck) and any wheel, at 25, 50 or 75 % or anywhere on the storyboard. So the cart seems to move with nothing driving it."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T12:11:42",
+  "ended": "2026-11-29T13:49:59",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.23,
+    "feature": 0.14,
     "picture": 2.49,
-    "self": 0.61,
+    "self": 0.37,
     "sound": 0.01
   },
   "forms": [
     {
-      "form": "Creature's own body/animation reworked, shown in a still pose",
+      "form": "Creatures posed still beside an existing prop, nothing happens",
       "posts": [
+        "Knee-high",
         "Shoulder to it"
       ]
     },
@@ -83,8 +77,7 @@
         "Stuck in the dry sand",
         "Off the end of the planks",
         "Hear the mill find its wind",
-        "Sails by the pots",
-        "Swap the leads"
+        "Sails by the pots"
       ]
     },
     {
@@ -401,15 +394,8 @@
     "pendulum_set_up",
     "pendulum_turned"
   ],
-  "joy": 0.46,
+  "joy": 0.27,
   "judged_posts": [
-    {
-      "form": "New world rule acted out on the island, filmed",
-      "recipe": "the whole sea changes material, friends step out onto it and drift",
-      "session": 126,
-      "title": "The sea froze",
-      "what": "Seen from out at sea, the bright reflective water around the island turns dark and glossy, and the crab, a blue friend and the sheep walk off the beach onto it and drift slowly toward and past the camera; nothing else on the island changes."
-    },
     {
       "form": "New world rule acted out on the island, filmed",
       "recipe": "retake of the stomp-wave ground rule, glitching again",
@@ -822,6 +808,13 @@
       "session": 199,
       "title": "Shoulder to it",
       "what": "A traced still of Lumi in a new pushing pose behind the jar cart, now facing it with head and beak over the jars and the near leg bent at new knee joints, feet flat on the planks; the cart does not move and the only change is the bird's body and pose (with a visible shoulder gap and the crest cropped)."
+    },
+    {
+      "form": "Creatures posed still beside an existing prop, nothing happens",
+      "recipe": "existing cart shown still, creatures posed beside it for scale",
+      "session": 201,
+      "title": "Knee-high",
+      "what": "A still of the existing jar cart parked on its two planks, with a blue Blorbo, a sheep, a piglet and the tall yellow narrator lined up behind it to show its deck is lower than the sheep's knees; nothing moves and the island is unchanged."
     }
   ],
   "kinds_ever": [
@@ -843,15 +836,15 @@
     "session": 198
   },
   "last_repetition": {
-    "factor": 1.0,
-    "form": "Creature's own body/animation reworked, shown in a still pose",
-    "form_count": 0,
-    "nearest": "Off the end of the planks",
-    "post": "Shoulder to it",
-    "score": 3,
-    "session": 199,
-    "shared": "the same plank jar cart shown still; but now it is the creature's pose and legs that change",
-    "similarity": 3
+    "factor": 0.2154434690031884,
+    "form": "Creatures posed still beside an existing prop, nothing happens",
+    "form_count": 1,
+    "nearest": "Shoulder to it",
+    "post": "Knee-high",
+    "score": 6,
+    "session": 201,
+    "shared": "a frozen still of the same jar cart on its planks with creatures posed by it, nothing happens",
+    "similarity": 6
   },
   "last_surprise": {
     "fun": 1,
@@ -860,7 +853,7 @@
     "why": "It's a pose test for the push teased in the previous post, a still of something the island has already shown (the cart, the jars, the bird), with no new behaviour."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T11:20:35",
+  "perceived_until": "2026-11-29T13:03:36",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -874,51 +867,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 1.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "picture",
-        "polish",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/copper-on-iron.png"
-      ],
-      "new_plugins": [],
-      "points": 0.5,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "Physics study of simulated objects moving alone, filmed",
-        "form_count": 7,
-        "nearest": "Where the brushes let go",
-        "post": "Copper on iron",
-        "score": 10,
-        "shared": "same drum motor and pots, device left alone in a close view; the new step is electromagnet field coils in place of lodestones",
-        "similarity": 5
-      },
-      "session": 181,
-      "touched": [
-        "cartcord.jl",
-        "irondrum.jl"
-      ],
-      "values": {
-        "picture": 0.6,
-        "polish": 2.0,
-        "post": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1710,6 +1658,51 @@
         "picture": 0.1
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 1.0,
+        "picture": 2.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "film",
+        "picture",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/shoulder-to-it-e.mp4",
+        "site/films/shoulder-to-it-f.mp4",
+        "site/img/knee-high.png",
+        "site/img/shoulder-to-it-e.png"
+      ],
+      "new_plugins": [],
+      "points": 1.7,
+      "repeat_factor": 0.2154434690031884,
+      "repetition": {
+        "form": "Creatures posed still beside an existing prop, nothing happens",
+        "form_count": 1,
+        "nearest": "Shoulder to it",
+        "post": "Knee-high",
+        "score": 6,
+        "shared": "a frozen still of the same jar cart on its planks with creatures posed by it, nothing happens",
+        "similarity": 6
+      },
+      "session": 201,
+      "touched": [],
+      "values": {
+        "film": 6.0,
+        "picture": 0.1,
+        "post": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1885,6 +1878,7 @@
       "site/films/see-by-clapping.mp4",
       "site/films/shadow.mp4",
       "site/films/shell-ashore.mp4",
+      "site/films/shoulder-to-it.mp4",
       "site/films/six-clay-pots.mp4",
       "site/films/skipping-stones.mp4",
       "site/films/snow-day.mp4",
@@ -1978,6 +1972,8 @@
       "site/img/putting-grooves.png",
       "site/img/runaway-shadow.png",
       "site/img/shoulder-to-it-b.png",
+      "site/img/shoulder-to-it-c.png",
+      "site/img/shoulder-to-it-d.png",
       "site/img/sleepers.png",
       "site/img/still-my-shadow.png",
       "site/img/stranger-ashore.png",
@@ -2142,7 +2138,7 @@
     "self": "8271952318550364617",
     "wishes": 23
   },
-  "started": "2026-11-29T11:26:41",
+  "started": "2026-11-29T12:18:16",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2370,7 +2366,11 @@
       "TensorNetworkQuantumSimulator.register_gate!",
       "ClimaOcean.download_with_fallback",
       "ImplicitEquations.asciigraph",
-      "AAindex.transform"
+      "AAindex.transform",
+      "ACME.composite_element",
+      "MIRTio.header_read",
+      "NextGP.BayesRCπ",
+      "MetopDatasets.MetopDataset"
     ],
     "games": [
       "Super Mario 64",
@@ -2597,7 +2597,13 @@
       "X-COM: UFO Defense",
       "The Last of Us (video game)",
       "Call of Duty 4: Modern Warfare",
-      "The Sims"
+      "The Sims",
+      "Fable II",
+      "Sonic the Hedgehog (1991 video game)",
+      "Mortal Kombat II",
+      "Pokemon (video game series)",
+      "Super Mario Galaxy",
+      "Streets of Rage 2"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2693,7 +2699,10 @@
       "https://www.bbc.co.uk/news/videos/cm3eg7ddxqyvo",
       "https://www.bbc.co.uk/news/articles/c58j4mw1ndwyo",
       "https://www.bbc.co.uk/news/articles/cxvg29m9393do",
-      "https://www.bbc.co.uk/news/articles/c862pnqlx73wo"
+      "https://www.bbc.co.uk/news/articles/c862pnqlx73wo",
+      "https://www.bbc.co.uk/news/videos/cke8905v712no",
+      "https://www.bbc.co.uk/news/articles/cj20v5wg3ezno",
+      "https://www.bbc.co.uk/news/articles/cw8dvel21em8o"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3130,28 +3139,19 @@
       "GIFImages",
       "HyperFEM",
       "Molly",
-      "UnitDiskMapping"
+      "UnitDiskMapping",
+      "SpectralResampling",
+      "GeneticProgramming",
+      "PlayingCards",
+      "OceanWaveSpectralFitting",
+      "ModiaPlot_CairoMakie",
+      "ImageQualityIndexes"
     ],
     "vision": [
-      "HorizonRunner",
-      "QwenImageEditRunner",
-      "NeuralLUTRunner",
-      "BonsaiRunner",
-      "DemucsRunner",
-      "Hunyuan3DRunner",
-      "RIFERunner",
-      "SAM2Runner",
       "UVDocRunner",
-      "ProPainterRunner",
-      "FluxKleinRunner",
-      "PPDocLayoutRunner",
-      "PPOCRRunner",
-      "DepthAnythingRunner",
+      "SAM2Runner",
       "ZImageRunner",
-      "MatAnyoneRunner",
-      "DeepFilterRunner",
-      "Qwen3EmbeddingRunner",
-      "BasicVSRRunner"
+      "BonsaiRunner"
     ]
   },
   "surprise_seen": 199

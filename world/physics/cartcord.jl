@@ -39,14 +39,51 @@ Base.@kwdef mutable struct Belt
     gear::Float64 = 1.0               # s177: an oak cog pair before the belt (the winch's 6-cog pinion on a 36-cog wheel = 6)
     eta::Float64 = 0.9                # the wooden cogs' efficiency (sliding teeth, tallow)
     T0::Float64 = 15.0                # pretension (N)
-    mu::Float64 = 0.4                 # leather on oak
-    wrap::Float64 = pi                # on the small pulley
+    # s201 (idea 'Hold B: the belt squeals first', regen.md): leather on oak by Stribeck, not one typed mu: static 0.61,
+    # sliding 0.52 (Engineering ToolBox, leather-oak), the drop over ~2 cm/s of slide. A grip that falls once it slides
+    # is what makes a belt stick-slip and squeal; nothing else in the solve decides when or how fast.
+    mu_s::Float64 = 0.61
+    mu_k::Float64 = 0.52
+    v_s::Float64 = 0.02               # m/s: Stribeck velocity of leather on a dry pulley
+    C::Float64 = 0.15                 # m between the pulley centres: the wrap and the free span come from it
+    rho_l::Float64 = 0.039            # kg/m: 15 x 3 mm leather at 860 kg/m3
     k::Float64 = 13e3                 # leather 2 kN EA over a 15 cm span
     c::Float64 = 20.0
     δ::Float64 = 0.0
     slipping::Bool = false
+    F::Float64 = 0.0                  # the force it carries now (tight minus slack side)
+    rate::Float64 = 0.0               # how fast the leather slides over the small pulley (0 while it grips)
 end
-fmax(b::Belt) = (e = exp(b.mu * b.wrap); 2b.T0 * (e - 1) / (e + 1))
+"Wrap on the small pulley of an open belt: pi - 2 asin((R - r) / C)."
+wrap(b::Belt) = pi - 2asin(abs(b.r_a - b.r_p) / b.C)
+"The free span between the pulleys (m)."
+span(b::Belt) = sqrt(b.C^2 - (b.r_a - b.r_p)^2)
+"Leather on oak sliding at `v` m/s (Stribeck): mu_s at rest, falling to mu_k."
+mu(b::Belt, v) = b.mu_k + (b.mu_s - b.mu_k) * exp(-(abs(v) / b.v_s)^2)
+"The capstan limit: with T1 + T2 = 2 T0, T1 / T2 = e^(mu wrap) holds |T1 - T2| up to this."
+fmax(b::Belt, v = 0.0) = (e = exp(mu(b, v) * wrap(b)); 2b.T0 * (e - 1) / (e + 1))
+"The tight side's first transverse mode (Hz): a string of the span's length at that tension."
+span_hz(b::Belt) = sqrt(max(b.T0 + abs(b.F) / 2, 1e-6) / b.rho_l) / (2span(b))
+
+"""
+    transmit!(b, rate, dt) -> F
+
+One step of any belt between two pulleys: `rate` = the small pulley's rim speed minus the big one's (m/s). Gripping, the
+leather stretches (spring k, damper c); past the capstan limit at rest it slides, and sliding its grip falls (Stribeck),
+so it slides on until the speeds meet again: stick-slip.
+"""
+function transmit!(b::Belt, rate, dt)
+    F = b.k * b.δ + b.c * rate
+    Fm = fmax(b, b.slipping ? rate : 0.0)
+    if abs(F) > Fm
+        F = sign(F) * Fm; b.δ = F / b.k
+        b.slipping = true; b.rate = rate
+    else
+        b.slipping = false; b.rate = 0.0
+        b.δ += rate * dt
+    end
+    b.F = F
+end
 
 "The road's height `s` metres along it from the pots (linear between samples, held past the ends)."
 function road_h(c::Cart, s)
@@ -119,15 +156,10 @@ function step!(s::Sim, dt)
     # belt between the small pulley (after the cogs) and the axle pulley (the axle turns with the wheels on planks)
     ωa = cart.v / cart.r_w
     rate = belt.r_p * st.ω / belt.gear - belt.r_a * ωa
-    F = belt.k * belt.δ + belt.c * rate
-    if abs(F) > s.Fmax
-        F = sign(F) * s.Fmax; belt.δ = sign(F) * s.Fmax / belt.k
-        belt.slipping || push!(s.events, (s.t, "belt slips"))
-        belt.slipping = true
-    else
-        belt.slipping = false
-        belt.δ += rate * dt
-    end
+    was = belt.slipping
+    F = transmit!(belt, rate, dt)
+    s.Fmax = fmax(belt, belt.rate)
+    belt.slipping && !was && push!(s.events, (s.t, "belt slips"))
     Motor.step!(st, s.b, dt; τload = F * belt.r_p / (belt.gear * (F > 0 ? belt.eta : 1 / belt.eta)))
     draw_pots!(s, st.on ? abs(st.I) : 0.0, dt)       # s180: the pots sag under the current, rest when it stops
     # the cart: belt at the ground (grip-limited), rolling, the slope, the cord

@@ -111,6 +111,13 @@ register_action!(:push)
 body_pose(::Val{:push}, c::PoseCtx) = BodyPose(-0.02f0, 0.03f0, Vec3f(0, c.extra, 0))
 "How much of the push lean a four-legged body pitches (head down); the rest is the legs slanting back (s200)."
 const QUAD_PUSH_PITCH = Ref(0.6f0)
+"How far (fraction of a leg) the pitch may raise or lower the end hips; a stubby piglet then barely pitches (s201)."
+const QUAD_HIP_GIVE = 0.1f0
+"""
+A leg's hip height above its hoof: a ground-anchored leg's offset is its centre (hip twice as high), a leg hung on the
+body (the makeover piglet's mesh legs) has its offset at the hip itself (s201: the doubled height shoved the body ahead).
+"""
+hip_height(p) = p.anchor === :ground ? 2 * p.offset[3] : p.offset[3]
 "The wing beat's phase (3.2 beats a second)."
 fly_beat(c::PoseCtx) = 2f0 * Float32(pi) * 3.2f0 * c.t + 6.28f0 * c.seed
 "How hard the wings beat now (0 a glide … 1): always when it works hard, in bursts when it cruises."
@@ -298,12 +305,20 @@ function pose_parts!(out, sp::Species, pos::Point3f, yaw::Float32, action::Symbo
     # planted, the legs slant back by the lean, the body rides forward on the hips and pitches only part of the way.
     quad = action === :push && any(p -> p.motion isa Step, sp.parts)
     θ = b.lean[2]
-    Ql = qrotation(Vec3f(0, 1, 0), θ)
     shift = Vec3f(0)
+    P = Vec3f(0)                 # s201: the pitch pivot, the middle of the hips (it was the ground under the middle:
+    Qp = QID                     # front hips sank 5 cm into the belly, the rump rose off its hind legs, s200 film)
     if quad
-        H = maximum(p -> p.motion isa Step ? 2 * p.offset[3] : 0f0, sp.parts)   # hip height: leg centre to hoof, twice
+        H = maximum(p -> p.motion isa Step ? hip_height(p) : 0f0, sp.parts)
+        xs = [p.offset[1] for p in sp.parts if p.motion isa Step]
+        xm = (minimum(xs) + maximum(xs)) / 2
+        P = Vec3f(xm, 0, H)
         shift = Vec3f(H * sin(θ), 0, -H * (1 - cos(θ)))
-        qbody = qyaw * euler(Vec3f(b.lean[1], QUAD_PUSH_PITCH[] * θ, b.lean[3]))
+        # pitched about its hips, the end hips move by half the span * sin: keep that within QUAD_HIP_GIVE of a leg
+        half = max(maximum(xs) - xm, 1f-3)
+        φmax = asin(min(1f0, QUAD_HIP_GIVE * H / half))
+        Qp = euler(Vec3f(b.lean[1], clamp(QUAD_PUSH_PITCH[] * θ, -φmax, φmax), b.lean[3]))
+        qbody = qyaw * Qp
     end
     for (j, p) in enumerate(sp.parts)
         ps, rs, ss = out[j]
@@ -316,13 +331,21 @@ function pose_parts!(out, sp::Species, pos::Point3f, yaw::Float32, action::Symbo
             if side < 0
                 off = mirror(off); q = mirror(q)
             end
-            if quad && p.motion isa Step                     # the leg slants back about its planted hoof
-                hoof = Vec3f(off[1], off[2], 0)
-                push!(ps, pos + qyaw * (hoof + Ql * (off - hoof))); push!(rs, qyaw * Ql * q); push!(ss, p.scale .* Δs)
+            if quad && p.motion isa Step                     # the leg reaches from its planted hoof up to its hip
+                Hk = hip_height(p)
+                hipb = Vec3f(p.offset[1], side * p.offset[2], Hk)                     # where the hip sits on the body
+                hp = lift + shift + P + Qp * (S .* hipb - P)                          # ... in this pose
+                hoof = Vec3f(off[1], off[2], off[3] - p.offset[3])                   # on the ground (a stepping foot: lifted)
+                v = hp - hoof
+                L = norm(v)
+                R = Makie.rotation_between(Vec3f(0, 0, 1), v / L)
+                c = p.anchor === :ground ? Hk / 2 : Hk                               # the part's origin: leg centre / hip
+                push!(ps, pos + qyaw * (hoof + v * (c / Hk))); push!(rs, qyaw * R * q)
+                push!(ss, p.scale .* Δs .* Vec3f(1, 1, L / Hk))
             elseif p.anchor === :ground
                 push!(ps, pos + qyaw * off); push!(rs, qyaw * q); push!(ss, p.scale .* Δs)
             elseif quad
-                push!(ps, pos + qyaw * (lift + shift) + qbody * (S .* off)); push!(rs, qbody * q); push!(ss, S .* p.scale .* Δs)
+                push!(ps, pos + qyaw * (lift + shift + P + Qp * (S .* off - P))); push!(rs, qbody * q); push!(ss, S .* p.scale .* Δs)
             else
                 push!(ps, pos + qyaw * lift + qbody * (S .* off)); push!(rs, qbody * q); push!(ss, S .* p.scale .* Δs)
             end

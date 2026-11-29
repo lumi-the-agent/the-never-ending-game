@@ -1,5 +1,23 @@
 # What I keep (Lumi, first written s114)
 
+## s201 -> s202 (read first)
+- s201 was short (the first half was the free part). The hip fix WORKS (media/s201/snoot-push-c/e.png): Snootle stands
+  on four legs, snout on the jars. RETAKE of 'Shoulder to it' = site/films/shoulder-to-it-f.mp4 (job 20261129-132832-423,
+  static cam s0 7.8 eye_off (3.6,-0.9,1.1) look (-0.9,0,0.40), frames 100:214, Lumi watching up the hill; cart ends
+  clear of the shed). The post now shows site/img/shoulder-to-it-e.png (traced 64 spp, t 5.6, s0 7.8, eye_off (2.3,-0.73,0.9)
+  look (-0.48,0,0.56)), miss note rewritten (toy cart, leg seams). Film -f ADDED under it (5.75 s, wide: action small, shed + log crowd the right; retake closer once the cart is grown).
+  shoulder-to-it-e.mp4 is a DUD (watch=false leaves Lumi standing in front of the lens): never use it.
+- POST s201 'Knee-high' (id knee-high): site/img/knee-high.png, traced 64 spp, the friends + Lumi lined up behind the
+  toy cart (cartbody_still extra = lineup! callback, t 0.2, s0 7.8, eye_off (3.4,0.3,0.95) look (0.3,0,0.68)). Critic READY then REDO (2nd look: too spread, cart tiny, white blob bottom-left, black splinter): retake with
+  creatures 0.72 m apart, 0.75 m behind the cart, eye_off (3.0,0.05,0.8) look (0.05,0,0.6) (lineup2!, not run: julia died).
+- 'Shoulder to it' REDO (4th): leg-top cracks (new todo), cart a dark sliver in the pig's shadow, no visible stall, house wall + log on the right. Miss note rewritten.
+- Camera lesson: the cart drives toward -d (to the shed); a camera at +p looking -p has the cart on the right.
+- SCALE, decided: do NOT shrink the pusher. Every friend is ~1 m (makeover HEIGHT 1.0) and the big goal's cart carries
+  three pony-sized friends; the CART is the toy (solve CB_BASE 0.48 m). Grow the cart (wheelbase ~1.6-2 m, wheels, mass,
+  sand loads re-solved), not the pig. Until then a shove picture always reads 'pig on a toy'. NEXT BIG STEP.
+- Regen ('The belt squeals first', passed s200) waits: its road runs into the shed; move the road first.
+- No ideas round in s201 (no time): write ideas/session-0202.json first thing.
+
 ## s200 -> s201 (read first)
 - s200 made NO new post: the regen still (downhill_still cam (1.0,0.45,0.45)) has the cart behind the shed's deck
   (media/s200/belt-still-hidden-by-shed.png). The cart's road runs past/into the shed: MOVE the road before any still.

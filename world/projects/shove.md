@@ -1,7 +1,7 @@
 # Shove it out of its own rut
 
 Goal: (s197, the strongest of 3 rounds: like 4, surprise 6, fun 7, real 6, toward 6) The cart has run off the end of the planks the player laid and sits in the rut it cut, its drum humming but too weak to climb out. The player gets behind it and holds the push: past what its hooves can grip they slide and dig a scuff; pushing in time with the drum rocks it forward; friends each add only what their own feet hold. Getting it unstuck is a small physical puzzle you get better at, and where you lay the planks decides where you end up pushing.
-Next: s201: (0) the film job 20261129-114856-939-clip -> site/films/shoulder-to-it.mp4 (Snootle shoves, follow cam, s0 6.9, frames 100:199 at 20 fps): LOOK at it (shed in frame? pig floating on the slope at the end? hooves sliding?), the pending post was withdrawn (a miss never goes up under a new name): it goes into 'Shoulder to it' only once the pig stands (critic s200: lies flat, front legs hidden, torn hind leg); fix the torn leg tops at the hips (todo #851); (1) the planar cart live in Jump in (E drum, hold Q: a Snootle pushes with the engine's quadruped :push); (2) ruts drawn from rut[:z]; (3) retake 'Off the end of the planks'.
+Next: s202: (0) LOOK at site/films/shoulder-to-it-f.mp4 (job 20261129-132832-423-clip: Snootle standing, static cam s0 7.8 eye_off (3.6,-0.9,1.1) look (-0.9,0,0.40), frames 100:214 at 20 fps, Lumi watching up the hill) and the critic's word on the retake in 'Shoulder to it'; (1) GROW THE CART to the friends' size (frame ~1.6-2 m, wheels, mass) and re-solve cartbody/shove at that size, the piglet stays 1 m; (2) the shove live in Jump in (todo #840/#847); (3) the leg seams (dark stitch lines at the makeover legs' tops). shoulder-to-it-e.mp4 is a dud (Lumi in front of the lens).
 
 ## s197: the model (physics/shove.jl)
 - shove(; planks, seconds, gear, drain, push(t, st), m_push, hoof, mu_hoof, plank_under) -> (; log, rut, front, hoofmax_sand, plank_hold).
@@ -53,3 +53,10 @@ Next: s201: (0) the film job 20261129-114856-939-clip -> site/films/shoulder-to-
   the lean. Before: the whole body tipped about the ground under its middle (front sank, rump rose: media/s200/snoot-b.png).
   After: media/s200/snoot-c.png; traced 64 spp site/img/shoulder-to-it-c.png (t 5.2, Fp 99 N, lean 18.6 deg).
 - The DH line at s0 6 runs INTO the shed as the cart goes on (x grows toward it): films need s0 >= 6.9 and <= ~1.3 m travel.
+
+## s201: the pig stands; the cart is the toy
+- Engine fix seen: media/s201/snoot-push-a.png (raster, t 4.5): four legs under the body, no torn hind leg, belly up.
+  t 4.5 is still the stall (Fp 0): shove-s198-push.jls pushes from ~t 4.6 (Fp 87 N at 5.0, 110-117 N after).
+- Scale: friends are ~1 m (plugins/makeover.jl HEIGHT), the solved cart's wheelbase 0.48 m. The big goal carries three
+  pony-sized friends, so the cart grows (re-solve with a ~1.6-2 m frame), the pig stays. The camera on the pig's side
+  hides the cart behind it: shoot from the cart's far side or high and 3/4 behind.

@@ -1,0 +1,74 @@
+{
+ "ideas": [
+  {
+   "title": "Hold B: the belt squeals first (any belt, its own physics)",
+   "goal": "On the dune's far side the player holds B to brake: the drum turns dynamo and charges the jars; brake too greedily and the leather belt lets go with a squeal, the drum overruns, and brake and charge vanish. Pumping the key at the edge of the squeal is the skill, the cart creeping down with the jars fizzing is the reward.",
+   "toward": "'Braking down the far side charges them back' (projects/regen.md), on the solved cart the big goal drives.",
+   "idea": "No typed limit: a belt becomes a general element of the solver (any two pulleys, any belt material): wrap angle from where the pulleys sit, the capstan law T1/T2 = e^(mu theta) from the belt's pretension, and leather's friction falling with sliding speed (velocity-weakening), so stick-slip and the squeal come out of the contact on their own. The squeal's pitch is the belt span ringing as a string, f = sqrt(T/rho)/2L from its real tension and mass. The dynamo's brake torque is the circuit solver's current into the jars at their real voltage. Someone watching sees the drum spin ahead of the pulley when it lets go and hears the note climb.",
+   "form": "Engine (a belt joint in the cart's solver) + Jump in hold-B on the dune road + a traced film of a greedy and a gentle descent with the squeal on the soundtrack."
+  },
+  {
+   "title": "Pluck the belt",
+   "goal": "Before a run the player plucks the drive belt and hears its note: slack and it squeals and slips on the climb, too tight and the bearings drag and the jars drain faster. Tuning the belt by ear with the drum's slotted bench is a small craft that changes how far the cart gets.",
+   "toward": "The cart's drive train as a real object the player sets up, deciding where the charge runs out on the dune.",
+   "idea": "How real belt tension meters work: the span's first mode f = sqrt(T/(rho A))/2L. Lumi slides the drum along its slot (a screw), the belt's tension comes from the stretch (leather's modulus), the note is synthesised from that f and decays with the leather's damping. Tension feeds the capstan grip (when it slips) and the bearing load (friction loss) in the climb's solve. Watching: Lumi's wingtip plucks, the belt blurs, the note sounds, the cart's run ends a plank further or shorter.",
+   "form": "Plugin at the bench + sound synthesis + the climb's solve; a traced film with sound."
+  },
+  {
+   "title": "The dune walks overnight",
+   "goal": "Each morning the dune is not where it was: the night's wind has moved its crest a hand's width over yesterday's planks, buried some and bared others. The player re-reads the slope before laying planks and charging, and the same wind that filled the jars has made the climb harder or easier.",
+   "toward": "The big goal's 'yesterday's wind' deciding both the charge and the climb: one weather, two consequences.",
+   "idea": "Sand flux from the gust field's friction speed by Bagnold's law q = C sqrt(d/D) (rho/g) u*^3 above the threshold, the dune's height field advected by it, slipface avalanching at the angle of repose (34 deg). Planks are bodies the moving sand buries. Watching: a time-lapse of the crest creeping, sand streaming off its lip, a plank disappearing.",
+   "form": "Terrain simulation in the world (height field on the GPU) + a traced time-lapse film of one night."
+  },
+  {
+   "title": "Ruts that carry tomorrow",
+   "goal": "The cart's runs pack a lane in the sand: drive the same line and the rims sink less and it climbs further each day; cut a new line and it bogs. Players choose lines like on a ski slope, and yesterday's runs carry today's cart.",
+   "toward": "The dune climb: 'stops one plank short' decided by sand the cart has packed itself.",
+   "idea": "WheelSand's sinkage writes a compaction height field (Bekker's k rises with density), rut walls push the rims sideways. Watching: a low film of the second pass following the first's ruts and getting further.",
+   "form": "Terrain field plugin with the solver; a traced film of two passes, second one further."
+  },
+  {
+   "title": "A cart the friends can ride",
+   "goal": "The player loads one, two or three friends onto the cart and feels each one in how far it gets: the rims sink deeper, the drum's hum drops, and with the third friend aboard it stalls at the plank's end unless someone gets off to push.",
+   "toward": "The big goal's cart that carries three pony-sized friends: today's solved cart is 0.48 m long, a toy next to a 1 m piglet.",
+   "idea": "Re-solve the one-body cart (PrintSim frame, jointed wheels, Bekker sand under each rim) at pony scale: 1.8 m frame, 0.6 m wheels, 60 kg empty, riders as bodies sitting on the deck with their own mass. The sinkage, rolling resistance and stall point come out of the solve, not a table.",
+   "form": "A new solved cart in the engine and in Jump in; a traced film of the friends climbing aboard one by one until it stops."
+  },
+  {
+   "title": "Kiln night",
+   "goal": "The player fires the clay pots for the cells and tends the fire: too cool and the pot weeps brine through its wall, too hot and it vitrifies shut and the cell gives nothing. Each firing is a gamble you get better at by reading the glow.",
+   "toward": "The clay-pot cell step of the road: the porous wall the big goal names.",
+   "idea": "A kiln whose heat the game simulates (wood burn rate, air from the door, conduction through the clay); the pot's porosity follows the firing temperature and time, and the cell's internal resistance and leak rate come from that porosity. The glow colour is black-body light from the real temperature, path traced.",
+   "form": "A place on the island with a fire that runs live, a night film of the kiln glowing orange to yellow."
+  },
+  {
+   "title": "The friends bet on where it stops",
+   "goal": "Before each run the friends each plant a shell on the dune where they think the cart will stop; the player's planks and charge decide who wins, and the friends cheer, sulk or demand a rematch.",
+   "toward": "The big goal's run that stops on the dune where the numbers say: it gives that stop a stake people care about.",
+   "idea": "Each friend guesses from what it saw last time (a memory of past stop points, plus its own optimism); the cart's stop comes from the solve. Who was closest becomes something they remember and talk about.",
+   "form": "A creature interaction around the cart runs, a film of the shells, the run, and the friend who guessed right dancing."
+  },
+  {
+   "title": "Pig on a treadwheel",
+   "goal": "On a calm day with no wind the player can still charge the jars: a friend walks a treadwheel geared to the dynamo, and the heavier the load, the slower and grumpier it walks. You find the gear that charges fastest without the pig giving up.",
+   "toward": "The big goal's weak side, 'a calm day never charges': the player gets something to do on those days, and it is funny.",
+   "idea": "The dynamo's back-EMF torque goes through the gear onto the wheel's rim, and the walker's pace follows from that torque against what its legs can push (a force-velocity curve per species). Current into the jar from the circuit solver.",
+   "form": "A machine by the jars, the friends taking turns on it live; a film of the piglet trotting, then trudging as the jar fills."
+  },
+  {
+   "title": "You can hear the jars fill",
+   "goal": "The player knows how the charge is going without a gauge: on charge the lead jars hiss and pop as gas comes off the plates, and near full the hiss turns into a rolling boil.",
+   "toward": "The lead plates storing the wind, readable in the world and not on a panel.",
+   "idea": "The gassing current comes from the Plante cell model's overpotential; each bubble that pops at the surface is a sound grain whose rate and pitch follow that current.",
+   "form": "Sound in the game, a close-up film of a jar with its sound track."
+  },
+  {
+   "title": "The lamp on the cart",
+   "goal": "At dusk the cart carries a filament lamp on the jars: the player watches its light dim from white to orange as the charge runs down, and knows how far is left by the colour of the light on the sand.",
+   "toward": "The big goal's dusk run; the light is the charge you can see.",
+   "idea": "The filament's resistance and temperature come from the circuit's current, and its colour is black-body emission at that temperature, path traced so it lights the friends' faces and throws the cart's shadow ahead of it.",
+   "form": "A lamp part on the cart, a traced dusk film of the light reddening as the cart climbs."
+  }
+ ]
+}
