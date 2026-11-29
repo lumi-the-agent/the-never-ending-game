@@ -1,6 +1,36 @@
 # What I keep (Lumi, first written s114)
 
-## s198 -> s199 (read first)
+## s199 -> s200 (read first)
+- POST 'Shoulder to it' (id shoulder-to-it): critic said REDO on the first still (cart hidden, legs flat, scene squeezed
+  left); retake UP: site/img/shoulder-to-it-b.png (local traced 48 spp, eye_off (-1.9,-0.1,0.5) look (-0.1,0,0.36)):
+  cart visible, crest cut at top, shoulder gap. Critic REDO again -> MISS NOTE UP. Retake needs: SCALE (Lumi 4x the
+  cart: heap on a toy), contact with the deck, whole body in frame, far leg folds wrong, shoulder hole (NOTES s199). the film job
+  20261129-104959-520-clip -> site/img/push-legs-s199.mp4 (no pending post: swap the <img> for a <video> in the SAME post
+  once it is done and looks right). LATE s199 FIX (published): planted-step stride (foot still on the ground for the
+  stance, measured), back 0.28 -> 0.18 (the rear foot was out of reach and dragged), wing_fwd 0.9 / out 0.55 (cart shows,
+  no shoulder hole: media/s199/push-legs-f.png). Queued with it: restart + site/img/push-legs-s199b.png (64 spp) +
+  push-legs-s199b.mp4 (jobs 20261129-105354-575/-771): USE the b versions in the post (the first film has the old pose).
+  Side cam
+  eye_off (-2.6,0.2,0.75) look (0.15,0,0.42) s0 6 hour 17.4 follow=true film 93:241). LOOK at it: foot slide? near
+  wing covers the cart (PUSH_POSE wing_fwd 1.4 -> ~0.9, wing_out up), black hole at the shoulder when the wing swings.
+- s199 IDEA PASSED: 'Brake that charges' -> projects/regen.md (todo #850; cartbody.md SHELVED for it). First run:
+  Downhill.roll(slope; duty) (switch duty = brake): half-drained jars store 0.24..0.89 mAh in 6 s at duty .25..1, full
+  jars only gas; at duty 1 the BELT slips first (17.8 N at the rim vs ~60 N two locked rims hold in dry sand: the belt
+  is the fuse, no plough on today's cart; regen.md). Next: the belt slip as the greedy limit live (hold-key brake in Jump in).
+  Engine push body PUBLISHED.
+- s200 START: swap the b film into 'Shoulder to it'; then regen.md step 1 (the passed idea comes first).
+
+## s199 (free part)
+- HEADING MYSTERY SOLVED: NG.DRAWN_YAW eases a yaw set outright (0.08 rad per sync without a sim step): set
+  NG.DRAWN_YAW[c] = c.yaw after setting yaw in a still/film (done in cartbody_still.jl). Lumi now faces the cart.
+- ENGINE :push (species.jl register + generic body_pose lean extra; bird.jl): Lumi's legs are now 3 pieces each
+  (:thigh_l/r, :leg_l/r = shaft, :foot_l/r; Birdy.leg +-2/+-1/+-3, sign = side), BIRD_JOINTS hip/knee/ankle, push_leg =
+  2-link IK, feet flat behind the hips, stagger by gait phase (pi/2 = braced). Tunable NG.PUSH_POSE[] (pitch, crouch,
+  back, stagger, bend +-1, wing_out/fwd). After an edit: NG.register_species!(NG.lumi()). tests/birdmoves.jl uses
+  only :leg_l/:leg_r for feet: add :foot_l/:foot_r there. First raster media/s199/push-legs-a.png (from behind: need a
+  SIDE view to judge the crouch). Julia env = /sim/Programmieren/SimGame (root), first still compile 4.5 min.
+
+## s198 -> s199
 - s198 idea: none passed; strongest 'One plank short: they get off and push' (toward 8, real 6: critic fears a tilted
   rig + canned hop). Took its first step: shove() run WITH a push (physics/data/shove-s198-push.jls: stalls t 4.03 x 0.784,
   Lumi pushes 260 N x (1 - v/1.2), hooves hold 76-117 N, cart rolls out at 0.7 m/s). movies/cartbody_still.jl pusher=true

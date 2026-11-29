@@ -117,8 +117,17 @@ function lumi_bird(path::AbstractString = joinpath(@__DIR__, "..", "assets", "lu
     crestpivot = Vec3f(frame(Point3f(0, 0.03f0, 0.40f0)))
     shoulder(side) = Vec3f(frame(Point3f(side * 0.15f0, 0f0, 0.08f0)))
     lower = register_shape!(:lumi_beak, piece_of(mesh, jaw, frame, turn))
-    leftleg = register_shape!(:lumi_leg_l, piece_of(mesh, legs .& [c[1] > 0 for c in centre], frame, turn))
-    rightleg = register_shape!(:lumi_leg_r, piece_of(mesh, legs .& [c[1] < 0 for c in centre], frame, turn))
+    leftleg = piece_of(mesh, legs .& [c[1] > 0 for c in centre], frame, turn)
+    rightleg = piece_of(mesh, legs .& [c[1] < 0 for c in centre], frame, turn)
+    # s199: each leg in three pieces, so it can bend (`:push`): the thigh down to the knobbly joint just under the body
+    # (z 0.42 m), the bare shaft, the foot (below z 0.075). For every other action the three move as one.
+    fz = [frame(c)[3] for c in centre]
+    for (side, sgn, whole) in (("l", 1, leftleg), ("r", -1, rightleg))
+        mine = legs .& [sgn * c[1] > 0 for c in centre]
+        register_shape!(Symbol(:lumi_thigh_, side), piece_of(mesh, mine .& (fz .> BIRD_KNEE_Z), frame, turn))
+        register_shape!(Symbol(:lumi_leg_, side), piece_of(mesh, mine .& (BIRD_ANKLE_Z .< fz .<= BIRD_KNEE_Z), frame, turn))
+        register_shape!(Symbol(:lumi_foot_, side), piece_of(mesh, mine .& (fz .<= BIRD_ANKLE_Z), frame, turn))
+    end
     register_shape!(:lumi_face, GeometryBasics.Mesh(map(frame, GeometryBasics.coordinates(card)), GeometryBasics.faces(card);
                                                       normal = map(turn, GeometryBasics.normals(card)),
                                                       uv = GeometryBasics.texturecoordinates(card)))
@@ -139,11 +148,23 @@ function lumi_bird(path::AbstractString = joinpath(@__DIR__, "..", "assets", "lu
     hips = (hip(leftleg) + hip(rightleg)) / 2
     hips = Vec3f(hips[1], 0, hips[3])
     BIRD_SOLES[Int8(1)] = soles(leftleg); BIRD_SOLES[Int8(-1)] = soles(rightleg)
+    for (sgn, whole) in ((1, leftleg), (-1, rightleg))       # hip, knee and ankle of each leg (body frame)
+        vs = GeometryBasics.coordinates(whole)
+        at(z) = (r = filter(p -> abs(p[3] - z) < 0.015f0, vs); Vec3f(sum(r) / length(r)))
+        BIRD_JOINTS[Int8(sgn)] = (hip(whole), at(BIRD_KNEE_Z), at(BIRD_ANKLE_Z))
+    end
+    # leg pieces: Birdy.leg ±1 the shaft, ±2 the thigh, ±3 the foot (the sign is the side)
+    legpiece(name, shape, whole, off, k) = part(name, shape, (0, 0, 0), (1, 1, 1); material = traced, attributes = plain,
+                                                motion = Birdy(Stride(hip(whole), 0.35f0, off), hip(whole), Int8(k)))
     return [
         part(:body, :lumi_body, (0, 0, 0), (1, 1, 1); material = traced, attributes = skin, motion = Birdy(Rigid(), hips, Int8(0))),
         part(:beak, :lumi_beak, (0, 0, 0), (1, 1, 1); material = traced, attributes = plain, motion = Birdy(Jaw(jawpivot, -0.55f0, 0.8f0), hips, Int8(0))),
-        part(:leg_l, :lumi_leg_l, (0, 0, 0), (1, 1, 1); material = traced, attributes = plain, motion = Birdy(Stride(hip(leftleg), 0.35f0, 0f0), hip(leftleg), Int8(1))),
-        part(:leg_r, :lumi_leg_r, (0, 0, 0), (1, 1, 1); material = traced, attributes = plain, motion = Birdy(Stride(hip(rightleg), 0.35f0, Float32(pi)), hip(rightleg), Int8(-1))),
+        legpiece(:leg_l, :lumi_leg_l, leftleg, 0f0, 1),
+        legpiece(:leg_r, :lumi_leg_r, rightleg, Float32(pi), -1),
+        legpiece(:thigh_l, :lumi_thigh_l, leftleg, 0f0, 2),
+        legpiece(:thigh_r, :lumi_thigh_r, rightleg, Float32(pi), -2),
+        legpiece(:foot_l, :lumi_foot_l, leftleg, 0f0, 3),
+        legpiece(:foot_r, :lumi_foot_r, rightleg, Float32(pi), -3),
         part(:face, :lumi_face, (0, 0, 0), (1, 1, 1); material = painted, motion = Birdy(Painted(sheet, layout), hips, Int8(0)),
              attributes = (; color = sheet_texture(sheet, 2), depth_shift = -1f-5)),
         part(:crest, :lumi_crest, (0, 0, 0), (1, 1, 1); material = traced, attributes = plain, motion = Birdy(Crest(crestpivot), hips, Int8(0))),
@@ -232,8 +253,12 @@ function animate(m::Wing, c::PoseCtx)
         f == 1 && m.side > 0 && (up = 0.7f0 * e)  # preening under the left wing
         f == 4 && (up = 0.24f0 * e * (1 + sin(15c.t)) / 2)   # a feather shake you can follow (31 rad/s swung the tips at 6.8 m/s, s106)
     end
+    fwd = 0f0                                     # s199: swung forward (tips ahead of the shoulder)
+    if a === :push                                # braced on the load in front
+        up = PUSH_POSE[].wing_out; fwd = PUSH_POSE[].wing_fwd
+    end
     c.mood < -0.1f0 && a !== :proud && (up -= 0.06f0)     # low: hugged to the body
-    q = qrotation(Vec3f(1, 0, 0), m.side * max(up, -0.06f0))
+    q = qrotation(Vec3f(0, 1, 0), -fwd) * qrotation(Vec3f(1, 0, 0), m.side * max(up, -0.06f0))
     return (q * (-m.pivot) + m.pivot, q, Vec3f(1))
 end
 
@@ -309,12 +334,21 @@ function bird_upper(c::PoseCtx)
         pitch = 0.12f0
     elseif a === :fly                      # flapping hard (takeoff, landing) the chest stays out as in `:proud`
         pitch = -0.12f0 * c.extra
+    elseif a === :push                     # s199: crouched, breast down into the load, heaving with the effort
+        P = PUSH_POSE[]
+        pitch = P.pitch + P.heave * sin(P.rate * c.t + 6.28f0 * c.seed)
+        lift = -P.crouch * (1f0 + 0.3f0 * sin(P.rate * c.t + 6.28f0 * c.seed))
     end
     return (euler(Vec3f(roll, pitch, yaw)), lift)
 end
 
 "Each leg's toe and heel (body frame), by `Birdy.leg`: the points that touch the ground."
 const BIRD_SOLES = Dict{Int8,NTuple{2,Vec3f}}()
+"Where a bird's leg is cut into thigh, shaft and foot (body frame z, metres; s199)."
+const BIRD_KNEE_Z = 0.42f0
+const BIRD_ANKLE_Z = 0.075f0
+"Each leg's hip, knee and ankle (body frame), by side (1 left, -1 right): the joints `push_leg` bends."
+const BIRD_JOINTS = Dict{Int8,NTuple{3,Vec3f}}()
 
 "The toe and heel of a leg mesh: its front- and backmost points near the bottom."
 function soles(leg)
@@ -330,11 +364,11 @@ How far to raise a leg (body frame) posed by `(Δo, Δq)` so its sole stands on 
 from sinking in. Nothing for jumps, hops and swimming: the legs go along.
 """
 function plant(m::Birdy, c::PoseCtx, Δo, Δq, swing::Bool)
-    (c.action in (:jump, :swim, :proud, :sleep, :sit, :fly) || !haskey(BIRD_SOLES, m.leg)) && return 0f0
+    (c.action in (:jump, :swim, :proud, :sleep, :sit, :fly) || !haskey(BIRD_SOLES, Int8(sign(m.leg)))) && return 0f0
     b = body_pose(Val(c.action), c)
     qb = euler(b.lean)
     S = Vec3f(1 + b.squash / 2, 1 + b.squash / 2, 1 - b.squash)
-    z = minimum(p -> b.lift + (qb * (S .* Δo))[3] + (qb * Δq * (S .* p))[3], BIRD_SOLES[m.leg])
+    z = minimum(p -> b.lift + (qb * (S .* Δo))[3] + (qb * Δq * (S .* p))[3], BIRD_SOLES[Int8(sign(m.leg))])
     up = (qb * (S .* Vec3f(0, 0, 1)))[3]
     return swing ? max(0f0, -z) / up : -z / up
 end
@@ -364,7 +398,9 @@ end
 function animate(m::Birdy, c::PoseCtx)
     Δo, Δq, Δs = animate(m.inner, c)
     q, lift = bird_upper(c)
-    if m.leg != 0 && c.action === :fly
+    if m.leg != 0 && c.action === :push
+        return push_leg(m, c)
+    elseif m.leg != 0 && c.action === :fly
         # in the air the feet fold up under the tail (turned back about the hip and shorter, as a bent knee would);
         # for a takeoff or a landing (`extra` 1) they reach down at full length
         r = qrotation(Vec3f(0, 1, 0), 0.9f0 - 0.9f0 * c.extra)          # at `extra` 1 straight, as in `:proud`
@@ -383,4 +419,63 @@ function animate(m::Birdy, c::PoseCtx)
         return (Δo, Δq, Δs)
     end
     return (q * (Δo - m.hip) + m.hip + Vec3f(0, 0, lift), q * Δq, Δs)
+end
+
+# ── Pushing (s199, projects/shove.md) ───────────────────────────────────────
+
+"""
+How a bird pushes a load (`:push`, tunable): the upper body pitched `pitch` rad forward about the hips (on top of the
+generic lean `extra`, the statics' atan(F / m g)) and dropped `crouch` m, heaving `heave` rad at `rate` rad/s; the
+ankles planted `back` m behind the hips, ±`stagger` m by the gait phase (pi / (2 stride): a planted foot keeps
+still on the ground), the swinging foot lifted `step` m;
+`bend` 1: the joint under the body comes forward (a person's knee), -1: back (a real bird's ankle); the wings out
+`wing_out` and forward `wing_fwd` rad.
+"""
+const PUSH_POSE = Ref((pitch = 0.55f0, crouch = 0.12f0, heave = 0.05f0, rate = 3.0f0, back = 0.18f0, stagger = 0.196f0,
+                       step = 0.07f0, bend = 1f0, wing_out = 0.55f0, wing_fwd = 0.9f0))
+
+"Angle of an (x, z) direction from straight up, + towards +x (a rotation about y by θ adds θ)."
+up_angle(v) = atan(v[1], v[2])
+
+"""
+    push_leg(m, c) -> (Δoffset, Δrotation, Δscale)
+
+One piece (thigh, shaft or foot) of a leg of a bird that pushes. The hip drops with the crouch; the ankle stands on the
+ground behind it (`PUSH_POSE`), found in the leant frame; thigh and shaft bend to reach it (two links in the x-z
+plane, lengths from the mesh), the foot stays flat on the ground.
+"""
+function push_leg(m::Birdy, c::PoseCtx)
+    P = PUSH_POSE[]
+    side = Int8(sign(m.leg)); piece = abs(m.leg)
+    H, K0, A0 = BIRD_JOINTS[side]
+    b = body_pose(Val(:push), c); qb = euler(b.lean); qi = inv(qb)
+    _, ul = bird_upper(c)
+    Hc = H + Vec3f(0, 0, ul)
+    φ = c.phase + (m.inner isa Stride ? m.inner.offset : 0f0)
+    Hw = qb * Hc + Vec3f(0, 0, b.lift)                       # the hip where it is drawn (squash ignored)
+    # a real step: on the ground for half the cycle, sliding back under the body exactly as fast as the body goes on
+    # (stagger = pi / (2 stride): Lumi's 8 rad/m gives 0.196 m), then swung forward through the air (s199: a sine slid)
+    ψ = mod(φ - Float32(pi / 2), 2f0 * Float32(pi))
+    dx, dz = ψ < Float32(pi) ? (P.stagger * (1f0 - 2f0 * ψ / Float32(pi)), 0f0) :
+                               (-P.stagger * cos(ψ - Float32(pi)), P.step * sin(ψ - Float32(pi)))
+    Aw = Vec3f(Hw[1] - P.back + dx, A0[2], A0[3] + dz)
+    T = qi * (Aw - Vec3f(0, 0, b.lift))                      # the ankle's target in the leg's own frame
+    h2 = Vec2f(Hc[1], Hc[3]); t2 = Vec2f(T[1], T[3])
+    L1 = norm(Vec2f(K0[1] - H[1], K0[3] - H[3])); L2 = norm(Vec2f(A0[1] - K0[1], A0[3] - K0[3]))
+    d = norm(t2 - h2); u = (t2 - h2) / d
+    d = clamp(d, abs(L1 - L2) + 1f-3, L1 + L2 - 1f-3)
+    t2 = h2 + d * u                                          # out of reach: as far as the leg goes
+    a = (L1^2 - L2^2 + d^2) / (2d); h = sqrt(max(0f0, L1^2 - a^2))
+    j2 = h2 + a * u + P.bend * h * Vec2f(-u[2], u[1])
+    θ1 = up_angle(j2 - h2) - up_angle(Vec2f(K0[1] - H[1], K0[3] - H[3]))
+    θ2 = up_angle(t2 - j2) - up_angle(Vec2f(A0[1] - K0[1], A0[3] - K0[3]))
+    if piece == 2                                            # thigh: about the (dropped) hip
+        q = qrotation(Vec3f(0, 1, 0), θ1)
+        return (Hc - q * H, q, Vec3f(1))
+    elseif piece == 1                                        # shaft: from the knee
+        q = qrotation(Vec3f(0, 1, 0), θ2)
+        return (Vec3f(j2[1], K0[2], j2[2]) - q * K0, q, Vec3f(1))
+    else                                                     # foot: flat on the ground at the ankle
+        return (Vec3f(t2[1], A0[2], t2[2]) - qi * A0, qi, Vec3f(1))
+    end
 end

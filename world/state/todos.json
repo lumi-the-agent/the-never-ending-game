@@ -11851,12 +11851,12 @@
       "id": 847,
       "kind": "feature",
       "priority": 1,
-      "result": "s198: shove() with a push (physics/data/shove-s198-push.jls): stalls x 0.784 t 4.03, Lumi pushes (force falls with speed, 0 at 1.2 m/s), hooves hold 76-117 N, cart rolls out at 0.7 m/s. Pusher drawn in movies/cartbody_still.jl (pusher=true, :push lean atan(Fp/mg) 16 deg) but Lumi faces AWAY from the cart (yaw + pi did not change it) and is 4x the cart's height: site/img/one-push-c.png, posted as a failure (pending/my-back-to-the-cart.json). Not done: Jump in, film, real push body.",
+      "result": "s198: shove() with a push (physics/data/shove-s198-push.jls): stalls x 0.784 t 4.03, Lumi pushes (force falls with speed, 0 at 1.2 m/s), hooves hold 76-117 N, cart rolls out at 0.7 m/s. Pusher drawn in movies/cartbody_still.jl (pusher=true, :push lean atan(Fp/mg) 16 deg) but Lumi faces AWAY from the cart (yaw + pi did not change it) and is 4x the cart's height: site/img/one-push-c.png, posted as a failure (pending/my-back-to-the-cart.json). Not done: Jump in, film, real push body.\ns199: engine :push body (bird.jl push_leg: thigh/shaft/foot IK, feet flat behind, breast to the deck; species.jl :push), heading bug fixed (DRAWN_YAW snap), pusher placed per frame + follow camera in movies/cartbody_still.jl. Traced still site/img/push-legs-s199.png (64 spp), film job 20261129-104959-520-clip (pending post shoulder-to-it). Published. Not yet in Jump in: next.\ns199: engine :push body (bird.jl push_leg: thigh/shaft/foot IK, feet flat and PLANTED through the stance (foot x within 4 mm over 0.38 m of travel), breast to the deck; species.jl :push), heading bug fixed (DRAWN_YAW snap), pusher per frame + follow camera in movies/cartbody_still.jl. Post 'Shoulder to it' up with site/img/push-legs-s199.png; fixed pose raster media/s199/push-legs-f.png; b still + film jobs 20261129-105354-575/-771 to swap in. Published. Next: Jump in.",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "doing",
       "title": "Shove it out of its own rut: the stalled cart in Jump in, the pusher drawn leaning, hooves that slide past their grip (projects/shove.md)",
-      "updated": "2026-11-29T10:08:27.387"
+      "updated": "2026-11-29T10:54:05.763"
     },
     {
       "created": "2026-11-29T10:08:27.707",
@@ -11885,6 +11885,20 @@
       "status": "open",
       "title": "Lumi pushes with its body: turn to the cart, legs bent, chest down on the deck, lean from the solved push",
       "updated": "2026-11-29T10:08:27.714"
+    },
+    {
+      "created": "2026-11-29T10:55:25.859",
+      "detail": "Passed idea s199. Done when: physics/regen.jl survey shows stored mAh and plough depth vs brake u on the s190 dune line with a best u below the lock; then in Jump in a held key brakes, the jars fizz and skidding rims throw sand; a traced film of a feathered descent (not at noon).",
+      "est_minutes": 120.0,
+      "id": 850,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Brake that charges: feather the drum as a dynamo down the dune into the lead jars; too much brake locks the rims and ploughs the sand (projects/regen.md)",
+      "updated": "2026-11-29T10:55:25.859"
     }
   ]
 }

@@ -105,6 +105,10 @@ body_pose(::Val{:angry}, c::PoseCtx) =          # leaning in, huffing
 # the air and `extra` to how hard it works: 1 a takeoff or a landing flare (upright, wings beating, feet
 # down), 0 cruising (tipped forward along the flight, feet tucked, beats in bursts and glides between).
 register_action!(:fly)
+# s199: pushing a load (projects/shove.md). `extra` = the lean (rad) the statics give: the centre of mass ahead of the
+# feet by tan = F / (m g). Braced, so no sway; a bird also crouches and bends its legs (bird.jl `push_leg`).
+register_action!(:push)
+body_pose(::Val{:push}, c::PoseCtx) = BodyPose(-0.02f0, 0.03f0, Vec3f(0, c.extra, 0))
 "The wing beat's phase (3.2 beats a second)."
 fly_beat(c::PoseCtx) = 2f0 * Float32(pi) * 3.2f0 * c.t + 6.28f0 * c.seed
 "How hard the wings beat now (0 a glide … 1): always when it works hard, in bursts when it cruises."

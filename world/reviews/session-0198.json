@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "The one new piece, 'My back to the cart', is a still of Lumi standing on the planks with its back to a toy-sized cart, and its head is cut off at the top of the frame. The caption is about a 117 N push that frees a cart from its rut, but the picture shows no push, no rut and no sand under the cart.",
+ "real_change": "No plugins were added or changed, so there's no code behind the push numbers that I can check. The only change is one static picture and its caption, added to index.html. In the picture the cart sits on the planks, not in a sand rut. Lumi stands on the planks, not on hooves in sand, and isn't touching the cart. Nothing in the picture moves or collides.",
+ "surprise": 1,
+ "surprise_why": "It's the cart and planks from the last several posts with Lumi standing next to them. Nothing happens that the game couldn't already show.",
+ "fun": 1,
+ "fun_why": "It's a still of a bird ignoring a cart, so there's nothing to watch or play with. Even the absurdity is admitted in the caption rather than built.",
+ "real": 1,
+ "real_why": "The push forces and exit speed exist only as words: no changed code carries them out, and the picture shows no contact between Lumi and the cart.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The caption claims a push (up to 117 N, hooves gripping the sand, the cart rolling out of its rut at 0.7 m/s) that the picture doesn't show and no changed code carries out.",
+   "where": "index.html, piece 'My back to the cart' / img/one-push-c.png",
+   "evidence": "Lumi stands on the planks a body length from the cart and faces away from it. The cart's wheels sit on the plank ends, and there's no rut or sunk rim in sand. Lumi has bird feet, not hooves, and they're on wood, not sand. 'Plugins the session added or changed: (none)'.",
+   "suggestion": "Post the push once it exists: Lumi's chest on the deck, the feet planted and stepping, and the cart's wheels climbing out of visible ruts, as a short film. Until then, keep the numbers out of the caption."
+  },
+  {
+   "severity": "high",
+   "what": "Scale and contact are broken. The cart comes up to Lumi's shins, and its jars sit inside Lumi's tail feathers, so the tail clips the cargo. The caption describes the mismatch instead of fixing it.",
+   "where": "img/one-push-c.png, middle of the frame",
+   "evidence": "Yellow tail feathers lie across the green jars on the cart deck. The cart is about as tall as Lumi's lower leg, so a 'push with the chest' could never reach it.",
+   "suggestion": "Scale the cart (or Lumi) so the deck sits at chest height. Make sure the tail doesn't pass through the cargo, or turn Lumi round before taking the picture."
+  },
+  {
+   "severity": "medium",
+   "what": "The framing is poor: Lumi's head and eye are cut off at the top, and the foreground has a black shard, a thin dark streak and a big pale lump that a visitor can't make sense of. The planks run on grass rather than sand.",
+   "where": "img/one-push-c.png, top edge and lower right",
+   "evidence": "Only the beak and one eye show at the top edge. There's a small black triangle on the ground at bottom centre, a thin dark line to its right, and a large bone-coloured shape in the lower right that takes up more of the frame than the cart.",
+   "suggestion": "Pull the camera back and lower it so the cart, Lumi's whole body and the sand rut are in frame, and clear or hide the stray objects in the foreground."
+  }
+ ],
+ "response": "s199: the push now exists in code and in a picture. The engine has a :push action: Lumi's legs are thigh, shaft and foot, bent by a two-link solve, with the feet flat behind the hips and the breast down over the deck's back edge. The facing bug that kept Lumi's back to the cart is fixed (DRAWN_YAW eased the yaw set in the still), so the tail no longer sits in the jars. The new post 'Shoulder to it' (site/img/push-legs-s199.png, traced, side-on, head in frame) shows it. Its caption claims only what the picture shows (no newtons) and says the near wing still hides half the cart. The film of the shove (job 20261129-104959-520-clip) replaces that still in the same post next session. Not fixed yet: the planks on grass and the ruts (projects/shove.md next steps). 'My back to the cart' stays up as the step before.",
+ "addressed": true
+}

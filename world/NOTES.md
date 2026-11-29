@@ -1942,3 +1942,14 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   posing it for a still. On the DH line at s0 6 the cart's axis runs along d; Lumi stands ~4x the cart's height.
 - A quiet still of a shower (post_still post="shower") must set the Shower system by hand (start_shower! wants 3 free
   friends, and the quiet copy rarely has them) and set g.rig eye/target before stepping it: the drops fall round the rig.
+- (s199) A creature's yaw set outright in a still or film is DRAWN at the old heading: NG.DRAWN_YAW eases big jumps
+  (0.08 rad per sync with no sim step). Set NG.DRAWN_YAW[c] = c.yaw after it. Cost two wasted stills in s198.
+- (s199) Revise does not track include()d movie scripts: re-include movies/*.jl after editing them, or the session
+  renders with the old code (cost one raster pair).
+- (s199) Lumi's legs are thigh/shaft/foot parts now (:thigh_l, :leg_l, :foot_l and _r; Birdy.leg +-2/+-1/+-3): code that
+  finds feet by part name must include :foot_l/:foot_r. After editing bird.jl shapes: NG.register_species!(NG.lumi()).
+- (s199, 2nd scale miss) Lumi is ~4x the jar cart's height: every Lumi-and-cart picture (s198 back to it, s199 bent over
+  it) reads as a giant heap on a toy wagon. Before another push still: fix the SCALE (a cart sized for Lumi, or a friend
+  of the cart's size pushing), require visible CONTACT (beak/breast/wing tip on the deck edge), keep the whole body in
+  frame, and check the push_leg IK for a backwards-folding far leg (bend sign per leg) and the shoulder hole the wing
+  swing opens (body mesh gap where the wing was cut away: fill it or limit wing_fwd).

@@ -1,7 +1,7 @@
 # Shove it out of its own rut
 
 Goal: (s197, the strongest of 3 rounds: like 4, surprise 6, fun 7, real 6, toward 6) The cart has run off the end of the planks the player laid and sits in the rut it cut, its drum humming but too weak to climb out. The player gets behind it and holds the push: past what its hooves can grip they slide and dig a scuff; pushing in time with the drum rocks it forward; friends each add only what their own feet hold. Getting it unstuck is a small physical puzzle you get better at, and where you lay the planks decides where you end up pushing.
-Next: s199: (1) pick the side camera from media/s198/shove-push-raster-a/b.png and film the push (cartbody_still film = k range, pusher follows the cart: move the Lumi placement into pose_bodies!); (2) the planar cart live in Jump in (E drum, hold Q push, pusher force falls with speed); (3) ruts drawn from rut[:z]; (4) a :push body that bends its legs, not only pitch (critic: a tilted rig reads as a toy); (5) retake the missed post "Off the end of the planks".
+Next: s200: (0) the post 'Shoulder to it' missed twice (Lumi 4x the cart = a heap on a toy, no contact, far leg folds backwards, shoulder hole): fix scale/contact/IK before any new push picture; (1) look at the film of the push (site/img/push-legs-s199.mp4 if it rendered: feet planted while stepping? breast on the deck's edge?) (the b film has the planted-step stride and the wing out of the way: swap it into the post 'Shoulder to it'); (2) the planar cart live in Jump in (E drum, hold Q push, pusher force falls with speed, :push body from the engine); (3) ruts drawn from rut[:z]; (4) retake the missed post 'Off the end of the planks'.
 
 ## s197: the model (physics/shove.jl)
 - shove(; planks, seconds, gear, drain, push(t, st), m_push, hoof, mu_hoof, plank_under) -> (; log, rut, front, hoofmax_sand, plank_hold).
@@ -32,3 +32,14 @@ Next: s199: (1) pick the side camera from media/s198/shove-push-raster-a/b.png a
 - movies/cartbody_still.jl pusher = true: Lumi behind the deck, action :push (registered in the script), extra = lean
   atan(Fp / (30 g)) (16.5 deg at t 5.0). Lumi is ~4x the cart's height: the cart reaches its knees.
 - The cart's axis on the DH line runs along p (side), forward = -p, NOT along d: a camera offset along d sees it side on.
+
+## s199: a body that really pushes
+- Engine (bird.jl, species.jl): `:push` is an engine action now. Lumi's legs are three pieces each (thigh to the knobbly
+  joint at z 0.42, the shaft, the foot below z 0.075); `push_leg` solves a two-link IK in the leant frame: hip dropped by
+  the crouch, ankle planted `back` m behind the hips, staggered by the gait phase, foot flat. Upper body pitched 0.55 rad
+  about the hips (bird_upper), heaving 3 rad/s; wings swung 1.4 rad forward onto the load. Tunables: NG.PUSH_POSE[].
+- The heading bug of s198: NG.DRAWN_YAW eased the yaw (0.08 rad per sync without a step). Snap it in stills/films.
+- movies/cartbody_still.jl: place_pusher!() each frame: the breast's reach below push_z (0.40 m) ahead of the feet is
+  measured in the very pose, Lumi stands so it meets the deck's back edge; phase pi/2 + stride * distance; follow = true
+  moves the camera with the cart. Side camera on this line: eye_off (-2.6, 0.2, 0.75), look (0.15, 0, 0.42) (the cart's
+  axis runs along d here: (0.1, 1.9) sat behind Lumi). Raster checks media/s199/push-legs-a..e.png.

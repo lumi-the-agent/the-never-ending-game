@@ -5,7 +5,7 @@ const BM_NG = NeverendingGame
 uitest("Lumi the bird struts with its feet on the ground and fidgets while it waits") do game
     sp = game.stage.herds["Lumi"].species[]
     check(all(p -> p.motion isa BM_NG.Birdy, sp.parts), "the live Lumi parts are not Birdy: $([typeof(p.motion) for p in sp.parts])")
-    legs = findall(p -> p.name in (:leg_l, :leg_r), sp.parts)
+    legs = findall(p -> p.name in (:leg_l, :leg_r, :foot_l, :foot_r), sp.parts)   # s199: legs in pieces
     body = findfirst(p -> p.name === :body, sp.parts)
     foot(o, j) = o[j][1][1][3] + minimum(q -> (o[j][2][1] * (o[j][3][1] .* q))[3], BM_NG.GeometryBasics.coordinates(BM_NG.SHAPES[sp.parts[j].shape]))
     pose(a, ph, t; mood = 0f0) = BM_NG.pose_parts!([(Point3f[], Makie.Quaternionf[], Vec3f[], Any[]) for _ in sp.parts],

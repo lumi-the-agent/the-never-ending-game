@@ -9,10 +9,7 @@ using Serialization
 const CB_BASE_S = 0.48            # physics/cartbody.jl CB_BASE: axles at x = +-0.24
 const PUSH_LEAN = Ref(0f0)
 by_name_cb(w, n) = only(c for c in w.creatures if c.name == n)
-# s198: pushing a cart. `extra` = the lean (rad) the statics give: centre of mass ahead of the hooves by tan = F/(m g);
-# a little crouch (squash) with the effort, no sway (the body is braced)
-NG.register_action!(:push)
-NG.body_pose(::Val{:push}, c::NG.PoseCtx) = NG.BodyPose(-0.03f0, 0.06f0 + 0.15f0 * c.extra, Vec3f(0, c.extra, 0))
+# s198: pushing a cart (s199: the :push action and its bent-legged bird body are in the engine, species.jl/bird.jl)
 
 "Rotation matrix (orthonormalised) -> Makie quaternion."
 function cb_quat(A)
@@ -33,7 +30,7 @@ end
 function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics", "data", "cartbody-s193-a.jls"),
                         size = (1280, 720), samples = 128, hour = 16.8, rasterize = false, side = 1.0, s0 = 3.4,
                         origin = DH_O, head = DH_HEAD, eye_off = (0.95, -0.05, 0.26), look = (-0.30, 0.0, 0.04),
-                        film = nothing, fps = 30, pusher = false)
+                        film = nothing, fps = 30, pusher = false, push_z = 0.40f0, follow = false)
     R = deserialize(run)
     K = Ref(argmin([abs(p[1] - t) for p in R.poses[1]]))
     k = K[]
@@ -94,26 +91,39 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
             Makie.rotate!(p, q); Makie.translate!(p, c)
         end
     end
-    pose_bodies!()
     # s198: the pusher behind the cart (a shove.jl run: its log has the force Fp the hooves held). Lumi leans until the
-    # torque about its hooves balances: centre of mass ahead of the feet by tan(theta) = Fp / (m g), m = shove's m_push 30 kg
-    if pusher && hasproperty(R, :log)
-        lm = by_name_cb(w, "Lumi")
+    # torque about its hooves balances: centre of mass ahead of the feet by tan(theta) = Fp / (m g), m = shove's m_push 30 kg.
+    # s199: placed every frame (the film follows the cart), its breast against the deck's back edge, its feet stepping
+    # with the distance the cart has gone (Lumi's gait: species stride rad per metre; phase pi/2 = braced, both feet down)
+    lm = pusher && hasproperty(R, :log) ? by_name_cb(w, "Lumi") : nothing
+    xref = Ref(NaN)
+    function place_pusher!()
+        lm === nothing && return
         l = R.log[clamp(K[] - 1, 1, length(R.log))]
         θ = Float32(atan(l.Fp / (30 * 9.81)))
         PUSH_LEAN[] = θ
         fwd = qg * Vec3f(1, 0, 0)
-        rb = NG.body_radius(NG.species_of(lm))
+        sp = NG.species_of(lm)
         _, p, _ = R.poses[1][K[]]
+        isnan(xref[]) && (xref[] = p[1])
+        ϕ = Float32(pi / 2 + sp.stride * (p[1] - xref[]))
+        # how far ahead of its feet the breast reaches below the deck's top, in this very pose
+        out = [(Point3f[], Makie.Quaternionf[], Vec3f[], Any[]) for _ in sp.parts]
+        NG.pose_parts!(out, sp, Point3f(0), 0f0, :push, ϕ, 0f0, θ, Float32(lm.seed), NG.anim_time(w))
+        jb = findfirst(q -> q.name === :body, sp.parts)
+        reach = maximum(v -> (P = out[jb][1][1] + out[jb][2][1] * v; P[3] < push_z ? P[1] : -1f0),
+                        GeometryBasics.coordinates(NG.SHAPES[sp.parts[jb].shape]))
         rear = cg + qg * Vec3f(p[1] - CB_BASE_S / 2 - 0.14, 0, 0)        # the deck's back edge
-        at = rear - (0.55f0 * rb) * fwd
+        at = rear - (reach - 0.01f0) * fwd
         lm.pos = NG.ground(w.island, (at[1], at[2])); lm.controlled = true; lm.goal = NG.Goal()
-        lm.yaw = Float32(atan(fwd[2], fwd[1])) - NG.species_of(lm).heading   # facing the cart (+ pi drew its tail on the jars)
-        lm.action = :push; lm.extra = θ
-        # the herd blends a new action in from the old one over POSE_BLEND, starting at 0: a single sync! drew the OLD pose
-        empty!(NG.POSE_MEMORY)
-        @info "pusher" Fp = l.Fp lean_deg = rad2deg(θ) t = l.t x = l.x
+        lm.yaw = Float32(atan(fwd[2], fwd[1])) - sp.heading                # facing the cart, along its +x
+        lm.action = :push; lm.extra = θ; lm.phase = ϕ
+        NG.DRAWN_YAW[lm] = lm.yaw      # s199: a yaw set outright is eased at 4.5 rad/s (0.08 rad a sync): snap it
+        @info "pusher" Fp = l.Fp lean_deg = rad2deg(θ) t = l.t x = l.x reach maxlog = 3
     end
+    pose_bodies!(); place_pusher!()
+    # the herd blends a new action in from the old one over POSE_BLEND, starting at 0: a single sync! drew the OLD pose
+    lm === nothing || empty!(NG.POSE_MEMORY)
     # the plank, dug in at its near end as in the solve, laid on the island's own ground (the beach face is not the
     # solve's flat plane: s193's first raster had the plank's far end buried under the rising terrain)
     gzw(P) = Float64(NG.ground(w.island, (Float32(P[1]), Float32(P[2])))[3])
@@ -143,8 +153,17 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
         # one traced take: the cart where the solve put it, frame by frame (poses every 1/30 s in the run file)
         dir = mktempdir(); n = 0
         screen, oidn = NG.traced_screen(root_scene; denoise = true, max_depth = 8)
+        _, c00 = world(qg, cg, 1)
         for kk in film
             K[] = kk; pose_bodies!()
+            if follow                          # s199: the camera tracks the cart (eye and target shift with its frame)
+                _, cnow = world(qg, cg, 1); δ = Vec3f(cnow - c00); δ = Vec3f(δ[1], δ[2], 0)
+                rig.eye = eye + δ; rig.target = target + δ
+                NG.update_camera!(rig, w, scene, 0.0; snap = true)
+            end
+            if lm !== nothing                  # the pusher walks on with the cart, its body animated on the film's clock
+                w.t += 1 / fps; place_pusher!(); NG.sync!(g.stage, w)
+            end
             n += 1
             Makie.save(joinpath(dir, "f" * lpad(n, 4, '0') * ".png"), Makie.colorbuffer(screen; samples))
         end

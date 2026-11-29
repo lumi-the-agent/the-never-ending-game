@@ -2,51 +2,71 @@
   "annoyance": 1.0,
   "annoyed": [
     {
-      "post": "over-the-edge",
-      "session": 197,
-      "title": "Over the edge",
-      "weight": 0.6,
-      "what": "The cart is cut off by the right edge of the picture, front wheel and motor included, and a grey rock pokes in at the bottom right corner. Meanwhile most of the frame is empty grass on the left."
+      "post": "shoulder-to-it",
+      "session": 199,
+      "title": "Shoulder to it",
+      "weight": 1.0,
+      "what": "Picture: the crest and top of the head are cut off by the top edge, so the bird's head, which is the subject of the post, is not fully in frame."
     },
     {
       "post": "off-the-end-of-the-planks",
-      "session": 197,
+      "session": 199,
       "title": "Off the end of the planks",
+      "weight": 1.0,
+      "what": "The wheels past the plank ends sit on top of the sand. They don't sink in or tilt, so 'front wheels dropped into the dry sand' is not visible. The cart stands level, as if it had just been parked."
+    },
+    {
+      "post": "",
+      "session": 198,
+      "title": "index.html, piece 'My back to the cart' / img/one-push-c.png",
       "weight": 0.6,
-      "what": "Caption says the front wheels 'dropped into the dry sand', but in the picture the near front wheel (centre, just past the end of the plank) stands level on top of the sand. It has not sunk, the cart does not tilt, and there is no rut or heaped sand, so nothing shows a drop."
+      "what": "The caption claims a push (up to 117 N, hooves gripping the sand, the cart rolling out of its rut at 0.7 m/s) that the picture doesn't show and no changed code carries out."
+    },
+    {
+      "post": "",
+      "session": 198,
+      "title": "img/one-push-c.png, middle of the frame",
+      "weight": 0.6,
+      "what": "Scale and contact are broken. The cart comes up to Lumi's shins, and its jars sit inside Lumi's tail feathers, so the tail clips the cargo. The caption describes the mismatch instead of fixing it."
+    },
+    {
+      "post": "over-the-edge",
+      "session": 197,
+      "title": "Over the edge",
+      "weight": 0.36,
+      "what": "The cart is cut off by the right edge of the picture, front wheel and motor included, and a grey rock pokes in at the bottom right corner. Meanwhile most of the frame is empty grass on the left."
     },
     {
       "post": "it-drives-itself",
       "session": 197,
       "title": "It drives itself",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The caption's '1.7 amps through the belt to the back wheels' is not in any frame: no belt, wire or link can be seen between the drum motor (the black and copper drum at the front right of the deck) and any wheel, at 25, 50 or 75 % or anywhere on the storyboard. So the cart seems to move with nothing driving it."
     },
     {
       "post": "",
       "session": 196,
       "title": "it-drives-itself, all frames (at-25, at-50, at-75)",
-      "weight": 0.36,
-      "what": "The caption drives the back wheels 'through the belt', but no belt is drawn, and no lead runs from the jars to the drum. The cart moves with no visible link between the power and the wheels."
-    },
-    {
-      "post": "",
-      "session": 195,
-      "title": "over-the-edge-b.png, leftmost jar at the cart's back edge (about x 430–520, y 150–300)",
       "weight": 0.216,
-      "what": "The rear jar stands upright with roughly half its base out past the back edge of the deck, tilted backward. Its weight looks to be past the support edge, and in a still it reads as a jar hovering in the air, not one about to fall."
+      "what": "The caption drives the back wheels 'through the belt', but no belt is drawn, and no lead runs from the jars to the drum. The cart moves with no visible link between the power and the wheels."
     }
   ],
-  "boredom": 1.0,
-  "ended": "2026-11-29T10:18:35",
+  "boredom": 0.97,
+  "ended": "2026-11-29T11:03:35",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.63,
-    "picture": 2.46,
-    "self": 0.01,
+    "feature": 0.38,
+    "picture": 2.48,
+    "self": 1.01,
     "sound": 0.01
   },
   "forms": [
+    {
+      "form": "Creature's own body/animation reworked, shown in a still pose",
+      "posts": [
+        "Shoulder to it"
+      ]
+    },
     {
       "form": "Physics study of simulated objects moving alone, filmed",
       "posts": [
@@ -57,15 +77,13 @@
         "Off the end of the planks",
         "Hear the mill find its wind",
         "Sails by the pots",
-        "Swap the leads",
-        "Copper on iron"
+        "Swap the leads"
       ]
     },
     {
       "form": "New or improved crafted prop shown, nothing happens",
       "posts": [
-        "Lead in glass",
-        "Planks that stop in the air"
+        "Lead in glass"
       ]
     },
     {
@@ -376,15 +394,8 @@
     "pendulum_set_up",
     "pendulum_turned"
   ],
-  "joy": 0.19,
+  "joy": 0.56,
   "judged_posts": [
-    {
-      "form": "New world rule acted out on the island, shown in a distant film",
-      "recipe": "a new rule for the island's ground (stomp makes waves that throw friends), filmed from high above; failed take",
-      "session": 125,
-      "title": "One stomp, first take",
-      "what": "A high, tilted view of the meadow by the cottage with the friends standing or wandering about. A big patch of sand blinks on and off over the grass, and no stomp, ring or friend thrown into the air can be seen. The meant change, ground that rings like a drum when stomped, does not show."
-    },
     {
       "form": "New world rule acted out on the island, filmed",
       "recipe": "the whole sea changes material, friends step out onto it and drift",
@@ -797,6 +808,13 @@
       "session": 197,
       "title": "It drives itself",
       "what": "From a close, slowly following camera, the plank cart with three green jars and the motor box on its deck creeps a short way along two planks over the sand with nobody pushing; the wheels turn a little, and nothing else on the island changes."
+    },
+    {
+      "form": "Creature's own body/animation reworked, shown in a still pose",
+      "recipe": "the character's own body re-rigged with bending legs, shown frozen in a pose against an existing prop",
+      "session": 199,
+      "title": "Shoulder to it",
+      "what": "A traced still of Lumi in a new pushing pose behind the jar cart, now facing it with head and beak over the jars and the near leg bent at new knee joints, feet flat on the planks; the cart does not move and the only change is the bird's body and pose (with a visible shoulder gap and the crest cropped)."
     }
   ],
   "kinds_ever": [
@@ -818,24 +836,24 @@
     "session": 198
   },
   "last_repetition": {
-    "factor": 0.1,
-    "form": "Physics study of simulated objects moving alone, filmed",
-    "form_count": 7,
-    "nearest": "Stuck in the dry sand",
-    "post": "Off the end of the planks",
-    "score": 10,
-    "session": 197,
-    "shared": "same cart, same sand stall, same still of a stuck vehicle",
-    "similarity": 9
+    "factor": 1.0,
+    "form": "Creature's own body/animation reworked, shown in a still pose",
+    "form_count": 0,
+    "nearest": "Off the end of the planks",
+    "post": "Shoulder to it",
+    "score": 3,
+    "session": 199,
+    "shared": "the same plank jar cart shown still; but now it is the creature's pose and legs that change",
+    "similarity": 3
   },
   "last_surprise": {
-    "fun": 3,
-    "score": 4.0,
-    "session": 197,
-    "why": "This is the tenth cart post in a row. The cart already got stuck in dry sand two posts ago, and a still of it a few centimetres past a plank shows nothing the game could not do yesterday."
+    "fun": 1,
+    "score": 1.0,
+    "session": 198,
+    "why": "It's the cart and planks from the last several posts with Lumi standing next to them. Nothing happens that the game couldn't already show."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T09:28:58",
+  "perceived_until": "2026-11-29T10:19:05",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -849,46 +867,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "polish",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 0.3,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "Physics study of simulated objects moving alone, filmed",
-        "form_count": 7,
-        "nearest": "Six clay pots",
-        "post": "The cart on a cord",
-        "score": 10,
-        "shared": "the same pot-powered drum motor running unattended, quietly filmed; new step is that it now moves a cart across the island",
-        "similarity": 5
-      },
-      "session": 179,
-      "touched": [
-        "irondrum.jl"
-      ],
-      "values": {
-        "polish": 1.0,
-        "post": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1682,6 +1660,52 @@
         "post": 2.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 1.0,
+        "picture": 2.0,
+        "post": 1.0,
+        "self": 1.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "film",
+        "picture",
+        "post",
+        "self"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/push-legs-s199.mp4",
+        "site/img/push-legs-s199.png",
+        "site/img/shoulder-to-it-b.png"
+      ],
+      "new_plugins": [],
+      "points": 14.0,
+      "repeat_factor": 1.0,
+      "repetition": {
+        "form": "Creature's own body/animation reworked, shown in a still pose",
+        "form_count": 0,
+        "nearest": "Off the end of the planks",
+        "post": "Shoulder to it",
+        "score": 3,
+        "shared": "the same plank jar cart shown still; but now it is the creature's pose and legs that change",
+        "similarity": 3
+      },
+      "session": 199,
+      "touched": [],
+      "values": {
+        "film": 6.0,
+        "picture": 0.1,
+        "post": 2.0,
+        "self": 5.9
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1934,6 +1958,10 @@
       "site/img/oak-gear-wheel.png",
       "site/img/off-the-end-of-the-planks-c.png",
       "site/img/one-more-stone.png",
+      "site/img/one-push-c.png",
+      "site/img/one-push-d.png",
+      "site/img/one-push-e.png",
+      "site/img/one-push-f.png",
       "site/img/over-the-edge-b.png",
       "site/img/paperme-pier.png",
       "site/img/paths-we-wore.png",
@@ -2101,11 +2129,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 154,
+    "posts": 155,
     "self": "3731971450705666956",
     "wishes": 23
   },
-  "started": "2026-11-29T09:35:06",
+  "started": "2026-11-29T10:25:09",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2329,7 +2357,9 @@
       "AtomicData.get_atomic_stage",
       "ImageQualityIndexes.entropy",
       "Augmentor.augmentbatch!",
-      "JustRelax.save_vtk"
+      "JustRelax.save_vtk",
+      "TensorNetworkQuantumSimulator.register_gate!",
+      "ClimaOcean.download_with_fallback"
     ],
     "games": [
       "Super Mario 64",
@@ -2550,7 +2580,10 @@
       "R-Type",
       "Kingdom Hearts (video game)",
       "Quake III Arena",
-      "Dota 2"
+      "Dota 2",
+      "Red Dead Redemption",
+      "The Oregon Trail (1971 video game)",
+      "X-COM: UFO Defense"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2645,7 +2678,8 @@
       "https://www.bbc.co.uk/news/articles/cqlym41jnezgo",
       "https://www.bbc.co.uk/news/videos/cm3eg7ddxqyvo",
       "https://www.bbc.co.uk/news/articles/c58j4mw1ndwyo",
-      "https://www.bbc.co.uk/news/articles/cxvg29m9393do"
+      "https://www.bbc.co.uk/news/articles/cxvg29m9393do",
+      "https://www.bbc.co.uk/news/articles/c862pnqlx73wo"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3076,7 +3110,10 @@
       "PETLION",
       "HadronicLineshapes",
       "TexasHoldem",
-      "DynamicQuantities"
+      "DynamicQuantities",
+      "HubbardAtoms",
+      "GeneticsMakie",
+      "GIFImages"
     ],
     "vision": [
       "HorizonRunner",
@@ -3094,8 +3131,10 @@
       "PPOCRRunner",
       "DepthAnythingRunner",
       "ZImageRunner",
-      "MatAnyoneRunner"
+      "MatAnyoneRunner",
+      "DeepFilterRunner",
+      "Qwen3EmbeddingRunner"
     ]
   },
-  "surprise_seen": 197
+  "surprise_seen": 198
 }

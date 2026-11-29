@@ -46,7 +46,9 @@ end
 The cart let go at rest on a steady `slope` (negative = downhill) with its drum on `n` jars (circuit `on`) or open.
 """
 function roll(slope; n = 3, on = true, seconds = 20.0, dt = 2e-4, gear = 6.0, r_p = 0.015, r_a = 0.04, T0 = 40.0,
-              drain = 0.0, ground = Float64[], dg = 0.5, m = 10.6, crr = 0.02)
+              drain = 0.0, ground = Float64[], dg = 0.5, m = 10.6, crr = 0.02, duty = 1.0, period = 0.05)
+    # s199 (projects/regen.md): `duty` = the brake the player feathers: the switch puts the drum on the jars for that
+    # fraction of every `period` s (open the rest), so the dynamo brakes and charges only part of the time
     # s191: m (the jars' own mass aboard, steer.jl) and crr (the sand's rolling loss, WheelSand.towed) can be given
     s = CartCord.Sim(; L_cord = 0.5, F_clip = 1e9, on, cart = CartCord.Cart(; slope, ground, dg, m, crr), belt = CartCord.Belt(; r_p, r_a, gear, T0))
     s.cord.L = 1e3                                    # no cord: the jars ride on the cart (a short lead's copper only)
@@ -65,6 +67,7 @@ function roll(slope; n = 3, on = true, seconds = 20.0, dt = 2e-4, gear = 6.0, r_
     xs = Float64[]; vs = Float64[]; tnext = 0.0
     while s.t < seconds && s.cart.x < xend               # a real road ends where its samples do (the waterline)
         s.st.E = V; s.st.Rloop = Rjar
+        on && (s.st.on = mod(s.t, period) < duty * period)
         CartCord.step!(s, dt)                         # its pot bookkeeping is overwritten next line: no pots here
         I = s.st.on ? s.st.I : 0.0
         V, st_, g_ = jar_step!(js, I, dt)
@@ -74,7 +77,7 @@ function roll(slope; n = 3, on = true, seconds = 20.0, dt = 2e-4, gear = 6.0, r_
     end
     held1 = sum(Plante.held(p, q, AREA) for (p, q) in js) / n
     (; slope, n, on, gear, t = s.t, v = s.cart.v, x = s.cart.x, I = s.st.I, drawn, stored, gas, dheld_mAh = 1e3 * (held1 - held0),
-       slipping = s.belt.slipping, events = s.events, xs, vs)
+       slipping = s.belt.slipping, events = s.events, xs, vs, duty)
 end
 
 function survey(; n = 3, seconds = 20.0, drain = 0.0, gears = (6.0, 10.0))
