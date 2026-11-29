@@ -8,7 +8,7 @@ isdefined(Main, :SHOWERS) || Core.eval(Main, :(const SHOWERS = Dict{Symbol,Any}(
 import Random
 const NG = NeverendingGame
 const SH = Main.SHOWERS
-const SHOWER_VERSION = 5
+const SHOWER_VERSION = 6
 
 const GAP = (300.0, 520.0)       # sim seconds between showers (by day)
 const RAIN_TIME = 40.0
@@ -160,11 +160,11 @@ function build!(game)
     # real rings (a torus), not flattened spheres: a filled disc cut by the slope read as a big pale half-disc (s38)
     SH[:rings] = meshscatter!(sc, fill(Point3f(0, 0, -100), 2NRINGS); marker = NG.unit_torus(0.07f0, 32, 6),
         markersize = fill(Vec3f(0), 2NRINGS), color = fill(RGBAf(0.85, 0.92, 1.0, 0.0), 2NRINGS), transparency = true,
-        shading = Makie.NoShading, material = NG.Hikari.Emission(color = (0.85, 0.92, 1.0), strength = 0.5),
+        shading = Makie.NoShading, material = NG.Hikari.Principled(base_color = (0.85, 0.92, 1.0), roughness = 0.1),
         name = :rainrings, visible = false)
     SH[:drops] = meshscatter!(sc, fill(Point3f(0, 0, -100), NDROPS); marker = NG.shape(:glowdot),
         markersize = Vec3f(0.011, 0.011, 0.17), color = DROP_COLOR, transparency = true, shading = Makie.NoShading,
-        material = NG.Hikari.Emission(color = (0.72, 0.8, 0.95), strength = 0.6), name = :rain, visible = false)
+        material = NG.Hikari.Principled(base_color = (0.75, 0.82, 0.95), roughness = 0.1), name = :rain, visible = false)
     rng = Random.Xoshiro(11)
     SH[:seeds] = [(rand(rng, Float32), rand(rng, Float32), rand(rng, Float32)) for _ in 1:NDROPS]
     SH[:puffs] = [(Vec3f(9f0 * (rand(rng, Float32) - 0.5f0), 6f0 * (rand(rng, Float32) - 0.5f0), rand(rng, Float32)), 2.5f0 + 2rand(rng, Float32)) for _ in 1:14]
@@ -172,7 +172,7 @@ function build!(game)
     SH[:cloud] = meshscatter!(sc, fill(Point3f(0, 0, -100), 14); marker = NG.shape(:glowball),
         markersize = [Vec3f(r, r, 0.7f0r) for (_, r) in SH[:puffs]],
         color = [RGBf(0.5f0 + 0.2f0 * o[3], 0.54f0 + 0.2f0 * o[3], 0.62f0 + 0.18f0 * o[3]) for (o, _) in SH[:puffs]],
-        shading = Makie.NoShading, material = NG.Hikari.Emission(color = (0.62, 0.66, 0.74), strength = 1.0),
+        shading = Makie.NoShading, material = NG.Hikari.Principled(base_color = (0.55, 0.58, 0.64), roughness = 1.0),
         name = :raincloud, visible = false)
     SH[:key] = (SHOWER_VERSION, sc)
 end
@@ -363,7 +363,8 @@ function NG.step!(s::Shower, game, dt)
     dim_sun!(s, w)
     wet_ground!(s, game)
     show_rainbow!(s, game)
-    NG.path_traced(game) && return      # moving glowing plots leak area lights in the path tracer
+    # s197: drops and cloud are no longer lights (they were Emission and leaked area lights), so the path tracer shows
+    # the shower too: the panel said 'dancing in the rain' under a clear traced sky (perfectionist-0196)
     show_rain!(s, game)
 end
 

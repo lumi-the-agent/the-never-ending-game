@@ -1,7 +1,7 @@
 # The cart is one body all along
 
 Goal: (passed s192, round 2: surprise 7 fun 6 real 8 toward 8) The player drives and pushes a cart that is a real assembled body: an oak frame, four wheels on axle joints, the three jars as loose loads on the deck. It sinks, rolls, slews and tips because PrintSim solves it on the sand: a plank under one wheel lifts that corner, a steep traverse rolls it over, the jars slide and topple when it lurches. This is the big goal's "it drives because the parts do".
-Next: s197: (0) THE SOLVER BRAKE: the cart's speed on planks is a sawtooth (every 60-100 ms one step loses 80%: the island's line search refuses nearly every Newton iteration and the island keeps its base pose). Not the CCD cap alone, not the step bound alone (r8: drops with either off; r9 both off = frozen at 7 ms). Record island_energy slots 1-2 per Newton iteration at a drop step (affine.jl STEP_BOUND_ON/CCD_BOUND_ON toggles are in, remove when done): which contact goes Inf at the base; fix in dev/PrintSim with a test (a wheel rolling on a static plank keeps its speed). (1) then the drive 6 s with the jars near empty (Drive(; drain)) to the stop; (2) the jar's last freeze; (3) E pushes it in Jump in.
+Next: s198: (0) THE SOLVER BRAKE (todo #813): r1 s197 showed softer friction (tangential 0.005) makes the drops rarer, not smaller: something builds up on the rolling rim's contacts and releases. Log per step, for the rim vertices: slot count, |T.spring| x kt, lagged lambda, sliding flag; and e1/e2/e3 per Newton iteration at a drop step. Fix in dev/PrintSim with a test (a wheel on a hinge rolling over a static plank keeps its speed); then remove STEP_BOUND_ON/CCD_BOUND_ON. (1) the drive 6 s to the stop; (2) the jar's last freeze. Live play goes through physics/shove.jl (projects/shove.md).
 
 ## s196: it drives on its jars (physics/cartdrive.jl)
 - Drive(; gear, drain, n) = the drum (motor.jl iron_drum_bench via Downhill), cartcord's leather belt, 3 Plante jars
@@ -35,6 +35,16 @@ Next: s197: (0) THE SOLVER BRAKE: the cart's speed on planks is a sawtooth (ever
   read body_contact_forces!/body_energy friction term (affine.jl, body_energy.jl): a rolling rim's contact vertex changes
   every facet, and its friction anchor (the lagged tangent basis/ref point) may be stale -> a big friction energy jump the
   Armijo test refuses. Test: one wheel on a hinge rolling on a static plank.
+- s197 HYPOTHESIS (free time, reading affine.jl/contacts.jl): the stick zone is cap = mu lambda / kt with kt = tangential *
+  kappa (barrier stiffness at a ~20 nm gap, ~1e9-1e10 N/m), so cap ~ nm and friction_force's Hessian (mu lambda / l)(Pt - dd')
+  dwarfs m/dt^2 ~ 1e7: Float32 CG (24 it) gives an uphill direction, e3 < 0, Armijo refuses every alpha -> base kept.
+  Test without code: run_cart(; tangential) (new kwarg, passed to BodySolver): 0.5 vs 0.005 (run r1, 60 N, 0.4 s, planks).
+  If it is that: fix in PrintSim = floor the stick length (kt_eff = min(tangential kappa, mu lambda / eps), eps ~ 1 um).
+- r1 RESULT (s197): tangential 0.5: 4 drops in 0.4 s, vmax 0.22, v_end 0.087; tangential 0.005: 2 drops, vmax 0.35,
+  v_end 0.21 (60/23.1 = 2.6 m/s2 is right between drops in both). Softer friction makes the drops RARER (~140 ms apart instead
+  of 60-90) but NOT smaller (0.348 -> 0.031 m/s in one 10 ms sample). So not just CG conditioning: something BUILDS UP and
+  releases (a friction spring that keeps its memory across a rolling contact? per vertex the mesh + normal < 25 deg rule).
+  Next: log per step max |T.spring| x kt and the slot count on the rims; read e1/e2/e3 per Newton iteration at a drop step.
 - s196 run r10 cartdrive-s196-b.jls: 3.5 s drive, 22 cm, 1.7 A, jars 246.6 -> 245.0 mAh. Film job 20261129-081807-166-clip
   (pending post it-drives-itself; poster media/cartdrive-s196-check.png = camera s0 6.0, eye_off (1.0,0.35,0.40), look (0.15,0,0.10)).
 

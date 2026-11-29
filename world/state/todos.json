@@ -10390,7 +10390,7 @@
     },
     {
       "created": "2026-11-27T23:15:34.123",
-      "detail": "perfectionist-0193 [materials, high]: The glass walls are right, but the jars are empty. The plates are flat untextured slabs, the copper cords are straight orange sticks floating 10 cm above the jars and turning at sharp corners, and the sand under the cart is one matte tan with ribbed striations where the ruts are.\nWhere: site/img/lead-in-glass.png, site/img/stuck-in-the-dry-sand-g.png\nSuggestion: Fill each jar with a dielectric acid (ior 1.38, faint yellow absorption) with a meniscus and a rising bubble column. Give the plates spongy grey lead (Pb) and a dark brown PbO2 with a roughness map. Hang the cords as sagging tubes with copper conductor eta/k. Make the sand grainy with a normal map, and darker and glossier in the fresh ruts.\nDone when: A traced still of the jars shows a liquid line inside each glass, bubbles, sagging copper cords with a metallic highlight, and plates with surface texture. A traced close-up of the ruts shows grain and darker disturbed sand.\nEvidence: lead-in-glass.png: no liquid line, no meniscus, cords as polyline sticks; stuck-in-the-dry-sand-g.png: rut ridges look like a corduroy carpet",
+      "detail": "perfectionist-0196 [materials, high]: In 'It drives itself' and 'The cart rolls as one body' the three jars read as opaque dark-green slabs: no meniscus, no plates through the glass, no refraction of the deck behind them. The drum dynamo is two black boxes. The sand is flat yellow with no grain or wet edge.\nWhere: world/site/films/it-drives-itself.mp4\nSuggestion: Use clear thin-walled glass with an acid volume (slight yellow absorption), the grey and brown plates sharp behind it, and copper leads that sag. Use a sand texture with grains and a darker wet rut behind the wheels. Light it low and from the side so the glass shows caustics on the deck.\nDone when: A 64+ spp traced close still of the cart where the plates are readable through the glass and the glass throws a caustic or refracted highlight onto the deck.\nEvidence: reviews/motion/perfectionist-0196/it-drives-itself-strip.jpg",
       "est_minutes": 15.0,
       "id": 743,
       "kind": "review",
@@ -10400,7 +10400,7 @@
       "spent_minutes": 0.0,
       "status": "doing",
       "title": "Lead jars: visible acid, catenary cords, lead and peroxide plates, wet sand",
-      "updated": "2026-11-29T06:10:41.204"
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-27T23:41:03.582",
@@ -10894,7 +10894,7 @@
     },
     {
       "created": "2026-11-28T11:25:13.329",
-      "detail": "perfectionist-0175 [camera, medium]: The idle follow camera picks a subject and parks behind whatever stands in the way. In the s175 dashboard progress shot, a bush fills a third of the frame and the sleeping sheep peeks out. In play2_09, the pig's head is inside a pine canopy. In now.png, Z's and name labels float on a tree trunk.\nWhere: dashboard follow camera (camcut / rig)\nSuggestion: Test the view line against drawn meshes and skip or reframe when blocked. At night, prefer an awake subject or a lit spot (cottage, lamp, campfire).\nDone when: 20 follow-camera screenshots 10 s apart, none with an occluder covering more than 15% of the frame between camera and subject\nEvidence: world/media/progress/session-0175/dashboard.png, world/reviews/p175/play2_09.png, world/reviews/p175/now.png",
+      "detail": "perfectionist-0196 [camera, medium]: The follow camera has a wheelbarrow filling the bottom centre. The eye-level progress shot is a third pig's back. The overview progress shot has the mill shed's roof cutting into its bottom-left corner.\nWhere: follow camera; media/progress/session-0196/eye-level.png, overview.png\nSuggestion: A camera collision and occlusion check that pulls in or swings around anything within 2 m of the lens. Fixed shots get a framing check that rejects a frame whose largest object covers more than 25% and isn't the subject.\nDone when: 10 follow screenshots 5 s apart with no prop or creature covering more than 20% of the viewport unless it is the followed subject.\nEvidence: reviews/p0196/traced_follow.png; media/progress/session-0196/eye-level.png",
       "est_minutes": 90.0,
       "id": 779,
       "kind": "review",
@@ -10903,8 +10903,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Follow camera frames sleeping creatures behind bushes and inside trees",
-      "updated": "2026-11-28T15:16:32.381"
+      "title": "Foreground props and creatures fill the follow and progress cameras",
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-28T12:04:21.859",
@@ -10959,8 +10959,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "The pond is an opaque slate sheet: creatures vanish into it",
-      "updated": "2026-11-29T01:08:21.441"
+      "title": "The raster pond is an opaque pale sheet (traced is fixed)",
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-28T12:57:13.806",
@@ -11011,12 +11011,12 @@
       "id": 787,
       "kind": "review",
       "priority": 1,
-      "result": "s175: swap landed 14:29 (site/films/drum-sparks.mp4 = media/s174-drumsparks-traced.mp4, 1.57 MB, 7 s 24 fps). motion_sheet (site/films/drum-sparks-overview.jpg, -strip.jpg): no cuts, typical change 0.003; pots, cords, motor on its block and the lamp all read; ends close on the coils. NOT met: the drum's turn is hard to read at 4.8 rev/s on 24 fps, the lamp is the brightest thing in every frame, sparks are small WHITE flicks (not blue). Caption rewritten to what it shows. Next retake: lamp Emission down, a lower eye at the commutator height, shutter-length frames or a 120 fps slow-motion piece (RIFE) so the turn and the flicks read. Later s175: the spark drew WHITE in every traced frame (strength 6 clips). ID_SPARK -> (0.10, 0.07, 1.0) x 3, published (live reads it); worker jobs load the PUBLISHED plugins, so the earlier colour tests showed the old one (NOTES). FIXED the colour: the traced spark takes the mesh's PLOT colour (0.8, 0.88, 1 = the white); plot + Emission now blue-violet (0.18, 0.14, 1) x 1.5, published; media/s175-brushes-blue4.png shows a blue-violet spark at the lower brush (still a round bead, not an arc). Sandbox frame 4.9 ms median / 9.3 p95. The film itself still needs a retake (turn, lamp). POST CRITIC s175: all three drum posts REDO (sparks-at-dusk, a-lamp-to-work-by, where-the-brushes-let-go), marked as misses with honest captions. To fix in ONE retake: spark = a thin bright arc at the brush's trailing edge (not a sphere: reads as a button), brush blocks sitting ON the segments, a real flame in a clay bowl (not an emissive puck), drum/windings lit (fill light at the commutator side), all six pots and their cords reaching the block in the wide shot, camera low at the commutator with the turn slowed (RIFE) so the rotation reads. Second critic look: hard direct-sun shadows contradict 'dusk' (hour 19.45 still has sun: go past sunset, sky light only + the lamp), and the iron drum is a featureless black void (give the iron a metallic sheen and a rim/fill light).",
+      "result": "s175: swap landed 14:29 (site/films/drum-sparks.mp4 = media/s174-drumsparks-traced.mp4, 1.57 MB, 7 s 24 fps). motion_sheet (site/films/drum-sparks-overview.jpg, -strip.jpg): no cuts, typical change 0.003; pots, cords, motor on its block and the lamp all read; ends close on the coils. NOT met: the drum's turn is hard to read at 4.8 rev/s on 24 fps, the lamp is the brightest thing in every frame, sparks are small WHITE flicks (not blue). Caption rewritten to what it shows. Next retake: lamp Emission down, a lower eye at the commutator height, shutter-length frames or a 120 fps slow-motion piece (RIFE) so the turn and the flicks read. Later s175: the spark drew WHITE in every traced frame (strength 6 clips). ID_SPARK -> (0.10, 0.07, 1.0) x 3, published (live reads it); worker jobs load the PUBLISHED plugins, so the earlier colour tests showed the old one (NOTES). FIXED the colour: the traced spark takes the mesh's PLOT colour (0.8, 0.88, 1 = the white); plot + Emission now blue-violet (0.18, 0.14, 1) x 1.5, published; media/s175-brushes-blue4.png shows a blue-violet spark at the lower brush (still a round bead, not an arc). Sandbox frame 4.9 ms median / 9.3 p95. The film itself still needs a retake (turn, lamp). POST CRITIC s175: all three drum posts REDO (sparks-at-dusk, a-lamp-to-work-by, where-the-brushes-let-go), marked as misses with honest captions. To fix in ONE retake: spark = a thin bright arc at the brush's trailing edge (not a sphere: reads as a button), brush blocks sitting ON the segments, a real flame in a clay bowl (not an emissive puck), drum/windings lit (fill light at the commutator side), all six pots and their cords reaching the block in the wide shot, camera low at the commutator with the turn slowed (RIFE) so the rotation reads. Second critic look: hard direct-sun shadows contradict 'dusk' (hour 19.45 still has sun: go past sunset, sky light only + the lamp), and the iron drum is a featureless black void (give the iron a metallic sheen and a rim/fill light).\nperfectionist-0196: Duplicate of #835 (the mill works filmed close, without the blade across the lens)",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Film the mill's works close and lit: dynamo, sparks, jar fizzing, wind changing",
-      "updated": "2026-11-29T03:36:19.288"
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-28T13:55:52.049",
@@ -11053,12 +11053,12 @@
       "id": 790,
       "kind": "feature",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0196: The cart drives itself on its drum now; a winch to haul it up the planks is no longer on the path",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Winch: a pulley block so the drum can haul the cart up the planks",
-      "updated": "2026-11-28T17:39:23.559"
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-28T16:24:12.118",
@@ -11277,12 +11277,12 @@
       "id": 806,
       "kind": "fix",
       "priority": 1,
-      "result": "s180 first step (not done): plugins/cartcord.jl draws a berm of packed sand (trapezoid, 0.68 m at the foot, 0.46 m at the top, 3.7 m long) from the ground up to the boards' underside, so the level road stands on a bank instead of bare sleepers over falling sand (raster media/s180-berm-b.png, published 19:05). Still to check traced and in the retake's frames; the wheels' fit on the boards' ends is unchecked.",
+      "result": "s180 first step (not done): plugins/cartcord.jl draws a berm of packed sand (trapezoid, 0.68 m at the foot, 0.46 m at the top, 3.7 m long) from the ground up to the boards' underside, so the level road stands on a bank instead of bare sleepers over falling sand (raster media/s180-berm-b.png, published 19:05). Still to check traced and in the retake's frames; the wheels' fit on the boards' ends is unchecked.\nperfectionist-0196: The cart films show planks lying flat on the sand with wheels on them",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "The cart's plank road looks like a row of benches: lay it on the ground, wheels on the boards",
-      "updated": "2026-11-28T19:02:40.236"
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-28T19:35:39.702",
@@ -11319,12 +11319,12 @@
       "id": 809,
       "kind": "review",
       "priority": 2,
-      "result": "s188: dev/NeverendingGame/src/bird.jl ease_crest slowed from 5 rad/s / 100 ms lag to 3 rad/s / 150 ms (5 rad/s on Lumi's ~1.3 m crest = the 6.5 m/s 'too fast' the host measured). Sandbox live_motion after the restart: the crest is no longer listed (neither jumps nor too fast); Lumi's beak still 'jumps 0.41 m in one frame' and swings 12.2 m/s, leg_r 6.3 m/s (next: the beak's motion in bird.jl). Published with publish() 01:38. Left open until the host's measure confirms over 30 s of moving.",
+      "result": "s188: dev/NeverendingGame/src/bird.jl ease_crest slowed from 5 rad/s / 100 ms lag to 3 rad/s / 150 ms (5 rad/s on Lumi's ~1.3 m crest = the 6.5 m/s 'too fast' the host measured). Sandbox live_motion after the restart: the crest is no longer listed (neither jumps nor too fast); Lumi's beak still 'jumps 0.41 m in one frame' and swings 12.2 m/s, leg_r 6.3 m/s (next: the beak's motion in bird.jl). Published with publish() 01:38. Left open until the host's measure confirms over 30 s of moving.\nperfectionist-0196: live_motion s196: 10 of 10 creatures moving well, no crest snap flagged",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Lumi's crest still snaps 0.15 m in one frame (live_motion s193)",
-      "updated": "2026-11-29T06:10:41.204"
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-28T20:01:33.962",
@@ -11379,8 +11379,8 @@
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "PrintSim BodySolver: planks rotate onto the sand, touching planks stop freezing each other, no tunnelling from 35 cm",
-      "updated": "2026-11-29T05:37:05.649"
+      "title": "PrintSim BodySolver: rolling rim on plank friction brake, last tipping-jar freeze, no tunnelling",
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-28T21:22:04.946",
@@ -11426,7 +11426,7 @@
     },
     {
       "created": "2026-11-28T22:29:14.543",
-      "detail": "perfectionist-0190 [lighting, medium]: Both films, all my play shots and the traced still are flat noon. In the orbit camera the sea ends at a hard grey band under the sky. The traced night is still lit like noon (#830).\nWhere: sky/haze, movies\nSuggestion: Blend the sea into the sky with real aerial perspective, fix the traced night, and film the mill at blue hour with the lamp and sparks as the only warm light.\nDone when: An orbit screenshot with no visible seam at the horizon, and a traced still at 03:00 with a dark sky and the lamp lighting the drum.\nEvidence: reviews/play190/cam-orbit-b.png, reviews/p190-traced.png",
+      "detail": "perfectionist-0196 [lighting, medium]: Every film made this session and both screenshot sets are at noon. In raster orbit a pale grey strip sits above the sea horizon. In traced orbit the clouds are grainy grey balls and flat dark ellipses lie on the sea.\nWhere: orbit camera; all cart films\nSuggestion: Film the cart and the mill at golden hour or dusk, with the clay lamp as a real point light. Blend the sky gradient into the sea with haze. Use volumetric or textured clouds that cast soft shadows instead of dark discs.\nDone when: The next two films are not at noon (sun elevation < 20 deg), and an orbit screenshot shows no grey band or dark discs on the sea.\nEvidence: reviews/p0196/cam_orbit.png; reviews/p0196/traced_orbit.png",
       "est_minutes": 30.0,
       "id": 817,
       "kind": "review",
@@ -11436,7 +11436,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Every film and shot is at noon; the orbit view's horizon is a grey band",
-      "updated": "2026-11-29T03:36:19.288"
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-28T22:50:44.925",
@@ -11515,12 +11515,12 @@
       "id": 823,
       "kind": "feature",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0196: The 48-cog wheel and iron pinion are drawn and filmed in the mill post",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "done",
       "title": "Mesh the mill's pinion by hand: G in Jump in, the cog wheel and pinion drawn at the windshaft",
-      "updated": "2026-11-29T02:51:33.390"
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-29T00:27:20.437",
@@ -11557,12 +11557,12 @@
       "id": 826,
       "kind": "feature",
       "priority": 1,
-      "result": "s188 STEP 1 DONE + PUBLISHED (publish id 936366199): plugins/windmill.jl now steps motor.jl's own iron_drum_bench Motor.State at 16020 substeps/s (wm_drum!: J_drum + J_mill/G^2, tauload = -(Q_BEM - Q_bearing)/G four times a frame, jar = st.E, Motor.step!(...; cutout = true) new kwarg), Mill.Dynamo keeps only the coil heat from the frame's mean I^2. Sandbox: G6 132 rpm 7.7 m/s 0.62 A; G16 131 rpm 3.68 A; pinion out 0 A; back to 6 0.82 A; system 0.30-0.40 ms median (frame 7.8 ms). Live after publish: 134 rpm, 0.64 A, 0.28 ms. STEP 2 offline: physics/millsound.jl (run + synth + wav), spectrogram media/s188-millsound-spectrogram.png: a 4->10 m/s gust lifts the commutation harmonic stack (G6 28 Hz, G16 73 Hz calm) and lets it fall; started stalled at 4.8 rpm the mill never charges. Film with sound from the take's own log: movies/millsound.jl (WINDMILL[:rec] logs tau per substep + sparks), job 20261129-012240-522-clip -> pending post hear-the-mill-find-its-wind. LEFT: the sound live in the browser by the mill (not yet).\ns188 film: test clip media/s188-millsound-test.mp4 (1 s, h264 + aac, 72 sparks in 1 s at 194 rpm in the gust, 16032 Hz log) showed the mill small behind two friends and a hut; the 10 s take 20261129-012405-304-clip renders that old framing (orphan, cannot cancel). Retake 20261129-013518-696-clip: Jump-in mill framing (9 m upwind+side, clearer side by NG.obstruction), friends sent off, Lumi by the pots; pending post hear-the-mill-find-its-wind points at it (films/hear-the-mill-find-its-wind-b.mp4). Also #643 done: the camera frames the mill in Jump in.\ns189 STEP 3 (live) DONE + PUBLISHED (publish id 256272698, plugins windmill + voice): while a page is open and the camera's eye is within 40 m of the hub, every substep's drum torque is gathered; every 1/4 s it becomes the film's sound (d(tau)/dt, 30 Hz high-pass carried across pieces, a 4 ms crack per spark ~ sqrt E) at a FIXED gain (40 N m/s full scale at 3 m, 1/r), base64 Int16 to each page, Web Audio plays the pieces back to back (window.millAudio). Event :mill_heard. Sandbox: 5.8 m/s 0.64 A peak 21 N m/s, sparks 6.5 mJ; headless Firefox (proxy /tmp/ffmill/proxy.js) connected, pieces arrive (peak 0.127 at 16 m); its AudioContext stays suspended (no sound device), so the PLAY step is unheard; decode checked in node: Int16 round trip exact. Human's game after publish: 1 page listening, ear 33 m, peak 0.046, system 0.28 ms median / 1.19 p95. LEFT for done_when: the 16:1 gale scream in a recording, the night film watched (retake job 20261129-013518-696-clip -> pending post).",
+      "result": "s188 STEP 1 DONE + PUBLISHED (publish id 936366199): plugins/windmill.jl now steps motor.jl's own iron_drum_bench Motor.State at 16020 substeps/s (wm_drum!: J_drum + J_mill/G^2, tauload = -(Q_BEM - Q_bearing)/G four times a frame, jar = st.E, Motor.step!(...; cutout = true) new kwarg), Mill.Dynamo keeps only the coil heat from the frame's mean I^2. Sandbox: G6 132 rpm 7.7 m/s 0.62 A; G16 131 rpm 3.68 A; pinion out 0 A; back to 6 0.82 A; system 0.30-0.40 ms median (frame 7.8 ms). Live after publish: 134 rpm, 0.64 A, 0.28 ms. STEP 2 offline: physics/millsound.jl (run + synth + wav), spectrogram media/s188-millsound-spectrogram.png: a 4->10 m/s gust lifts the commutation harmonic stack (G6 28 Hz, G16 73 Hz calm) and lets it fall; started stalled at 4.8 rpm the mill never charges. Film with sound from the take's own log: movies/millsound.jl (WINDMILL[:rec] logs tau per substep + sparks), job 20261129-012240-522-clip -> pending post hear-the-mill-find-its-wind. LEFT: the sound live in the browser by the mill (not yet).\ns188 film: test clip media/s188-millsound-test.mp4 (1 s, h264 + aac, 72 sparks in 1 s at 194 rpm in the gust, 16032 Hz log) showed the mill small behind two friends and a hut; the 10 s take 20261129-012405-304-clip renders that old framing (orphan, cannot cancel). Retake 20261129-013518-696-clip: Jump-in mill framing (9 m upwind+side, clearer side by NG.obstruction), friends sent off, Lumi by the pots; pending post hear-the-mill-find-its-wind points at it (films/hear-the-mill-find-its-wind-b.mp4). Also #643 done: the camera frames the mill in Jump in.\ns189 STEP 3 (live) DONE + PUBLISHED (publish id 256272698, plugins windmill + voice): while a page is open and the camera's eye is within 40 m of the hub, every substep's drum torque is gathered; every 1/4 s it becomes the film's sound (d(tau)/dt, 30 Hz high-pass carried across pieces, a 4 ms crack per spark ~ sqrt E) at a FIXED gain (40 N m/s full scale at 3 m, 1/r), base64 Int16 to each page, Web Audio plays the pieces back to back (window.millAudio). Event :mill_heard. Sandbox: 5.8 m/s 0.64 A peak 21 N m/s, sparks 6.5 mJ; headless Firefox (proxy /tmp/ffmill/proxy.js) connected, pieces arrive (peak 0.127 at 16 m); its AudioContext stays suspended (no sound device), so the PLAY step is unheard; decode checked in node: Int16 round trip exact. Human's game after publish: 1 page listening, ear 33 m, peak 0.046, system 0.28 ms median / 1.19 p95. LEFT for done_when: the 16:1 gale scream in a recording, the night film watched (retake job 20261129-013518-696-clip -> pending post).\nperfectionist-0196: 'Hear the mill find its wind' posted the dynamo's sound with brush sparks",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "done",
       "title": "Listen to the night wind charge the jar: the dynamo's sound from its own solved machine",
-      "updated": "2026-11-29T02:12:42.046"
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-29T01:42:54.629",
@@ -11613,12 +11613,12 @@
       "id": 830,
       "kind": "review",
       "priority": 1,
-      "result": "s189 FOUND MORE: Makie.SunSkyLight has NO colour field (Makie/src/lighting.jl:171: direction, intensity, turbidity, ground_albedo, ground_enabled), and set_light!(graph, idx; kwargs...) builds the new light from fieldnames only, so scenery.jl sync_sun!'s `color = sun_color(w)` is SILENTLY DROPPED in both renderers: the moonlight tint never existed. Fix: add `tint::RGBf` to SunSkyLight (Makie struct change -> both games restart; keep the keyword default RGBf(1,1,1)), Hikari.sunsky_to_envlight(...; tint) multiplying the env light's scale and the SunLight's rgb, RayMakie to_trace_light/retrace passing it (retrace compares it too), and a night sky radiance far below the day's. Then sync_sun! passes tint = sun_color(w). Check raster AND traced at 03:00 and at dusk.",
+      "result": "s189 FOUND MORE: Makie.SunSkyLight has NO colour field (Makie/src/lighting.jl:171: direction, intensity, turbidity, ground_albedo, ground_enabled), and set_light!(graph, idx; kwargs...) builds the new light from fieldnames only, so scenery.jl sync_sun!'s `color = sun_color(w)` is SILENTLY DROPPED in both renderers: the moonlight tint never existed. Fix: add `tint::RGBf` to SunSkyLight (Makie struct change -> both games restart; keep the keyword default RGBf(1,1,1)), Hikari.sunsky_to_envlight(...; tint) multiplying the env light's scale and the SunLight's rgb, RayMakie to_trace_light/retrace passing it (retrace compares it too), and a night sky radiance far below the day's. Then sync_sun! passes tint = sun_color(w). Check raster AND traced at 03:00 and at dusk.\nSuperseded by perfectionist-0196.",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "The traced night is lit like noon: RayMakie's SunSkyLight drops the moonlight colour and bakes a day sky",
-      "updated": "2026-11-29T02:24:56.167"
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-29T02:31:18.131",
@@ -11664,7 +11664,7 @@
     },
     {
       "created": "2026-11-29T03:36:19.288",
-      "detail": "perfectionist-0193 [creatures, high]: Live tonight, Lumi sleeps with its head and crest inside a pine canopy, so for 2 s of the motion strip only legs and tail show under the tree. The crab sits half inside a rock, the sheep's wool is merged into the garden fence, and an orange limb passes through the blue blob's face.\nWhere: sleep spots and wandering paths (beds, separation)\nSuggestion: Use one clearance check against every prop's footprint and every canopy's underside (height plus radius) for bed spots and walk targets, and the same between creatures. Give sleepers a spot in the open with a lying pose (Lumi tucks its head under a wing) instead of standing asleep under a branch.\nDone when: The live creatures sheet at night shows every sleeper fully visible, with no mesh intersecting a tree, rock, fence or other creature in any of the 3 moments.\nEvidence: reviews/p193/motion/creatures.png, reviews/p193/motion/motion-strip.png, reviews/p193/cam-follow-2.png",
+      "detail": "perfectionist-0196 [creatures, high]: On the live creatures sheet the first creature is entirely inside a pine: three frames of needles, no creature. In the traced follow view Sir Sniffsalot's name tag hangs in a tree crown with no body visible.\nWhere: creatures sheet row 1; traced follow view\nSuggestion: Every idle, sleep and wander spot is checked against prop collision footprints. A creature that ends up inside a prop steps out with a real walk. Better still, sleeping spots become authored nests and beds.\nDone when: live_motion's creatures sheet shows all 10 creatures unobstructed, and a check over 5 minutes of sim reports 0 creature centres inside tree, rock or fence footprints.\nEvidence: reviews/p0196/motion/creatures.png; reviews/p0196/traced_follow.png",
       "est_minutes": 30.0,
       "id": 834,
       "kind": "review",
@@ -11674,21 +11674,21 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Lumi and friends stand and sleep inside trees, rocks and fences",
-      "updated": "2026-11-29T06:10:41.204"
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-29T03:36:19.288",
-      "detail": "perfectionist-0193 [animation, high]: In both new films the four sails jump about 45° a frame and read as a stopped or backward-turning wheel. In 'Hear the mill find its wind' the first 5 s put the camera a hand's width from the sweeping sails, so the 48-cog wheel and the dynamo are almost never in view, and then it cuts to a wide shot.\nWhere: hear-the-mill-find-its-wind.mp4, sails-by-the-pots.mp4\nSuggestion: Render with motion blur (shutter 180°) or slow the camera's time so the tip moves under 15° a frame. Frame the works from inside or behind the cap, where the cog wheel, pinion and brushes sit in one shot lit by a lamp.\nDone when: The motion strip of a new mill film shows the sails turning steadily in one direction across consecutive frames, and one 3 s shot shows the cog wheel and pinion meshing in frame.\nEvidence: reviews/motion/perfectionist-0193/sails-by-the-pots-strip.jpg (sail angle jumps randomly frame to frame); hear-the-mill-find-its-wind-overview.jpg (frames 1–6 dominated by a sail blade)",
+      "detail": "perfectionist-0196 [animation, medium]: The mill film's motion sheet counts 43 jumps. In 8 consecutive frames the sails sit at unrelated angles (temporal aliasing), and a 0.235 snap at 5.0 s cuts from a blade across the lens to a wide shot.\nWhere: world/site/films/hear-the-mill-find-its-wind.mp4\nSuggestion: Use motion blur from shutter sampling in the traced frames, or pick an rpm and fps where a sail moves less than 15 deg a frame. Frame the works so no sail passes the lens.\nDone when: motion_sheet of the re-cut film: jumps < 5, and the steps sheet shows the sails advancing smoothly.\nEvidence: reviews/motion/perfectionist-0196/hear-the-mill-find-its-wind-steps.jpg",
       "est_minutes": 30.0,
       "id": 835,
       "kind": "review",
-      "priority": 1,
+      "priority": 2,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Mill sails strobe and the 'works close' shot is a blade across the lens",
-      "updated": "2026-11-29T06:10:41.204"
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-29T03:36:19.288",
@@ -11697,12 +11697,12 @@
       "id": 836,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0196: Orbit 7.4 ms median, 12.5 ms p95, free 6.7 ms (live_status s196)",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Orbit camera falls to 10 fps, mini game starts at 15 fps",
-      "updated": "2026-11-29T06:10:41.204"
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-29T04:12:14.997",
@@ -11748,7 +11748,7 @@
     },
     {
       "created": "2026-11-29T05:04:25.715",
-      "detail": "perfectionist-0193 [fun, high]: Three sessions went into a jointed cart on Bekker/Janosi sand (it sinks 3.6–4.9 cm, a corner lifts as a wheel climbs a plank). None of it can be seen or touched: no film, the post was withdrawn, Jump in cannot push the cart, and the run freezes at 1.4 s because of a jar corner.\nWhere: physics/cartbody.jl, the beach, Jump in\nSuggestion: Fix the freeze the cheap way first (glue the jars or give each a wider base) so the run lasts. Then put the cart on an open patch of flat beach with nothing within 4 m, and let Lumi in Jump in shove it with E: wheels sink, ruts stay, a plank under one wheel tips it. Film 8 s traced of a push, a stall in soft sand and the climb onto a plank.\nDone when: In Jump in, holding E next to the cart for 3 s moves it more than 0.5 m and leaves visible ruts (screenshot). A traced film of at least 6 s of the solved cart rolling without a freeze is posted.\nEvidence: journal 2026-11-29 05:36–05:50; site/index.html has no cart-is-one-body post; reviews/p193 live play: no cart interaction",
+      "detail": "perfectionist-0196 [fun, high]: Three sessions of cart physics (sand, jars, drum drive) have reached a player only as films. Nothing in Jump in lets you push, ride or switch on the cart. The film 'It drives itself' moves the cart 22 cm in 7 s at noon, so it reads as a still.\nWhere: Jump in; world/site/films/it-drives-itself.mp4\nSuggestion: Put the cart on its plank road in the game. In Jump in, E switches the drum on and Lumi climbs aboard. Then film 3+ m of travel at golden hour from a camera that tracks alongside, with the jars sloshing and the wheels turning at eye height. Fix the friction brake (#844) first so the drive is smooth.\nDone when: A Jump in screenshot sequence shows Lumi starting the cart and the cart >2 m further along after 5 s, and a film where the cart crosses at least half the frame.\nEvidence: reviews/motion/perfectionist-0196/it-drives-itself-overview.jpg (12 frames, cart in the same place); live screenshots reviews/p0196/cam_*.png show no cart on the island",
       "est_minutes": 15.0,
       "id": 840,
       "kind": "review",
@@ -11757,8 +11757,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Let the player push the solved cart on the sand and film it rolling",
-      "updated": "2026-11-29T08:25:08.627"
+      "title": "Let the player drive the solved cart on its planks and film it from the saddle",
+      "updated": "2026-11-29T08:45:54.907"
     },
     {
       "created": "2026-11-29T06:10:41.204",
@@ -11815,6 +11815,48 @@
       "status": "open",
       "title": "PrintSim BodySolver brake: a rolling cart loses 80% of its speed at single steps every 60-100 ms",
       "updated": "2026-11-29T08:18:32.772"
+    },
+    {
+      "created": "2026-11-29T08:45:54.907",
+      "detail": "perfectionist-0196 [creatures, high]: Up close, the fishing creature on the pier holds a rod whose butt goes straight through its belly and out the far side. The pig in the top hat has a pink flower stem stuck through its face, and a lilac cap floats at its snout in all three moments.\nWhere: creatures sheet rows 2 (left) and 5 (right)\nSuggestion: Attach the rod to a hand or wing tip with the butt resting against the body, and pose a holding arm. Flowers given as gifts go behind an ear or into the hat band, never through the mesh. Dropped hats lie on the ground with their brim down.\nDone when: The creatures sheet shows the rod held from outside the body, and the pig's face with no flower or hat intersecting it.\nEvidence: reviews/p0196/motion/creatures.png",
+      "est_minutes": 30.0,
+      "id": 845,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Fishing rod pierces the fisher; a flower grows through the top-hat pig's face",
+      "updated": "2026-11-29T08:45:54.907"
+    },
+    {
+      "created": "2026-11-29T08:45:54.907",
+      "detail": "perfectionist-0196 [world, medium]: 'On the island now' lists 'Cumulus is dancing in the rain', 'Hopscotch sits in the rain, nose up' and 'Pickles is splashing in the puddles' while the traced sky is clear blue at 12:58. There are no drops, puddles or wet surfaces. A player reads the text and sees it is false.\nWhere: right panel and viewport, 12:58\nSuggestion: Make the rain real: overcast sky, falling drops as particles, darkened wet materials (lower roughness, darker albedo), puddles with ripples where Pickles splashes. Or don't say it.\nDone when: A screenshot taken while the panel says 'rain' shows falling drops, a grey sky and wet, shiny ground.\nEvidence: reviews/p0196/traced_orbit.png\n\ns197 CAUSE FOUND: plugins/showers.jl step! returns before show_rain! when NG.path_traced(game): the drops and the raincloud are Emission meshscatters (they leak area lights), so traced views get no cloud and no drops while the creatures act rain. Fix: non-emissive drops (water Dielectric streaks) and cloud (Principled grey), drawn in traced mode too.",
+      "est_minutes": 30.0,
+      "id": 846,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The island says it is raining under a clear noon sky",
+      "updated": "2026-11-29T08:45:54.907"
+    },
+    {
+      "created": "2026-11-29T09:06:13.466",
+      "detail": "s197: physics/shove.jl planar cart (plank/sand per rim, drum+belt+jars) stalls 4.1 cm deep off the plank end at x 0.784 (51 N needed, 17.8 N at the rim). Done when: in Jump in, E throws the switch, the cart drives off the planks and stalls in its rut, hold Q and Lumi (drawn, leaning) pushes it out; screenshots of stuck, pushing, free; frame time < 33 ms.",
+      "est_minutes": 120.0,
+      "id": 847,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "Shove it out of its own rut: the stalled cart in Jump in, the pusher drawn leaning, hooves that slide past their grip (projects/shove.md)",
+      "updated": "2026-11-29T09:06:13.757"
     }
   ]
 }

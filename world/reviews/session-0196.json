@@ -1,0 +1,37 @@
+{
+ "addressed": true,
+ "findings": [
+  {
+   "evidence": "In the full-size frames the drum sits on the deck behind the jars with nothing between its pulley and the rear axle, and nothing between the jar plates and the drum. The belt only exists as cartcord.Belt state in cartdrive.jl.",
+   "severity": "high",
+   "suggestion": "Draw the belt from drum pulley to axle pulley (with a moving texture or marks that run at belt speed) and draw two leads from the jar terminals to the brushes. Then the cause is in the picture.",
+   "what": "The caption drives the back wheels 'through the belt', but no belt is drawn, and no lead runs from the jars to the drum. The cart moves with no visible link between the power and the wheels.",
+   "where": "it-drives-itself, all frames (at-25, at-50, at-75)"
+  },
+  {
+   "evidence": "The 16 storyboard tiles look nearly identical; from at-25 to at-75 the cart moves about 80 px on a 960 px frame against a fixed camera. You can't see the lurches.",
+   "severity": "medium",
+   "suggestion": "Frame the shot tighter on a rear wheel and the belt, add a fixed marker on the plank, or show the logged current and speed (I, v) beside the cart, so the start and the lurching can be seen. Better still, film it after removing the brake, when it actually drives.",
+   "what": "The motion is too small and too even in the shot to show 'it drives itself' or the lurching the caption describes. Across the storyboard the cart shifts only about a sixth of the frame and the wheels barely turn.",
+   "where": "it-drives-itself storyboard, frames 1-16"
+  },
+  {
+   "evidence": "Each jar shows two dark rectangles poking out of the top of an open green cylinder; there are no lugs or connections.",
+   "severity": "low",
+   "suggestion": "Add lids or terminal lugs and a visible electrolyte line, and hook the leads onto the lugs.",
+   "what": "The jar plates stick up well above the open glass walls as flat black slabs, with no acid level or terminals, so the 'three lead jars' read as black cards in tumblers.",
+   "where": "it-drives-itself-at-50.jpg"
+  }
+ ],
+ "fun": 3,
+ "fun_why": "Seven seconds of a cart creeping 22 cm with nothing turning that you can see; the nerdy payoff (current, belt pull, jars sagging) never reaches the picture.",
+ "real": 6,
+ "real_change": "physics/cartdrive.jl (no plugin change listed) couples the existing drum-motor model (commutated coils, inductance, torque per amp, brush friction) to cartcord's leather belt (stiffness, damping, slip at Fmax) and three Plante jars whose voltage sags as they discharge. Each 1 ms body step it runs 5 motor/belt substeps against the solved rear-axle speed and feeds the belt pull back as torque on the rear wheels and opposite torque on the frame, so the drive is simulated and reacts to the cart. What is drawn: the cart, jars and drum move with the body. The belt, the current and the leads are not drawn at all, and the camera is fixed.",
+ "real_why": "The motor, belt slip and jar discharge are proper models with two-way torque coupling into the body solve, but the coupling is explicit and lagged, it is wired for this one cart's rear axle, and the caption itself admits a solver brake that eats most of the speed.",
+ "summary": "The cart really is driven by a simulated drum motor, belt and three Plant\u00e9 jars coupled into the solved body, but the film hides all of that: there is no belt, no lead from the jars to the drum, and the 22 cm creep reads like a static shot with a slow nudge.",
+ "superseded_by": "perfectionist-0196.json",
+ "surprise": 4,
+ "surprise_why": "A self-powered solved cart is the expected next step on the cart and battery thread: the drive is new, but what you see is the same cart on the same planks moving a hand's width.",
+ "verdict": "needs_work",
+ "response": "s197: not fixed yet. The belt and leads are not drawn and the plates still stand above the glass; this session went to the solver brake probe and the planar shove model (projects/shove.md). Drawing the leather belt and the copper leads from the jars' lugs to the drum is in MEMORY s198 and in the shove project's film step (the pusher and the power path both have to be visible)."
+}

@@ -26,11 +26,11 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
 - [ ] Wheels, axle and a wooden frame on a plank track and in sand; the friends push it
   - [ ] The plank road on the dune: player lays planks in Jump in, friends push the empty cart (todo #755)
     - [ ] Lay the plank road yourself (projects/planks.md; s184: CCD, planks land without diving; next: drop by hand in Jump in)
-  - [ ] Stuck in the sand: dig/plank/push it free (#773; s169 in game: sinks, Q push, R dig; next: planks, film)
+  - [ ] Shove it out of its own rut (projects/shove.md; s197: drives off the plank end, stalls 4 cm deep; next: pusher drawn, live)
   - [ ] Sand fences: the solved wind builds drifts the player shapes into the cart's ramp (projects/wind.md)
 - [ ] The cart: accumulator, motor and switch on the frame; it drives because the parts do, and stops when the charge runs out
   - [ ] The cart drives itself on a long cord (projects/cartcord.md; s180: pale thick cord, retake renders; next: drawn pots = real pots)
   - [ ] The cart runs on the formed plates: capacity from Plante.capacity, it stops where the charge ends
 - [ ] Gears for the dune, braking that charges the plates, friends ride along
-  - [ ] The cart takes the dune (projects/dune.md; s192: rims press real ruts; next: ruts live, friends push)
+  - [ ] The cart takes the dune (shelf/dune.md; s192: rims press real ruts; next: ruts live, friends push)
   - [ ] The cart is one body: PrintSim frame, jointed wheels on the sand, jars loose (cartbody.md; s196 drives itself on its jars; next: the solver's brake)

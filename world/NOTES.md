@@ -1926,3 +1926,13 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   3.5 s, not 106; frame 106 threw and the job lost all 105 rendered frames. Check the length before submitting.
 - (s196) THE CART'S SPEED BRAKE is the rim-plank friction term in BodySolver (mu_plank 0 -> no velocity drops). See
   projects/cartbody.md s196.
+
+## movies/cartbody_still.jl camera (s197, cost one wasted still)
+- eye_off = (SIDEWAYS, ALONG, height) but look = (ALONG, SIDEWAYS, height): the two are swapped in the code (lines 104-109).
+- On the DH line (s0 6.0, side 1) the cart's +x runs along -d: a cart at x 0.8 is at ALONG -0.8. Working framing for
+  the cart at x ~0.8: eye_off (0.75, -1.55, 0.30), look (-0.85, 0.0, 0.06) (sand under it there; a trunk at the left edge).
+- Any planar/handmade run can be filmed with it: give R.poses[1..8] = (t, p, A) with pose 1 the rest pose (axle middle
+  0.065) and R.planks (physics/shove.jl shove_poses).
+- (s197, SECOND time this bit me after s193) Scout every cart camera in the SANDBOX raster first (game.rig :fixed via
+  tools/live.py eval + screenshot, 5 s) before a worker still: three traced stills in a row hit grass, a trunk, a palm.
+- A still cannot show a stall or a sinking that the drawn ground does not take: draw the ruts (rs_ruts) or film it.

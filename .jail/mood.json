@@ -1,42 +1,63 @@
 {
-  "annoyance": 0.96,
+  "annoyance": 1.0,
   "annoyed": [
     {
       "post": "over-the-edge",
-      "session": 195,
+      "session": 197,
       "title": "Over the edge",
+      "weight": 1.0,
+      "what": "The cart is cut off by the right edge of the picture, front wheel and motor included, and a grey rock pokes in at the bottom right corner. Meanwhile most of the frame is empty grass on the left."
+    },
+    {
+      "post": "off-the-end-of-the-planks",
+      "session": 197,
+      "title": "Off the end of the planks",
+      "weight": 1.0,
+      "what": "Caption says the front wheels 'dropped into the dry sand', but in the picture the near front wheel (centre, just past the end of the plank) stands level on top of the sand. It has not sunk, the cart does not tilt, and there is no rut or heaped sand, so nothing shows a drop."
+    },
+    {
+      "post": "it-drives-itself",
+      "session": 197,
+      "title": "It drives itself",
+      "weight": 1.0,
+      "what": "The caption's '1.7 amps through the belt to the back wheels' is not in any frame: no belt, wire or link can be seen between the drum motor (the black and copper drum at the front right of the deck) and any wheel, at 25, 50 or 75 % or anywhere on the storyboard. So the cart seems to move with nothing driving it."
+    },
+    {
+      "post": "",
+      "session": 196,
+      "title": "it-drives-itself, all frames (at-25, at-50, at-75)",
       "weight": 0.6,
-      "what": "The picture is a single still, but the caption describes motion ('tips further and drops 6 cm before it stops again'). A viewer cannot see any tipping, any drop or how far it went, so the main claim is not shown."
+      "what": "The caption drives the back wheels 'through the belt', but no belt is drawn, and no lead runs from the jars to the drum. The cart moves with no visible link between the power and the wheels."
     },
     {
       "post": "",
       "session": 195,
       "title": "over-the-edge-b.png, leftmost jar at the cart's back edge (about x 430–520, y 150–300)",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The rear jar stands upright with roughly half its base out past the back edge of the deck, tilted backward. Its weight looks to be past the support edge, and in a still it reads as a jar hovering in the air, not one about to fall."
     },
     {
       "post": "the-jars-slide-back",
       "session": 194,
       "title": "The jars slide back",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The title says the jars slide back, but in storyboard frames 1-15 the three jars stay in the same place on the deck. Only the last frame shows the rear jar tipping, and the film stops on that tilt. No sliding is ever shown."
     },
     {
       "post": "",
       "session": 194,
       "title": "the-cart-rolls-as-one-body-b, last storyboard frame / final frame at 5.1 s",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The film stops in the middle of the event it is named after. The rear jar is caught half tipped over the back edge and the film ends there: it never falls, never lands and never comes back to rest, so the motion has no ending."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T08:33:55",
+  "ended": "2026-11-29T09:28:31",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.08,
-    "picture": 2.39,
-    "self": 0.03,
+    "feature": 1.05,
+    "picture": 2.43,
+    "self": 0.02,
     "sound": 0.01
   },
   "forms": [
@@ -47,6 +68,7 @@
         "Over the edge",
         "The jars slide back",
         "Stuck in the dry sand",
+        "Off the end of the planks",
         "Hear the mill find its wind",
         "Sails by the pots",
         "Swap the leads",
@@ -364,24 +386,11 @@
     "mill_note_rose",
     "mill_heard",
     "sand_probe_start",
-    "sand_probe"
+    "sand_probe",
+    "pendulum_set_up"
   ],
-  "joy": 0.03,
+  "joy": 0.12,
   "judged_posts": [
-    {
-      "form": "Change to how the island is lit (the sun moved, new light)",
-      "recipe": "light-ball falls among friends, glows, rolls off alone, camera follows",
-      "session": 123,
-      "title": "Nobody kicked the sun",
-      "what": "At dusk a glowing white ball drops from the sky by the cottage, lands next to the crab and Gloop and lights the grass yellow, then rolls away downhill on its own, passing through a bush toward the shore while the camera follows; nobody reacts or kicks it."
-    },
-    {
-      "form": "Change to how the island is lit or looks (light, weather effect)",
-      "recipe": "weather/light effect on the ground, close traced film among friends, failed take",
-      "session": 124,
-      "title": "Glass rain, not yet",
-      "what": "A close, low traced film by a tree on the shore where glass drops already lie scattered on the dark grass with pink disc-shaped light spots among them, while the crab, pig, sheep and others drift and float about oddly; no rain falls and nothing reacts to it."
-    },
     {
       "form": "New world rule acted out on the island, shown in a distant film",
       "recipe": "a new rule for the island's ground (stomp makes waves that throw friends), filmed from high above; failed take",
@@ -787,6 +796,20 @@
       "session": 196,
       "title": "It drives itself",
       "what": "The plank cart with three glass jars and the drum motor on its deck creeps a short way along two planks on the sand while the camera follows; nobody pushes it, and nothing else on the island changes."
+    },
+    {
+      "form": "Physics study of simulated objects moving alone, filmed",
+      "recipe": "simulated cart left alone, shown still in its stuck state",
+      "session": 197,
+      "title": "Off the end of the planks",
+      "what": "A still of the plank jar cart standing at the end of its plank track with its front wheels on the dry sand; the sand shows no rut, so the cart looks parked; nothing moves and nothing else on the island changes."
+    },
+    {
+      "form": "Physics study of simulated objects moving alone, filmed",
+      "recipe": "simulated cart left alone rolls along its track, camera watches",
+      "session": 197,
+      "title": "It drives itself",
+      "what": "From a close, slowly following camera, the plank cart with three green jars and the motor box on its deck creeps a short way along two planks over the sand with nobody pushing; the wheels turn a little, and nothing else on the island changes."
     }
   ],
   "kinds_ever": [
@@ -803,30 +826,29 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "sand_probe_start",
-      "sand_probe"
+      "pendulum_set_up"
     ],
-    "session": 191
+    "session": 197
   },
   "last_repetition": {
     "factor": 0.1,
     "form": "Physics study of simulated objects moving alone, filmed",
     "form_count": 7,
-    "nearest": "The cart on a cord",
-    "post": "It drives itself",
+    "nearest": "Stuck in the dry sand",
+    "post": "Off the end of the planks",
     "score": 10,
-    "session": 196,
-    "shared": "the same motor-driven cart rolling slowly along planks, unattended, camera alongside; only the onboard jars as power source are new and that is not visible",
-    "similarity": 7
+    "session": 197,
+    "shared": "same cart, same sand stall, same still of a stuck vehicle",
+    "similarity": 9
   },
   "last_surprise": {
-    "fun": 2,
-    "score": 3.0,
-    "session": 195,
-    "why": "It is a frame from the last post's film with a closer camera. The one new event the caption points to, a jar going over the edge and hitting the sand, isn't in the post."
+    "fun": 3,
+    "score": 5.0,
+    "session": 196,
+    "why": "A self-powered solved cart is the expected next step on the cart and battery thread: the drive is new, but what you see is the same cart on the same planks moving a hand's width."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T07:43:29",
+  "perceived_until": "2026-11-29T08:46:15",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -840,59 +862,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 1.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "friend_ran_winch",
-          "who": 3
-        },
-        {
-          "kind": "cart_switched_on",
-          "who": 1
-        },
-        {
-          "kind": "winch_haul",
-          "who": 1
-        },
-        {
-          "kind": "cord_yanked",
-          "who": 1
-        },
-        {
-          "kind": "cart_drove",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "feature",
-        "polish"
-      ],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [
-        "cartcord.jl"
-      ],
-      "points": 4.2,
-      "session": 177,
-      "touched": [
-        "irondrum.jl"
-      ],
-      "values": {
-        "feature": 3.2,
-        "polish": 1.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1691,6 +1660,59 @@
         "post": 2.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.6833333333333333,
+        "film": 0.0,
+        "picture": 1.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "pendulum_set_up",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature",
+        "picture",
+        "polish",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/off-the-end-of-the-planks-c.png"
+      ],
+      "new_plugins": [
+        "foucault.jl"
+      ],
+      "points": 0.6,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving alone, filmed",
+        "form_count": 7,
+        "nearest": "Stuck in the dry sand",
+        "post": "Off the end of the planks",
+        "score": 10,
+        "shared": "same cart, same sand stall, same still of a stuck vehicle",
+        "similarity": 9
+      },
+      "session": 197,
+      "touched": [
+        "showers.jl"
+      ],
+      "values": {
+        "feature": 2.5,
+        "picture": 0.1,
+        "polish": 1.0,
+        "post": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1823,6 +1845,7 @@
       "site/films/island-choir.mp4",
       "site/films/island-on-tv.mp4",
       "site/films/island-song.mp4",
+      "site/films/it-drives-itself.mp4",
       "site/films/keep-the-island-level.mp4",
       "site/films/lanterns.mp4",
       "site/films/leaves-silent.mp4",
@@ -1926,6 +1949,7 @@
       "site/img/iron-sand-before-after.png",
       "site/img/island-traced.png",
       "site/img/island-woodcut.png",
+      "site/img/it-drives-itself.png",
       "site/img/joy-traced.png",
       "site/img/kite.png",
       "site/img/land-yacht-on-the-beach.png",
@@ -2106,11 +2130,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 152,
+    "posts": 153,
     "self": "3731971450705666956",
     "wishes": 23
   },
-  "started": "2026-11-29T07:49:32",
+  "started": "2026-11-29T08:52:23",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2330,7 +2354,9 @@
       "Sound.phase_vocoder",
       "WaveguideQED.twophoton",
       "Caesar.calcAxes3D",
-      "WaterLily.BC!"
+      "WaterLily.BC!",
+      "AtomicData.get_atomic_stage",
+      "ImageQualityIndexes.entropy"
     ],
     "games": [
       "Super Mario 64",
@@ -2545,7 +2571,10 @@
       "Viewtiful Joe (video game)",
       "Borderlands 2",
       "The Legend of Zelda (video game)",
-      "Pac-Man"
+      "Pac-Man",
+      "Tetris",
+      "Baldur's Gate (video game)",
+      "R-Type"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3064,7 +3093,10 @@
       "RoadRunner",
       "AstroIO",
       "Assets",
-      "CliffordAlgebras"
+      "CliffordAlgebras",
+      "SMLMBoxer",
+      "ProgenyTestingTools",
+      "PETLION"
     ],
     "vision": [
       "HorizonRunner",
@@ -3078,8 +3110,10 @@
       "UVDocRunner",
       "ProPainterRunner",
       "FluxKleinRunner",
-      "PPDocLayoutRunner"
+      "PPDocLayoutRunner",
+      "PPOCRRunner",
+      "DepthAnythingRunner"
     ]
   },
-  "surprise_seen": 195
+  "surprise_seen": 196
 }

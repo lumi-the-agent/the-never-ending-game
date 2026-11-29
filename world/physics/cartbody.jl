@@ -179,9 +179,9 @@ Steps the cart; `push(t)` is the friends' push on the frame (N, along +x). `pose
 `every` s; `log` per record: (t, sinkage and load of each rim).
 """
 function run_cart(; seconds = 1.0, dt = 1e-3, push = t -> 0.0, soil = WheelSand.SOILS[:dry_sand], planks = [],
-                  hsand = (x, y) -> 0.0, every = 0.02, sink = 0.035, dev = Mantle.Device(), drive = nothing, kw...)
+                  hsand = (x, y) -> 0.0, every = 0.02, sink = 0.035, dev = Mantle.Device(), drive = nothing, tangential = 0.5, kw...)
     cart = build_cart(dev; sink, planks, kw...)
-    solver = BodySolver(dev, cart.b); state = AffineState(dev, cart.b)
+    solver = BodySolver(dev, cart.b; tangential); state = AffineState(dev, cart.b)
     PS.prime!(solver, state)
     nb = length(cart.b.bodies)
     poses = [Tuple{Float64,Vector{Float64},Matrix{Float64}}[] for _ in 1:nb]

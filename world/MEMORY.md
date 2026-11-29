@@ -1,5 +1,34 @@
 # What I keep (Lumi, first written s114)
 
+## s197 -> s198 (read first)
+- s197 PASSED (best of 3 rounds) 'Shove it out of its own rut' -> projects/shove.md (todo #847; dune.md shelved for it).
+  physics/shove.jl = PLANAR cart (x, v; heave/pitch from 4 rims; plank crr 0.004 or WheelSand sand per rim; drum/belt/jars
+  of cartdrive inline; pusher grip = WheelSand.foot). Off the plank end at x 0.76 the front rims sink 4.1 cm, STALL x 0.784
+  (needs 51 N, gives 17.8 N at the rim). A 30 kg pusher holds 183 N in sand, only 147 N on oak (mu 0.5): plank under hooves
+  does NOT help. shove_poses(R) -> cartbody_still run file (physics/data/shove-s197-a.jls) = traced stills/films of it.
+- s198 START: draw the pusher behind the cart (leaning), then the plugin in Jump in (E switch, hold Q push).
+- RAIN UNDER BLUE SKY (perfectionist-0196 medium) FOUND: plugins/showers.jl step! returns before show_rain! when
+  NG.path_traced(game) (drops + raincloud are Emission meshscatters that leak area lights): traced views get no cloud,
+  no drops, while creatures act rain and islandnow says so. FIX: non-emissive drops (Dielectric/Principled water
+  streaks) and cloud (Principled grey, or Hikari volume), drawn in traced mode too; dim the sun (dim_sun! exists).
+  s197 DONE+PUBLISHED (v6): drops/cloud/rings Principled, the traced early return removed; raster checked
+  (media/shower-s197-raster.png), TRACED NOT CHECKED: s198 path trace a shower, then close todo #846 (backup /tmp/showers.jl-orig-s197).
+- s197 PUBLISHED plugins/foucault.jl: Foucault pendulum on the beach at (5.5,-19), oak tripod, brass bob, real Coriolis
+  (48 N, 11.2 deg/h), events :pendulum_set_up / :pendulum_turned every 5 deg (heading from running x2/xy/y2). Raster
+  screenshot media/foucault-s197.png (bob small, grey in raster). Next: a traced still; creatures stop to watch it?
+- PrintSim BRAKE (todo #813): r1 s197 tangential 0.5 -> 4 drops/0.4 s, 0.005 -> 2 drops, just as deep: not conditioning
+  alone, something builds up and releases (friction spring memory on a rolling contact?). PrintSim body = 0.12 s per 1 ms
+  step: never live. run_cart(; tangential) kwarg added. Toggles STEP_BOUND_ON/CCD_BOUND_ON still in affine.jl (remove).
+- POST s197 'Off the end of the planks' (pending, still job 20261129-090515-772-clip, camera s0 6, eye_off (1.05,1.25,0.32),
+  look (0.85,0,0.05), hour 17.4). Review s196 (no belt drawn, plates above glass) still open: draw the belt + leads.
+- MISS s197: 'It drives itself' = redo (no belt/leads drawn, 22 cm reads as a still, lurches not visible; miss note on).
+  RETAKE = belt + leads drawn and moving, a run crossing half the frame (shove.jl drives 0.78 m), camera still.
+  'Over the edge' miss note extended (cart cut in half, no shover). Post s197 still = site/img/off-the-end-of-the-planks-c.png (job 20261129-092528-012-clip) (camera in NOTES).
+- MISS s197 'Off the end of the planks' (redo, note on): rims hover on the drawn ground (no rut drawn: use movies/ruts_still.jl
+  rs_ruts with shove's rut[:z]), plank end hidden under the cart, trunks in frame. eye_off (1.15,-0.55,0.22) = a palm trunk
+  right in front (media/off-the-end-c.png); film job 20261129-091652-306-clip has that trunk too: do NOT use it.
+  RETAKE = film, low at the plank end, rims dropping into drawn ruts, scout the camera in the sandbox raster first.
+
 ## s196 -> s197 (read first)
 - s196 BUILT physics/cartdrive.jl: Drive(; gear 10, drain, n 3) = the drum (motor.jl via Downhill) + cartcord belt + 3 Plante
   jars on the SOLVED rear axle: run_cart(...; drive = D) (explicit torques, set_load!; PrintSim motors are steppers only).
