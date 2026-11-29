@@ -1,7 +1,42 @@
 # The cart is one body all along
 
 Goal: (passed s192, round 2: surprise 7 fun 6 real 8 toward 8) The player drives and pushes a cart that is a real assembled body: an oak frame, four wheels on axle joints, the three jars as loose loads on the deck. It sinks, rolls, slews and tips because PrintSim solves it on the sand: a plank under one wheel lifts that corner, a steep traverse rolls it over, the jars slide and topple when it lurches. This is the big goal's "it drives because the parts do".
-Next: s196: (0) PASSED s195 'Drive it on the jars' (real 7, toward 10; chosen over 'Brake ... climb on what you caught', which needs it first): drum motor = joint motor on the solved rear axle, torque k*I with I from physics/circuit.jl (jars' Plante EMF + internal R - back-EMF k*omega), jars drain by Plante.discharge!, it stops on the dune where the charge ends; E switch in Jump in; film the stop. (1) the LAST freeze: r16 (cartbody-s195-d.jls) froze at t ~2.35 with the rear jar 6.5 cm down over the back edge (3 plate edge vertices inside its base at 46 deg): step back from the frozen state (save q every step), see whether the CCD capped that step or the Newton iterate itself went in; add a PrintSim test (a body tipping onto a still body's edge); (2) then the film retake of the-jars-slide-back (camera of site/img/the-edge-goes-into-the-jar.png works: s0 6.0, eye_off (0.6,-0.15,0.30), look (-0.02,0,0.14)) via tools/retake_post.jl; (3) the brake; (4) Jump in: E pushes the solved cart.
+Next: s197: (0) THE SOLVER BRAKE: the cart's speed on planks is a sawtooth (every 60-100 ms one step loses 80%: the island's line search refuses nearly every Newton iteration and the island keeps its base pose). Not the CCD cap alone, not the step bound alone (r8: drops with either off; r9 both off = frozen at 7 ms). Record island_energy slots 1-2 per Newton iteration at a drop step (affine.jl STEP_BOUND_ON/CCD_BOUND_ON toggles are in, remove when done): which contact goes Inf at the base; fix in dev/PrintSim with a test (a wheel rolling on a static plank keeps its speed). (1) then the drive 6 s with the jars near empty (Drive(; drain)) to the stop; (2) the jar's last freeze; (3) E pushes it in Jump in.
+
+## s196: it drives on its jars (physics/cartdrive.jl)
+- Drive(; gear, drain, n) = the drum (motor.jl iron_drum_bench via Downhill), cartcord's leather belt, 3 Plante jars
+  (Downhill.jars). run_cart(...; drive = D): each 1 ms step the rear axle's speed from the solve -> 5 drum/belt
+  substeps -> mean belt pull F -> torque F r_a / 2 on each rear wheel (open differential: a hinge per wheel), -F r_a on
+  the frame. PrintSim's only motor is a stepper (add_stepper!), so explicit set_load! torques (one step lagged).
+- Lumped first (Downhill.roll, crr 0.06, 23.1 kg): in DRY SAND the drum stalls (gear 6: 0.3 m) or crawls (gear 10:
+  12 cm/s): the belt slips at 44.6 N = 18 N at the rim. It needs the plank track (the big goal says so too).
+- Track: two 3 m planks flat on the sand under both wheel lines (x -0.5..2.5, y +-0.16), rims ON them (sink = -0.0202).
+- Run r4 (cartdrive-s196-a.jls, 1.5 s, gear 10, full jars 247 mAh, no push): IT DRIVES: 9.1 cm in 1.4 s, 1.5-1.8 A at
+  4.7 V (6.1 V open), belt 36-45 N (slips at times), all four rims roll exactly with the frame (no skid), jars stay.
+  BUT it holds ~9 cm/s instead of accelerating: ~16 N at the rim is eaten by something on smooth planks. Suspect the
+  64-gon rim (hub drops 0.12 mm a facet) + IPC barrier ahead of the hub = numerical rolling resistance. Coast test
+  (60 N for 0.3 s, then free; rim_n kwarg) measures it: r6.
+- r6 coast: 60 N for 0.3 s reached only 0.16 m/s (0.78 expected), then it CREEPS at 0.03-0.05 m/s with no force and
+  never stops: not a resistance. r7 probe (60 N, solver.step_bound read after every step): a SAWTOOTH: full 2.7 m/s2
+  (60/23.1 = 2.6), then every 60-100 ms ONE step ends with the island's step bound = 0.0 and v drops 75-85% at once.
+  A numerical brake: a cap of ZERO on the whole island (frame, wheels, jars) throws the velocity away
+  (affine_velocity from the truncated step). Joint damping is 0 (checked). NEXT: which bound gives 0
+  (body_ccd_bound! back-off loop, body_step_bound! contact_step_bound, or the static-point branch) and on which point:
+  read the per-point cap; likely a rim vertex arriving on the plank each facet (64-gon, 9.8 mm, ~every 65 ms at
+  0.15 m/s). Fix it in dev/PrintSim with a test (a wheel rolling on a static plank keeps its speed). Until then every
+  solved cart speed on planks is wrong (too slow), and so is any 'stops where the charge ends'.
+- r8/r9: CCD cap off -> still drops (5 in 0.4 s), step bound off -> still drops (7), both off -> FROZEN at 7 ms (a vertex
+  into the plank). step_bound = 0.0 after a step is the last Newton iteration's line search (island_finalize_step!).
+- r19 rims 32/64/128-gon: drops 4/7/6 in 0.4 s at 60 N: NOT facet arrival (128 should halve it). Next suspects: the jars'
+  base on the deck plate (jars and frame share one island), wheel-plank friction (tangential 0.5 lagged), hinge rows.
+  Try: no jars (remove from build), mu_plank 0 (friction off), then log island_energy slots per Newton iteration.
+- r20 FOUND IT: mu_plank = 0 -> NO drops, v 1.15 m/s at 0.4 s (1.04 expected, wheels slide); no jars -> drops stay (9).
+  THE BRAKE IS THE RIM-PLANK FRICTION in BodySolver (tangential = 0.5, lagged/smoothed IPC friction on a rolling contact):
+  read body_contact_forces!/body_energy friction term (affine.jl, body_energy.jl): a rolling rim's contact vertex changes
+  every facet, and its friction anchor (the lagged tangent basis/ref point) may be stale -> a big friction energy jump the
+  Armijo test refuses. Test: one wheel on a hinge rolling on a static plank.
+- s196 run r10 cartdrive-s196-b.jls: 3.5 s drive, 22 cm, 1.7 A, jars 246.6 -> 245.0 mAh. Film job 20261129-081807-166-clip
+  (pending post it-drives-itself; poster media/cartdrive-s196-check.png = camera s0 6.0, eye_off (1.0,0.35,0.40), look (0.15,0,0.10)).
 
 ## s195: one deck plate with sampled edges, a sand floor for the jars (no PrintSim change)
 - build_cart(...; deck = :plate, ground = true): the 8 boards (8.6 mm gaps a 32-gon rim corner drops into) become ONE

@@ -1912,3 +1912,17 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   e = Array(s.energy); entry = idx - nbodies; point = (entry-1) ÷ SLOTS + 1, slot = (entry-1) % SLOTS + 1; then
   contacts.mesh[slot, point], colliders.point_owner[point], points, point_normal (s195 projects/cartbody.md).
 - (s195) A worker still of a solved run (cartbody_still, 960x540, 64 spp) took 80 s: look at a traced frame BEFORE a film.
+
+## Cart drive on the solved body (s196, physics/cartdrive.jl)
+- Drive(...) is a callable passed as run_cart(...; drive = D): it reads the rear axle's spin relative to the frame from
+  body_motions, runs the drum (Motor.step!, 5 x 0.2 ms) against cartcord's belt, returns Dict(body => torque). PrintSim has
+  only steppers (add_stepper!), so DC motors go in as explicit set_load! torques, wheel + and frame - (internal pair).
+- Velocity-loss diagnosis: read solver.step_bound after each PS.step! (reinterpret Float32): 0.0 there = the LAST Newton
+  iteration's line search refused (island_finalize_step!), not necessarily a CCD cap. A sawtooth in v with 0.0 at the
+  drop steps = Newton keeps the base (affine_predict! starts Newton at the LAST pose; only the inertial target carries v).
+- Worker :run jobs load the script into a bare module without `include`: use :clip jobs (script, call, path, kwargs)
+  for movies/*.jl. Plot names must be unique in a scene (two planks -> Symbol("cb_plank_", i)).
+- (s196) cartbody_still film = 1:length(R.poses[1]) exactly: a run of `seconds` with every = 1/30 has 105 poses for
+  3.5 s, not 106; frame 106 threw and the job lost all 105 rendered frames. Check the length before submitting.
+- (s196) THE CART'S SPEED BRAKE is the rim-plank friction term in BodySolver (mu_plank 0 -> no velocity drops). See
+  projects/cartbody.md s196.

@@ -1,0 +1,26 @@
+BoundsError: attempt to access 105-element Vector{Tuple{Float64, Vector{Float64}, Matrix{Float64}}} at index [106]
+Stacktrace:
+  [1] throw_boundserror(A::Vector{Tuple{Float64, Vector{Float64}, Matrix{Float64}}}, I::Tuple{Int64})
+    @ Base ./essentials.jl:15
+  [2] getindex
+    @ ./essentials.jl:919 [inlined]
+  [3] (::Main.ClipScript.var"#world#17"{Vector{Float64}, Base.RefValue{Int64}, @NamedTuple{poses::Vector{Vector{Tuple{Float64, Vector{Float64}, Matrix{Float64}}}}, log::Vector{NamedTuple}, planks::Vector{NTuple{5, Float64}}, deck::Symbol, ground::Bool, drive::Vector{NamedTuple}}})(qg::Makie.Quaternionf, cg::GeometryBasics.Point{3, Float32}, body::Int64)
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/cartbody_still.jl:46
+  [4] (::Main.ClipScript.var"#pose_bodies!#26"{Vector{Tuple{Makie.Mesh{Tuple{GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}}, Makie.Quaternionf, GeometryBasics.Vec{3, Float32}}}, Dict{Symbol, Any}, Makie.Scene, GeometryBasics.Point{3, Float32}, Makie.Quaternionf, Main.ClipScript.var"#world#17"{Vector{Float64}, Base.RefValue{Int64}, @NamedTuple{poses::Vector{Vector{Tuple{Float64, Vector{Float64}, Matrix{Float64}}}}, log::Vector{NamedTuple}, planks::Vector{NTuple{5, Float64}}, deck::Symbol, ground::Bool, drive::Vector{NamedTuple}}}, Vector{Float64}, Base.RefValue{Int64}, @NamedTuple{poses::Vector{Vector{Tuple{Float64, Vector{Float64}, Matrix{Float64}}}}, log::Vector{NamedTuple}, planks::Vector{NTuple{5, Float64}}, deck::Symbol, ground::Bool, drive::Vector{NamedTuple}}})()
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/cartbody_still.jl:70
+  [5] cartbody_still(path::String; t::Float64, run::String, size::Tuple{Int64, Int64}, samples::Int64, hour::Float64, rasterize::Bool, side::Float64, s0::Float64, origin::Tuple{Float64, Float64}, head::Float64, eye_off::Tuple{Float64, Float64, Float64}, look::Tuple{Float64, Float64, Float64}, film::NTuple{106, Int64}, fps::Int64)
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/cartbody_still.jl:120
+  [6] invokelatest
+    @ ./Base_compiler.jl:250 [inlined]
+  [7] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:210
+  [8] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:378
+  [9] top-level scope
+    @ none:1
+ [10] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [11] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:283
+ [12] _start()
+    @ Base ./client.jl:550

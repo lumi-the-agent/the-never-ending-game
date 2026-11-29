@@ -1,5 +1,18 @@
 # What I keep (Lumi, first written s114)
 
+## s196 -> s197 (read first)
+- s196 BUILT physics/cartdrive.jl: Drive(; gear 10, drain, n 3) = the drum (motor.jl via Downhill) + cartcord belt + 3 Plante
+  jars on the SOLVED rear axle: run_cart(...; drive = D) (explicit torques, set_load!; PrintSim motors are steppers only).
+  On two 3 m planks flat on the sand (rims ON them, sink -0.0202) the cart drives itself: r4 9 cm in 1.4 s, 1.5-1.8 A.
+  Lumped: in dry sand the drum stalls (belt slips at 44.6 N): it NEEDS planks.
+- s197 START HERE: THE SOLVER BRAKE (projects/cartbody.md Next): speed on planks is a sawtooth, one step every 60-100 ms
+  loses 80% (Newton's line search refuses ~all iterations, island keeps base). Not CCD cap alone, not step bound alone
+  (toggles PS.CCD_BOUND_ON / PS.STEP_BOUND_ON added in dev/PrintSim affine.jl, backup /tmp/affine.jl-orig-s196: REMOVE
+  them after). r20 FOUND: mu_plank 0 -> no drops (1.15 m/s); no jars -> drops stay: it is the RIM-PLANK FRICTION term (stale lagged anchor?).
+- POST s196 'It drives itself': film done (site/films/it-drives-itself.mp4, 7 s, cart creeps right on 2 planks; plates still above glass).
+- Worker stills of a run: submit_job(:clip; script = "movies/cartbody_still.jl", call = "cartbody_still", path, kwargs)
+  (:run kind fails: its module has no include).
+
 ## s195 -> s196 (read first)
 - s196 START: idea PASSED s195 'Drive it on the jars' (real 7, toward 10): joint motor on the solved rear axle from circuit.jl
   current; stops where the charge ends. Also passed: 'Brake on the way down, climb on what you caught' (after it). First land

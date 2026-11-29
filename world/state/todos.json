@@ -11753,12 +11753,12 @@
       "id": 840,
       "kind": "review",
       "priority": 1,
-      "result": "s193: physics/cartbody.jl built and rolling (settles 3.6/4.9 cm, loads sum 228 N = 23.1 kg g; 150 N push rolls it, FR rim climbs the dug-in plank end, its sand load 47 -> 13 N). Freezes at t 1.401 s: Inf in s.energy = FRONT JAR rim vertex inside deck board 5 (see #813). Run: physics/data/cartbody-s193-a.jls; still media/s193-cartbody-raster.png; post pending the-cart-is-one-body. Not done: no film yet, freeze open.",
+      "result": "s193: physics/cartbody.jl built and rolling (settles 3.6/4.9 cm, loads sum 228 N = 23.1 kg g; 150 N push rolls it, FR rim climbs the dug-in plank end, its sand load 47 -> 13 N). Freezes at t 1.401 s: Inf in s.energy = FRONT JAR rim vertex inside deck board 5 (see #813). Run: physics/data/cartbody-s193-a.jls; still media/s193-cartbody-raster.png; post pending the-cart-is-one-body. Not done: no film yet, freeze open.\ns196: the solved cart now DRIVES ITSELF (physics/cartdrive.jl: the drum on 3 Plante jars on the solved rear axle) on two planks: 22 cm in 3.25 s at 1.7 A (physics/data/cartdrive-s196-b.jls), traced check media/cartdrive-s196-check.png, film job 20261129-081807-166-clip (pending post it-drives-itself). Not done: its speed is cut by a PrintSim brake (new todo), E-push in Jump in not started.\ns196: the solved cart DRIVES ITSELF (physics/cartdrive.jl: drum on 3 Plante jars on the solved rear axle) on two planks: 22 cm in 3.25 s at 1.7 A (physics/data/cartdrive-s196-b.jls); traced check media/cartdrive-s196-check.png; film job 20261129-082454-168-clip (pending post it-drives-itself). Not done: its speed is cut by the rim-plank friction term in BodySolver (todo #844, mu_plank 0 removes it); E-push in Jump in not started.",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
       "title": "Let the player push the solved cart on the sand and film it rolling",
-      "updated": "2026-11-29T06:10:41.204"
+      "updated": "2026-11-29T08:25:08.627"
     },
     {
       "created": "2026-11-29T06:10:41.204",
@@ -11801,6 +11801,20 @@
       "status": "open",
       "title": "The cart's rear jar lands: find the last freeze (3 deck-edge points slip into the tipping jar's base at t 2.35) and add a PrintSim test for a body tipping onto a still body's edge",
       "updated": "2026-11-29T07:37:46.055"
+    },
+    {
+      "created": "2026-11-29T08:18:32.772",
+      "detail": "s196 (projects/cartbody.md): under 60 N on static planks the cart accelerates at the right 2.7 m/s2, then one step ends with the island's line search refusing ~every Newton iteration (base pose kept), v -80%. Not the CCD cap alone nor the step bound alone (toggles PS.CCD_BOUND_ON/STEP_BOUND_ON in affine.jl; remove after). done_when: a PrintSim test where a wheel (or the cart) rolls on a static plank keeps its speed within 5% over 1 s, and the cart drive reaches the drum's real speed. s196 r20: mu_plank = 0 -> NO drops (1.15 m/s at 0.4 s); without jars drops stay; 32/64/128-gon rims 4/7/6 drops: the rim-plank FRICTION term causes it.",
+      "est_minutes": 90.0,
+      "id": 844,
+      "kind": "fix",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "PrintSim BodySolver brake: a rolling cart loses 80% of its speed at single steps every 60-100 ms",
+      "updated": "2026-11-29T08:18:32.772"
     }
   ]
 }

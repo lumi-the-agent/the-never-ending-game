@@ -735,6 +735,10 @@ function prime!(s::BodySolver, state::AffineState;on_phase=nothing)
     return s
 end
 
+# s196 diagnosis toggles (Lumi): which island cap zeroes a rolling cart's step
+const STEP_BOUND_ON = Ref(true)
+const CCD_BOUND_ON = Ref(true)
+
 function step!(target, s::BodySolver, state::AffineState, dt)
     dt = Float32(dt)
     n = 4s.model.bodies
@@ -778,8 +782,8 @@ function step!(target, s::BodySolver, state::AffineState, dt)
         nb = Int32(max(s.model.bodies, 1))
         launch!(target, island_reset_bound!, (s.step_bound, nb), nb)
         launch!(target, motor_step_bound!, (s.step_bound, state.q, s.base, s.motor_state, s.motors, s.island), s.motors.motors)
-        launch!(target, body_step_bound!, (s.step_bound, state.q, s.base, s.anchor, s.model, s.contacts, s.colliders, s.one, s.roughness, s.island), points)
-        launch!(target, body_ccd_bound!, (s.step_bound, state.q, s.base, s.model, s.colliders, s.one, s.roughness, s.island), points)
+        STEP_BOUND_ON[] && launch!(target, body_step_bound!, (s.step_bound, state.q, s.base, s.anchor, s.model, s.contacts, s.colliders, s.one, s.roughness, s.island), points)
+        CCD_BOUND_ON[] && launch!(target, body_ccd_bound!, (s.step_bound, state.q, s.base, s.model, s.colliders, s.one, s.roughness, s.island), points)
         launch!(target, island_trial_step!, (state.q, s.base, state.q, s.step_bound, s.island, s.one), n)
         island_line_search!(target, s, state, dt)
         launch!(target, affine_surface!, (s.colliders, state, s.model, s.one), points)

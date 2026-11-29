@@ -90,13 +90,13 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
     # the plank, dug in at its near end as in the solve, laid on the island's own ground (the beach face is not the
     # solve's flat plane: s193's first raster had the plank's far end buried under the rising terrain)
     gzw(P) = Float64(NG.ground(w.island, (Float32(P[1]), Float32(P[2])))[3])
-    for (x0, x1, yc, zn, zf) in R.planks
+    for (ip, (x0, x1, yc, zn, zf)) in enumerate(R.planks)
         a = cg + qg * Vec3f(Vec3(x0, yc, 0.0) - C0); b = cg + qg * Vec3f(Vec3(x1, yc, 0.0) - C0)
         Pn = Vec3(a[1], a[2], gzw(a) + zn); Pf = Vec3(b[1], b[2], gzw(b) + zf)
         u = normalize(Pf - Pn); ey = Vec3{Float64}(qg * Vec3f(0, 1, 0)); v = normalize(ey - dot(ey, u) * u); n = cross(u, v)
         L = norm(Pf - Pn)
         pl = mesh!(sc, GeometryBasics.normal_mesh(Rect3f(Point3f(-L / 2, -0.06, -0.01), Vec3f(L, 0.12, 0.02)));
-                   color = RGBf(0.56, 0.42, 0.27), material = NG.Hikari.Principled(base_color = (0.56, 0.42, 0.27), roughness = 0.7), name = :cb_plank)
+                   color = RGBf(0.56, 0.42, 0.27), material = NG.Hikari.Principled(base_color = (0.56, 0.42, 0.27), roughness = 0.7), name = Symbol("cb_plank_", ip))
         Makie.rotate!(pl, cb_quat(hcat(u, v, n))); Makie.translate!(pl, Point3f((Pn + Pf) / 2 + 0.01n))
     end
     # the camera low on the side of the right wheels, looking along the cart to the plank

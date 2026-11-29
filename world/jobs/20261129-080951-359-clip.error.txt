@@ -1,0 +1,32 @@
+a plot named :cb_plank is already in this scene. Names identify plots, so they must be unique; `label` is the one that may repeat.
+Stacktrace:
+  [1] error(s::String)
+    @ Base ./error.jl:44
+  [2] assign_name!(scene::Makie.Scene, plot::Makie.Plot)
+    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/scenes.jl:703
+  [3] push!(scene::Makie.Scene, plot::Makie.Plot)
+    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/scenes.jl:713
+  [4] plot!(scene::Makie.Scene, plot::Makie.Mesh{Tuple{GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}})
+    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/interfaces.jl:228
+  [5] _create_plot!(F::Function, attributes::Dict{Symbol, Any}, scene::Makie.Scene, args::GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, GeometryBasics.FaceView{GeometryBasics.Vec{3, Float32}, Vector{GeometryBasics.Vec{3, Float32}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}})
+    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/figureplotting.jl:575
+  [6] mesh!(::Makie.Scene, ::Vararg{Any}; kw::@Kwargs{color::ColorTypes.RGB{Float32}, material::Hikari.Principled{Tuple{Float64, Float64, Float64}, Int64, Float64, Float64, Int64, Nothing, Int64, Int64, Tuple{Int64, Float64, Float64}, Float64, Float64, Int64, Float64, Tuple{Int64, Int64, Int64}, Int64, Int64, Nothing, Int64, Int64, Int64, Int64, Float64, Float64, Tuple{Int64, Int64, Int64}, Nothing, Int64, Float64, Tuple{Int64, Int64, Int64}, Tuple{Int64, Int64, Int64}, Int64, Int64, Float64, Bool, Symbol}, name::Symbol})
+    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/recipes.jl:465
+  [7] mesh!
+    @ /sim/Programmieren/SimGame/dev/Makie/Makie/src/recipes.jl:463 [inlined]
+  [8] cartbody_still(path::String; t::Float64, run::String, size::Tuple{Int64, Int64}, samples::Int64, hour::Float64, rasterize::Bool, side::Float64, s0::Float64, origin::Tuple{Float64, Float64}, head::Float64, eye_off::Tuple{Float64, Float64, Float64}, look::Tuple{Float64, Float64, Float64}, film::Nothing, fps::Int64)
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/cartbody_still.jl:98
+  [9] invokelatest
+    @ ./Base_compiler.jl:250 [inlined]
+ [10] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:210
+ [11] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:378
+ [12] top-level scope
+    @ none:1
+ [13] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [14] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:283
+ [15] _start()
+    @ Base ./client.jl:550

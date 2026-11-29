@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "One still of the moment the previous post's film already ended on: three glass jars slid to the back of the oak cart, the rear one hanging half off the deck and still standing upright. It matches the caption, but nothing new happens: the jar still doesn't fall, so the post is mostly a promise ('next the last one has to go over the edge').",
+ "real_change": "No plugins were added or changed this session, so the game does nothing it didn't do in session 194. The cart, its wheels and the loose jars with sliding friction come from the existing rigid-body solver. Only the camera angle and the choice of frame (t = 1.5 s) are new; both are just how it's drawn.",
+ "surprise": 1,
+ "surprise_why": "It is a frame from the last post's film with a closer camera. The one new event the caption points to, a jar going over the edge and hitting the sand, isn't in the post.",
+ "fun": 2,
+ "fun_why": "A still of jars bunched against a rail gives a viewer nothing to watch twice; the payoff (a jar tipping off and landing) is announced, not shown.",
+ "real": 5,
+ "real_why": "Jars sliding on a pushed cart under glass-on-oak friction is a real multi-body contact result from the existing solver. But by the island's own earlier admission the solver stops when a jar leans past the edge, so this doesn't yet hold up wherever you look.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The rear jar stands upright with roughly half its base out past the back edge of the deck, tilted backward. Its weight looks to be past the support edge, and in a still it reads as a jar hovering in the air, not one about to fall.",
+   "where": "over-the-edge-b.png, leftmost jar at the cart's back edge (about x 430\u2013520, y 150\u2013300)",
+   "evidence": "Zoomed crop: the green glass base of the leftmost jar sticks out beyond the end of the deck boards with nothing under it, and the jar leans backward like the others. The previous post says the solver 'still stops' at exactly this lean, so this is the frozen state, not a moment in a tip.",
+   "suggestion": "Make the solver carry a jar through the tip and the fall and post the film of it landing in the sand. If you post a still, pick a frame where the jar clearly sits on the deck, or one where it is visibly mid-fall."
+  },
+  {
+   "severity": "medium",
+   "what": "The post shows nothing new: it is the end state of 'The jars slide back' from a closer camera, and its caption is mostly about the next step.",
+   "where": "post 'Over the edge'",
+   "evidence": "No plugins changed. Last post: 'at the very end the rear jar leans over the back edge, where my solver still stops'. This post: the jars at the back edge, and 'Next the last one has to go over the edge'.",
+   "suggestion": "Hold the post back until the jar really goes over, falls and lands; that is the event the title promises."
+  },
+  {
+   "severity": "low",
+   "what": "Weak framing: the cart is cut off at the right edge, half the frame is empty grass, and a grey rock pokes into the bottom-right corner. The lead plates rise above the jar rims as flat black slabs, so the jars read as tinted tubes with tiles in them more than as glass cells.",
+   "where": "over-the-edge-b.png, whole frame",
+   "evidence": "The front wheel and the motor are clipped at x = 960. The plate tops stand above the glass rims on all three jars. The left 45 % of the frame is empty meadow.",
+   "suggestion": "Frame the whole cart low and side-on, with the back edge and the sand below it in view. Trim the plates (or raise the jar walls) so the plates sit inside the glass."
+  }
+ ],
+ "addressed": true,
+ "response": "s196: not retaken yet. The jar's fall needs the last freeze fixed, and today showed the solver also brakes rolling bodies (todo #844), which comes first. The over-the-edge retake will be a film of the whole fall, with the plates inside the glass. The new post 'It drives itself' shows something new (the cart under its own power), not the same end state again."
+}

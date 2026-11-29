@@ -80,7 +80,7 @@ for boards laid tight. `ground = true`: a static sand floor at z = 0 that only t
 `rim_load`'s), so a jar that slides off the back lands.
 """
 function build_cart(dev; x = 0.0, y = 0.0, sink = 0.035, planks = [], mu_deck = 0.3, mu_plank = 0.6, deck = :boards,
-                    ground = false, mu_sand = 0.6)
+                    ground = false, mu_sand = 0.6, rim_n = 64, jar_x = (-0.235, -0.105, 0.025))
     b = ModelBuilder()
     b = ModelBuilder()
     plank_meshes = Int[]
@@ -112,7 +112,7 @@ function build_cart(dev; x = 0.0, y = 0.0, sink = 0.035, planks = [], mu_deck = 
     wheels = Int[]; hubs = Vec3{Float64}[]
     for ax in (CB_BASE / 2, -CB_BASE / 2), sy in (1, -1)          # FL, FR, RL, RR
         h = c + Vec3(ax, sy * CB_TRACK / 2, 0.0)
-        w = add_body!(dev, b, cyl_mesh(h, Vec3(0.0, 1, 0), CB_R, CB_BW); mass = CB_MWHEEL, static = mu_plank, kinetic = 0.8mu_plank)
+        w = add_body!(dev, b, cyl_mesh(h, Vec3(0.0, 1, 0), CB_R, CB_BW; n = rim_n); mass = CB_MWHEEL, static = mu_plank, kinetic = 0.8mu_plank)
         for fm in frame_meshes
             exclude_contacts!(b, b.bodies[w].mesh, fm)
         end
@@ -121,7 +121,7 @@ function build_cart(dev; x = 0.0, y = 0.0, sink = 0.035, planks = [], mu_deck = 
         push!(wheels, w); push!(hubs, h)
     end
     jars = Int[]
-    for xj in (-0.235, -0.105, 0.025)
+    for xj in jar_x
         push!(jars, add_body!(dev, b, cyl_mesh(c + Vec3(xj, 0.0, 0.086 + 0.085), Vec3(0.0, 0, 1), 0.06, 0.17; n = 32);
                               mass = CB_MJAR, static = mu_deck, kinetic = 0.8mu_deck))
     end
@@ -179,7 +179,7 @@ Steps the cart; `push(t)` is the friends' push on the frame (N, along +x). `pose
 `every` s; `log` per record: (t, sinkage and load of each rim).
 """
 function run_cart(; seconds = 1.0, dt = 1e-3, push = t -> 0.0, soil = WheelSand.SOILS[:dry_sand], planks = [],
-                  hsand = (x, y) -> 0.0, every = 0.02, sink = 0.035, dev = Mantle.Device(), kw...)
+                  hsand = (x, y) -> 0.0, every = 0.02, sink = 0.035, dev = Mantle.Device(), drive = nothing, kw...)
     cart = build_cart(dev; sink, planks, kw...)
     solver = BodySolver(dev, cart.b); state = AffineState(dev, cart.b)
     PS.prime!(solver, state)
@@ -190,10 +190,12 @@ function run_cart(; seconds = 1.0, dt = 1e-3, push = t -> 0.0, soil = WheelSand.
     while t < seconds - 1e-9
         ms = body_motions(state, cart.b)
         loads = [rim_load(soil, ms[w], hsand; dt) for w in cart.wheels]
+        # s196: `drive(t, ms, cart, dt)` -> Dict(body => extra torque), the drum on the rear axle (cartdrive.jl)
+        extra = drive === nothing ? Dict{Int,Vec3{Float64}}() : drive(t, ms, cart, dt)
         for (w, L) in zip(cart.wheels, loads)
-            set_load!(solver, w; force = Vec3f(L.F), torque = Vec3f(L.T))
+            set_load!(solver, w; force = Vec3f(L.F), torque = Vec3f(L.T + get(extra, w, Vec3(0.0, 0, 0))))
         end
-        set_load!(solver, cart.frame; force = Vec3f(push(t), 0, 0))
+        set_load!(solver, cart.frame; force = Vec3f(push(t), 0, 0), torque = Vec3f(get(extra, cart.frame, Vec3(0.0, 0, 0))))
         if t >= next - 1e-9
             for k in 1:nb
                 push!(poses[k], (t, collect(ms[k].p), Matrix(ms[k].A)))
