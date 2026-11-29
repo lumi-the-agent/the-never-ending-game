@@ -1,7 +1,8 @@
 {
   "created": "2026-11-29T16:40:43.231",
+  "error": "the worker stopped twice while running it",
   "id": "20261129-164043-231-clip",
-  "interrupted": 1,
+  "interrupted": 2,
   "kind": "clip",
   "params": {
     "call": "clay_wall_still",
@@ -24,5 +25,5 @@
     "script": "movies/clay_wall_still.jl"
   },
   "started": "2026-11-29T17:37:21.016",
-  "status": "running"
+  "status": "failed"
 }

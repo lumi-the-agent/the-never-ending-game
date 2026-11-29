@@ -1,45 +1,64 @@
 {
-  "annoyance": 0.72,
+  "annoyance": 0.93,
   "annoyed": [
+    {
+      "post": "too-thin-to-stand",
+      "session": 205,
+      "title": "Too thin to stand",
+      "weight": 1.0,
+      "what": "Storyboard frames 12-16 and the 75% frame: three or four thin clay shards hang in mid-air above the heap. They stay frozen in the same spots until the film ends and never fall or land. Clay that floats in the air is broken physics, not a failed experiment."
+    },
     {
       "post": "shoulder-to-it",
       "session": 202,
       "title": "Shoulder to it",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Storyboard frames 1–16 and the 25/50/75% frames: the pig moves right, but its legs barely change pose. It looks like it glides along with the cart rather than stepping and pushing, so the walk and the push have no visible footwork."
     },
     {
       "post": "copper-where-it-crowds",
       "session": 202,
       "title": "Copper where the current crowds",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The picture shows one copper-coloured lump lying on bare sand by the sea. There is no clay pot, no cell, no blue copper salt and no wire or current anywhere, so 'hung ... in the blue copper salt of a clay-pot cell' is not shown at all."
     },
     {
       "post": "",
       "session": 202,
       "title": "copper-where-it-crowds-c.png",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The picture shows none of what the caption describes: no clay-pot cell, no blue copper salt, no hanging, no cord. It is a heap lying on dry sand by the sea."
     },
     {
       "post": "",
       "session": 202,
       "title": "copper-where-it-crowds-c.png, the left shell and its hollow",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The result the post is about (matte, thicker ridges against a bright flash in the hollows, a 20x contrast) is not readable. The shading is broken triangle patches, and the shells don't read as shells."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T17:40:36",
+  "ended": "2026-11-29T18:22:54",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.03,
-    "picture": 0.89,
-    "self": 0.08,
+    "feature": 1.02,
+    "picture": 0.53,
+    "self": 0.05,
     "sound": 0.01
   },
   "forms": [
+    {
+      "form": "Physics study of simulated objects moving alone, filmed",
+      "posts": [
+        "Too thin to stand",
+        "It drives itself",
+        "Over the edge",
+        "The jars slide back",
+        "Stuck in the dry sand",
+        "Off the end of the planks",
+        "Hear the mill find its wind"
+      ]
+    },
     {
       "form": "New or improved crafted prop shown, nothing happens",
       "posts": [
@@ -52,18 +71,6 @@
       "posts": [
         "Knee-high",
         "Shoulder to it"
-      ]
-    },
-    {
-      "form": "Physics study of simulated objects moving alone, filmed",
-      "posts": [
-        "It drives itself",
-        "Over the edge",
-        "The jars slide back",
-        "Stuck in the dry sand",
-        "Off the end of the planks",
-        "Hear the mill find its wind",
-        "Sails by the pots"
       ]
     }
   ],
@@ -366,17 +373,11 @@
     "sand_probe_start",
     "sand_probe",
     "pendulum_set_up",
-    "pendulum_turned"
+    "pendulum_turned",
+    "rain_gauge_filling"
   ],
-  "joy": 0.0,
+  "joy": 0.16,
   "judged_posts": [
-    {
-      "form": "New permanent place or prop, shown as a quiet traced still",
-      "recipe": "new permanent optical prop, traced still of the island seen through it",
-      "session": 128,
-      "title": "The camera obscura",
-      "what": "A dark hut with a glass lens stands on the south-west meadow; a traced still from inside shows the friends and meadow upside down in the lens with the sky beneath them."
-    },
     {
       "form": "Physics study of a single falling object, filmed",
       "recipe": "one simulated object falls, camera follows it down",
@@ -789,6 +790,13 @@
       "session": 202,
       "title": "Copper where the current crowds",
       "what": "A traced still of a beach shell heap coated in copper, its thickness worked out from a solved current field, which reads as a melted-looking copper lump on bare sand with no pot, salt or cord in view; nothing moves and the only change is how the object looks."
+    },
+    {
+      "form": "Physics study of simulated objects moving alone, filmed",
+      "recipe": "simulated object left alone, fixed camera watches it fail",
+      "session": 205,
+      "title": "Too thin to stand",
+      "what": "A tall thin wet-clay cylinder stands alone on a potter's wheel, then its foot flares, it leans, buckles and folds over into a crumpled heap with a few torn flaps, while the camera holds nearly still; the only change is the slumped clay."
     }
   ],
   "kinds_ever": [
@@ -805,19 +813,19 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "pendulum_turned"
+      "rain_gauge_filling"
     ],
-    "session": 198
+    "session": 205
   },
   "last_repetition": {
-    "factor": 0.4641588833612779,
-    "form": "New or improved crafted prop shown, nothing happens",
-    "form_count": 1,
-    "nearest": "Lead in glass",
-    "post": "Copper where the current crowds",
-    "score": 5,
-    "session": 202,
-    "shared": "electrochemistry from the pot and jar project shown as a still close-up of one object's surface and material, nothing happening",
+    "factor": 0.1,
+    "form": "Physics study of simulated objects moving alone, filmed",
+    "form_count": 6,
+    "nearest": "Where I rushed it",
+    "post": "Too thin to stand",
+    "score": 10,
+    "session": 205,
+    "shared": "one simulated object left alone under a fixed close camera until it fails",
     "similarity": 5
   },
   "last_surprise": {
@@ -827,7 +835,7 @@
     "why": "An electrochemical field solve on arbitrary geometry is a genuinely new kind of physics for the island, but what a viewer gets is a brown blob on the beach, and that earns nothing."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T16:59:47",
+  "perceived_until": "2026-11-29T17:41:12",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -841,39 +849,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 1.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "film",
-        "polish"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/films/a-gust-crosses-the-meadow.mp4"
-      ],
-      "new_plugins": [],
-      "points": 8.0,
-      "session": 185,
-      "touched": [
-        "showers.jl",
-        "wind.jl"
-      ],
-      "values": {
-        "film": 6.0,
-        "polish": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 1.0,
@@ -1668,6 +1643,61 @@
       "touched": [],
       "values": {},
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.75,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 1.0
+      },
+      "happenings": [
+        {
+          "kind": "rain_gauge_filling",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature",
+        "film",
+        "polish",
+        "post",
+        "wish"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/too-thin-to-stand.mp4"
+      ],
+      "new_plugins": [
+        "raingauge.jl"
+      ],
+      "points": 1.5,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving alone, filmed",
+        "form_count": 6,
+        "nearest": "Where I rushed it",
+        "post": "Too thin to stand",
+        "score": 10,
+        "shared": "one simulated object left alone under a fixed close camera until it fails",
+        "similarity": 5
+      },
+      "session": 205,
+      "touched": [
+        "showers.jl"
+      ],
+      "values": {
+        "feature": 2.9,
+        "film": 6.0,
+        "polish": 1.0,
+        "post": 2.0,
+        "wish": 3.0
+      },
+      "wishes": 1
     }
   ],
   "start": {
@@ -2113,7 +2143,7 @@
     "self": "8271952318550364617",
     "wishes": 23
   },
-  "started": "2026-11-29T16:07:31",
+  "started": "2026-11-29T17:47:15",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2355,7 +2385,9 @@
       "CMAEvolutionStrategy.minimize",
       "ImageBase.restrict",
       "BEAST.assemblydata",
-      "RigidBodySim.MeshCatMechanisms.setanimation!"
+      "RigidBodySim.MeshCatMechanisms.setanimation!",
+      "ParameterEstimocean.FreeParameters",
+      "WaveOpticsPropagation.set_center!"
     ],
     "games": [
       "Super Mario 64",
@@ -2603,7 +2635,10 @@
       "Combat (video game)",
       "Ikaruga",
       "Payday 2",
-      "Phasmophobia (video game)"
+      "Phasmophobia (video game)",
+      "Yoshi's Island",
+      "Elden Ring",
+      "Metroid (video game)"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3164,7 +3199,10 @@
       "Robotlib",
       "LHEF",
       "Displaz",
-      "PowerGraphics"
+      "PowerGraphics",
+      "Breeze",
+      "VisualGeometryDatasets",
+      "SimulationLogger"
     ],
     "vision": [
       "UVDocRunner",
@@ -3180,7 +3218,9 @@
       "DeepFilterRunner",
       "MatAnyoneRunner",
       "FluxKleinRunner",
-      "Qwen3EmbeddingRunner"
+      "Qwen3EmbeddingRunner",
+      "QwenImageEditRunner",
+      "PPDocLayoutRunner"
     ]
   },
   "surprise_seen": 202

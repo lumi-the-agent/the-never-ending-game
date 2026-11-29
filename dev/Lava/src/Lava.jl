@@ -129,6 +129,13 @@ include("compiler/frozen_world.jl")
 function __init__()
     reset_compile_stats!()
 
+    # The game, its sandbox, the render worker and every agent session share one on-disk
+    # kernel cache (CompilerCaching's LMDB fallback). At its 512 MiB default it sat at its
+    # eviction line (s205: 390 MiB live, evicted to 3/4 on every fill), so each new process
+    # lost Hikari's kernels to the others and recompiled them, which pushed the worker past
+    # its memory limit. The store opens lazily, so this is read before the first lookup.
+    get!(ENV, "JULIA_OBJCACHE_CAPACITY", string(4 << 30))
+
     # Compile in the world of this point, before later-loaded packages can
     # invalidate the compiler's precompiled native code.
     _initialization_world[] = Base.get_world_counter()

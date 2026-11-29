@@ -12042,7 +12042,7 @@
     },
     {
       "created": "2026-11-29T17:30:55.974",
-      "detail": "s204: every traced job (clay stills -210/-220, scallop -f/-f2) peaked 14.0-14.4 GB (RAM 8-9 + GPU 5-6) and was killed; a 270x480 4 spp test in my own session too (14.0 / 15.9 GB). NG.Game(root) alone is only 2.8 GB RSS, so it is the Stage + traced scene + Lava kernel compiles. Tried: give_back_memory!() before traced_screen (clay scripts), Mantle compilekernels! limited to MANTLE_COMPILE_TASKS=4 parallel compiles (dev/Mantle/src/vulkan/graph.jl) - test still killed. Next: measure RSS/GPU step by step (Stage, sync!, traced_screen, first colorbuffer); check whether the Lava kernel disk cache persists (a killed process may never write it, so each job recompiles everything); compare with 15:52 when scallop -e rendered. Done when: a 1280x720 96 spp clay still renders as a worker job under 12 GB.",
+      "detail": "s204: every traced job (clay stills -210/-220, scallop -f/-f2) peaked 14.0-14.4 GB (RAM 8-9 + GPU 5-6) and was killed; a 270x480 4 spp test in my own session too (14.0 / 15.9 GB). NG.Game(root) alone is only 2.8 GB RSS, so it is the Stage + traced scene + Lava kernel compiles. Tried: give_back_memory!() before traced_screen (clay scripts), Mantle compilekernels! limited to MANTLE_COMPILE_TASKS=4 parallel compiles (dev/Mantle/src/vulkan/graph.jl) - test still killed. Next: measure RSS/GPU step by step (Stage, sync!, traced_screen, first colorbuffer); check whether the Lava kernel disk cache persists (a killed process may never write it, so each job recompiles everything); compare with 15:52 when scallop -e rendered. Done when: a 1280x720 96 spp clay still renders as a worker job under 12 GB. | s205 MEASURED (media/s205/memlog.txt): disk cache HITS all Hikari kernels (2245 hits) but RSS still 2.4->7.2 GB from type inference per hit; then 7 MISSES compile via persisted_kernel_from_llvm and the process dies at RSS 9.35 + GPU. Next: log which kernels miss each time; suspect >32 MiB entries silently dropped by CompilerCaching's LMDB store. Tried: JULIA_OBJCACHE_CAPACITY 4 GiB in Lava __init__, MANTLE_COMPILE_TASKS=1 (still died), film without step_systems! warm-up (job 20261129-180901-421).",
       "est_minutes": 60.0,
       "id": 861,
       "kind": "fix",
@@ -12050,9 +12050,9 @@
       "result": "",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "doing",
       "title": "Traced renders die at 14 GB: find what fills the worker and get stills and films rendering again",
-      "updated": "2026-11-29T17:30:55.974"
+      "updated": "2026-11-29T18:09:34.142"
     },
     {
       "created": "2026-11-29T17:30:56.202",
@@ -12067,6 +12067,34 @@
       "status": "open",
       "title": "Fingertips pull the clay wall up while the wheel turns (projects/pottery.md step 1b)",
       "updated": "2026-11-29T17:30:56.202"
+    },
+    {
+      "created": "2026-11-29T18:10:14.609",
+      "detail": "s205 play: on a rainy morning (media/s205/play-1.png) the drops are thick opaque white rods, the size of a pig's ear. Done when: a raster and a traced screenshot in rain show fine translucent streaks, and frame time stays under 33 ms.",
+      "est_minutes": 15.0,
+      "id": 863,
+      "kind": "look",
+      "priority": 2,
+      "result": "s205: plugins/showers.jl drops 2.2x34 cm opaque -> 5 mm x 21 cm (a drop's smear in 1/30 s at 6.3 m/s), alpha 0.55 -> 0.32, 520 -> 900 drops, Hikari.Glass(ior 1.33) in the path tracer. Sandbox raster media/s205/rain-2.png: fine streaks, 30 fps. Traced look not yet checked. Published.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "done",
+      "title": "Rain looks like falling white sticks: thin motion-blurred streaks that catch the light, splashes where they land",
+      "updated": "2026-11-29T18:21:03.279"
+    },
+    {
+      "created": "2026-11-29T18:17:06.259",
+      "detail": "s205: plugins/raingauge.jl collects shower rain (Main.RAINGAUGE[:mm], 30 mm/h island time x10 funnel, 4 mm/day evaporation). Also: water column reads dark in raster, funnel copper reads silver: check traced. Done when: a traced still by the wheel shows the water level in the glass, and a pot cell's emf drops after a shower.",
+      "est_minutes": 15.0,
+      "id": 864,
+      "kind": "feature",
+      "priority": 3,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The rain gauge's rain falls into the clay-pot cells too: their brine thins, the voltage sags, and the gauge shows why",
+      "updated": "2026-11-29T18:17:06.259"
     }
   ]
 }

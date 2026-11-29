@@ -318,7 +318,12 @@ function persisted_kernel_from_llvm(job::LavaCompilerJob)
         p = job.config.params
         # `readonly` too: its loads are marked after this module was optimized.
         return persisted("Lava/kernel", mod, p.workgroup_size, p.enable_ray_query, p.features, p.readonly) do
-            lava_gpu_kernel(mod, meta, job)
+            # s205: a few Hikari kernels miss both caches in every process and their compile kills the
+            # 14 GB render worker; name each real compile, its size and the RSS, to find which ones.
+            t = time()
+            k = lava_gpu_kernel(mod, meta, job)
+            @info "Lava: compiled from scratch" kernel = job.source.specTypes seconds = round(time() - t; digits = 1) rss_GB = round(Sys.maxrss() / 2^30; digits = 2) bytes = Base.summarysize(k)
+            k
         end
     end
 end

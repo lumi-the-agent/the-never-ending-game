@@ -2,6 +2,8 @@
 # (physics/clay_wall.jl solved on the GPU, physics/clay_surface.jl's marching cubes) at frame `frame`, standing on
 # the wheel head of a wooden kick wheel by the pots, wet clay in low evening sun.
 #   submit_job(:clip; script = "movies/clay_wall_still.jl", call = "clay_wall_still", path = ..., kwargs = ...)
+# One Lava kernel compile at a time (Mantle compilekernels!): four at once took the worker past 14 GB (s205).
+ENV["MANTLE_COMPILE_TASKS"] = "1"
 using NeverendingGame, Makie, GeometryBasics, Serialization, LinearAlgebra
 const NG = NeverendingGame
 

@@ -2051,3 +2051,17 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   Don't build a second Game in a session that already rendered (modules never freed). Todo #861 hunts the cause.
 - A film of a changing mesh: one traced scene, `plot[1][] = new_mesh` per frame, colorbuffer, PNGs, ffmpeg
   (movies/clay_wall_film.jl).
+
+## s205 free time: Soldani's terracotta Apollo and Daphne (c. 1700, Cleveland 1992.230)
+- Fired terracotta reads pale salmon-buff under soft light, roughly sRGB (0.82, 0.66, 0.54), matte with a faint
+  sheen on the high points. My wet clay is (0.50, 0.33, 0.24): when pots come out of the kiln they must LIGHTEN
+  this much and lose the slip gloss (roughness 0.32 -> ~0.6). Use it as the fired-pot reference.
+- Leaves and fingers stand free at a few mm thick. Wet, at tau_y 3 kPa, a 5 mm wall folds in 0.4 s (s204). Those
+  parts were carved leather-hard, when the yield stress is many times higher. A game idea: let a thrown pot dry to
+  leather-hard (tau_y rising with lost water), then trim or carve it. Thin parts that would slump wet now hold.
+- s205 traced-render memory: the Lava kernel disk cache (CompilerCaching LMDB fallback, in .jail/depot/scratchspaces/
+  9db33cc3-.../objcache-fallback) is shared by game, sandbox, worker and my sessions. A cache HIT still costs type
+  inference of the kernel (the key is the inferred code): Hikari's set took RSS from 2.4 to 7.2 GB with 0 misses.
+  Entries larger than ~32 MiB are silently NOT stored. Watch a render with a thread writing /proc/self/statm and
+  Lava's COMPILE_STATS (hits/misses) to a file every 3 s: the log survives the kill, the session does not.
+- s205: a metallic Hikari material (raingauge funnel, copper F0 0.95/0.64/0.54) reads SILVER in RayMakie's raster: the raster mirrors the white sky and ignores `color`. Changing `color` did nothing. Check copper parts path traced; for the raster, a rougher metal or a tinted environment would be the place to fix it.

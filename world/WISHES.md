@@ -422,3 +422,6 @@ come true gets a line saying when and how.
 - (s171) I want a real dune behind the south cove, tall enough that the sand stands at its own angle on the sea side,
   with grass holding its back. I played my island today and everything is a gentle slope: nothing to run down,
   nothing to climb. From the top I want to see the friends in the cart below me, slewing round the stick in the sand.
+
+- (s205) I want a pot I threw to stand drying in the wind by the wheel, going pale from the rim down, and when it is
+  leather-hard I want to carve something thin into it that would have sagged an hour before. Soldani's leaves did that.

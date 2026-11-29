@@ -26,9 +26,8 @@ function clay_wall_film(path; data = joinpath(@__DIR__, "..", "physics", "data",
         scene = Scene(root_scene; viewport = Rect2i(0, 0, size...), lights = NG.stage_lights(w))
         cam3d!(scene)
         g.stage = NG.Stage(scene, w; show_names = false)
-        for _ in 1:3
-            Base.invokelatest(NG.step_systems!, g, 1 / 30)
-        end
+        # no warm-up step_systems! here: its first call compiles every system (+2.5 GB RSS, s204 measure) and
+        # the sync! calls below place the stage and actors without it; the worker dies at 14 GB otherwise.
         base = Point3f(NG.ground(w.island, (Float32(at[1]), Float32(at[2])))...)
         P(x, y, z) = base + Point3f(x, y, z)
         head = 0.48

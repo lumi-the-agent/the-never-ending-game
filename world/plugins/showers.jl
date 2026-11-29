@@ -8,14 +8,14 @@ isdefined(Main, :SHOWERS) || Core.eval(Main, :(const SHOWERS = Dict{Symbol,Any}(
 import Random
 const NG = NeverendingGame
 const SH = Main.SHOWERS
-const SHOWER_VERSION = 6
+const SHOWER_VERSION = 7
 
 const GAP = (300.0, 520.0)       # sim seconds between showers (by day)
 const RAIN_TIME = 40.0
-const NDROPS = 520
+const NDROPS = 900                # s205: thinner streaks, so more of them
 const NRINGS = 12                # creatures with splash rings
 const RAIN_R = 15f0               # drops fall in a disc this wide round what the camera looks at
-const DROP_COLOR = RGBAf(0.72, 0.8, 0.95, 0.55)
+const DROP_COLOR = RGBAf(0.78, 0.85, 0.95, 0.32)
 const ROLES = (:shelter, :splash, :dance, :nose)
 const LINES = Dict(
     :shelter => ("Eek! Wet wet wet!", "Under the tree, quick!", "My fur!"),
@@ -163,8 +163,10 @@ function build!(game)
         shading = Makie.NoShading, material = NG.Hikari.Principled(base_color = (0.85, 0.92, 1.0), roughness = 0.1),
         name = :rainrings, visible = false)
     SH[:drops] = meshscatter!(sc, fill(Point3f(0, 0, -100), NDROPS); marker = NG.shape(:glowdot),
-        markersize = Vec3f(0.011, 0.011, 0.17), color = DROP_COLOR, transparency = true, shading = Makie.NoShading,
-        material = NG.Hikari.Principled(base_color = (0.75, 0.82, 0.95), roughness = 0.1), name = :rain, visible = false)
+        # s205: a 2-3 mm drop falling 6.3 m/s smears ~21 cm in a 1/30 s frame; 5 mm wide (thinner vanishes between pixels
+        # at 10 m), see-through, and water in the path tracer instead of white plastic (they read as white sticks)
+        markersize = Vec3f(0.0025, 0.0025, 0.105), color = DROP_COLOR, transparency = true, shading = Makie.NoShading,
+        material = NG.Hikari.Glass(ior = 1.33), name = :rain, visible = false)
     rng = Random.Xoshiro(11)
     SH[:seeds] = [(rand(rng, Float32), rand(rng, Float32), rand(rng, Float32)) for _ in 1:NDROPS]
     SH[:puffs] = [(Vec3f(9f0 * (rand(rng, Float32) - 0.5f0), 6f0 * (rand(rng, Float32) - 0.5f0), rand(rng, Float32)), 2.5f0 + 2rand(rng, Float32)) for _ in 1:14]
