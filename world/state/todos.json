@@ -11851,12 +11851,40 @@
       "id": 847,
       "kind": "feature",
       "priority": 1,
-      "result": "",
+      "result": "s198: shove() with a push (physics/data/shove-s198-push.jls): stalls x 0.784 t 4.03, Lumi pushes (force falls with speed, 0 at 1.2 m/s), hooves hold 76-117 N, cart rolls out at 0.7 m/s. Pusher drawn in movies/cartbody_still.jl (pusher=true, :push lean atan(Fp/mg) 16 deg) but Lumi faces AWAY from the cart (yaw + pi did not change it) and is 4x the cart's height: site/img/one-push-c.png, posted as a failure (pending/my-back-to-the-cart.json). Not done: Jump in, film, real push body.",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "doing",
       "title": "Shove it out of its own rut: the stalled cart in Jump in, the pusher drawn leaning, hooves that slide past their grip (projects/shove.md)",
-      "updated": "2026-11-29T09:06:13.757"
+      "updated": "2026-11-29T10:08:27.387"
+    },
+    {
+      "created": "2026-11-29T10:08:27.707",
+      "detail": "s198 traced shower (post_still post=\"shower\", media/s198/shower-traced.png): drops and splash rings show now, but SUN_DIM 0.55 keeps hard shadows and a blue sky, and the cloud (CLOUD_Z 24 m) is a puff at the frame edge. Done when a traced still during a shower shows a grey sky, soft shadows and the drops.",
+      "est_minutes": 15.0,
+      "id": 848,
+      "kind": "look",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Rain looks like rain in the path tracer: grey overcast sky, soft shadows, cloud low over the camera",
+      "updated": "2026-11-29T10:08:27.707"
+    },
+    {
+      "created": "2026-11-29T10:08:27.714",
+      "detail": "s198: setting lm.yaw (+ pi or not) in movies/cartbody_still.jl did not turn Lumi's drawn body: find what owns its drawn heading (its body plugin's own state?). Lumi is ~4x the cart's height, so a pitch alone never reaches the deck. Done when a traced still shows Lumi facing the cart, chest/breast on its back edge, hooves planted behind.",
+      "est_minutes": 15.0,
+      "id": 849,
+      "kind": "motion",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Lumi pushes with its body: turn to the cart, legs bent, chest down on the deck, lean from the solved push",
+      "updated": "2026-11-29T10:08:27.714"
     }
   ]
 }

@@ -51,7 +51,7 @@ const CAST = Dict("visit" => ("Lumi", "Gloop"), "tag" => ("Wibbles", "Truffle", 
                   "vote" => ("Lumi", "Gloop", "Pinchy", "Wibbles", "Cumulus", "Marshmallow", "Sir Sniffsalot"),
                   "ghosts" => ("Lumi", "Gloop", "Pinchy"), "hut" => ("Lumi", "Pinchy", "Wibbles", "Sir Sniffsalot"),
                   "clouds" => ("Lumi", "Truffle", "Wibbles", "Sir Sniffsalot"),
-                  "workshop" => ("Lumi", "Gloop"),
+                  "workshop" => ("Lumi", "Gloop"), "shower" => ("Lumi", "Wibbles", "Truffle", "Pinchy"),
                   "pebbles" => ("Lumi", "Pickles", "Wibbles"),
                   "facehill" => ("Lumi", "Gloop", "Pinchy"),
                   "missme" => ("Lumi", "Gloop", "Pinchy", "Truffle"),
@@ -360,6 +360,24 @@ function setup_post!(g, post)
         mid = by_name(w, "Lumi").pos
         eye = mid + Point3f((ar.PIER_DIR * 2.6f0 + side * 1.2f0)..., 0.9f0)     # from the sea side, their faces
         return eye, mid + Point3f(0, 0, 0.45f0)
+    elseif post == "shower"       # s198 (#846): the shower in a traced still: grey cloud, drops, friends dancing in it
+        x, y = open_meadow(w)
+        sys = only(g.plugins["showers"].systems)
+        # not start_shower!: in the quiet copy most friends are busy (it wants 3 free), so the rain is set by hand
+        empty!(sys.lines); empty!(sys.roles); sys.active = true; sys.joined = 0.0
+        for (n, dx, dy, a, act) in (("Wibbles", -1.2f0, 0.4f0, -pi / 2 + 0.3, :dance), ("Truffle", 0.3f0, 1.0f0, -pi / 2, :jump),
+                                    ("Pinchy", 1.4f0, -0.1f0, -pi / 2 - 0.4, :sit), ("Lumi", -0.1f0, -0.6f0, -pi / 2 + 0.1, :dance))
+            c = pose!(w, by_name(w, n), (x + dx, y + dy), a, act; phase = 0.4f0)
+            c.goal = NG.Goal(:rain, c.pos, act, 60.0, Inf, true, 0, false)
+            c.controlled = false                   # a controlled dancing Lumi would start the puddle party
+            n == "Lumi" || (sys.roles[c.id] = act === :jump ? :splash : act === :sit ? :nose : :dance)
+        end
+        sys.center = Point3f(x, y, 0); sys.started = w.t - 10.0; sys.until = w.t + 60.0
+        c = NG.ground(w.island, (x, y))
+        eye, target = c + Point3f(0.3f0, -5.2f0, 1.4f0), c + Point3f(0, 0.4f0, 0.6f0)
+        g.rig.eye = eye; g.rig.target = target     # the drops fall round what the camera looks at
+        Base.invokelatest(NG.step!, sys, g, 0.0)
+        return eye, target
     elseif post == "tag"          # three friends run towards us laughing, Wibbles (it) chasing behind
         x, y = open_meadow(w)
         for (n, dx, dy, a, ph) in (("Lumi", -1.35f0, -0.2f0, -pi / 2 + 0.35, 0.8f0), ("Truffle", 0.4f0, 0.7f0, -pi / 2 - 0.15, 0.3f0),

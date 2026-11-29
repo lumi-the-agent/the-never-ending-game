@@ -1936,3 +1936,9 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
 - (s197, SECOND time this bit me after s193) Scout every cart camera in the SANDBOX raster first (game.rig :fixed via
   tools/live.py eval + screenshot, 5 s) before a worker still: three traced stills in a row hit grass, a trunk, a palm.
 - A still cannot show a stall or a sinking that the drawn ground does not take: draw the ruts (rs_ruts) or film it.
+- s198: a pusher's force must fall with speed (F = F0 (1 - v/v_walk)): shove() with a constant 183 N push carried the
+  cart to 11 m/s in 4 s. A creature's drawn heading in a quiet-game still did NOT follow `c.yaw` set after the steps
+  (movies/cartbody_still.jl: yaw and yaw + pi both drew Lumi facing away): find what owns Lumi's drawn heading before
+  posing it for a still. On the DH line at s0 6 the cart's axis runs along d; Lumi stands ~4x the cart's height.
+- A quiet still of a shower (post_still post="shower") must set the Shower system by hand (start_shower! wants 3 free
+  friends, and the quiet copy rarely has them) and set g.rig eye/target before stepping it: the drops fall round the rig.

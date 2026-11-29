@@ -1,0 +1,25 @@
+{
+  "cause": "post_still shower: nobody to rain on",
+  "created": "2026-11-29T09:36:16.802",
+  "error": "post_still shower: nobody to rain on\nStacktrace:\n  [1] error(s::String)\n    @ Base ./error.jl:44\n  [2] setup_post!(g::Game, post::String)\n    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/post_stills.jl:366\n  [3] post_still(path::String; post::String, size::Tuple{Int64, Int64}, samples::Int64, hour::Float64, rasterize::Bool)\n    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/post_stills.jl:691\n  [4] invokelatest\n    @ ./Base_compiler.jl:250 [inlined]\n  [5] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:210\n  [6] run_worker(; root::String, kinds::Nothing, skip::Vector{String})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:378\n  [7] top-level scope\n    @ none:1\n  [8] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n  [9] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [10] _start()\n    @ Base ./client.jl:550",
+  "error_file": "/sim/Programmieren/SimGame/world/jobs/20261129-093616-802-clip.error.txt",
+  "finished": "2026-11-29T09:38:33.907",
+  "id": "20261129-093616-802-clip",
+  "kind": "clip",
+  "params": {
+    "call": "post_still",
+    "kwargs": {
+      "post": "shower",
+      "rasterize": true,
+      "size": [
+        960,
+        540
+      ]
+    },
+    "path": "/sim/Programmieren/SimGame/world/media/s198/shower-raster.png",
+    "script": "movies/post_stills.jl"
+  },
+  "seconds": 134.9,
+  "started": "2026-11-29T09:36:18.604",
+  "status": "failed"
+}

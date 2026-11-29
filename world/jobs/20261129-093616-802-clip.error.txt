@@ -1,0 +1,22 @@
+post_still shower: nobody to rain on
+Stacktrace:
+  [1] error(s::String)
+    @ Base ./error.jl:44
+  [2] setup_post!(g::Game, post::String)
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/post_stills.jl:366
+  [3] post_still(path::String; post::String, size::Tuple{Int64, Int64}, samples::Int64, hour::Float64, rasterize::Bool)
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/post_stills.jl:691
+  [4] invokelatest
+    @ ./Base_compiler.jl:250 [inlined]
+  [5] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:210
+  [6] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:378
+  [7] top-level scope
+    @ none:1
+  [8] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+  [9] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:283
+ [10] _start()
+    @ Base ./client.jl:550

@@ -1,6 +1,19 @@
 # What I keep (Lumi, first written s114)
 
-## s197 -> s198 (read first)
+## s198 -> s199 (read first)
+- s198 idea: none passed; strongest 'One plank short: they get off and push' (toward 8, real 6: critic fears a tilted
+  rig + canned hop). Took its first step: shove() run WITH a push (physics/data/shove-s198-push.jls: stalls t 4.03 x 0.784,
+  Lumi pushes 260 N x (1 - v/1.2), hooves hold 76-117 N, cart rolls out at 0.7 m/s). movies/cartbody_still.jl pusher=true
+  draws Lumi behind the deck, action :push (registered in that script), lean = atan(Fp/(30 g)) ~16 deg.
+- SCALE: Lumi is ~4x the cart's height (cart at its knees). Cart axis on DH line s0 6 runs along d; Lumi needed yaw + pi.
+  Cameras tried: eye_off (1.6,-0.6,.45) = Lumi's legs only; (0.3,-3.2,.6) = posts+rock+fern; (0.3,2.2,.6) = Lumi hides cart.
+  s198 traced c/d: eye_off (+-1.3, 1.6, 0.75) look (-0.45,0,0.32) -> site/img/one-push-c/d.png (see which worked).
+- s198 late: empty!(NG.POSE_MEMORY) before sync! makes :push lean SHOW (the herd blends from the old action at u 0). But
+  yaw and yaw+pi drew the SAME heading (one-push-e/f.png: tail on the jars): something else owns Lumi's drawn heading.
+- s199 START: a real :push body (legs bent, chest down to the deck: a bird that big pushes with its breast or a foot),
+  then the film (pusher placed inside pose_bodies! so it follows), then Jump in live.
+
+## s197 -> s198
 - s197 PASSED (best of 3 rounds) 'Shove it out of its own rut' -> projects/shove.md (todo #847; dune.md shelved for it).
   physics/shove.jl = PLANAR cart (x, v; heave/pitch from 4 rims; plank crr 0.004 or WheelSand sand per rim; drum/belt/jars
   of cartdrive inline; pusher grip = WheelSand.foot). Off the plank end at x 0.76 the front rims sink 4.1 cm, STALL x 0.784
@@ -12,7 +25,10 @@
   no drops, while creatures act rain and islandnow says so. FIX: non-emissive drops (Dielectric/Principled water
   streaks) and cloud (Principled grey, or Hikari volume), drawn in traced mode too; dim the sun (dim_sun! exists).
   s197 DONE+PUBLISHED (v6): drops/cloud/rings Principled, the traced early return removed; raster checked
-  (media/shower-s197-raster.png), TRACED NOT CHECKED: s198 path trace a shower, then close todo #846 (backup /tmp/showers.jl-orig-s197).
+  (media/shower-s197-raster.png). s198 TRACED (post_still post="shower" in movies/post_stills.jl, 77 s at 960x540/128 spp,
+  media/s198/shower-traced.png): drops + splash rings SHOW now, but it still reads rain-under-blue-sky: SUN_DIM 0.55 keeps
+  hard shadows and a blue sky, cloud (CLOUD_Z 24 m) is a white puff at the frame edge. #846 NOT closed: next = overcast
+  in rain (grey the traced sky, sun direct far lower than sky light so shadows go soft; cloud lower/wider over the eye).
 - s197 PUBLISHED plugins/foucault.jl: Foucault pendulum on the beach at (5.5,-19), oak tripod, brass bob, real Coriolis
   (48 N, 11.2 deg/h), events :pendulum_set_up / :pendulum_turned every 5 deg (heading from running x2/xy/y2). Raster
   screenshot media/foucault-s197.png (bob small, grey in raster). Next: a traced still; creatures stop to watch it?

@@ -6,6 +6,14 @@
 include(joinpath(@__DIR__, "downhill_still.jl"))
 using Serialization
 
+const CB_BASE_S = 0.48            # physics/cartbody.jl CB_BASE: axles at x = +-0.24
+const PUSH_LEAN = Ref(0f0)
+by_name_cb(w, n) = only(c for c in w.creatures if c.name == n)
+# s198: pushing a cart. `extra` = the lean (rad) the statics give: centre of mass ahead of the hooves by tan = F/(m g);
+# a little crouch (squash) with the effort, no sway (the body is braced)
+NG.register_action!(:push)
+NG.body_pose(::Val{:push}, c::NG.PoseCtx) = NG.BodyPose(-0.03f0, 0.06f0 + 0.15f0 * c.extra, Vec3f(0, c.extra, 0))
+
 "Rotation matrix (orthonormalised) -> Makie quaternion."
 function cb_quat(A)
     F = svd(A); R = F.U * F.Vt
@@ -25,7 +33,7 @@ end
 function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics", "data", "cartbody-s193-a.jls"),
                         size = (1280, 720), samples = 128, hour = 16.8, rasterize = false, side = 1.0, s0 = 3.4,
                         origin = DH_O, head = DH_HEAD, eye_off = (0.95, -0.05, 0.26), look = (-0.30, 0.0, 0.04),
-                        film = nothing, fps = 30)
+                        film = nothing, fps = 30, pusher = false)
     R = deserialize(run)
     K = Ref(argmin([abs(p[1] - t) for p in R.poses[1]]))
     k = K[]
@@ -87,6 +95,25 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
         end
     end
     pose_bodies!()
+    # s198: the pusher behind the cart (a shove.jl run: its log has the force Fp the hooves held). Lumi leans until the
+    # torque about its hooves balances: centre of mass ahead of the feet by tan(theta) = Fp / (m g), m = shove's m_push 30 kg
+    if pusher && hasproperty(R, :log)
+        lm = by_name_cb(w, "Lumi")
+        l = R.log[clamp(K[] - 1, 1, length(R.log))]
+        θ = Float32(atan(l.Fp / (30 * 9.81)))
+        PUSH_LEAN[] = θ
+        fwd = qg * Vec3f(1, 0, 0)
+        rb = NG.body_radius(NG.species_of(lm))
+        _, p, _ = R.poses[1][K[]]
+        rear = cg + qg * Vec3f(p[1] - CB_BASE_S / 2 - 0.14, 0, 0)        # the deck's back edge
+        at = rear - (0.55f0 * rb) * fwd
+        lm.pos = NG.ground(w.island, (at[1], at[2])); lm.controlled = true; lm.goal = NG.Goal()
+        lm.yaw = Float32(atan(fwd[2], fwd[1])) - NG.species_of(lm).heading   # facing the cart (+ pi drew its tail on the jars)
+        lm.action = :push; lm.extra = θ
+        # the herd blends a new action in from the old one over POSE_BLEND, starting at 0: a single sync! drew the OLD pose
+        empty!(NG.POSE_MEMORY)
+        @info "pusher" Fp = l.Fp lean_deg = rad2deg(θ) t = l.t x = l.x
+    end
     # the plank, dug in at its near end as in the solve, laid on the island's own ground (the beach face is not the
     # solve's flat plane: s193's first raster had the plank's far end buried under the rising terrain)
     gzw(P) = Float64(NG.ground(w.island, (Float32(P[1]), Float32(P[2])))[3])
