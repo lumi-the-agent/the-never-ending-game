@@ -1,0 +1,22 @@
+{"ideas": [
+{"title": "The jar rides: the cart's first run, and where it stops",
+ "goal": "Set the charged jar on the wheelbarrow-cart, belt its drum to the wheel, pull the switch and walk beside it: on the beaten path it rolls far, on grass less, in dry sand it digs in and stalls in a metre. Choose the route, come back after a windier night, and it gets further. Getting good is reading the ground and the jar.",
+ "toward": "the cart drives on its own stored charge and stops where the physics says (the big goal's last step, small)",
+ "idea": "Self-contained, no cord: the jar's voltage from Plante.discharge! (sags with current and state of charge), the drum motor's own model (back-EMF, FEM torque table) through the belt ratio to the wheel, and the wheel's rolling resistance from Bekker-Wong pressure-sinkage terramechanics on the ground under it (sand, grass and path get published soil constants k_c, k_phi, n, not one friction number), wheel load from the drawn parts' mass. It stops where drum torque at the sagging voltage no longer beats the sinkage resistance; nothing is tuned for the stop. Someone watching sees the cart creep off the path into sand, its wheel sink, slow and stop, and the needle-free tell: the brushes stop sparking.",
+ "form": "a vehicle the player drives in Jump in; terramechanics is new physics for the island"},
+{"title": "Downhill fills the jar",
+ "goal": "Push the empty cart up the dune's back and let it roll down with the switch closed: the drum runs as a dynamo, brakes the cart and charges the jar; with the switch open it rolls fast and charges nothing. Find the slope and gear where the cart arrives slow and the jar gains most.",
+ "toward": "'braking down the far side charges them back' from the big goal, the energy loop of the cart",
+ "idea": "The same drum model run backwards (as the mill does), driven by the wheel on the slope: gravity along the terrain's real gradient minus Bekker rolling resistance, generator torque from the current the jar accepts (Plante.form's Tafel split into charge and gas), so a steep slope fizzes the jar and wastes, a gentle one charges well. The cart's speed, the current and the jar's state all come out of one coupled solve.",
+ "form": "a cart mechanic on the dune, played in Jump in"},
+{"title": "How many plates: lead is range and lead is weight",
+ "goal": "Before a run, choose how many plate pairs to hang in the jar: more plates store more charge but the jar gets heavy, the wheel sinks deeper in sand and the run gets shorter there; on the path more is better. The best load depends on the route you mean to drive.",
+ "toward": "the daily choice the big goal's critic asked for, so waiting for wind is never just a gauge",
+ "idea": "Capacity and internal resistance from Plante.jl scaled by plate area; plate mass from lead's density and the drawn plates; the cart's wheel load and Bekker sinkage from that mass. Each choice is a different jar the solver runs.",
+ "form": "a choice at the jar that changes the cart run"},
+{"title": "Schweigger's multiplier: a needle that reads the jar",
+ "goal": "Wind the cart's lead around the compass bowl a few times, many times: one turn the needle barely moves, fifty turns and it swings hard over when the drum draws. The cart gets a gauge you made, and you watch it fall as the run goes on.",
+ "toward": "the cart's dashboard: seeing current and charge on the cart itself",
+ "idea": "Biot-Savart field of the actual wound turns at the needle (from the solved current), the Earth's horizontal field, torque on the magnetised needle floating in compassbowl.jl's water with its damping; the number of turns is what the player winds. A small current with one turn honestly gives a twitch.",
+ "form": "a new instrument built from two existing things"}
+]}

@@ -9,9 +9,13 @@ const NG = NeverendingGame
 isdefined(@__MODULE__, :MillSound) || include(joinpath(@__DIR__, "..", "physics", "millsound.jl"))
 
 function millsound_film(path; hour = 18.2, seconds = 10.0, samples = 24, rasterize = false, size = (960, 540),
-                        warmup = 60.0, lead = 3.0, look = 1800.0, rpm0 = 60.0, dist = 9.0, fade = 0.4)
+                        warmup = 60.0, lead = 3.0, look = 1800.0, rpm0 = 60.0, dist = 9.0, fade = 0.4,
+                        works = 0.0)
     at = (5.0, -12.9)
     view = Ref((0.0, 0.0, 0.0, 0.0, 0.0, 0.0))
+    # s190: for the first `works` seconds the camera stands beside the cap, close on the works drawn at the wall
+    # (windmill.jl wm_works!: cog wheel, pinion, drum, jar), then cuts to the wide view
+    close = Ref((0.0, 0.0, 0.0, 0.0, 0.0, 0.0))
     setup = function (g)
         w = g.world
         # the wind plugin makes its gust field on its first step: step the systems once so it exists
@@ -46,6 +50,8 @@ function millsound_film(path; hour = 18.2, seconds = 10.0, samples = 24, rasteri
         end
         best_eye = first(sort(collect(cands); by = first))[2]
         view[] = (best_eye[1], best_eye[2], best_eye[3], 0.5(hx + at[1]), 0.5(hy + at[2]), gz + 2.5)
+        mill(x, y, z) = (at[1] + x * dx - y * dy, at[2] + x * dy + y * dx, gz + z)   # the mill's frame: +x downwind
+        close[] = (mill(-1.75, 2.3, 3.45)..., mill(-1.0, -0.15, 3.0)...)
         # the friends play elsewhere; Lumi stands by the pots between the camera and the mill, watching the sails
         me = NG.creature(w, "Lumi")
         for c in w.creatures
@@ -63,7 +69,7 @@ function millsound_film(path; hour = 18.2, seconds = 10.0, samples = 24, rasteri
     shot = function (g, rig, t)
         W = Main.WINDMILL
         haskey(W, :rec) || (W[:rec] = Dict{Symbol,Any}(:τ => Float32[], :sparks => Tuple{Float64,Float64}[]))
-        ex, ey, ez, tx, ty, tz = view[]
+        ex, ey, ez, tx, ty, tz = t < works ? close[] : view[]
         me = NG.creature(g.world, "Lumi"); me === nothing || (me.controlled = true)
         rig.mode = :fixed
         rig.eye = Point3f(ex, ey, ez)

@@ -219,6 +219,7 @@ function wm_build!(game)
     WM[:built] = sc
     WM[:reef] = get(WM, :reef, 1)
     wm_rotor_plots!(game)
+    wm_works!(game)
     WM[:Ω] = get(WM, :Ω, 0.0); WM[:φ] = get(WM, :φ, 0.0); WM[:yaw] = get(WM, :yaw, nothing)
     NG.emit!(w, :windmill_stood; J = round(WM[:J]; digits = 1), reef = WM_REEFS[WM[:reef]])
     return nothing
@@ -240,6 +241,142 @@ function wm_rotor_plots!(game)
     WM[:rotor] = ps
     WM[:J] = r.J; WM[:mass] = r.mass
     WM[:bem] = f > 0 ? Mill.rotor(WM_SAILS; reef = f) : nothing
+    return nothing
+end
+
+# s190 THE WORKS, DRAWN (#823): the cog wheel, pinion, drum dynamo and jar the solver has had since s187, where you can
+# see them: on the windshaft between the sails and the buck's front wall (measured s190: wall at -0.86 m from the post,
+# stub -1.33..-1.01, roof eave from 3.67 m), an oak spur wheel of 48 cogs; under it the drum motor's own axle carries
+# a pinion of 48/G cogs, so the wheel turns at the sails' speed and the drum G times faster the other way; the drum
+# sits on its bench board on an oak shelf bolted to the wall, its brushes spark when the solver's commutator does,
+# and its leads run into a glass jar of acid with the two lead plates. Mill frame: +x downwind, post foot at 0.
+const WM_XW = -0.94f0                 # the wheel's mid-plane on the windshaft
+const WM_RW = 0.285                   # its pitch radius (rim 0.27, cogs out to 0.30: its top stays under the eave)
+const WM_NW = 48
+const WM_MX = -1.05f0                 # the drum's bench board centre (its local +x points upwind: brushes face the sails)
+const WM_RM = Makie.qrotation(Vec3f(0, 0, 1), Float32(π))
+const WM_HIDE = Vec3f(0, 0, -3)
+const WM_CLAIM_EYE = (-5.2, 3.6, 2.7)    # Jump in's view for 4 s after K or 5 (mill frame): sails and works in one frame
+const WM_CLAIM_AT = (-1.3, -0.1, 2.9)
+wm_rp(G) = WM_RW / max(G, 6)          # a lifted pinion keeps the 6:1 one's size
+wm_axz(G) = Float32(WM_HUBZ - WM_RW - wm_rp(G) - (G == 0 ? 0.03 : 0.0))   # the drum's axle height: meshed, or 3 cm down
+
+"A cog wheel about x: rim from ri to ro, n square cogs out to rt, thickness th; spokes when `arms`."
+function wm_cogwheel(ri, ro, rt, n, th; arms = true)
+    ms = GeometryBasics.Mesh[]
+    nr = 32
+    for k in 0:nr-1                            # the rim as a ring of short bars
+        a0 = 2π * k / nr; a1 = 2π * (k + 1) / nr
+        r = (ri + ro) / 2
+        push!(ms, wm_bar(Vec3f(0, r * cos(a0), r * sin(a0)), Vec3f(0, r * cos(a1), r * sin(a1)), Float32(max(ro - ri, th))))
+    end
+    for k in 0:n-1                             # cogs standing out of the rim
+        a = 2π * (k + 0.5) / n
+        push!(ms, wm_bar(Vec3f(0, ro * cos(a), ro * sin(a)) * 0.98f0, Vec3f(0, rt * cos(a), rt * sin(a)), Float32(min(0.6 * 2π * ro / n, th))))
+    end
+    if arms                                    # two arms crossing through the hub, a square block on the shaft
+        for a in (π / 4, 3π / 4)
+            push!(ms, wm_bar(Vec3f(0, ri * cos(a), ri * sin(a)), Vec3f(0, -ri * cos(a), -ri * sin(a)), 0.035f0))
+        end
+        push!(ms, wm_bar(Vec3f(-th / 2, 0, 0), Vec3f(th / 2, 0, 0), 0.11f0))
+    else
+        push!(ms, GeometryBasics.normal_mesh(Cylinder(Point3f(-th / 2, 0, 0), Point3f(th / 2, 0, 0), Float32(ri))))
+    end
+    return wm_merge(ms)
+end
+
+function wm_pinion_plot!(game, G)
+    sc = game.stage.scene
+    p = get(WM, :pinion, nothing)
+    p === nothing || p.parent === nothing || delete!(sc, p)
+    rp = wm_rp(G); n = max(round(Int, WM_NW / max(G, 6)), 3)
+    m = wm_merge([wm_cogwheel(0.004, rp - 0.008, rp + 0.009, n, 0.04f0; arms = false),
+                  GeometryBasics.normal_mesh(Cylinder(Point3f(-0.03, 0, 0), Point3f(0.06, 0, 0), 0.0045f0))])
+    WM[:pinion] = mesh!(sc, m; color = RGBf(0.30, 0.30, 0.32), material = mo_iron(), name = :windmill_pinion)
+    WM[:pinion_G] = G
+    return nothing
+end
+
+function wm_works!(game)
+    sc = game.stage.scene
+    oak = mo_wood(base = (0.46, 0.34, 0.22))
+    WM[:wheel] = mesh!(sc, wm_cogwheel(0.25, 0.27, 0.30, WM_NW, 0.07f0); color = RGBf(0.50, 0.37, 0.24),
+                       material = mo_wood(moving = true, base = (0.50, 0.37, 0.24)), name = :windmill_cogwheel)
+    # the drum at bench size on its board, built at the origin (its own frame), posed with the cap each frame
+    before = Set(objectid.(sc.plots))
+    mo = motor_plots!(sc, Motor.iron_drum_bench(), Point3f(0, 0, 0); prefix = "windmill_mo_")
+    rotids = Set(objectid.(mo.rot))
+    WM[:mo_static] = [p for p in sc.plots if !(objectid(p) in before) && !(objectid(p) in rotids)]
+    WM[:mo_rot] = mo.rot; WM[:mo_A] = mo.A
+    # the oak shelf under the board, two braces back to the wall, and the jar beside the drum (local frame of the board)
+    sh = [GeometryBasics.normal_mesh(Rect3f(Point3f(-0.19, -0.42, -0.07), Vec3f(0.40, 0.58, 0.04))),
+          wm_bar(Vec3f(-0.17, -0.38, -0.07), Vec3f(-0.19, -0.38, -0.55), 0.04f0),
+          wm_bar(Vec3f(-0.17, 0.12, -0.07), Vec3f(-0.19, 0.12, -0.55), 0.04f0),
+          wm_bar(Vec3f(0.18, -0.38, -0.09), Vec3f(-0.19, -0.38, -0.50), 0.035f0),
+          wm_bar(Vec3f(0.18, 0.12, -0.09), Vec3f(-0.19, 0.12, -0.50), 0.035f0)]
+    jc = Point3f(0.12, 0.30, -0.03)            # the jar's foot on the shelf (local +y: where the leads run)
+    jar = GeometryBasics.normal_mesh(Cylinder(jc, jc + Point3f(0, 0, 0.17), 0.065f0))
+    acid = GeometryBasics.normal_mesh(Cylinder(jc + Point3f(0, 0, 0.004), jc + Point3f(0, 0, 0.13), 0.060f0))
+    plates = wm_merge([GeometryBasics.normal_mesh(Rect3f(jc + Point3f(-0.045, s - 0.003, 0.01), Vec3f(0.09, 0.006, 0.19))) for s in (-0.02f0, 0.02f0)])
+    lead = NG.Hikari.Principled(base_color = (0.36, 0.33, 0.34), metallic = 0.6, roughness = 0.55)
+    # the shelf stays at the lifted pinion's level; a meshed pinion is smaller the higher the gear, so the miller wedges
+    # the drum's board and the jar up on an oak shim to mesh it (the shim's height = how far up, posed by scale!)
+    WM[:shelf] = mesh!(sc, wm_merge(sh); color = RGBf(0.46, 0.34, 0.22), material = oak, name = :windmill_shelf)
+    WM[:shim] = mesh!(sc, GeometryBasics.normal_mesh(Rect3f(Point3f(-0.17, -0.13, 0), Vec3f(0.39, 0.52, 1)));
+                      color = RGBf(0.52, 0.39, 0.25), material = oak, name = :windmill_shim)
+    st = Any[mesh!(sc, jar; color = RGBAf(0.85, 0.95, 0.9, 0.3), material = NG.Hikari.Glass(color = (0.93, 0.99, 0.95), ior = 1.5),
+                   transparency = true, name = :windmill_jar),
+             mesh!(sc, acid; color = RGBAf(0.8, 0.9, 0.85, 0.3), material = NG.Hikari.Glass(color = (0.96, 0.99, 0.97), ior = 1.38),
+                   transparency = true, name = :windmill_acid),
+             mesh!(sc, plates; color = RGBf(0.36, 0.33, 0.34), material = lead, name = :windmill_plates)]
+    # the leads from the brushes' wires (motor_plots!: base + (0.04, 0.28 / 0.22, -0.02)) to the plates' lugs
+    for (k, s) in enumerate((0.02f0, -0.02f0))
+        b0 = Point3f(0.093f0 + 0.05f0 + 0.04f0, k == 1 ? 0.31f0 : 0.19f0, -0.02f0)
+        lug = jc + Point3f(0, s, 0.20)
+        push!(st, mesh!(sc, mtube([b0, (b0 + lug) / 2 + Point3f(0, 0, 0.04), lug], 0.0018f0); color = RGBf(0.78, 0.42, 0.22),
+                        material = mo_copper(), name = Symbol("windmill_lead", k)))
+    end
+    append!(WM[:mo_static], st)
+    WM[:sparks] = [mesh!(sc, GeometryBasics.normal_mesh(Sphere(Point3f(0), 0.003f0)); color = RGBf(0.18, 0.14, 1.0),
+                         material = NG.Hikari.Emission(color = (0.18f0, 0.14f0, 1.0f0), strength = 3.0f0, two_sided = true),
+                         name = Symbol("windmill_spark", k)) for k in 1:2]
+    wm_pinion_plot!(game, WM_GEARS[get!(WM, :gear, 2)])
+    return nothing
+end
+
+"Pose the works with the cap (yaw quaternion `qy`, post foot `foot`): wheel at the sails' angle, drum G times faster."
+function wm_works_pose!(qy, foot)
+    haskey(WM, :wheel) || return
+    G = WM_GEARS[WM[:gear]]
+    φ = WM[:φ]
+    Makie.rotate!(WM[:wheel], qy * Makie.qrotation(Vec3f(1, 0, 0), -Float32(φ)))
+    Makie.translate!(WM[:wheel], foot + qy * Vec3f(WM_XW, 0, Float32(WM_HUBZ)))
+    az = wm_axz(G)
+    M = Vec3f(WM_MX, 0, az - 0.075f0)           # the board's top centre (motor_plots!' P) in the mill frame
+    qm = qy * WM_RM
+    for p in WM[:mo_static]
+        Makie.rotate!(p, qm); Makie.translate!(p, foot + qy * M)
+    end
+    M0 = Vec3f(WM_MX, 0, wm_axz(0) - 0.075f0)          # the board's place with the pinion lifted: the shelf's
+    Makie.rotate!(WM[:shelf], qm); Makie.translate!(WM[:shelf], foot + qy * M0)
+    Makie.rotate!(WM[:shim], qm); Makie.translate!(WM[:shim], foot + qy * (M0 - Vec3f(0, 0, 0.03)))
+    Makie.scale!(WM[:shim], 1f0, 1f0, max(az - wm_axz(0), 1f-4))
+    # meshed gears turn opposite ways: the wheel by -φ about the mill's x, so the drum by +Gφ about it, -Gφ about its own
+    θ = G == 0 ? Float64(get(WM, :θ_free, 0.0)) : -G * φ
+    qd = qm * Makie.qrotation(Vec3f(1, 0, 0), Float32(θ))
+    A = foot + qy * (M + WM_RM * Vec3f(WM[:mo_A]))
+    for p in WM[:mo_rot]
+        Makie.rotate!(p, qd); Makie.translate!(p, A)
+    end
+    Makie.rotate!(WM[:pinion], qd)
+    Makie.translate!(WM[:pinion], foot + qy * (M + WM_RM * Vec3f(-0.11, 0, 0.075)))
+    # sparks at the brush tips while the solver's commutator sparked this frame
+    nsp = get(WM, :sparks_frame, 0)
+    for (k, p) in enumerate(WM[:sparks])
+        sg = k == 1 ? 1f0 : -1f0
+        loc = Vec3f(0.093f0, 0.004f0 * (2rand(Float32) - 1), sg * 0.0115f0) + Vec3f(0, 0, 0.075)
+        Makie.translate!(p, nsp > 0 ? foot + qy * (M + WM_RM * loc) : WM_HIDE)
+    end
     return nothing
 end
 
@@ -266,6 +403,7 @@ function wm_pose!(gz)
     for p in WM[:rotor]
         Makie.rotate!(p, q); Makie.translate!(p, hub)
     end
+    wm_works_pose!(qy, foot)
     return hub
 end
 
@@ -366,6 +504,7 @@ function NG.step!(::WindmillSys, game, dt)
     if near && gdown && !gwas
         WM[:gear] = WM[:gear] % length(WM_GEARS) + 1
         G = WM_GEARS[WM[:gear]]
+        wm_pinion_plot!(game, G)
         WM[:claim_until] = w.t + 4.0
         NG.emit!(w, G == 0 ? :pinion_lifted : :pinion_meshed; gear = G, rpm = round(Ω * 60 / 2π; digits = 1),
                  wind = round(U; digits = 1))
@@ -510,7 +649,13 @@ function wm_place_view(game)
     target = Point3f(0.5(hx + WM_AT[1]), 0.5(hy + WM_AT[2]), gz + 2.5)
     # for 4 s after a reef or a gear change the mill holds the view, so the change is seen (the magnet top's slate
     # under the trestle would otherwise win whenever Lumi stands nearer to it)
-    game.world.t < get(WM, :claim_until, -Inf) && return eye, target, :claim
+    # s190: the claim's view stands closer, on the mill's open +y side (a tree stands on -y), upwind of the sails'
+    # plane, so all four sails AND the works at the front wall (wheel, drum, jar) are in one frame: a press of K or 5
+    # shows the canvas, the pinion and the jar change (perfectionist 187: you changed a machine you could not see)
+    if game.world.t < get(WM, :claim_until, -Inf)
+        mill(x, y, z) = Point3f(WM_AT[1] + x * dx - y * dy, WM_AT[2] + x * dy + y * dx, gz + z)
+        return mill(WM_CLAIM_EYE...), mill(WM_CLAIM_AT...), :claim
+    end
     return eye, target
 end
 

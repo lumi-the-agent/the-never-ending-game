@@ -1,7 +1,7 @@
 # The cart takes the dune
 
-Goal: (critic's pick s178, round 3: surprise 6 fun 7 real 6 toward 9) The player lays the plank road from the pots over the crest of the dune and rides the cart up with Lumi aboard: whether it reaches the top depends on the road's steepest stretch, the pulley and how far the pots have been drained; over the top the motor holds it back and charges them again. You plan the road to get over with the least charge spent and win back the most on the far side, and the pots' state carries over to the next day.
-Next: (s178: regen falls out of the motor; the beach face slips the belt; the pots are too big for charge to matter, so the descent is about SPEED first) the road down the SE line of the beach face (survey a fan of headings; avoid the footprint sand at x 3.6-6.6, y -17.4..-14.4), a belt tensioner the player sets, the cart drawn along a bent road (parts' rotations composed with the cart's yaw and pitch: ~12 parts in ck_draw!); then Lumi seated on the deck, hand on a lever (free / to the pots / strap). The charge count waits for the Plante plates.
+Goal: (passed s190 'Downhill fills the jar', round 2: surprise 5 fun 6 real 7 toward 8) Push the empty cart up the dune's back and let it roll down with the switch closed: the drum runs as a dynamo, brakes the cart and charges the jar; switch open, it rolls fast and charges nothing. The player finds the slope and gear where the cart arrives slow and the jar gains most: a steep run pushes hard and the jar fizzes (Tafel split into gas), a gentle one stores. Earlier goal (s178): the cart takes the dune on the plank road.
+Next: s190 physics/downhill.jl: full jars fizz (16%: 28% kept), half-drained drink (97%) and brake harder; the real SE beach face (20-25%, 7 m) SLIPS THE BELT and the cart swims. NEXT: a road laid diagonally across the face (survey headings for a 6-10% line 10+ m long), then the cart on jars in the game (cartcord.jl Sim with Downhill's jar_step! as its source, jars drawn on the deck, switch in Jump in), and a film: the same road with the jar full (bubbles, fast) and low (quiet, slow).
 
 ## Why the critic did not pass it yet (s178)
 real 6: 'it brakes itself' takes the player's hand off the moment most fun to judge; laying planks must be real building
@@ -61,3 +61,39 @@ cartcord Sim as published (6:1 cogs, belt 15 -> 40 mm = 16:1, 6 pots, a 3 m cord
   (open, or the belt slipping), which decides whether the cart stops before the sea. The charge game needs a SMALL
   store: the Plante plates (a few forming cycles hold ~0.1-1 Ah = 360-3600 C, where 4 C back is 1-10%). Build the
   descent as a ride with speed at stake first; the charge count waits for the plates.
+
+## s190: the cart on three LEAD JARS rolling down (physics/downhill.jl, Downhill.survey(), 20 s from rest, belt 15->40 mm)
+Three formed jars (6.15 V, plates of the mill's jar, start FULL) instead of six pots: on the level the cart now does
+46 cm/s at 0.94 A (the pots gave 15). Downhill, circuit closed (6:1 cogs, 16:1 overall):
+- 4%: still drives (+0.10 A), 68 cm/s. 6%: turns over, 80 cm/s, 1.0 C into the plates, 0.66 C gas (60% kept).
+- 8%: held at ~1.0 m/s (open: 1.3 m/s and speeding up), 2.2 C into the plates, 1.4 C gas (61% kept).
+- 12%: 1.32 m/s, 3.0 C kept, 6.9 C gas (31%). 16%: 1.48 m/s (open: 4.9 m/s, a runaway), 5.0 C kept, 12.6 C gas (28%).
+- 10:1 cogs: slower everywhere (8%: 46 cm/s, still drawing); 12%: 2.1 C kept of 3.7 (57%) at 63 cm/s.
+THE PLAYER'S TRADE, from the Tafel split alone: steep and low gear = more charge but most of it fizzes away and the
+cart arrives fast; gentle (6-8%) keeps 60%; a higher gear moves the good slope steeper and arrives slower.
+CAVEAT: the jars start FULL, so 'held' only gets back what the run drew (+0.00 mAh net), the rest forms the plates
+deeper. NEXT: start them part-drained (after a level run), then the same fan; then the cart on jars in the game.
+- s190 PART-DRAINED (drain = 0.5 first, at 0.5 A; 6:1): the jars TAKE the charge: 8% 4.0 C kept / 0.2 C gas, 12% 10.9 / 0.4,
+  16% 18.5 C kept / 0.5 C gas (97%, +4.8 mAh held), and the hungry jars BRAKE HARDER (16%: 1.19 m/s vs 1.48 m/s full).
+  So the state of charge decides both: a full jar fizzes and lets the cart run, a low one drinks and holds it back.
+  The moment to film: the same slope twice, jar full (bubbles, fast) vs jar low (quiet, slow, charging).
+- s190 THE REAL SE BEACH FACE (ground sampled in the sandbox every 0.5 m from (1.0,-14.72), 30 deg east of south: 1.05 m
+  -> -0.29 m in 7 m, 20-25% in the middle, then the sea): 3 jars, 6:1, belt T0 40 N: THE BELT SLIPS at 5.6 s and the
+  cart reaches the water at 2.2 m/s; the run nets ~0 (3.1 C drawn starting, 2.2-3.1 C back). Open circuit it does not
+  even start (the drum's drag holds it on the 6% top). 10:1: slips at 8.2 s, 2.0 m/s. So the island's face is TOO SHORT
+  AND STEEP: the player must lay the road ACROSS it (diagonal halves the grade, doubles the length) or tension the belt.
+  That is the game: where you lay the road down decides whether the jar drinks or the cart swims.
+- s190 FAN OF HEADINGS from (1.0,-14.72) (0.5 m samples to the waterline): -160 deg (20 deg south of west) is the long
+  gentle line: 11.5 m, 1.16 m drop, 3 m flat top then 10-15% (steepest 20%). Half-drained 3 jars, 6:1, T0 40: drives the
+  flat top (8.2 C drawn), then charges 4.5 C back (0.15 C gas), 1.17 m/s at the water, net -0.97 mAh; the belt slips a
+  moment at the steep end (not at T0 80). Full jars: 3.5 C kept, 0.7 C gas. So the island's longest descent PAYS BACK
+  ~55% of the run, it does not fill the jar: the road must start ON the slope (no flat run-in), or be longer.
+- s190 STARTING ON THE SLOPE (the -160 line from its 3 m mark, 8.2 m to the water, T0 80 N): half-drained 6:1: +0.57 mAh net
+  (4.35 C kept, 2.44 C drawn pulling away, 0.15 C gas), 1.17 m/s at the water. 10:1: +0.50 mAh and arrives at 0.58 m/s.
+  Full jar 6:1: +0.0 net, 1.07 C gas, 1.34 m/s. THE FIRST DESCENT THAT FILLS THE JAR on the island's real ground; the
+  higher gear brings the cart down at half the speed for nearly the same charge. Road: start at (1.0,-14.72) + 3 m along
+  -160 deg, run 8 m to the waterline.
+- s190 LATE, CHECKED IN THE SANDBOX: the -160 deg line runs INTO THE BEACH HUT and the pier's boards (both cameras of
+  movies/downhill_still.jl pose_jar_cart! ended inside them). The survey sampled only the ground: next, survey headings
+  that also clear every structure (beachhut, pier, workshop, props: EXTRA_SOLIDS and the plugins' *_AT/*_SPOT), then pose
+  the jar cart there (movies/downhill_still.jl: cart pitched by the ground, three jars in series on the deck) and look.

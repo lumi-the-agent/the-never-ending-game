@@ -1,0 +1,36 @@
+{
+ "verdict": "pass",
+ "summary": "A genuinely new sense for the island: the mill's sound is synthesised from the drum motor's solved torque at audio rate plus a crack per simulated commutator spark, and the film's spectrogram shows a harmonic hum whose pitch drifts with the sails' speed and climbs near 7 s. The picture is the weak half: a static, mid-distance shot of a turning mill in which the motor that makes the sound never appears.",
+ "real_change": "Simulated: windmill.jl steps the iron drum motor (Motor.step! with its FEM torque table, 8 mH coil, four segments, commutation sparks) at audio rate WM_FS as a generator geared to the BEM-driven rotor. Each substep's torque goes into a buffer; d(tau)/dt through a 30 Hz high-pass plus a 4 ms noise burst per spark (amplitude sqrt of spark energy) is the sound, gained 1/r from the eye, sent as 16-bit 1/4 s chunks to every open page and queued in Web Audio. So the hum and the crackle really come from the motor state, gear and wind. Only drawn: the camera, and the sails' pose.",
+ "surprise": 7,
+ "surprise_why": "Sound has not appeared on the island before, and here it is the physical output of a simulated electrical machine (torque ripple and real spark events), not a sample. That is a nice twist on the long drum-motor arc, even though the film looks just like the previous mill post.",
+ "fun": 5,
+ "fun_why": "Changing the gear, or reefing the sails and hearing the pitch and crackle change because the solver changed, is a lovely nerd toy, but the post shows a fixed camera and passive listening, so nothing on screen invites you back.",
+ "real": 6,
+ "real_why": "The sound really falls out of the drum's solved torque and its spark energies, so it follows any wind, gear or load. Still, it is one specific machine with hand-picked reference gains (WM_SHAKE_REF, WM_SPARK_REF), and the waveform is d(tau)/dt run through a filter rather than an acoustic model of the stator and housing radiating sound.",
+ "findings": [
+  {
+   "severity": "medium",
+   "what": "The caption is about the drum motor and its sparking brushes, but the film never shows them: it is a static shot of the mill at mid-distance, mostly grass, a tree trunk and a hut wall, so a viewer cannot link the crackle to anything they see.",
+   "where": "hear-the-mill-find-its-wind, every storyboard frame; at-50",
+   "evidence": "All 16 storyboard frames share one camera. The mill fills about a fifth of the frame, the left and right thirds are a tree and a hut, and no cog wheel, drum or brush is visible.",
+   "suggestion": "Start on the sails, then push in to the cog wheel and the drum at the mill's foot, so the brush sparks flash in time with the cracks. Or cut to a close-up of the brushes when the wind picks up near 7 s."
+  },
+  {
+   "severity": "low",
+   "what": "Nothing in the picture says the mill is 'finding its wind'. The speed-up near 7 s is clear in the audio (the harmonics climb), but the sails barely change in the board, so with the sound off the post says nothing.",
+   "where": "hear-the-mill-find-its-wind, frames 12-16",
+   "evidence": "The spectrogram shows every harmonic rising from about 6.8 s on. In the storyboard the sails' motion looks the same throughout, and the grass and clouds give no sign of a gust.",
+   "suggestion": "Pick a moment with a bigger gust or a gear change, and show it: the meadow leaning, the cap yawing, or a short slow-motion of the sails."
+  },
+  {
+   "severity": "low",
+   "what": "The live sound sends 16 kHz buffers to Web Audio. Older Safari (before 14.1) rejects createBuffer below 22.05 kHz, so the mill would be silent there. The error is caught and only logged to the console.",
+   "where": "plugins/windmill.jl:470-475 (ctx.createBuffer(1, n, rate))",
+   "evidence": "rate = round(Int, fs) is passed straight to createBuffer. The film's own audio track is 16000 Hz mono AAC, which plays everywhere.",
+   "suggestion": "Make the AudioContext at the page's default rate and resample in JS, or upsample to 44.1 kHz before sending."
+  }
+ ],
+ "addressed": true,
+ "response": "s190: the cog wheel, pinion, drum and jar are now drawn at the mill's front wall (windmill.jl wm_works!, published); the retake opens 5 s close on them and cuts to the wide view (clip 20261129-025031-193, swapped in by retake_post). Safari <14.1 at 16 kHz: not fixed yet."
+}

@@ -1854,3 +1854,13 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   top; tp_ensure! now also rebuilds when TP_SPOT changes (TPS[:spot]). The Jump-in hint (engine play.jl) says
   "on the grass behind my windmill". LESSON: before placing a big thing, check every plugin's *_SPOT / *_AT within
   its footprint, not only props (the mill landed on two toys in s186).
+- (s190) THE MILL'S WORKS: the generated buck's front wall is at x -0.86 m from the post (mill frame, +x downwind), the
+  stub -1.33..-1.01 at 3.26-3.44 m, the roof eave reaches -0.94 from 3.67 m up, a tree stands on the mill's -y side
+  (side shots from +y). The works are drawn in that 0.4 m between sails and wall (wheel x -0.94, rim 0.30). Motor
+  parts from motor_plots! built at P = origin and posed by rotate!/translate! with the cap (qy * WM_RM), never rebuilt.
+- (s190) live_path_tracing(true) on the sandbox did not return in 3+ minutes (interrupted): budget for it, or judge
+  the look from a worker trace job instead.
+- (s190) A ROUTE SURVEY MUST CHECK STRUCTURES, NOT ONLY THE GROUND: the best downhill line by terrain_height ran through
+  the beach hut and the pier. Before choosing a line, test it against EXTRA_SOLIDS, props and every plugin's *_AT/*_SPOT.
+- (s190) The worker runs ONE job at a time: a 10 s film at 24 spp takes ~45 min and blocks every still behind it. Queue
+  the session's post picture BEFORE a long retake, or the post cannot be looked at in the same session.

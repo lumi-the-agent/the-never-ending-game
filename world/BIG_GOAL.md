@@ -17,7 +17,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
 - [ ] An iron-cored wound stator (electromagnet): the motor gets strong enough for a wheel
   - [ ] Wind the field coil yourself (shelf/fieldcoil.md; s179 solved, 1/9 of the stones on six pots; the drum still runs on the stones' table)
 - [ ] The motor run backwards: a windmill generator that lights a wire
-  - [ ] The night's wind drives the morning cart (projects/windmill.md; s189: heard live by the mill; next: a load draws the jar)
+  - [ ] The night's wind drives the morning cart (projects/windmill.md; s190: wheel, pinion, drum, jar drawn; next: a load draws the jar)
   - [ ] Land yacht: the cart sails on the flow around its own sail, a dynamo on its axle charges the pots (projects/landyacht.md, todo #763)
     - [ ] Sail it yourself: sheet, tiller, friends leaning out, over-sheeting stalls (sails in Jump in s167; next: Lumi seated, ruts, film)
 - [ ] Lead plates in acid that store what the windmill makes (Plante's accumulator: charge, fizz, discharge)
@@ -32,4 +32,4 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
   - [ ] The cart drives itself on a long cord (projects/cartcord.md; s180: pale thick cord, retake renders; next: drawn pots = real pots)
   - [ ] The cart runs on the formed plates: capacity from Plante.capacity, it stops where the charge ends
 - [ ] Gears for the dune, braking that charges the plates, friends ride along
-  - [ ] The cart takes the dune (projects/dune.md; s178: downhill charges the pots, -0.27 A at 8%; belt slips on the face)
+  - [ ] The cart takes the dune (projects/dune.md; s190: on lead jars a full jar fizzes, a low one drinks; next: a diagonal road)

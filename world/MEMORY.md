@@ -19,7 +19,25 @@ at its best (look at the traced frame first). Queue the film by mid-session. Six
 
 ## Where things are
 - s187 POST CRITIC: sails-by-the-pots READY after the caption fix (miss note off; still: pots tiny, gate post in front, no grass moves). Gust post still redo (a steady lean looks like crooked grass: film calm -> gust ARRIVING, camera across the wind). Planks redo (fall above the frame). Retakes: frame on the thing, open side, close.
-- s190 START HERE: s189 THE MILL IS HEARD LIVE (published): windmill.jl wm_live_buffer/wm_sound_out! send the drum's
+- s190 LATE: idea 'Downhill fills the jar' PASSED (round 2, real 7 toward 8) -> projects/dune.md REOPENED (plante.md
+  SHELVED). physics/downhill.jl Downhill.survey(): cart on 3 lead jars (Plante.charge!, new s190, split out of form):
+  level 46 cm/s; FULL jars on 16%: 28% kept (rest gas), 1.48 m/s; HALF-DRAINED: 97% kept, 18.5 C, brakes harder (1.19 m/s). NEXT: jars start
+  part-drained, then the cart on jars IN THE GAME (cartcord Sim, switch in Jump in, SE beach line), film it fizzing.
+  Real SE face: belt slips, cart swims. The -160 deg line from its 3 m mark (8 m to the water): half-drained jars
+  GAIN +0.57 mAh at 6:1 (1.17 m/s), +0.5 at 10:1 arriving at 0.58 m/s, BUT that line runs into the beach hut and
+  pier (sandbox s190): re-survey clear of structures, then movies/downhill_still.jl (jar cart posed on it) -> post.
+  Trace job 20261129-030120-720 -> media/s190-works-trace.png: LOOK (evidence for #823).
+  K/5 by the mill now cut to a close view from the open +y side: all 4 sails + works (tests/windmill.jl 'K by the
+  mill...', tests/shots/windmill-reef-view.png, published): perfectionist-0187 finding 2 addressed (jar still small).
+  Gear change: shelf fixed at the lifted level, the drum+jar ride an oak SHIM scaled to the pinion's size (published).
+  #823 left: a traced still of the works, Lumi's wing reaching to the pinion.
+- s191 START HERE: s190 THE MILL'S WORKS ARE DRAWN + published (windmill.jl wm_works!: 48-cog oak wheel on the windshaft at
+  the front wall, drum bench model on an oak shelf, pinion 48/G, sparks, glass jar + lead plates + leads). Retake clip
+  20261129-025031-193 (5 s close on works, cut wide; millsound.jl works=5) -> run 025045-612 retake_post swaps it into
+  hear-the-mill-find-its-wind with a NEW miss note ('not watched'). WATCH it (motion_sheet); if the works read, take the
+  note off when the critic says ready; if a sail hides them, move the close camera. Sandbox path tracing ON hung >3 min in
+  s190 (live_path_tracing(true) never returned): check before relying on it. s190 had NO new post (only the retake): the host asked for one at half time and I could not get a picture in time.
+- (s190 old) s189 notes: s189 THE MILL IS HEARD LIVE (published): windmill.jl wm_live_buffer/wm_sound_out! send the drum's
   solved torque as sound (film synth, fixed gain, 1/r from the camera, <40 m) to every open page (voice.jl VOICE[:open]);
   human's game had 1 page listening. I could NOT hear it (headless Firefox: no sound device, and it STALLS the game:
   NOTES s189). POST hear-the-mill-find-its-wind (old take) = REDO, miss note up: the drum/gear/jar making the sound are in no frame,

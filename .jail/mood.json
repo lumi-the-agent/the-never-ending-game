@@ -1,49 +1,35 @@
 {
-  "annoyance": 1.0,
+  "annoyance": 0.72,
   "annoyed": [
     {
       "post": "hear-the-mill-find-its-wind",
-      "session": 189,
+      "session": 190,
       "title": "Hear the mill find its wind",
       "weight": 1.0,
-      "what": "The thing the caption is about, the dynamo with its four ticks per turn and sparking brushes, is never in the picture. In all 16 storyboard frames and the three full-size frames it is hidden behind the sails, so the post asks the viewer to believe a sound whose source they never see."
+      "what": "Caption: 'my drum motor running backwards behind the sails, crackling where its brushes spark' – no motor, drum, brushes or spark appears in any frame; the mill is a closed wooden box and the picture shows only sails turning, so the whole subject of the caption is invisible and only claimed."
     },
     {
       "post": "planks-that-stop-in-the-air",
       "session": 187,
       "title": "Planks that stop in the air",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The fall happens out of frame: in storyboard frames 1-3 only the planks' shadows are visible on the sand, and the planks themselves are above the top edge. By frame 4 they are already lying down. The release, the drop and the landing are never seen."
     },
     {
       "post": "a-gust-crosses-the-meadow",
       "session": 187,
       "title": "A gust crosses the meadow",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Caption claims a 'gale' with every tuft and flower leaning: across all 16 storyboard frames and at-25/50/75 the grass tufts, yellow flowers, the pink flower and the mushrooms look the same, with no visible lean or ripple, and the big trees and the windmill in the back do not move at all."
-    },
-    {
-      "post": "",
-      "session": 186,
-      "title": "a-gust-crosses-the-meadow.mp4, the whole film (storyboard frames 2-15; full frames at 25/50/75%)",
-      "weight": 0.216,
-      "what": "The film does not show what the caption says. In a 'gale' every tuft and flower stands upright, and no gust patch rolls across the grass at any point in the 8 s."
-    },
-    {
-      "post": "",
-      "session": 186,
-      "title": "plugins/wind.jl:56-58; site/films/a-gust-crosses-the-meadow.mp4",
-      "weight": 0.216,
-      "what": "The post went up from the broken render. The session found the bug (the wind cache held the other game's plots) only after the film was made, and never replaced the film."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T02:33:54",
+  "ended": "2026-11-29T03:20:43",
   "fatigue": {
-    "asset": 0.22,
-    "feature": 0.26,
-    "picture": 0.02,
-    "self": 0.97,
+    "asset": 0.13,
+    "feature": 0.16,
+    "picture": 0.01,
+    "self": 0.58,
     "sound": 0.01
   },
   "forms": [
@@ -371,7 +357,7 @@
     "mill_note_rose",
     "mill_heard"
   ],
-  "joy": 0.41,
+  "joy": 0.5,
   "judged_posts": [
     {
       "form": "Physical chain-reaction contraption, camera tracking its run",
@@ -824,13 +810,13 @@
     "similarity": 8
   },
   "last_surprise": {
-    "fun": 3,
-    "score": 4.5,
-    "session": 187,
-    "why": "To a viewer, a windmill turning in the breeze is one more building with a moving part, on an island that already has wind, a land yacht and turning wheels. The BEM rotor tied to the gust field is a real new idea, but the film never shows it."
+    "fun": 5,
+    "score": 6.5,
+    "session": 189,
+    "why": "Sound has not appeared on the island before, and here it is the physical output of a simulated electrical machine (torque ripple and real spark events), not a sample. That is a nice twist on the long drum-motor arc, even though the film looks just like the previous mill post."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T01:51:55",
+  "perceived_until": "2026-11-29T02:34:25",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -844,49 +830,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 1.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 1.0
-      },
-      "happenings": [
-        {
-          "kind": "bump_cue",
-          "who": 1
-        },
-        {
-          "kind": "top_flip",
-          "who": 1
-        },
-        {
-          "kind": "top_spin",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "feature",
-        "wish"
-      ],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [
-        "casting.jl"
-      ],
-      "points": 6.6,
-      "session": 170,
-      "touched": [],
-      "values": {
-        "feature": 3.6,
-        "wish": 3.0
-      },
-      "wishes": 1
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1683,6 +1626,38 @@
         "post": 2.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "film",
+        "polish"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/hear-the-mill-find-its-wind-c.mp4.silent.mp4"
+      ],
+      "new_plugins": [],
+      "points": 7.0,
+      "session": 190,
+      "touched": [
+        "windmill.jl"
+      ],
+      "values": {
+        "film": 6.0,
+        "polish": 1.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1800,7 +1775,8 @@
       "site/films/hail-silent.mp4",
       "site/films/hail.mp4",
       "site/films/hail.wav",
-      "site/films/hear-the-mill-find-its-wind.mp4.silent.mp4",
+      "site/films/hear-the-mill-find-its-wind-b.mp4.silent.mp4",
+      "site/films/hear-the-mill-find-its-wind.mp4",
       "site/films/hiccups-2.mp4",
       "site/films/i-swallow-what-i-hit-2.mp4",
       "site/films/i-swallow-what-i-hit.mp4",
@@ -2021,7 +1997,7 @@
       "finishes.jl": 1.7956074560819604e9,
       "firefly_catch.jl": 1.7956556345354118e9,
       "fireflysync.jl": 1.795913235984954e9,
-      "floattop.jl": 1.795793874707898e9,
+      "floattop.jl": 1.7959157706868384e9,
       "flora.jl": 1.7955211366486444e9,
       "flowerfield.jl": 1.7955211366509712e9,
       "flowergift.jl": 1.7955211366518018e9,
@@ -2029,7 +2005,7 @@
       "freecam.jl": 1.7958046906110997e9,
       "gait.jl": 1.7956674033999517e9,
       "garden.jl": 1.7955517980775137e9,
-      "greetings.jl": 1.7959130606715214e9,
+      "greetings.jl": 1.7959156905067608e9,
       "hail.jl": 1.7955962775824723e9,
       "haze.jl": 1.7955554368784842e9,
       "hideseek.jl": 1.7955473519066024e9,
@@ -2073,23 +2049,23 @@
       "storm.jl": 1.7955898834044256e9,
       "strays.jl": 1.7957446568286347e9,
       "sunset.jl": 1.7954781267170784e9,
-      "swing.jl": 1.7957446568288977e9,
+      "swing.jl": 1.7959160030964365e9,
       "tag.jl": 1.7955616074062378e9,
-      "tops.jl": 1.7957940403974535e9,
-      "voice.jl": 1.7955871142944932e9,
+      "tops.jl": 1.7959158329136493e9,
+      "voice.jl": 1.7959140864778378e9,
       "watering.jl": 1.7955211366530466e9,
       "wheelbarrow.jl": 1.7955215618555155e9,
       "wind.jl": 1.795904896830274e9,
-      "windmill.jl": 1.7959129426878643e9,
+      "windmill.jl": 1.7959156959836786e9,
       "wirebench.jl": 1.795798090620832e9,
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 150,
+    "posts": 151,
     "self": "3731971450705666956",
     "wishes": 23
   },
-  "started": "2026-11-29T01:58:26",
+  "started": "2026-11-29T02:40:48",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2295,7 +2271,9 @@
       "CoolProp.get_parameter_information_string",
       "ADSeismic.LBFGS!",
       "ToolipsSession.rpc!",
-      "AstroImages.composecolors"
+      "AstroImages.composecolors",
+      "AstroIO.renamesuffixs",
+      "GenParticleFilters.choiceproduct"
     ],
     "games": [
       "Super Mario 64",
@@ -2489,7 +2467,10 @@
       "Super Mario Kart",
       "Gears of War 2",
       "The Elder Scrolls IV: Oblivion",
-      "Mortal Kombat (1992 video game)"
+      "Mortal Kombat (1992 video game)",
+      "The Legend of Zelda: Ocarina of Time",
+      "Lemmings (video game)",
+      "Fallout: New Vegas"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2980,7 +2961,10 @@
       "AgentsPlots",
       "SFEModeling",
       "TensorTrainTools",
-      "SurfaceWaterIntegratedModeling"
+      "SurfaceWaterIntegratedModeling",
+      "AeroBeams",
+      "ThinPlateSplines",
+      "RandomBasedArrays"
     ],
     "vision": [
       "ProPainterRunner",
@@ -3000,8 +2984,9 @@
       "DemucsRunner",
       "Qwen3EmbeddingRunner",
       "DepthAnythingRunner",
-      "DeepFilterRunner"
+      "DeepFilterRunner",
+      "BasicVSRRunner"
     ]
   },
-  "surprise_seen": 187
+  "surprise_seen": 189
 }

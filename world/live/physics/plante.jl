@@ -91,31 +91,45 @@ function form(; schedule = [(1.0, 1), (1.0, -1), (1.0, 1)], E_src = 5.2, R_src =
                 V = E_pos(pos, j, k) - E_neg(neg, j, k) + I * R_acid
                 E_src - I * R_src > V ? (lo = I) : (hi = I)
             end
-            I = (lo + hi) / 2; j = I / area
-            Ep = E_pos(pos, j, k); En = E_neg(neg, j, k)
-            jl, jf, jo = anodic(pos, Ep, k)
-            jr, jh = cathodic(neg, En, k)
-            nl = C_PB * pos.d                # mol/m2 in the layer before the step
-            ns = min(pos.s * nl, jl * dt / (2F))     # s187: sulphate from a discharge turns back first (2 e- each)
-            new = jf * dt / (4F) / C_PB      # m of new depth, born as PbO2
-            ox = pos.x * nl + ns + (jl * dt - 2F * ns) / (4F) + jf * dt / (4F)
-            sul = pos.s * nl - ns
-            pos.d += new; pos.film += new
-            pos.x = clamp(ox / (C_PB * pos.d), 0.0, 1.0)
-            pos.s = clamp(sul / (C_PB * pos.d), 0.0, 1.0 - pos.x)
-            if neg.d > 0
-                nn = C_PB * neg.d
-                ss = min(neg.s * nn, jr * dt / (2F))  # sulphate back to spongy lead first (2 e-), then oxide (4 e-)
-                neg.s = max(0.0, neg.s - ss / nn)
-                neg.x = clamp(neg.x - (jr * dt - 2F * ss) / (4F) / nn, 0.0, 1.0)
-            end
+            I = (lo + hi) / 2
+            c = charge!(pos, neg, I, dt; area, R_acid, k)
             t += dt
-            push!(out.t, t); push!(out.I, I); push!(out.V, Ep - En + I * R_acid); push!(out.pol, pol)
-            push!(out.O2, jo * area / (4F)); push!(out.H2, jh * area / (2F))      # mol/s of gas
-            push!(out.dA, A.d); push!(out.xA, A.x); push!(out.dB, B.d); push!(out.xB, B.x); push!(out.front, jf / j)
+            push!(out.t, t); push!(out.I, I); push!(out.V, c.V); push!(out.pol, pol)
+            push!(out.O2, c.O2); push!(out.H2, c.H2)      # mol/s of gas
+            push!(out.dA, A.d); push!(out.xA, A.x); push!(out.dB, B.d); push!(out.xB, B.x); push!(out.front, c.front)
         end
     end
     (; out..., A, B, area)
+end
+
+"""
+    charge!(pos, neg, I, dt; area, R_acid, k) -> (; V, O2, H2, front, stored)
+
+s190 (from form's loop): `I` amperes pushed INTO the pair for dt s. Each plate sits at the potential where its Tafel
+reactions pass I; the anodic current splits into the oxide layer (sulphate first), new depth and oxygen, the
+cathodic one into spongy lead and hydrogen. `stored` is the share of I that went into the plates (the rest is gas).
+"""
+function charge!(pos::Plate, neg::Plate, I, dt; area = 0.03, R_acid = 0.05, k = Kin())
+    j = I / area
+    Ep = E_pos(pos, j, k); En = E_neg(neg, j, k)
+    jl, jf, jo = anodic(pos, Ep, k)
+    jr, jh = cathodic(neg, En, k)
+    nl = C_PB * pos.d                # mol/m2 in the layer before the step
+    ns = min(pos.s * nl, jl * dt / (2F))     # s187: sulphate from a discharge turns back first (2 e- each)
+    new = jf * dt / (4F) / C_PB      # m of new depth, born as PbO2
+    ox = pos.x * nl + ns + (jl * dt - 2F * ns) / (4F) + jf * dt / (4F)
+    sul = pos.s * nl - ns
+    pos.d += new; pos.film += new
+    pos.x = clamp(ox / (C_PB * pos.d), 0.0, 1.0)
+    pos.s = clamp(sul / (C_PB * pos.d), 0.0, 1.0 - pos.x)
+    if neg.d > 0
+        nn = C_PB * neg.d
+        ss = min(neg.s * nn, jr * dt / (2F))  # sulphate back to spongy lead first (2 e-), then oxide (4 e-)
+        neg.s = max(0.0, neg.s - ss / nn)
+        neg.x = clamp(neg.x - (jr * dt - 2F * ss) / (4F) / nn, 0.0, 1.0)
+    end
+    (; V = Ep - En + I * R_acid, O2 = jo * area / (4F), H2 = jh * area / (2F), front = jf / j,
+       stored = (jl + jf) / j)
 end
 
 "What the formed pair holds (A h): oxide on the positive against spongy lead on the negative, 2 e- each way on discharge."
