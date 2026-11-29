@@ -49,8 +49,10 @@ frozen(p, i, j) = p.ds[i, j] > p.dl[i, j] * LEAD.rho_l / LEAD.rho_s     # more t
 
 One step: pour `rate` m3/s at cell `src` (a stream from the ladle at Tpour), let the liquid flow, lose heat, freeze.
 """
-function step!(p::Pour, dt; src = nothing, rate = 0.0, Tpour = 400.0, sand = SANDS[:damp], damp = 2.0, m = LEAD)
+function step!(p::Pour, dt; src = nothing, rate = 0.0, Tpour = 400.0, sand = SANDS[:damp], damp = 2.0, m = LEAD,
+               choke = true)
     nx, ny = size(p.dl); dx = p.dx; A = dx^2; hm = hmin(m)
+    frozen(p, i, j) = choke && Casting.frozen(p, i, j)
     if src !== nothing && rate > 0
         i, j = src; dv = rate * dt / A
         p.T[i, j] = (p.dl[i, j] * p.T[i, j] + dv * Tpour) / (p.dl[i, j] + dv)
@@ -125,10 +127,10 @@ end
 
 Pour `volume` m3 at `rate` m3/s into cell `src`, then wait until everything has frozen (or tmax).
 """
-function pour!(p::Pour; src, volume, rate, Tpour = 400.0, sand = SANDS[:damp], dt = 1e-3, tmax = 120.0)
+function pour!(p::Pour; src, volume, rate, Tpour = 400.0, sand = SANDS[:damp], dt = 1e-3, tmax = 120.0, choke = true)
     while p.t < tmax
         r = p.poured < volume ? min(rate, (volume - p.poured) / dt) : 0.0
-        step!(p, dt; src, rate = r, Tpour, sand)
+        step!(p, dt; src, rate = r, Tpour, sand, choke)
         r == 0 && all(<(1e-7), p.dl) && break
     end
     p

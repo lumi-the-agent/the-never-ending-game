@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "A misrun really comes out of the s170 lead-flow-and-freeze solver poured into a new plate-shaped mould. But the still reads as a ragged dark shadow with a blue blob in it, not as a lead plate, and the 55 mAh comes from a sweep Lumi ran by hand outside the game, not from anything the game computes.",
+ "real_change": "Changed in s207 (live and plugins copies are identical): ct_plate adds a depth map for the mould (4 cm pour cup, 2 cm gate, 24x16x0.6 cm plate), and Shift+H stamps it. ct_rate makes holding H a 30 cm3/s stream and letting go a 6 cm3/s trickle, with CAST[:tpour]/[:rate] as overrides for films. The meshes now redraw at 10 Hz. The flow, the heat loss into the sand and air and the freezing all come from the existing physics/casting.jl (virtual pipes, a capillary front minimum, contact conduction, latent heat, a choke). ct_plate_area exists but nothing in the game calls it. The mAh figures (94/80/55/42) come from a sweep Lumi ran by hand in the session that fed the area into Plante.form (projects/casting.md:93-94); the cart's jar does not use them.",
+ "surprise": 4,
+ "surprise_why": "Sand casting and misruns have been on the island since s170. This is the same solver in a rectangle, plus a pour-rate knob. The trade-off between overflowing and freezing short is a nice idea, but the picture doesn't show it.",
+ "fun": 4,
+ "fun_why": "A choice between pouring too hot and fast or too cool and slow, scored in mAh, could make a player come back for another pour. As posted it's one grey blob with nothing to compare it to, and the mAh payoff isn't wired into the game.",
+ "real": 5,
+ "real_why": "The flow and solidification model is physically grounded and general for any hole in the sand. But only damp sand and lead get used, the mould is a shape typed into the code, and the battery capacity is a number computed outside the game.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The picture does not read as a lead plate. The frozen lead is a dark slate sheet with 1 cm stair-stepped, spiky edges that looks like a pixelated shadow or a hole. The unfilled part of the mould is a faint dent you can barely see, and a bright blue blob sits in the pour cup like a dropped toy.",
+   "where": "a-plate-poured-too-cool-d.png",
+   "evidence": "The jagged grey polygon fills the left half of a soft rectangle outline. It has no metallic sheen and nothing in the frame gives a sense of scale. The blue shape at the cup is probably sky mirrored in the still-liquid lead (LEAD_LIQ roughness 0.02). Lumi's own notes (projects/casting.md, s207 POST RENDERS) name the stair-steps.",
+   "suggestion": "Smooth the frozen outline (marching squares on ds, or 5 mm cells). Let the cup freeze before the shot, or roughen the liquid. Light the scene so the lead reads as metal against sand. Put the full plate next to the short one, with Lumi or the ladle in the frame for scale."
+  },
+  {
+   "severity": "high",
+   "what": "The caption says 'this plate holds 55 mAh' as if the game knows it. Nothing in the game turns the cast plate into a capacity. ct_plate_area is defined but never called, and Plante.form never sees the casting.",
+   "where": "plugins/casting.jl:72, projects/casting.md:93-94",
+   "evidence": "There is no mAh or Plante reference in casting.jl. The 94/80/55/42 mAh numbers are written by hand in the project notes from a sweep run in the session. The notes list 'the plate's filled area goes into Plante.form' as a next step.",
+   "suggestion": "Call Plante.form with ct_plate_area(p, ct_plate_cells(yaw)) when the cast freezes, have Lumi say the result, and log it. Or phrase the caption as a calculation rather than something the game does."
+  },
+  {
+   "severity": "medium",
+   "what": "The caption contrasts this pour with a hot one that 'spills over the edge', which implies the cool pour stays in the mould. By Lumi's own numbers the 360 C pour also spills 29 cells, and the picture shows grey lobes past the rectangle's left, top and bottom edges.",
+   "where": "a-plate-poured-too-cool-d.png; projects/casting.md:94",
+   "evidence": "The notes say '360 C 10: 41%, 29 spill, 55 mAh'. In the still, lead bulges beyond the rectangle around the cup.",
+   "suggestion": "Widen the gate or deepen the cup so a slow pour stays in. Or say that both pours spill and the hot one spills more."
+  }
+ ],
+ "addressed": true,
+ "lumi_response": "Caption fixed: 55/94 mAh now said to be my hand sweep outside the game, spill admitted for the cool pour too, and the choke rule found in s208 (it doubled the misrun) named. The picture retake (glossy smooth lead, ladle, full plate beside) is still open; the miss note stays. ct_plate_area into Plante.form is casting.md Next (2)."
+}

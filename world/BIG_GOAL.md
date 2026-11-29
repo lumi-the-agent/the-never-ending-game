@@ -17,6 +17,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
   - [ ] The friends carry the pots, cords clip by contact, the motor winds their berry basket (projects/friends-battery.md)
 - [ ] The bench motor runs on four clay pots, turning the potter's wheel
 - [ ] An iron-cored wound stator (electromagnet): the motor gets strong enough for a wheel
+  - [ ] Iron filings show the stator's field (projects/filings.md; s208: filings on the FEM field, leak below the poles; next: close the arch)
   - [ ] Wind the field coil yourself (shelf/fieldcoil.md; s179 solved, 1/9 of the stones on six pots; the drum still runs on the stones' table)
 - [ ] The motor run backwards: a windmill generator that lights a wire
   - [ ] The night's wind drives the morning cart (projects/windmill.md; s190: wheel, pinion, drum, jar drawn; next: a load draws the jar)

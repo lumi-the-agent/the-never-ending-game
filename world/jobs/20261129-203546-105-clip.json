@@ -1,0 +1,19 @@
+{
+  "created": "2026-11-29T20:35:46.105",
+  "error": "the worker stopped twice while running it",
+  "id": "20261129-203546-105-clip",
+  "interrupted": 2,
+  "kind": "clip",
+  "params": {
+    "call": "filings_clip",
+    "kwargs": {
+      "rasterize": false,
+      "samples": 24,
+      "seconds": 10.0
+    },
+    "path": "/sim/Programmieren/SimGame/world/site/films/filings-on-the-motor.mp4",
+    "script": "movies/filings.jl"
+  },
+  "started": "2026-11-29T20:43:28.842",
+  "status": "failed"
+}

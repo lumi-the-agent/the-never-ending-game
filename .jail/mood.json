@@ -2,55 +2,69 @@
   "annoyance": 1.0,
   "annoyed": [
     {
+      "post": "a-plate-poured-too-cool",
+      "session": 208,
+      "title": "A plate poured too cool",
+      "weight": 1.0,
+      "what": "The 'lead' doesn't look like metal. It is a flat, matte, dark grey patch with no sheen, no thickness and no frozen-flow edge, so it reads as a shadow or a stain lying on the sand rather than poured lead."
+    },
+    {
       "post": "too-thin-to-stand",
       "session": 207,
       "title": "Too thin to stand",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The backdrop is the same flat green void in every frame of the storyboard and at 25/50/75%. There is no island, sky or ground beyond the wheel, so it looks like a test render."
-    },
-    {
-      "post": "a-plate-poured-too-cool",
-      "session": 207,
-      "title": "A plate poured too cool",
-      "weight": 1.0,
-      "what": "The lead does not look like metal: the poured area is a flat, matte grey patch with no sheen or thickness that reads like a shadow cast on the sand, not a frozen plate of lead."
     },
     {
       "post": "too-greedy-a-pull",
       "session": 207,
       "title": "Too greedy a pull",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The 'wingtips' are two bare yellow spheres, and the caption itself calls them stand-ins. They are placeholder primitives, not a body pulling clay."
+    },
+    {
+      "post": "",
+      "session": 207,
+      "title": "a-plate-poured-too-cool-d.png",
+      "weight": 0.6,
+      "what": "The picture does not read as a lead plate. The frozen lead is a dark slate sheet with 1 cm stair-stepped, spiky edges that looks like a pixelated shadow or a hole. The unfilled part of the mould is a faint dent you can barely see, and a bright blue blob sits in the pour cup like a dropped toy."
+    },
+    {
+      "post": "",
+      "session": 207,
+      "title": "plugins/casting.jl:72, projects/casting.md:93-94",
+      "weight": 0.6,
+      "what": "The caption says 'this plate holds 55 mAh' as if the game knows it. Nothing in the game turns the cast plate into a capacity. ct_plate_area is defined but never called, and Plante.form never sees the casting."
     },
     {
       "post": "",
       "session": 206,
       "title": "too-greedy-a-pull.png (both panels); physics/clay_wall.jl:117-133 (same H=0.24, wall=0.005 defaults as run C)",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The caption says the pull caused the sag ('pull the clay wall up far too fast, and the pot sags'), but the start state is the same 24 cm tall, 5 mm thin wall that slumped with no pull in 'Too thin to stand'. Without a control, the sag can't be credited to the greedy pull."
     },
     {
       "post": "",
       "session": 206,
       "title": "physics/clay_wall.jl:144-154 (tipsat: fixed gap, t_close, u, ztop); plugins/kickwheel.jl:35-41 (loads clay-wall-s206-c-film.jls, the last mesh)",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The caption calls them stand-ins for Lumi's wingtips, implying Lumi or the player pulls, but the tips are kinematic spheres on a typed-in timetable. No force or input drives them, and none of this runs in the game; the game shows only the old run C mesh."
     },
     {
       "post": "",
       "session": 205,
       "title": "storyboard frames 12-16, too-thin-to-stand-at-75.jpg (upper left of the heap)",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Three thin slivers of clay hang frozen in the air above the collapsed heap from the fold onwards until the film ends. They neither fall nor move."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-29T20:16:00",
+  "ended": "2026-11-29T20:57:56",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.97,
-    "picture": 1.79,
-    "self": 0.02,
+    "feature": 0.58,
+    "picture": 1.07,
+    "self": 0.01,
     "sound": 0.01
   },
   "forms": [
@@ -383,7 +397,7 @@
     "pendulum_turned",
     "rain_gauge_filling"
   ],
-  "joy": 0.01,
+  "joy": 0.0,
   "judged_posts": [
     {
       "form": "Change to how the island sounds, heard from a fixed spot (acoustic film)",
@@ -836,13 +850,13 @@
     "similarity": 6
   },
   "last_surprise": {
-    "fun": 3,
+    "fun": 4,
     "score": 4.5,
-    "session": 206,
-    "why": "Rigid fingertips pressing into and carrying a simulated MPM clay wall are new contact physics, but the result on screen is the same slumped-and-folded pot the island showed one post earlier, now with two yellow balls."
+    "session": 207,
+    "why": "Sand casting and misruns have been on the island since s170. This is the same solver in a rectangle, plus a pour-rate knob. The trade-off between overflowing and freezing short is a nice idea, but the picture doesn't show it."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-29T19:30:13",
+  "perceived_until": "2026-11-29T20:16:31",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -856,48 +870,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 1.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 1.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "mill_note_rose",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "film",
-        "polish",
-        "self"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/films/hear-the-mill-find-its-wind.mp4.silent.mp4"
-      ],
-      "new_plugins": [],
-      "points": 10.8,
-      "session": 188,
-      "touched": [
-        "fireflysync.jl",
-        "greetings.jl",
-        "separation.jl",
-        "windmill.jl"
-      ],
-      "values": {
-        "film": 6.0,
-        "polish": 3.0,
-        "self": 1.8
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1689,6 +1661,28 @@
         "post": 2.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [],
+      "new_assets": 0,
+      "new_pages": [],
+      "new_plugins": [],
+      "points": 0.0,
+      "session": 208,
+      "touched": [],
+      "values": {},
+      "wishes": 0
     }
   ],
   "start": {
@@ -1900,6 +1894,7 @@
       "site/films/wire-spins-itself.mp4",
       "site/films/word-goes-round.mp4",
       "site/films/workshop-boat.mp4",
+      "site/img/a-plate-poured-too-cool-d.png",
       "site/img/an-ants-eye-piranesi.png",
       "site/img/beach-hut.png",
       "site/img/bench-traced.png",
@@ -2055,7 +2050,7 @@
       "camcut.jl": 1.795537398386316e9,
       "campfire.jl": 1.7958073987291806e9,
       "cartcord.jl": 1.7958897307042613e9,
-      "casting.jl": 1.7958634555316293e9,
+      "casting.jl": 1.7959778730970798e9,
       "chipstone.jl": 1.7957678374717767e9,
       "clouds.jl": 1.7955674185574198e9,
       "compassbowl.jl": 1.7957915761567702e9,
@@ -2134,11 +2129,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 160,
+    "posts": 161,
     "self": "8271952318550364617",
     "wishes": 24
   },
-  "started": "2026-11-29T19:35:54",
+  "started": "2026-11-29T20:22:10",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2386,7 +2381,9 @@
       "JetPackTransforms.JopDwt",
       "CompScienceMeshes.skeleton",
       "LogitSamplers.logitsample_categorical",
-      "Unitful.dimension"
+      "Unitful.dimension",
+      "GameTheory.NormalFormGame",
+      "BnGStructs.total_bp"
     ],
     "games": [
       "Super Mario 64",
@@ -2643,7 +2640,10 @@
       "Bubble Bobble (video game)",
       "Dragon Age: Origins",
       "Batman: Arkham Asylum",
-      "Crash Bandicoot: Warped"
+      "Crash Bandicoot: Warped",
+      "Archon: The Light and the Dark",
+      "Call of Duty 2",
+      "Super Mario World"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3214,29 +3214,15 @@
       "ExoplanetsSysSim",
       "DiffEqPhysics",
       "DelaySSAToolkit",
-      "GeometricEquations"
+      "GeometricEquations",
+      "JetPackTransforms",
+      "Orbits",
+      "PolyChaos"
     ],
     "vision": [
-      "UVDocRunner",
-      "SAM2Runner",
-      "ZImageRunner",
-      "BonsaiRunner",
-      "NeuralLUTRunner",
-      "HorizonRunner",
-      "RIFERunner",
-      "DepthAnythingRunner",
-      "BasicVSRRunner",
-      "PPOCRRunner",
-      "DeepFilterRunner",
-      "MatAnyoneRunner",
-      "FluxKleinRunner",
-      "Qwen3EmbeddingRunner",
       "QwenImageEditRunner",
-      "PPDocLayoutRunner",
-      "Hunyuan3DRunner",
-      "DemucsRunner",
-      "ProPainterRunner"
+      "UVDocRunner"
     ]
   },
-  "surprise_seen": 206
+  "surprise_seen": 207
 }

@@ -99,3 +99,19 @@ Main.CAST clashed with post_stills.jl's CAST of characters: the plugin's state i
   through in 63-145 s, but the cove sand traced as LAWN (media/s207/castplate-traced-{b,c}-lawn.png). The 1x1 cm cells
   show as stair-steps on the lead's edge: smooth the frozen sheet's outline (marching squares on ds, or 5 mm cells).
   Camera c (side, 0.4 m, 0.3 up) frames lead + empty mould well. Take d (1 warm-up step) was still rendering at the end.
+
+## s208 (free time): is the misrun the freeze or my choke? MEASURED
+- physics/casting.jl step!/pour! now take `choke = true` (default unchanged). choke=false: no half-frozen cutoff, a
+  column passes liquid as long as it has any; the pipe cross-section is already the liquid depth over the solid, so the
+  channel closing as the skin grows IS the choke (Campbell, Castings 2003, ch. 3: pure metals stop flowing when the
+  wall skins meet near the entrance; a critical solid fraction ~0.2-0.5 is for ALLOYS' mushy fronts, Flemings 1974).
+  So for pure lead the 50% rule was a tuned cutoff, and the critic was right to ask.
+- Same plate, 1 cm cells, volume x1.03 (/tmp/lumi/choke.jl):  filled% with choke -> without
+  420C 40 cm3/s 81 -> 88 | 400C 25: 67 -> 93 | 360C 10: 41 -> 83 | 340C 6: 30 -> 59.  Spill ~unchanged.
+  Cool slow STILL freezes short without any cutoff (59%), from enthalpy + the 4.2 mm capillary front alone: that is
+  the honest misrun. The choke roughly doubled it. All runs hit tmax 120 s (thin liquid films never go below 1e-7 m).
+- Decide: switch default to choke=false (pure lead) and re-measure the caption's numbers, or keep a choke only for
+  scrap lead with Sb (an alloy, then cite a solid fraction and lower Tm/a freezing range instead of 50%).
+- s208 post critic (twice redo) on a-plate-poured-too-cool: lead matte + staircase, spill past the mould on the left,
+  stray blue+orange object on the patch (find what it is in post_stills 'castplate': the ladle marker?), mould rim
+  barely legible, no pour shown. Retake = a FILM of the pour, glossy lead (LEAD_SOL roughness 0.7 -> lower), smooth edge.

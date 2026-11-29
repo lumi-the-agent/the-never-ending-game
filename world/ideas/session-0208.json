@@ -1,0 +1,12 @@
+{"ideas": [
+ {"title": "Iron filings on the cart's motor",
+  "goal": "The player sprinkles iron filings (ground from the scrap heap) on a sheet of card laid over anything they built with iron and copper: the filings jump into the real field lines. Over the cart's stator they show where the field leaks past the rotor; the player reshapes the pole pieces, winds turns where the gap is, and sprinkles again until the lines cross the gap and the wheel pulls. A diagnostic tool you play with like a toy, the way every physics class remembers it.",
+  "toward": "The road's 'iron-cored wound stator strong enough for a wheel' step, decided by a solved field instead of a table: the torque the cart drives with comes from the same field the filings show, so a better stator visibly means a cart that gets further up the dune.",
+  "idea": "Nonlinear magnetostatics on the GPU: a vector-potential solve over the motor's real parts (iron with a measured B-H curve that saturates near 1.6 T, copper turns as current sources, air), torque on the rotor by the Maxwell stress on the air gap. Each filing is a small rigid needle on the card: magnetised along its length by the local field, turned by m x B, attracted up the gradient, chaining by dipole-dipole forces with its neighbours, held by the card's friction until a tap (the player's verb) lets them jump. Nothing is drawn from the field lines directly; the pattern is what the needles do. Watchers see grey dust leap into arcs between the poles in close-up, with metallic needles glinting in the path tracer.",
+  "form": "New physics (magnetostatics + filings) as an engine module and a Jump in verb (sprinkle, tap) usable on any iron part; a path traced macro film of filings jumping into the stator's field, then rearranging after the player adds turns."},
+ {"title": "Pigs against the motor (bodies that are not tuned)",
+  "goal": "The cart's real motor pulls a rope against the friends; pots, turns and who pulls decide the winner. Later the same bodies push the stalled cart up the last plank.",
+  "toward": "The big goal's closing scene made of real pushing bodies.",
+  "idea": "Pigs keep the gait they already walk with; their maximum pull is only their own weight times the friction of hoof on the measured damp sand (shear box angle 33 deg from the sand model already in the game), no per-film motor gains. The motor's torque from the circuit solver with the player's pots. Watchers see furrows ploughed in front of the hooves and the rope taut.",
+  "form": "Mini game at the cart road; path traced film."}
+]}

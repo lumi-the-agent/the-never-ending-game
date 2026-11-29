@@ -2088,3 +2088,8 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
 - s207: post_still 'lean' (MANTLE_COMPILE_TASKS=1, no warm-up step_systems!) got a traced still through the worker
   (145 s) where the full one was killed twice, BUT with no warm-up the cove sand traced as LAWN (the beach colours
   come from a system's first step). Lean with ONE warm-up step: take d traced the cove sand right (446 s, after worker kills at 14 GB on retries).
+- (s208) Scene props drawn per part need UNIQUE plot `name`s (game_clip errors: "a plot named ... is already in this
+  scene"). GeometryBasics.normal_mesh(Cylinder, n) has no method: use normal_mesh(Tessellation(Cylinder(..), n)).
+  A card lying on a model hides the model from above: frame low and oblique; stand props on the MAX ground of their
+  footprint (NG.ground at one point buries them on a slope). A traced 10 s 960x540 24 spp clip took >15 min in the
+  worker: queue the take you trust, not a framing you have not seen in raster.

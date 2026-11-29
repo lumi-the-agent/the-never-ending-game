@@ -1,0 +1,42 @@
+a plot named :filings_motor is already in this scene. Names identify plots, so they must be unique; `label` is the one that may repeat.
+Stacktrace:
+  [1] error(s::String)
+    @ Base ./error.jl:44
+  [2] assign_name!(scene::Makie.Scene, plot::Makie.Plot)
+    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/scenes.jl:707
+  [3] push!(scene::Makie.Scene, plot::Makie.Plot)
+    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/scenes.jl:717
+  [4] plot!(scene::Makie.Scene, plot::Makie.Mesh{Tuple{GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}})
+    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/interfaces.jl:232
+  [5] _create_plot!(F::Function, attributes::Dict{Symbol, Any}, scene::Makie.Scene, args::GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, GeometryBasics.FaceView{GeometryBasics.Vec{3, Float32}, Vector{GeometryBasics.Vec{3, Float32}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}})
+    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/figureplotting.jl:575
+  [6] mesh!(::Makie.Scene, ::Vararg{Any}; kw::@Kwargs{color::ColorTypes.RGB{Float32}, material::Hikari.Principled{Tuple{Float32, Float32, Float32}, Float32, Float32, Float64, Int64, Nothing, Int64, Int64, Tuple{Int64, Float64, Float64}, Float64, Float64, Int64, Float64, Tuple{Int64, Int64, Int64}, Int64, Int64, Nothing, Int64, Int64, Int64, Int64, Float64, Float64, Tuple{Int64, Int64, Int64}, Nothing, Int64, Float64, Tuple{Int64, Int64, Int64}, Tuple{Int64, Int64, Int64}, Int64, Int64, Float64, Bool, Symbol}, name::Symbol})
+    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/recipes.jl:465
+  [7] (::Main.ClipScript.var"#4#5"{Tuple{Float32, Float32}, Dict{Symbol, Any}, Float32, Int64, @NamedTuple{pole::Float64, stone_t::Float64, stone_w::Float64, wc::Float64, yoke::Float64, ztop::Float64, rd::Float64, rs::Float64, rc::Float64, L::Float64, NIf::Float64}})(gm::Game)
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/filings.jl:56
+  [8] film!(g::Game, root_scene::Makie.Scene, path::String; size::Tuple{Int64, Int64}, seconds::Float64, fps::Int64, samples::Int64, max_depth::Int64, hour::Float64, warmup::Float64, rig::NeverendingGame.CameraRig, rasterize::Bool, setup::Main.ClipScript.var"#4#5"{Tuple{Float32, Float32}, Dict{Symbol, Any}, Float32, Int64, @NamedTuple{pole::Float64, stone_t::Float64, stone_w::Float64, wc::Float64, yoke::Float64, ztop::Float64, rd::Float64, rs::Float64, rc::Float64, L::Float64, NIf::Float64}}, shot::Main.ClipScript.var"#6#7"{Float64, Float64, Float64, Int64, Tuple{Float32, Float32, Float32}, Dict{Symbol, Any}, Float32, Int64, Vector{Tuple{Vector{Tuple{Float64, Float64}}, Vector{Tuple{Float64, Float64, Float64}}}}}, fade::Float64, denoise::Bool)
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:445
+  [9] film!
+    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:438 [inlined]
+ [10] #409
+    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:434 [inlined]
+ [11] with_scratch_game(f::NeverendingGame.var"#409#410"{Tuple{Int64, Int64}, Float64, Int64, Int64, Int64, Float64, Float64, NeverendingGame.CameraRig, Bool, Main.ClipScript.var"#4#5"{Tuple{Float32, Float32}, Dict{Symbol, Any}, Float32, Int64, @NamedTuple{pole::Float64, stone_t::Float64, stone_w::Float64, wc::Float64, yoke::Float64, ztop::Float64, rd::Float64, rs::Float64, rc::Float64, L::Float64, NIf::Float64}}, Main.ClipScript.var"#6#7"{Float64, Float64, Float64, Int64, Tuple{Float32, Float32, Float32}, Dict{Symbol, Any}, Float32, Int64, Vector{Tuple{Vector{Tuple{Float64, Float64}}, Vector{Tuple{Float64, Float64, Float64}}}}}, Float64, Bool, String}, root::String, size::Tuple{Int64, Int64})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:353
+ [12] #game_clip#407
+    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:433 [inlined]
+ [13] filings_clip(path::String; rasterize::Bool, samples::Int64, width::Int64, height::Int64, fps::Int64, seconds::Float64, hour::Float64, kw::@Kwargs{})
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/filings.jl:99
+ [14] invokelatest
+    @ ./Base_compiler.jl:250 [inlined]
+ [15] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:211
+ [16] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:370
+ [17] top-level scope
+    @ none:1
+ [18] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [19] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:283
+ [20] _start()
+    @ Base ./client.jl:550
