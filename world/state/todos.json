@@ -11426,17 +11426,17 @@
     },
     {
       "created": "2026-11-28T22:29:14.543",
-      "detail": "perfectionist-0202 [lighting, high]: All three new films, all six new stills and every live view I took are between 14:08 and 14:17 under a uniform white haze. The orbit view's horizon is a hazy grey band. The island has a lamp, a campfire, glowing jars and sparks, but no picture this session shows a light other than the sun.\nWhere: site/films, site/img, orbit camera\nSuggestion: Pick the hour per shot: a low warm sun raking across the ruts for the cart, blue hour with the lamp and spark lighting the copper, a night time-lapse for the windmill charging the jar. Give the sky a gradient and a sun disc instead of white haze.\nDone when: Of the next 3 posts, at least 2 are at a non-noon hour (sun elevation < 20° or night), with a local light visibly lighting a surface. The orbit screenshot shows a sky with a visible horizon gradient.\nEvidence: reviews/p0202/cam-orbit.png, reviews/p0202/traced-orbit.png, shoulder-to-it-f-overview.jpg",
+      "detail": "perfectionist-0208 [lighting, medium]: At 18:10 the sun is low and orange, but the sky under it is a uniform pink-grey band between the sea and the gradient. The clouds are flat grey blobs with no lit rims, and the sea's sun glint is a soft smear.\nWhere: orbit camera; sky/sunset plugins\nSuggestion: A sky with Rayleigh/Mie scattering (Hikari has a physical sky), and clouds lit from below in orange with dark bellies. A sharp sun path on the water.\nDone when: An orbit screenshot at 18:00-18:30 shows a continuous gradient to the horizon, orange-lit cloud undersides and a sun path on the sea.\nEvidence: reviews/p208/cam-orbit-2.png",
       "est_minutes": 30.0,
       "id": 817,
       "kind": "review",
-      "priority": 1,
+      "priority": 2,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Every film and shot is at noon; the orbit view's horizon is a grey band",
-      "updated": "2026-11-29T14:54:52.101"
+      "title": "Evening sky: the horizon is a flat pink-grey band under grey blob clouds",
+      "updated": "2026-11-29T21:06:57.342"
     },
     {
       "created": "2026-11-28T22:50:44.925",
@@ -11650,21 +11650,21 @@
     },
     {
       "created": "2026-11-29T03:36:19.288",
-      "detail": "perfectionist-0205 [fun, high]: I played Jump in through interact! and pressed each verb on the card, with a screenshot 1.8 s after each press. Paint, sneeze, throw and bubble left no visible trace: no paint mark, no bubble, nothing thrown. Lumi only spreads its arms on P. The clay wheel isn't in the game at all. At the cart road, M brought up the windmill's hint ('0 rpm, -0.0 A') instead of driving the cart, and the 3 cm cart can't be seen from Lumi's camera.\nWhere: Jump in (play.jl game_description), plugins/cartcord.jl CK_KEY\nSuggestion: Cut every verb that doesn't work from the card, and make one verb carry the island's physics: sit at the kick wheel and pull the clay up with a held key. Pulled too fast, it folds. Or a man-sized cart you shove down the dune. Something you fail at, laugh about and try again, which no other game has.\nDone when: A FakeInteraction run shows a visible effect in the screenshot after each verb on the Jump in card, and one of them is the clay or the cart reacting to the player.\nEvidence: reviews/p205/play/jumpin-P-paint.png, jumpin-X-sneeze.png, jumpin-U-throw.png, jumpin-B-bubble.png, cart-0.png, cart-10s.png; play/log.txt",
+      "detail": "perfectionist-0208 [ui, medium]: The Jump in key card lists P paint, X sneeze, U throw and B bubble, which had no visible effect at s205 and were not fixed since. H (stamp and pour a casting), the one physics verb that works, is not on it. The Lumi panel still says 'New on the island: Rain looks like falling white sticks' and 'the cart, 2 of 30 steps'.\nWhere: play.jl Jump in card; Lumi panel\nSuggestion: Show only the verbs that work, and add the verb for where you stand (H cast on the sand, a wheel on the clay). Lumi's 'new on the island' should name the last published thing.\nDone when: A Jump in screenshot on the beach shows 'H cast' on the card, no verb without a visible effect, and the Lumi panel names the s208 pour.\nEvidence: reviews/p208/cast-1-mould.png, cam-follow-2.png",
       "est_minutes": 30.0,
       "id": 833,
       "kind": "review",
-      "priority": 1,
+      "priority": 2,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Jump in: P paint, X sneeze, U throw, B bubble do nothing; nothing of the physics is playable",
-      "updated": "2026-11-29T18:47:30.451"
+      "title": "Jump in card: dead P/X/U/B verbs listed, the working H cast missing",
+      "updated": "2026-11-29T21:06:57.342"
     },
     {
       "created": "2026-11-29T03:36:19.288",
-      "detail": "perfectionist-0202 [creatures, high]: In follow camera, Lumi walks through the trunk and skirts of a pine and stays inside it for the whole 3 s motion measure. The player sees a name tag and a yellow tuft poking out of the needles. The follow camera then frames a wall of foliage.\nWhere: follow camera; the meadow pines near the windmill\nSuggestion: Give every tree, rock and fence a collision footprint that walks and rests respect (a shared step-aside, #279). Make the follow camera pull in or fade occluding foliage instead of filming through it.\nDone when: live_motion creatures.png and 5 follow-camera screenshots 10 s apart show no creature body intersecting a tree, rock or fence mesh, and Lumi visible in every one.\nEvidence: reviews/p0202/cam-follow2.png, reviews/p0202/motion/motion.png, reviews/p0202/motion/creatures.png row 1",
+      "detail": "perfectionist-0208 [creatures, high]: In the creatures sheet, Lumi's close-up is three frames of pine needles with its beak poking out, and the crab's close-up is the inside of a tree canopy with its legs under the trunk. Both stand inside the tree, not behind it.\nWhere: creature placement and separation vs prop colliders\nSuggestion: One shared collision of creatures against tree trunks and canopies (the same step-aside as #279), and a close-up camera that pulls round to a clear side.\nDone when: Two creatures sheets 5 minutes apart show every creature unobstructed, and a check of all creature positions against tree trunk radii finds none inside.\nEvidence: reviews/p208/motion/creatures.png row 1 left, row 3 left; motion-strip.png",
       "est_minutes": 30.0,
       "id": 834,
       "kind": "review",
@@ -11673,8 +11673,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Lumi and friends stand and sleep inside trees, rocks and fences",
-      "updated": "2026-11-29T14:54:52.101"
+      "title": "Lumi and friends stand inside pines and tree trunks",
+      "updated": "2026-11-29T21:06:57.342"
     },
     {
       "created": "2026-11-29T03:36:19.288",
@@ -11855,8 +11855,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "The pig's shove glides on still legs; Lumi's wings swing at 9 m/s",
-      "updated": "2026-11-29T18:47:30.451"
+      "title": "The pig's shove glides on still legs: plant and step its hooves",
+      "updated": "2026-11-29T21:06:57.342"
     },
     {
       "created": "2026-11-29T10:08:27.707",
@@ -12028,7 +12028,7 @@
     },
     {
       "created": "2026-11-29T15:34:36.014",
-      "detail": "perfectionist-0205 [wow, high]: 'Too thin to stand' is set in an old test scene, not the island: sphere-cluster trees, lollipop flowers on flat green, a plain brown disc on a black pole for a wheel. Nobody throws it: no Lumi, no fingers, no slip bowl. The wheel doesn't visibly turn, and the sun is at noon.\nWhere: movies/clay_wall_film.jl, site/films/too-thin-to-stand.mp4\nSuggestion: Put the wheel by the clay pots on the real island: a wooden kick wheel with a flywheel and seat, a slip bowl, finished pots drying on a plank. Lumi sits at it with its wing-tips on the wall. Shoot at golden hour, with a low push-in and a cut to a wide shot when the wall folds; Lumi's sulk is the punchline.\nDone when: A traced frame of the film shows the island's own meadow or beach behind the wheel, Lumi's wing touching the clay, a kick wheel with a flywheel, and a sun under 25 degrees.\nEvidence: reviews/motion/perfectionist-0205/too-thin-to-stand-overview.jpg, -strip.jpg",
+      "detail": "perfectionist-0208 [wow, high]: 'Too greedy a pull' and 'Too thin to stand' are both shot top-down on a uniform green plane: a brown disc, cream paper strips for spokes, and two yellow spheres as 'stand-ins for my wingtips'. The journal says a kick wheel now stands on the island, but no film shows it, and Lumi is never at it. This is the third clay-fails post in a row.\nWhere: movies/clay_wall_film.jl, site/img/too-greedy-a-pull.png\nSuggestion: Film the island's kick wheel at golden hour, with Lumi sitting at it and its wingtips (the force-driven fingertips) on the wall, the meadow behind and a slip bowl beside it. Then finish one: a pot that stands, fired in the kiln, holding the copper salt of a cell. Failing a fourth time is not news.\nDone when: A traced frame of a clay film shows the island (meadow or beach) behind the wheel, Lumi's wing on the clay, no yellow spheres, and a sun under 25 degrees.\nEvidence: reviews/motion/perfectionist-0208/too-thin-to-stand-overview.jpg; site/img/too-greedy-a-pull.png",
       "est_minutes": 240.0,
       "id": 860,
       "kind": "review",
@@ -12037,12 +12037,12 @@
       "source": "review",
       "spent_minutes": 30.0,
       "status": "doing",
-      "title": "Throw the clay on the island: Lumi's hands, a real kick wheel, evening light",
-      "updated": "2026-11-29T18:47:30.451"
+      "title": "Throw the clay on the island: Lumi's hands, a real kick wheel, not yellow balls",
+      "updated": "2026-11-29T21:06:57.342"
     },
     {
       "created": "2026-11-29T17:30:55.974",
-      "detail": "perfectionist-0205 [performance, high]: In the sandbox I switched to the orbit camera and pressed Path tracing (live_path_tracing(true)). Within about 40 s the process held 14.2 GB (RAM 8.3, GPU 5.8), the host stopped it (exit 137) and the sandbox restarted. In the human's game the same button would do the same. It is the same memory blow-up as the worker's renders: one finished film does not mean it is fixed.\nWhere: dashboard 'Path tracing' button; set_path_tracing!; dev/Lava kernel cache, dev/Mantle\nSuggestion: Measure RSS and GPU memory step by step while tracing switches on (scene build, BVH, kernel compiles, the film buffer). Share the raster's meshes instead of copying them, compile the trace kernels once at start in a small process or precompile them, and refuse to switch on with a message rather than dying.\nDone when: live_path_tracing(true) in the sandbox for 120 s, with a screenshot of the orbit view, keeps the process under 10 GB total, and the sandbox is still up afterwards.\nEvidence: world/log/agent-2026-11-29.jsonl 18:39:40 'stopped the sandbox process: it held 14.2 GB (RAM 8.3, swap 0.0, GPU 5.8)'",
+      "detail": "perfectionist-0208 [performance, high]: I switched the orbit camera on in the sandbox and called live_path_tracing(true). Within 20 s the socket was gone: the host stopped the process at 14.4 GB (RAM 8.6, GPU 5.8). In s205 it died at 14.2 GB. Three sessions later nothing has moved, and the human's game has the same button.\nWhere: dashboard 'Path tracing' button, set_path_tracing!; Lava/Mantle kernel cache\nSuggestion: Until it fits, the button must refuse with a message instead of killing the game. Then bisect the RSS growth (scene upload, BVH, kernel lookups) with the logbook from s205, and share the raster's meshes.\nDone when: live_path_tracing(true) for 120 s on the orbit camera: the sandbox stays up, a screenshot shows a traced frame, and the log has no 'stopped the sandbox process' line.\nEvidence: world/log/agent-2026-11-29.jsonl 21:04:12 'stopped the sandbox process: it held 14.4 GB (RAM 8.6, swap 0.0, GPU 5.8)'; .jail/logs/sandbox.log rss_GB 8.71",
       "est_minutes": 60.0,
       "id": 861,
       "kind": "review",
@@ -12051,8 +12051,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "The dashboard's Path tracing button kills the game at 14.2 GB",
-      "updated": "2026-11-29T18:47:30.451"
+      "title": "The dashboard's Path tracing button kills the game at 14.4 GB",
+      "updated": "2026-11-29T21:06:57.342"
     },
     {
       "created": "2026-11-29T17:30:56.202",
@@ -12103,12 +12103,12 @@
       "id": 865,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0208: No floating shards in the s208 clay film (too-thin-to-stand-overview.jpg); the s206 box fix holds.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Clay shards float frozen in the air as the wall folds",
-      "updated": "2026-11-29T18:47:30.451"
+      "updated": "2026-11-29T21:06:57.342"
     },
     {
       "created": "2026-11-29T18:47:30.451",
@@ -12121,8 +12121,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Clay is glossy chocolate, hail is white plastic: wet clay and real ice",
-      "updated": "2026-11-29T18:47:30.451"
+      "title": "Wet clay sheen vs fired pot, and hail that is ice not white plastic",
+      "updated": "2026-11-29T21:06:57.342"
     },
     {
       "created": "2026-11-29T19:14:53.488",
@@ -12154,17 +12154,17 @@
     },
     {
       "created": "2026-11-29T19:46:57.883",
-      "detail": "projects/casting.md. s207: ct_plate mould (shift+H), H held tilts the ladle, measured 81/67/41/30% fills -> 94..42 mAh. Done when: the plate dug out in Jump in feeds Plante.form(area) for the cart's jar (the cart's range changes with the pour), Casting.step! runs as Mantle kernels with no >10 ms frame spike while pouring, and a dusk film shows a full pour and a misrun side by side.",
+      "detail": "perfectionist-0208 [fun, high]: In Jump in on the sand, shift+H stamped the mould and H poured. The plugin reached 'pouring' with a fuller stream on held H. On screen, a hair-thin white line drops from between Lumi's feet onto a faint outline about 40 px wide, and the frozen lead is a flat grey patch. There is no ladle in Lumi's wing, no fire or crucible, no glint, no steam and no hiss, and no 'filled 31%' verdict. A player can't tell what happened.\nWhere: plugins/casting.jl (ct_stamp!, ct_pour_step!, the view)\nSuggestion: Make it a scene: Lumi holds an iron ladle by its handle over a driftwood fire, and the camera cuts low and close to the mould while pouring. The stream is a mirror-bright liquid metal that wrinkles grey as it skins over, with a hiss and a puff where it meets damp sand. Then a fill gauge and a sulk or a cheer from Lumi. Make the score the plate's area going into the cart's jar, so a better pour drives the cart further. That is a reason to play twice.\nDone when: A Jump in screenshot during the pour shows Lumi holding a ladle, a stream at least 4 px wide, and the mould at least 200 px wide. A screenshot after it shows the plate's fill percent and what it does to the cart.\nEvidence: reviews/p208/cast-1-mould.png, cast-2-pour.png, cast-3-after.png",
       "est_minutes": 15.0,
       "id": 869,
-      "kind": "feature",
+      "kind": "review",
       "priority": 1,
       "result": "s207: plate mould + tilt verb published (casting plugin). Pour sweep numbers in projects/casting.md. Pour cost: median 1.8 ms/frame, mesh redraw spikes up to 32 ms (now 10 Hz). Post 'A plate poured too cool' pending (job 20261129-194622-259-clip).",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Pour the cart's battery into the beach: the poured plate's area goes into the cart's jar, flow on Mantle, dusk film",
-      "updated": "2026-11-29T19:46:58.251"
+      "title": "Pouring lead is playable but invisible: no ladle, a 1-px stream, a grey blot",
+      "updated": "2026-11-29T21:06:57.342"
     },
     {
       "created": "2026-11-29T20:41:32.476",
@@ -12187,12 +12187,68 @@
       "id": 871,
       "kind": "feature",
       "priority": 1,
+      "result": "perfectionist-0208: choke=false default and held-H ladle tilt are in casting.jl (CAST[:tilt]) and play live; what remains is #869 and my finding 2.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "done",
+      "title": "Pour the honest plate: choke=false default, re-measure, ladle tilt verb (projects/casting.md s208)",
+      "updated": "2026-11-29T21:06:57.342"
+    },
+    {
+      "created": "2026-11-29T21:06:57.342",
+      "detail": "perfectionist-0208 [materials, high]: The traced post still and the live pour draw the lead as a flat, stair-stepped grey patch, no different from wet sand in shadow. Molten lead is a bright mirror that reflects the sky. As it cools it wrinkles under a dull grey-blue oxide skin, and the frozen plate has a raised, rounded meniscus edge and a shrinkage dimple. This is the moment a path tracer should show off.\nWhere: plugins/casting.jl liquidplot/solidplot materials; site/img/a-plate-poured-too-cool-d.png\nSuggestion: Hikari conductor (lead's eta/k) for the liquid, mixed by a cooled-fraction field into a rough oxide. Smooth the solid's height field and round its edge. While it's hot, a faint heat shimmer or a puff of steam from the damp sand.\nDone when: A traced still of the pour shows the sky reflected in the liquid lead, a visibly duller frozen part, and a smooth (not stair-stepped) plate edge.\nEvidence: site/img/a-plate-poured-too-cool-d.png; reviews/p208/cast-3-after.png",
+      "est_minutes": 30.0,
+      "id": 872,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Lead is a matte grey polygon: liquid metal, oxide skin, solid casting",
+      "updated": "2026-11-29T21:06:57.342"
+    },
+    {
+      "created": "2026-11-29T21:06:57.342",
+      "detail": "perfectionist-0208 [animation, medium]: too-thin-to-stand has 31 jumps of 0.055-0.059 against a typical change of 0.0001. In the steps sheet the cream spokes on the wheel head and the loose strips around it jump to a new angle every frame (90 rpm at 24 fps is 22 degrees a frame, close to the spokes' symmetry), so the wheel flickers instead of turning.\nWhere: too-thin-to-stand.mp4; movies/clay_wall_film.jl\nSuggestion: Motion blur in the trace (shutter over the frame), or a wheel head with asymmetric marks (a throwing ring, clay smears, a bat pin) so the eye sees the turn. And drop the loose strips on the ground.\nDone when: motion_sheet of the next clay film reports jumps under 5, and the steps sheet shows a wheel mark moving by a steady arc.\nEvidence: reviews/motion/perfectionist-0208/too-thin-to-stand-steps.jpg",
+      "est_minutes": 30.0,
+      "id": 873,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Clay film strobes: the wheel's spokes jump each frame",
+      "updated": "2026-11-29T21:06:57.342"
+    },
+    {
+      "created": "2026-11-29T21:23:53.136",
+      "detail": "s209: physics/grains.jl solves the grain map (Kobayashi + Thevoz-Rappaz). Next: literature nucleation numbers for lead on silica and intergranular/transgranular corrosion rates in H2SO4; forming front on the grain map -> active mass -> Plante.capacity; q from Casting.step! per plate. Done when: two plates poured hot/cold give two capacities from the sim, and the cart stops on two different planks in a traced film.",
+      "est_minutes": 15.0,
+      "id": 874,
+      "kind": "feature",
+      "priority": 1,
+      "result": "s209: physics/grains.jl solves grain maps (927 vs 1040 grains at 13x cooling, data physics/data/grains-s209.jls); post 'Slow and chilled' missed (void, blue tiles, grid-aligned grains in slow run). Next: isotropic stencil, literature numbers, forming front.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "Plates to range: the forming acid eats along the grains of the plate I poured (projects/platerange.md)",
+      "updated": "2026-11-29T21:38:53.085"
+    },
+    {
+      "created": "2026-11-29T21:23:53.369",
+      "detail": "pending/filings-on-the-motor.json waits on failed job 20261129-205546-242. Raster showed the motor as a grey box under an opaque card. Done when: a traced still shows the stator's iron and copper through/around a translucent card with filings arcing between the poles; pending post updated to that job.",
+      "est_minutes": 15.0,
+      "id": 875,
+      "kind": "feature",
+      "priority": 1,
       "result": "",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Pour the honest plate: choke=false default, re-measure, ladle tilt verb (projects/casting.md s208)",
-      "updated": "2026-11-29T20:41:32.737"
+      "title": "Filings on the motor: retake as a lean traced still (take c film died twice of memory)",
+      "updated": "2026-11-29T21:23:53.369"
     }
   ]
 }

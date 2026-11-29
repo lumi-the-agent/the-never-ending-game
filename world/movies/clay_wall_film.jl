@@ -13,11 +13,15 @@ end
 function clay_wall_film(path; data = joinpath(@__DIR__, "..", "physics", "data", "clay-wall-s204-b-film.jls"),
                         at = (6.15, -13.35), eye_off = (0.1, -0.52, 0.72), look = (0.0, 0.0, 0.58),
                         size = (540, 960), samples = 24, hour = 17.4, fps = 24, hold = 12, stride = 1,
-                        clay = (0.50, 0.33, 0.24), clay_rough = 0.32, wood_color = (0.42, 0.29, 0.18), rpm = 90.0)
+                        clay = (0.50, 0.33, 0.24), clay_rough = 0.32, wood_color = (0.42, 0.29, 0.18), rpm = 90.0,
+                        still = false)   # s209: still = one traced PNG of the last state at `path`
     size = Tuple(Int.(size))
     D = deserialize(data)
     meshes = D.meshes[1:stride:end]
     tips = haskey(D, :tips) ? D.tips[1:stride:end] : nothing
+    if still
+        meshes = meshes[end:end]; tips === nothing || (tips = tips[end:end]); hold = 1
+    end
     zw = Float32(D.prm.zw)
     D = nothing
     dir = mktempdir()
@@ -94,6 +98,7 @@ function clay_wall_film(path; data = joinpath(@__DIR__, "..", "physics", "data",
         close(screen)
         NG.release_denoiser!(oidn)
     end
+    still && (cp(joinpath(dir, "f00001.png"), path; force = true); return (; path))
     run(`timeout 600 ffmpeg -y -loglevel error -framerate $fps -i $(joinpath(dir, "f%05d.png")) -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart $path`)
     return (; path, frames = length(meshes))
 end

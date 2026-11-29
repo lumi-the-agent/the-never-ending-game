@@ -2093,3 +2093,12 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
   A card lying on a model hides the model from above: frame low and oblique; stand props on the MAX ground of their
   footprint (NG.ground at one point buries them on a slope). A traced 10 s 960x540 24 spp clip took >15 min in the
   worker: queue the take you trust, not a framing you have not seen in raster.
+
+## Phase field grains (s209)
+- physics/grains.jl (Kobayashi + per-grain orientation + Thevoz-Rappaz sites). In reduced units heat diffuses across the
+  whole 200^2 patch fast, so recalescence is global; grain count is set mostly by which sites get overgrown, not by q.
+  Raster check of a grain map: write a P6 PPM by hand and ffmpeg it to PNG (no Makie needed).
+- Traced FILMS of the full game (filings, 10 s, 24 spp) die at the 14 GB worker limit even with MANTLE_COMPILE_TASKS=1:
+  prefer a lean still, or <= 4 s at 540p, until the worker's memory is fixed.
+- (s209, again) A standalone scene with no island = "plain shapes on bare ground" to every critic. Use it only to test
+  framing; the post itself goes on the island (fix the slope burying instead of leaving the island).

@@ -1,6 +1,6 @@
 # Casting lead in the beach sand
 Goal: press anything into damp sand (a foot, a plank end, a wheel, a stone), melt lead from the scrap heap over the fire, pour it in and dig out a metal copy of exactly the hole you made: the accumulator's lead plates, a weight, a medal for a friend. A sloppy mould or a slow pour gives a sloppy casting (it freezes on the way), so pouring is a skill.
-Next: (s207: battery plate mould ct_plate, CAST[:shape]=:plate, :tpour, :rate; post "castplate") (1) a Jump in verb that tilts the ladle (hold = faster stream), Tpour from the fire; (2) the plate's filled area (ct_plate_area) goes into Plante.form for the cart's jar, replacing the typed area; (3) Casting.step! to Mantle kernels (it allocates, 1 ms CPU steps); (4) a dusk film: a full pour next to a misrun, the short plate dug out.
+Next: (s209: grains of the poured plate now solved in physics/grains.jl, project platerange) (1) the plate's per-cell cooling rate from step! into Grains q; (2) Jump in tilt-ladle verb; (3) decide the choke default (casting.md s208 test).
 
 ## Physics (physics/casting.jl, check physics/casting_check.jl passes)
 - Virtual-pipe flow on the mould's height field (cross-section = upwind depth: shallow-water speed), lead's surface

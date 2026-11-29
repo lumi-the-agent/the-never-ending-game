@@ -12,7 +12,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
 - [x] Done: potcell.jl six pots drive the bench (s159); pots sag and recover (s180); iron drum rotor, sparks, L 8 mH (s172-175); winch on oak cogs (s176); sand keeps ruts and planks rest on it (s160); stick force in damp sand (s171); fence wind in 3D (s161-162); sail force and telltales from the solved flow (s163-164)
 - [ ] A circuit solver from what touches what, with cells that polarise (projects/circuit.md; s189: physics/circuit.jl solves any wiring; next: plante cells, contact nodes)
 - [ ] The clay-pot cell: copper in blue salt inside a kiln-fired porous pot, iron in brine outside; copper grows on the plate, the blue fades
-  - [ ] Copper grows where the current crowds (electroplate.md; s203: one scallop solved, in a blue jar; next: Cu2+, GPU)
+  - [ ] Copper grows where the current crowds (shelf/electroplate.md)
   - [ ] Throw the pots that turn the wheel (projects/pottery.md; s206: kernel fixed, fold re-run w/o frozen shards; next: fingertips)
   - [ ] The friends carry the pots, cords clip by contact, the motor winds their berry basket (projects/friends-battery.md)
 - [ ] The bench motor runs on four clay pots, turning the potter's wheel
@@ -25,7 +25,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
     - [ ] Sail it yourself: sheet, tiller, friends leaning out, over-sheeting stalls (sails in Jump in s167; next: Lumi seated, ruts, film)
 - [ ] Lead plates in acid that store what the windmill makes (Plante's accumulator: charge, fizz, discharge)
   - [ ] Form the plates the way Plante did (projects/plante.md; hourly swaps hold 0.25 Ah; next: fast plugin, bubbles, swap by wing)
-  - [ ] Cast the plates in beach sand (projects/casting.md; s207: plate mould, cool pours freeze short; next: tilt verb, area into plante)
+  - [ ] Cast the plates in beach sand (casting.md + platerange.md; s209: grains solved, 13x cooling = 11% more; next: acid on the boundaries)
 - [ ] Wheels, axle and a wooden frame on a plank track and in sand; the friends push it
   - [ ] The plank road on the dune: player lays planks in Jump in, friends push the empty cart (todo #755)
     - [ ] Lay the plank road yourself (projects/planks.md; s184: CCD, planks land without diving; next: drop by hand in Jump in)

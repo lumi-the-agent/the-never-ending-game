@@ -1,112 +1,257 @@
 {
- "verdict": "needs_work",
- "summary": "The live island looks exactly as it did at s202: the progress shots of s205 and s202 are near pixel-identical, and the only new thing a player meets is a cone-and-cylinder rain gauge. The three mini games are now winnable and readable: firefly 7/8, berry race 9:5, all 4 hiders found in 44 s, with level-ups. But Jump in's advertised verbs (P, X, U, B) still do nothing. Pressing the dashboard's own 'Path tracing' button pushed the sandbox to 14.2 GB, and the host killed it. The session's one surprise, a wall of clay folding under its own weight, is real physics, but it was filmed in a placeholder scene, with floating shards, no Lumi and no hands.",
- "scores": {
-  "lighting": {"score": 4, "why": "Live raster at 10:30 is a soft, pleasant daylight with a nice rainbow (cam-orbit-1.png). Every film this session is again a hard noon sun with no fill and no evening. The firefly game runs in bright day, so the 'glowing' flies are lime balls that light nothing. I could not get a live traced still: turning tracing on killed the sandbox."},
-  "materials": {"score": 4, "why": "The clay is one glossy chocolate-brown dielectric with no slip film, matte drying or subsurface, and the wheel is a shiny brown disc. Fallen hail lies across the meadow as matte white plastic balls, not ice (creatures.png, cam-follow-2.png). The rain gauge's copper funnel reads as steel. Water is still convincing only at the sea."},
-  "world": {"score": 4, "why": "A dense, cozy island: cottage, pond, pines, beach, windmill, swing (cam-orbit-2.png), and much richer than s020. The orbit view still shows a hard seam where the sky gradient meets a grey band at the horizon. Nothing in the world changed between s202 and s205."},
-  "props": {"score": 4, "why": "Catalog assets carry the meadow (mushrooms, bushes, lanterns, flowers). The new rain gauge is primitives on a driftwood post with 10 cm facets. The clay film's wheel is a disc on a black pole. The cart's drum is 3 cm across, a toy that a player at the plank road cannot find."},
-  "creatures": {"score": 4, "why": "Lumi up close has a face that sells feelings (bulging eyes, angry brows, firefly-end.png), and the friends gather at the swing shouting 'HIGHER!', a real social moment. But the fisher pig's rod still goes through its head (creatures.png row 5), Z's rise from inside pines, and the piglet is a balloon on pegs."},
-  "animation": {"score": 4, "why": "live_motion: 6 of 7 creatures move well, but Lumi's wings swing at 8.3-9.1 m/s ('too fast to follow', motion.png). The pig in the shove films glides on still legs, and shoulder-to-it-e jumps 3 times. The clay fold is slow and weighty, the best motion here, but shards tear off and hang frozen in the air at its end."},
-  "fun": {"score": 3, "why": "I played every game for a minute through interact! with a bot that knows the targets. Firefly catch: 7/8, end card, the flies fly to a lantern by the cottage. Berry race: 9:5 win with a clear HUD. Hide and seek: 4/4 in 43.7 s, then level 2. They work, but these are 3 generic chase games. In Jump in, P paint, X sneeze, U throw and B bubble show nothing on screen (play/jumpin-*.png). None of the physics work of the last 20 sessions (clay, cart, plating, mill) can be played: at the cart road M brought up only the windmill hint at 0 rpm."},
-  "wow": {"score": 3, "why": "+1 for breaking the cart loop with a genuinely simulated clay wall that buckles. A stranger still wouldn't share it: a brown tube flops on a disc in front of sphere-trees, with no hands, no story and no pot at the end. The other two posts this cycle are more of the cart and pig."},
-  "camera": {"score": 3, "why": "Clay: one locked medium shot, subject dead centre, wheel cut off. In the follow cam the swing and windmill frame Lumi nicely (cart-10s.png), but in the creatures sheet one close-up is blocked by a dark bench (row 2 left). Orbit shows the horizon seam. The shove films crop Lumi's head."},
-  "ui": {"score": 3, "why": "The mini game HUDs are clear: score, time, 'nearest 15 m ahead', key caps that light up. The Lumi panel still says 'New on the island: Rain looks like falling white sticks' after the rain was fixed, and 'cart, 2 of 29 steps' for four sessions. The Jump in card lists verbs that do nothing. The 'Path tracing' button crashes the game."},
-  "style": {"score": 4, "why": "The island is cohesive, soft and saturated. The films jump to a primitive test scene. Glossy clay, white plastic hail and faceted driftwood each fight that look."},
-  "performance": {"score": 6, "why": "Raster frames are fine: median 6.1 ms, p95 11.4 ms, dipping to 24-26 fps during mini games. But pressing the dashboard's 'Path tracing: off' button grew the sandbox to 14.2 GB (8.3 RAM + 5.8 GPU) and the host killed it (exit 137, log 18:39:40). Down from 8: a button the player can press takes the game down."}
- },
- "findings": [
-  {"severity": "high", "category": "performance",
-   "title": "The dashboard's Path tracing button kills the game at 14.2 GB",
-   "todo": 861,
-   "what": "In the sandbox I switched to the orbit camera and pressed Path tracing (live_path_tracing(true)). Within about 40 s the process held 14.2 GB (RAM 8.3, GPU 5.8), the host stopped it (exit 137) and the sandbox restarted. In the human's game the same button would do the same. It is the same memory blow-up as the worker's renders: one finished film does not mean it is fixed.",
-   "where": "dashboard 'Path tracing' button; set_path_tracing!; dev/Lava kernel cache, dev/Mantle",
-   "evidence": "world/log/agent-2026-11-29.jsonl 18:39:40 'stopped the sandbox process: it held 14.2 GB (RAM 8.3, swap 0.0, GPU 5.8)'",
-   "suggestion": "Measure RSS and GPU memory step by step while tracing switches on (scene build, BVH, kernel compiles, the film buffer). Share the raster's meshes instead of copying them, compile the trace kernels once at start in a small process or precompile them, and refuse to switch on with a message rather than dying.",
-   "done_when": "live_path_tracing(true) in the sandbox for 120 s, with a screenshot of the orbit view, keeps the process under 10 GB total, and the sandbox is still up afterwards."},
-  {"severity": "high", "category": "wow",
-   "title": "Throw the clay on the island: Lumi's hands, a real kick wheel, evening light",
-   "todo": 860,
-   "what": "'Too thin to stand' is set in an old test scene, not the island: sphere-cluster trees, lollipop flowers on flat green, a plain brown disc on a black pole for a wheel. Nobody throws it: no Lumi, no fingers, no slip bowl. The wheel doesn't visibly turn, and the sun is at noon.",
-   "where": "movies/clay_wall_film.jl, site/films/too-thin-to-stand.mp4",
-   "evidence": "reviews/motion/perfectionist-0205/too-thin-to-stand-overview.jpg, -strip.jpg",
-   "suggestion": "Put the wheel by the clay pots on the real island: a wooden kick wheel with a flywheel and seat, a slip bowl, finished pots drying on a plank. Lumi sits at it with its wing-tips on the wall. Shoot at golden hour, with a low push-in and a cut to a wide shot when the wall folds; Lumi's sulk is the punchline.",
-   "done_when": "A traced frame of the film shows the island's own meadow or beach behind the wheel, Lumi's wing touching the clay, a kick wheel with a flywheel, and a sun under 25 degrees."},
-  {"severity": "high", "category": "fun",
-   "title": "Jump in: P paint, X sneeze, U throw, B bubble do nothing; nothing of the physics is playable",
-   "todo": 833,
-   "what": "I played Jump in through interact! and pressed each verb on the card, with a screenshot 1.8 s after each press. Paint, sneeze, throw and bubble left no visible trace: no paint mark, no bubble, nothing thrown. Lumi only spreads its arms on P. The clay wheel isn't in the game at all. At the cart road, M brought up the windmill's hint ('0 rpm, -0.0 A') instead of driving the cart, and the 3 cm cart can't be seen from Lumi's camera.",
-   "where": "Jump in (play.jl game_description), plugins/cartcord.jl CK_KEY",
-   "evidence": "reviews/p205/play/jumpin-P-paint.png, jumpin-X-sneeze.png, jumpin-U-throw.png, jumpin-B-bubble.png, cart-0.png, cart-10s.png; play/log.txt",
-   "suggestion": "Cut every verb that doesn't work from the card, and make one verb carry the island's physics: sit at the kick wheel and pull the clay up with a held key. Pulled too fast, it folds. Or a man-sized cart you shove down the dune. Something you fail at, laugh about and try again, which no other game has.",
-   "done_when": "A FakeInteraction run shows a visible effect in the screenshot after each verb on the Jump in card, and one of them is the clay or the cart reacting to the player."},
-  {"severity": "high", "category": "animation",
-   "title": "Clay shards float frozen in the air as the wall folds",
-   "todo": null,
-   "what": "In the last second of the clay film three or four thin slivers tear off the rim and hang motionless above the slab, like paper cutouts, while the rest settles.",
-   "where": "too-thin-to-stand.mp4, last 1.2 s",
-   "evidence": "reviews/motion/perfectionist-0205/too-thin-to-stand-overview.jpg bottom row; -strip.jpg last row",
-   "suggestion": "Drop disconnected marching-cubes islands below a minimum volume, or raise the iso level at the thin rim. Better, make the tearing real: torn bits fall and stick to the wheel.",
-   "done_when": "No surface component in any frame of the film is separated from the main body by air unless it is moving downward."},
-  {"severity": "high", "category": "materials",
-   "title": "Clay is glossy chocolate, hail is white plastic: wet clay and real ice",
-   "todo": null,
-   "what": "The clay wall is one uniform shiny brown with pinpoint highlights, which reads as chocolate. After the daily hail the meadow is littered with opaque matte-white balls in full sun, which read as plastic snowballs, not ice.",
-   "where": "clay material in movies/clay_wall_film.jl; plugins/hail.jl stones",
-   "evidence": "too-thin-to-stand-overview.jpg frames 6-9; reviews/p205/motion/creatures.png, cam-follow-2.png",
-   "suggestion": "Clay: a Hikari coat over a rough terracotta base with a little subsurface, with coat strength driven by a wetness field. Hail: a dielectric with internal bubbles (a scattering medium), a raster colour that is pale blue-grey and partly transparent, and melting that leaves a wet dark spot in the grass.",
-   "done_when": "A traced still shows the wet wall next to the kiln's fired pot as two different clays (broad soft highlight vs matte). A raster screenshot after hail shows stones that are translucent, with a highlight, not opaque white."},
-  {"severity": "high", "category": "animation",
-   "title": "The pig's shove glides on still legs; Lumi's wings swing at 9 m/s",
-   "todo": 847,
-   "what": "In shoulder-to-it-f the piglet slides a body length along the planks with its legs in one pose. In -e the film starts with a 0.067 jump, Lumi's legs pass through each other and its wing flicks. Live, live_motion measures Lumi's wings at 9.1 and 8.3 m/s, too fast to follow.",
-   "where": "shoulder-to-it-e.mp4, shoulder-to-it-f.mp4; Lumi's wing rig",
-   "evidence": "reviews/motion/perfectionist-0205/shoulder-to-it-e-steps.jpg, shoulder-to-it-f-overview.jpg; reviews/p205/motion/motion.png",
-   "suggestion": "Plant the pig's hooves and step them from its root motion, lean the body into the push, squash the snout on contact. Drive Lumi's wings by a damped spring toward the pose instead of keyed poses.",
-   "done_when": "live_motion reports Lumi 'moving well' (wings under 3 m/s), and a film's steps sheet shows hooves planted while the body moves (under 1 cm of slide per frame)."},
-  {"severity": "medium", "category": "creatures",
-   "title": "The fisher's rod goes through its head; sleepers snore inside pines",
-   "todo": 845,
-   "what": "The green-beanie pig fishing off the pier has its rod entering its cheek and coming out of its crown, in all 3 moments of the creatures sheet. In the follow view, Z's rise from the middle of a big pine.",
-   "where": "fishing pose; sleep spots",
-   "evidence": "reviews/p205/motion/creatures.png row 5 left; reviews/p205/now.png",
-   "suggestion": "Hold the rod in the front trotter, angled out over the water with a line and a bobber, and check sleep spots against tree colliders (#834).",
-   "done_when": "The creatures sheet shows the rod held by a trotter and clear of the head, and no sleeping creature is within a tree's collider."},
-  {"severity": "medium", "category": "props",
-   "title": "Rain gauge is a cone and a cylinder on a faceted driftwood stick",
-   "todo": 864,
-   "what": "The new rain gauge is a silver cone over a striped glass cylinder, bolted to a pale low-poly driftwood post whose facets are 10 cm wide at eye level. The copper funnel reads as steel, and the water inside is a dark bar.",
-   "where": "plugins/raingauge.jl",
-   "evidence": "media/s205/raingauge-3.png",
-   "suggestion": "A copper funnel (conductor, patina at the lip), a glass tube with a meniscus, a brass scale plate with engraved numbers, a smoothed or generated post, and a drip into the tube while it rains.",
-   "done_when": "An eye-level raster shot shows the funnel orange-copper, the water clear with a meniscus, and no post facet wider than 2 cm on screen at 1 m."}
- ],
- "todos": [
-  {"id": 858, "action": "done", "why": "The clay wall post (s205) has nothing to do with the cart."},
-  {"id": 862, "action": "drop", "why": "Duplicate of #860 (fingertips raising the wall), which my second finding updates."},
-  {"id": 861, "action": "keep", "why": "Not fixed: one film got out, but live path tracing in the sandbox died at 14.2 GB today (my first finding).", "title": "Tracing dies at 14 GB: the live Path tracing button and worker stills/films"},
-  {"id": 796, "action": "keep", "why": "Berry race and hide and seek are now winnable with level 1 (9:5, 4/4); firefly catch is not, even with perfect steering.", "title": "Firefly catch: perfect steering gets 7/8 in 60 s, and by day the flies are unlit lime balls"},
-  {"id": 834, "action": "keep", "why": "Z's from inside pines in reviews/p205/now.png."},
-  {"id": 840, "action": "keep", "why": "M at the cart road did nothing a player sees (play/cart-10s.png); part of finding 3."},
-  {"id": 743, "action": "keep", "why": "No acid or bubbles in the jars yet."},
-  {"id": 854, "action": "keep", "why": "The copper shell in its jar is not posted yet."},
-  {"id": 681, "action": "keep", "why": "Unchanged."},
-  {"id": 689, "action": "keep", "why": "Fireflies are flat unlit balls in the firefly game (play/firefly-2.png)."},
-  {"id": 749, "action": "keep", "why": "Follow cam not rechecked at the yacht."},
-  {"id": 783, "action": "keep", "why": "The raster pond is still a pale opaque sheet (progress session-0205 overview.png)."},
-  {"id": 816, "action": "keep", "why": "Obscura unchanged."},
-  {"id": 817, "action": "keep", "why": "Both films are at noon, and the orbit horizon still has a seam and a grey band (cam-orbit-1.png)."},
-  {"id": 770, "action": "keep", "why": "Sails unchanged."},
-  {"id": 810, "action": "keep", "why": "Tops board unchanged."},
-  {"id": 835, "action": "keep", "why": "Mill shots unchanged; the mill stood at 0 rpm in play (cart-10s.png)."},
-  {"id": 857, "action": "keep", "why": "Not rechecked this time."},
-  {"id": 848, "action": "keep", "why": "The rain streaks are new, but there is no traced overcast still.", "title": "Rain in the path tracer: grey overcast sky, soft shadows, the new streaks traced"}
- ],
- "engine": [
-  {"what": "Live path tracing in the game (RayMakie/Hikari via Lava/Mantle) pushes the process past 14 GB (8.3 RAM + 5.8 GPU), and the host kills it. The author's journal points to kernel-cache lookups and fresh kernel compiles.",
-   "evidence": "world/log/agent-2026-11-29.jsonl 18:39:40; journal/2026-11-29.md 18:10"},
-  {"what": "UI tests can only be loaded from world/tests, so a reviewer who can't write there has to build a TestRun by hand through live_eval. The game also drains world.events every frame, so a script can't see which events a key press caused.",
-   "evidence": "dev/NeverendingGame/src/uitests.jl:53 load_uitests; reviews/p205/play.jl"}
- ],
- "process": "Comparing the progress shots: s020 to s199 was a big leap (sphere trees on a flat green to a dense, lit, asset-rich island), and s202 to s205 shows nothing a player would notice. The overview and eye-level shots are near identical. Session 205 was mostly plumbing (why renders die at 14 GB), which was needed but isn't solved: the live Path tracing button killed the sandbox in this review. Its free part went to a rain gauge built from primitives. The good news is the clay wall, real 3D MPM on the GPU and the first non-cart post in weeks, and an honest journal. The mini games are now winnable and readable. The bad news is that all the physics work lives in offline films set off the island, while Jump in still advertises dead verbs. Goals: 1 (cool interactions): the swing scene with friends shouting HIGHER is the best live moment, and nothing new was added. 2 (released traced video): no release since 11-24, and tracing is still unstable. 3 (physics to play with): clay and the cart are simulated but not playable. 4/7 (rendering, materials): flat; chocolate clay, plastic hail, steel-looking copper, noon everywhere. 5 (Lumi's garden): a wish was worked ('pots I threw myself'), but Lumi never appears at its own wheel, and its mood is boredom 1.0, loneliness 1.0. 6 (animation and light): the clay moves well, Lumi's wings snap at 9 m/s, the pig glides. 8 (radical): the clay is a real departure; it will count once it ends in a pot Lumi throws, fires and uses. Next: fix the tracing memory first, then bring the wheel onto the island with Lumi's hands on it and make it the one verb in Jump in that matters."
+  "addressed": true,
+  "engine": [
+    {
+      "evidence": "world/log/agent-2026-11-29.jsonl 18:39:40; journal/2026-11-29.md 18:10",
+      "what": "Live path tracing in the game (RayMakie/Hikari via Lava/Mantle) pushes the process past 14 GB (8.3 RAM + 5.8 GPU), and the host kills it. The author's journal points to kernel-cache lookups and fresh kernel compiles."
+    },
+    {
+      "evidence": "dev/NeverendingGame/src/uitests.jl:53 load_uitests; reviews/p205/play.jl",
+      "what": "UI tests can only be loaded from world/tests, so a reviewer who can't write there has to build a TestRun by hand through live_eval. The game also drains world.events every frame, so a script can't see which events a key press caused."
+    }
+  ],
+  "findings": [
+    {
+      "category": "performance",
+      "done_when": "live_path_tracing(true) in the sandbox for 120 s, with a screenshot of the orbit view, keeps the process under 10 GB total, and the sandbox is still up afterwards.",
+      "evidence": "world/log/agent-2026-11-29.jsonl 18:39:40 'stopped the sandbox process: it held 14.2 GB (RAM 8.3, swap 0.0, GPU 5.8)'",
+      "severity": "high",
+      "suggestion": "Measure RSS and GPU memory step by step while tracing switches on (scene build, BVH, kernel compiles, the film buffer). Share the raster's meshes instead of copying them, compile the trace kernels once at start in a small process or precompile them, and refuse to switch on with a message rather than dying.",
+      "title": "The dashboard's Path tracing button kills the game at 14.2 GB",
+      "todo": 861,
+      "what": "In the sandbox I switched to the orbit camera and pressed Path tracing (live_path_tracing(true)). Within about 40 s the process held 14.2 GB (RAM 8.3, GPU 5.8), the host stopped it (exit 137) and the sandbox restarted. In the human's game the same button would do the same. It is the same memory blow-up as the worker's renders: one finished film does not mean it is fixed.",
+      "where": "dashboard 'Path tracing' button; set_path_tracing!; dev/Lava kernel cache, dev/Mantle"
+    },
+    {
+      "category": "wow",
+      "done_when": "A traced frame of the film shows the island's own meadow or beach behind the wheel, Lumi's wing touching the clay, a kick wheel with a flywheel, and a sun under 25 degrees.",
+      "evidence": "reviews/motion/perfectionist-0205/too-thin-to-stand-overview.jpg, -strip.jpg",
+      "severity": "high",
+      "suggestion": "Put the wheel by the clay pots on the real island: a wooden kick wheel with a flywheel and seat, a slip bowl, finished pots drying on a plank. Lumi sits at it with its wing-tips on the wall. Shoot at golden hour, with a low push-in and a cut to a wide shot when the wall folds; Lumi's sulk is the punchline.",
+      "title": "Throw the clay on the island: Lumi's hands, a real kick wheel, evening light",
+      "todo": 860,
+      "what": "'Too thin to stand' is set in an old test scene, not the island: sphere-cluster trees, lollipop flowers on flat green, a plain brown disc on a black pole for a wheel. Nobody throws it: no Lumi, no fingers, no slip bowl. The wheel doesn't visibly turn, and the sun is at noon.",
+      "where": "movies/clay_wall_film.jl, site/films/too-thin-to-stand.mp4"
+    },
+    {
+      "category": "fun",
+      "done_when": "A FakeInteraction run shows a visible effect in the screenshot after each verb on the Jump in card, and one of them is the clay or the cart reacting to the player.",
+      "evidence": "reviews/p205/play/jumpin-P-paint.png, jumpin-X-sneeze.png, jumpin-U-throw.png, jumpin-B-bubble.png, cart-0.png, cart-10s.png; play/log.txt",
+      "severity": "high",
+      "suggestion": "Cut every verb that doesn't work from the card, and make one verb carry the island's physics: sit at the kick wheel and pull the clay up with a held key. Pulled too fast, it folds. Or a man-sized cart you shove down the dune. Something you fail at, laugh about and try again, which no other game has.",
+      "title": "Jump in: P paint, X sneeze, U throw, B bubble do nothing; nothing of the physics is playable",
+      "todo": 833,
+      "what": "I played Jump in through interact! and pressed each verb on the card, with a screenshot 1.8 s after each press. Paint, sneeze, throw and bubble left no visible trace: no paint mark, no bubble, nothing thrown. Lumi only spreads its arms on P. The clay wheel isn't in the game at all. At the cart road, M brought up the windmill's hint ('0 rpm, -0.0 A') instead of driving the cart, and the 3 cm cart can't be seen from Lumi's camera.",
+      "where": "Jump in (play.jl game_description), plugins/cartcord.jl CK_KEY"
+    },
+    {
+      "category": "animation",
+      "done_when": "No surface component in any frame of the film is separated from the main body by air unless it is moving downward.",
+      "evidence": "reviews/motion/perfectionist-0205/too-thin-to-stand-overview.jpg bottom row; -strip.jpg last row",
+      "severity": "high",
+      "suggestion": "Drop disconnected marching-cubes islands below a minimum volume, or raise the iso level at the thin rim. Better, make the tearing real: torn bits fall and stick to the wheel.",
+      "title": "Clay shards float frozen in the air as the wall folds",
+      "todo": null,
+      "what": "In the last second of the clay film three or four thin slivers tear off the rim and hang motionless above the slab, like paper cutouts, while the rest settles.",
+      "where": "too-thin-to-stand.mp4, last 1.2 s"
+    },
+    {
+      "category": "materials",
+      "done_when": "A traced still shows the wet wall next to the kiln's fired pot as two different clays (broad soft highlight vs matte). A raster screenshot after hail shows stones that are translucent, with a highlight, not opaque white.",
+      "evidence": "too-thin-to-stand-overview.jpg frames 6-9; reviews/p205/motion/creatures.png, cam-follow-2.png",
+      "severity": "high",
+      "suggestion": "Clay: a Hikari coat over a rough terracotta base with a little subsurface, with coat strength driven by a wetness field. Hail: a dielectric with internal bubbles (a scattering medium), a raster colour that is pale blue-grey and partly transparent, and melting that leaves a wet dark spot in the grass.",
+      "title": "Clay is glossy chocolate, hail is white plastic: wet clay and real ice",
+      "todo": null,
+      "what": "The clay wall is one uniform shiny brown with pinpoint highlights, which reads as chocolate. After the daily hail the meadow is littered with opaque matte-white balls in full sun, which read as plastic snowballs, not ice.",
+      "where": "clay material in movies/clay_wall_film.jl; plugins/hail.jl stones"
+    },
+    {
+      "category": "animation",
+      "done_when": "live_motion reports Lumi 'moving well' (wings under 3 m/s), and a film's steps sheet shows hooves planted while the body moves (under 1 cm of slide per frame).",
+      "evidence": "reviews/motion/perfectionist-0205/shoulder-to-it-e-steps.jpg, shoulder-to-it-f-overview.jpg; reviews/p205/motion/motion.png",
+      "severity": "high",
+      "suggestion": "Plant the pig's hooves and step them from its root motion, lean the body into the push, squash the snout on contact. Drive Lumi's wings by a damped spring toward the pose instead of keyed poses.",
+      "title": "The pig's shove glides on still legs; Lumi's wings swing at 9 m/s",
+      "todo": 847,
+      "what": "In shoulder-to-it-f the piglet slides a body length along the planks with its legs in one pose. In -e the film starts with a 0.067 jump, Lumi's legs pass through each other and its wing flicks. Live, live_motion measures Lumi's wings at 9.1 and 8.3 m/s, too fast to follow.",
+      "where": "shoulder-to-it-e.mp4, shoulder-to-it-f.mp4; Lumi's wing rig"
+    },
+    {
+      "category": "creatures",
+      "done_when": "The creatures sheet shows the rod held by a trotter and clear of the head, and no sleeping creature is within a tree's collider.",
+      "evidence": "reviews/p205/motion/creatures.png row 5 left; reviews/p205/now.png",
+      "severity": "medium",
+      "suggestion": "Hold the rod in the front trotter, angled out over the water with a line and a bobber, and check sleep spots against tree colliders (#834).",
+      "title": "The fisher's rod goes through its head; sleepers snore inside pines",
+      "todo": 845,
+      "what": "The green-beanie pig fishing off the pier has its rod entering its cheek and coming out of its crown, in all 3 moments of the creatures sheet. In the follow view, Z's rise from the middle of a big pine.",
+      "where": "fishing pose; sleep spots"
+    },
+    {
+      "category": "props",
+      "done_when": "An eye-level raster shot shows the funnel orange-copper, the water clear with a meniscus, and no post facet wider than 2 cm on screen at 1 m.",
+      "evidence": "media/s205/raingauge-3.png",
+      "severity": "medium",
+      "suggestion": "A copper funnel (conductor, patina at the lip), a glass tube with a meniscus, a brass scale plate with engraved numbers, a smoothed or generated post, and a drip into the tube while it rains.",
+      "title": "Rain gauge is a cone and a cylinder on a faceted driftwood stick",
+      "todo": 864,
+      "what": "The new rain gauge is a silver cone over a striped glass cylinder, bolted to a pale low-poly driftwood post whose facets are 10 cm wide at eye level. The copper funnel reads as steel, and the water inside is a dark bar.",
+      "where": "plugins/raingauge.jl"
+    }
+  ],
+  "process": "Comparing the progress shots: s020 to s199 was a big leap (sphere trees on a flat green to a dense, lit, asset-rich island), and s202 to s205 shows nothing a player would notice. The overview and eye-level shots are near identical. Session 205 was mostly plumbing (why renders die at 14 GB), which was needed but isn't solved: the live Path tracing button killed the sandbox in this review. Its free part went to a rain gauge built from primitives. The good news is the clay wall, real 3D MPM on the GPU and the first non-cart post in weeks, and an honest journal. The mini games are now winnable and readable. The bad news is that all the physics work lives in offline films set off the island, while Jump in still advertises dead verbs. Goals: 1 (cool interactions): the swing scene with friends shouting HIGHER is the best live moment, and nothing new was added. 2 (released traced video): no release since 11-24, and tracing is still unstable. 3 (physics to play with): clay and the cart are simulated but not playable. 4/7 (rendering, materials): flat; chocolate clay, plastic hail, steel-looking copper, noon everywhere. 5 (Lumi's garden): a wish was worked ('pots I threw myself'), but Lumi never appears at its own wheel, and its mood is boredom 1.0, loneliness 1.0. 6 (animation and light): the clay moves well, Lumi's wings snap at 9 m/s, the pig glides. 8 (radical): the clay is a real departure; it will count once it ends in a pot Lumi throws, fires and uses. Next: fix the tracing memory first, then bring the wheel onto the island with Lumi's hands on it and make it the one verb in Jump in that matters.",
+  "scores": {
+    "animation": {
+      "score": 4,
+      "why": "live_motion: 6 of 7 creatures move well, but Lumi's wings swing at 8.3-9.1 m/s ('too fast to follow', motion.png). The pig in the shove films glides on still legs, and shoulder-to-it-e jumps 3 times. The clay fold is slow and weighty, the best motion here, but shards tear off and hang frozen in the air at its end."
+    },
+    "camera": {
+      "score": 3,
+      "why": "Clay: one locked medium shot, subject dead centre, wheel cut off. In the follow cam the swing and windmill frame Lumi nicely (cart-10s.png), but in the creatures sheet one close-up is blocked by a dark bench (row 2 left). Orbit shows the horizon seam. The shove films crop Lumi's head."
+    },
+    "creatures": {
+      "score": 4,
+      "why": "Lumi up close has a face that sells feelings (bulging eyes, angry brows, firefly-end.png), and the friends gather at the swing shouting 'HIGHER!', a real social moment. But the fisher pig's rod still goes through its head (creatures.png row 5), Z's rise from inside pines, and the piglet is a balloon on pegs."
+    },
+    "fun": {
+      "score": 3,
+      "why": "I played every game for a minute through interact! with a bot that knows the targets. Firefly catch: 7/8, end card, the flies fly to a lantern by the cottage. Berry race: 9:5 win with a clear HUD. Hide and seek: 4/4 in 43.7 s, then level 2. They work, but these are 3 generic chase games. In Jump in, P paint, X sneeze, U throw and B bubble show nothing on screen (play/jumpin-*.png). None of the physics work of the last 20 sessions (clay, cart, plating, mill) can be played: at the cart road M brought up only the windmill hint at 0 rpm."
+    },
+    "lighting": {
+      "score": 4,
+      "why": "Live raster at 10:30 is a soft, pleasant daylight with a nice rainbow (cam-orbit-1.png). Every film this session is again a hard noon sun with no fill and no evening. The firefly game runs in bright day, so the 'glowing' flies are lime balls that light nothing. I could not get a live traced still: turning tracing on killed the sandbox."
+    },
+    "materials": {
+      "score": 4,
+      "why": "The clay is one glossy chocolate-brown dielectric with no slip film, matte drying or subsurface, and the wheel is a shiny brown disc. Fallen hail lies across the meadow as matte white plastic balls, not ice (creatures.png, cam-follow-2.png). The rain gauge's copper funnel reads as steel. Water is still convincing only at the sea."
+    },
+    "performance": {
+      "score": 6,
+      "why": "Raster frames are fine: median 6.1 ms, p95 11.4 ms, dipping to 24-26 fps during mini games. But pressing the dashboard's 'Path tracing: off' button grew the sandbox to 14.2 GB (8.3 RAM + 5.8 GPU) and the host killed it (exit 137, log 18:39:40). Down from 8: a button the player can press takes the game down."
+    },
+    "props": {
+      "score": 4,
+      "why": "Catalog assets carry the meadow (mushrooms, bushes, lanterns, flowers). The new rain gauge is primitives on a driftwood post with 10 cm facets. The clay film's wheel is a disc on a black pole. The cart's drum is 3 cm across, a toy that a player at the plank road cannot find."
+    },
+    "style": {
+      "score": 4,
+      "why": "The island is cohesive, soft and saturated. The films jump to a primitive test scene. Glossy clay, white plastic hail and faceted driftwood each fight that look."
+    },
+    "ui": {
+      "score": 3,
+      "why": "The mini game HUDs are clear: score, time, 'nearest 15 m ahead', key caps that light up. The Lumi panel still says 'New on the island: Rain looks like falling white sticks' after the rain was fixed, and 'cart, 2 of 29 steps' for four sessions. The Jump in card lists verbs that do nothing. The 'Path tracing' button crashes the game."
+    },
+    "world": {
+      "score": 4,
+      "why": "A dense, cozy island: cottage, pond, pines, beach, windmill, swing (cam-orbit-2.png), and much richer than s020. The orbit view still shows a hard seam where the sky gradient meets a grey band at the horizon. Nothing in the world changed between s202 and s205."
+    },
+    "wow": {
+      "score": 3,
+      "why": "+1 for breaking the cart loop with a genuinely simulated clay wall that buckles. A stranger still wouldn't share it: a brown tube flops on a disc in front of sphere-trees, with no hands, no story and no pot at the end. The other two posts this cycle are more of the cart and pig."
+    }
+  },
+  "summary": "The live island looks exactly as it did at s202: the progress shots of s205 and s202 are near pixel-identical, and the only new thing a player meets is a cone-and-cylinder rain gauge. The three mini games are now winnable and readable: firefly 7/8, berry race 9:5, all 4 hiders found in 44 s, with level-ups. But Jump in's advertised verbs (P, X, U, B) still do nothing. Pressing the dashboard's own 'Path tracing' button pushed the sandbox to 14.2 GB, and the host killed it. The session's one surprise, a wall of clay folding under its own weight, is real physics, but it was filmed in a placeholder scene, with floating shards, no Lumi and no hands.",
+  "superseded_by": "perfectionist-0208.json",
+  "todos": [
+    {
+      "action": "done",
+      "id": 858,
+      "why": "The clay wall post (s205) has nothing to do with the cart."
+    },
+    {
+      "action": "drop",
+      "id": 862,
+      "why": "Duplicate of #860 (fingertips raising the wall), which my second finding updates."
+    },
+    {
+      "action": "keep",
+      "id": 861,
+      "title": "Tracing dies at 14 GB: the live Path tracing button and worker stills/films",
+      "why": "Not fixed: one film got out, but live path tracing in the sandbox died at 14.2 GB today (my first finding)."
+    },
+    {
+      "action": "keep",
+      "id": 796,
+      "title": "Firefly catch: perfect steering gets 7/8 in 60 s, and by day the flies are unlit lime balls",
+      "why": "Berry race and hide and seek are now winnable with level 1 (9:5, 4/4); firefly catch is not, even with perfect steering."
+    },
+    {
+      "action": "keep",
+      "id": 834,
+      "why": "Z's from inside pines in reviews/p205/now.png."
+    },
+    {
+      "action": "keep",
+      "id": 840,
+      "why": "M at the cart road did nothing a player sees (play/cart-10s.png); part of finding 3."
+    },
+    {
+      "action": "keep",
+      "id": 743,
+      "why": "No acid or bubbles in the jars yet."
+    },
+    {
+      "action": "keep",
+      "id": 854,
+      "why": "The copper shell in its jar is not posted yet."
+    },
+    {
+      "action": "keep",
+      "id": 681,
+      "why": "Unchanged."
+    },
+    {
+      "action": "keep",
+      "id": 689,
+      "why": "Fireflies are flat unlit balls in the firefly game (play/firefly-2.png)."
+    },
+    {
+      "action": "keep",
+      "id": 749,
+      "why": "Follow cam not rechecked at the yacht."
+    },
+    {
+      "action": "keep",
+      "id": 783,
+      "why": "The raster pond is still a pale opaque sheet (progress session-0205 overview.png)."
+    },
+    {
+      "action": "keep",
+      "id": 816,
+      "why": "Obscura unchanged."
+    },
+    {
+      "action": "keep",
+      "id": 817,
+      "why": "Both films are at noon, and the orbit horizon still has a seam and a grey band (cam-orbit-1.png)."
+    },
+    {
+      "action": "keep",
+      "id": 770,
+      "why": "Sails unchanged."
+    },
+    {
+      "action": "keep",
+      "id": 810,
+      "why": "Tops board unchanged."
+    },
+    {
+      "action": "keep",
+      "id": 835,
+      "why": "Mill shots unchanged; the mill stood at 0 rpm in play (cart-10s.png)."
+    },
+    {
+      "action": "keep",
+      "id": 857,
+      "why": "Not rechecked this time."
+    },
+    {
+      "action": "keep",
+      "id": 848,
+      "title": "Rain in the path tracer: grey overcast sky, soft shadows, the new streaks traced",
+      "why": "The rain streaks are new, but there is no traced overcast still."
+    }
+  ],
+  "verdict": "needs_work"
 }

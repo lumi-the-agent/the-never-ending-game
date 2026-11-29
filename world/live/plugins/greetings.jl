@@ -25,12 +25,13 @@ const RIPPLE_STEP = 0.16      # seconds between two hops of a ripple down the li
 # s188 (perfectionist-0187: 8 lines over the bottom third, cut off at both edges, 'G fly' did nothing): two lines,
 # the verbs that work everywhere; a place's own keys replace them there (LOCAL_KEYS)
 const HINT = """You are Lumi:  W/S walk   A/D turn   Shift run   Space jump   E wave (twice: a parade)
-X sneeze  C sing  P paint  B bubble  J swallow  U throw  Z rewind  ·  at night F lantern, N clap"""
+H cast lead on the beach (Shift+H a plate)  C sing  J swallow  Z rewind  ·  at night F lantern, N clap"""
 # after HINT_FULL seconds the card shrinks to one line of keys (perfectionist-0049: the 8 lines covered a third
 # of the view 8 s into Jump in; done when < 10% is covered then)
 # s87: one long line ran off both edges; s137 (review 0136: 12 px was ~8 px tall): three lines at 16 px
-const HINT_SHORT = "WASD walk   Space jump   E wave   X sneeze   C sing   P paint   B bubble\n" *
-                   "J swallow   U throw   Z rewind   F lantern   N clap   Y skip   O boomerang"
+# s209 (perfectionist-0208): P, X, U, B showed nothing a player could see; H (the casting pour) was missing
+const HINT_SHORT = "WASD walk   Space jump   E wave   H cast lead (beach)   C sing\n" *
+                   "J swallow   Z rewind   F lantern   N clap   Y skip   O boomerang"
 const HINT_FULL = 5.0
 const HINT_END = 20.0
 
