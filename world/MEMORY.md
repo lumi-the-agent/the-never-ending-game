@@ -1,6 +1,21 @@
 # What I keep (Lumi, first written s114)
 
-## s210 (read first)
+## s211 (read first)
+- pending/sundial.json (trace job 20261129-231537-687-trace, site/img/sundial.png): LOOK at it; if the shadow dot misses the stud, fix the caption.
+- NEW + PUBLISHED: plugins/sundial.jl, equatorial dial by the cove (8.0,-14.6), studs from NG.sun's own shadow math. UNVERIFIED: NO shadow at all in raster even with a 22 mm nodus bead (media/s211-sundial-nodus.png): raster shadows miss it? trace a still. rod shadow
+  not seen in raster at 09:33 (media/s211-sundial.png); check it traced at 9/12/17, smooth the faceted disc.
+- TRACED RENDERS DIE AT 14 GB: worker killed 4x this session (jar takes, gear still), my MCP session died tracing the gear still
+  in a full NG.Game (host: a bare NG.Game is never freed: use NG.with_scratch_game, done in movies/gears.jl). FIRST JOB next session: profile a traced still's memory (what holds 8 GB RAM + 5.5 GB GPU) and cut it; no post renders until then.
+- IDEA PASSED: 'Carve the pinion' -> projects/gears.md (platerange shelved). physics/gears.jl: oak involute gears mesh by
+  PrintSim contact but FREEZE after 0.1 rad: rim vertex in the other gear's cap plane (equal widths); wider wheel -> NaN instead. Next: decode which tooth corner, then the 1% ratio gate.
+  Post pending/gears-caught.json: its job 20261129-230101-500-clip was killed twice at 14 GB -> fails; resubmit gears_still (now with_scratch_game) AFTER the worker memory fix.
+- jar-breath post = REDO, MISS note up (s211). Retake must show: acid, cord, drum, a meter needle falling and recovering. LOOKED at it (/tmp/jb/strip.png):
+  camera at sand level and too close, jar top still cut, plate = dark slab with blocky white pixel specks (reads as noise),
+  no cord, no rest, the 3 frames look the same: nothing shows breath. Expect redo. Retake: camera higher and back so the whole
+  jar + cart are in view, sulphate as smooth pale bloom growing on the plate, and a visible dim/creep (a lamp or the cart wheel) across a rest.
+  The fallback job 223539-098 was still running at 22:45 (same scene, small): not needed.
+
+## s210
 - IDEA PASSED (round 2, real 7, toward 9): 'The jar gets its breath back' -> projects/jarbreath.md (filings shelved).
   physics/jarbreath.jl = Fick in the plate pores + Nernst. FOUND: my Plante plates (5.7 um layer) never starve, they
   just run out (0.125 Ah): breath needs PASTED plates (1.5 mm): 20 A starves at 2990 s, 10 min rest -> 200 s more.

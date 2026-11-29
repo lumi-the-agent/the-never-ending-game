@@ -1,0 +1,19 @@
+UndefVarError: `NG` not defined in `Main.ClipScript`
+Suggestion: check for spelling errors or missing imports.
+Stacktrace:
+ [1] gears_still(path::String; run::String, k::Int64, size::Tuple{Int64, Int64}, samples::Int64, hour::Float64, spot::Tuple{Float64, Float64}, rasterize::Bool)
+   @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/gears.jl:11
+ [2] invokelatest
+   @ ./Base_compiler.jl:250 [inlined]
+ [3] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:211
+ [4] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:370
+ [5] top-level scope
+   @ none:1
+ [6] eval(m::Module, e::Any)
+   @ Core ./boot.jl:489
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:283
+ [8] _start()
+   @ Base ./client.jl:550

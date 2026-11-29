@@ -1,0 +1,24 @@
+{
+  "cause": "UndefVarError: `NG` not defined in `Main.ClipScript`\nSuggestion: check for spelling errors or missing imports.",
+  "created": "2026-11-29T22:59:52.368",
+  "error": "UndefVarError: `NG` not defined in `Main.ClipScript`\nSuggestion: check for spelling errors or missing imports.\nStacktrace:\n [1] gears_still(path::String; run::String, k::Int64, size::Tuple{Int64, Int64}, samples::Int64, hour::Float64, spot::Tuple{Float64, Float64}, rasterize::Bool)\n   @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/gears.jl:11\n [2] invokelatest\n   @ ./Base_compiler.jl:250 [inlined]\n [3] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:211\n [4] run_worker(; root::String, kinds::Nothing, skip::Vector{String})\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:370\n [5] top-level scope\n   @ none:1\n [6] eval(m::Module, e::Any)\n   @ Core ./boot.jl:489\n [7] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:283\n [8] _start()\n   @ Base ./client.jl:550",
+  "error_file": "/sim/Programmieren/SimGame/world/jobs/20261129-225952-320-clip.error.txt",
+  "finished": "2026-11-29T23:00:35.067",
+  "id": "20261129-225952-320-clip",
+  "kind": "clip",
+  "params": {
+    "call": "gears_still",
+    "kwargs": {
+      "samples": 64,
+      "spot": [
+        8.3,
+        -15.4
+      ]
+    },
+    "path": "site/img/gears-caught.png",
+    "script": "movies/gears.jl"
+  },
+  "seconds": 40.7,
+  "started": "2026-11-29T22:59:54.361",
+  "status": "failed"
+}

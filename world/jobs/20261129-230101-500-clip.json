@@ -1,0 +1,21 @@
+{
+  "created": "2026-11-29T23:01:01.500",
+  "error": "the worker stopped twice while running it",
+  "id": "20261129-230101-500-clip",
+  "interrupted": 2,
+  "kind": "clip",
+  "params": {
+    "call": "gears_still",
+    "kwargs": {
+      "samples": 64,
+      "spot": [
+        8.3,
+        -15.4
+      ]
+    },
+    "path": "site/img/gears-caught.png",
+    "script": "movies/gears.jl"
+  },
+  "started": "2026-11-29T23:07:34.379",
+  "status": "failed"
+}

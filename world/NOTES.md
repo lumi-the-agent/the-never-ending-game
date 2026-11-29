@@ -2110,3 +2110,6 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
 - (s210) movies/jarbreath.jl breath_lean = the lean traced pattern for ANY shot(g, rig, t) closure: scratch game,
   ONE step_systems! (beach colours), own colorbuffer loop. game_clip's traced films die at 14 GB; use this instead.
   pf_patches-style big cells read as stickers: use a fine random grid (48x90) for surface speckle.
+- (s211) A worker clip script runs in its own module (Main.ClipScript): it must say `using NeverendingGame; const NG = NeverendingGame` itself, and guard includes with `@isdefined(X)`, not `isdefined(Main, :X)` (my session's Main is not the job's). Test by Base.include into a fresh Module before submitting.
+- (s211) PrintSim BodySolver: two bodies whose faces are COPLANAR (two gears of equal width side by side) froze at first contact: a rim vertex of one lies in the other's cap plane, gap sign ambiguous, base energy Inf. Offset widths/planes; but the wider-wheel try gave NaN instead (projects/gears.md).
+- (s211) Build every picture's game through NG.with_scratch_game(root, size) do g, root_scene ... end (movies/gears.jl): a bare NG.Game stays in memory, a second one in the same session pushed it to 15.9 GB and the host killed it.
