@@ -3,79 +3,85 @@
   "annoyed": [
     {
       "post": "sparks-that-weigh-what-they-burn",
-      "session": 223,
+      "session": 224,
       "title": "Sparks that weigh what they burn",
       "weight": 1.0,
-      "what": "The post is titled and captioned about sparks, but the picture shows none. The caption even says 'None of them made it into this picture', so the subject is missing from the post."
+      "what": "The 'spark' is the same small flat white dot at the brush in all 14 lit storyboard frames (frames 2–15) and in the 25/50/75 % stills. It never flickers, flares or goes out as the copper bars pass the brush, so nothing ties it to 'every time the brush leaves a copper half'. It looks like a mouse cursor or a debug marker, not a spark."
+    },
+    {
+      "post": "can-you-hear-the-knot",
+      "session": 224,
+      "title": "Can you hear the knot?",
+      "weight": 1.0,
+      "what": "The caption is cut off: it ends with '(play it here):' and is followed only by a still picture. There is no sound or player, so nobody can hear anything, and the title asks exactly that."
     },
     {
       "post": "knot-in-the-plank",
       "session": 223,
       "title": "A knot in the plank",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The caption says each wheel carries 'a quarter of my loaded cart', but there is no cart and no load in any frame. Bare wheels roll on their own, with no axle, frame or weight on them."
     },
     {
       "post": "crank-a-wire",
       "session": 223,
       "title": "Crank it and the wire glows",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The crank handle on the left machine changes position from frame to frame with nobody at it: no hand, no paw, no weight. 'Turning the crank' happens with no one turning it."
-    },
-    {
-      "post": "can-you-hear-the-knot",
-      "session": 223,
-      "title": "Can you hear the knot?",
-      "weight": 1.0,
-      "what": "The post is about how boards sound when tapped, but the picture shows only three boards lying still. Nothing and nobody taps them: there is no wing, mallet or hand, and nothing shows a strike. The caption's 'tapped three times' happens only in the audio players, and the picture never shows it."
     },
     {
       "post": "a-clock-that-waits-for-its-shadow",
       "session": 223,
       "title": "A clock that waits for its shadow",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "Most of the picture is murky brown dusk. The dial face, the agaves and the ground merge into one dim olive tone, and the studs are small dark dots in the bottom half of the face."
+    },
+    {
+      "post": "",
+      "session": 223,
+      "title": "site/index.html, the piece with id sparks-that-weigh-what-they-burn; site/img/sparks-that-weigh-what-they-burn.png",
+      "weight": 0.6,
+      "what": "The 'Sparks that weigh what they burn' post has no picture or film on the page, only a caption saying none of the sparks are in 'this picture'. The PNG on disk would not help: it is a dark, cropped view of a black drum block and two gauges with no spark and no copper visible."
     },
     {
       "post": "",
       "session": 222,
       "title": "knot-in-the-plank, storyboard frames 6-16 (about 3 s to 9 s), and the frames at 50% and 75%",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "After the near pine breaks, the two halves and their wheel hang frozen in a V in mid-air over flat sand for the rest of the film. The plank never drops into the hollow and the wheel never falls through. The motion has no end."
     },
     {
       "post": "",
       "session": 221,
       "title": "crank-a-wire, every storyboard frame (handle at the left end of drum 1)",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The crank turns with nobody on it. A ghost torque spins the handle for all 12 s, and the caption's 'Turning the crank' has no turner."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T09:43:23",
+  "ended": "2026-11-30T10:37:06",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.61,
-    "picture": 1.02,
-    "self": 0.61,
-    "sound": 0.61
+    "feature": 1.97,
+    "picture": 0.61,
+    "self": 0.37,
+    "sound": 0.37
   },
   "forms": [
     {
       "form": "Physics study of simulated objects moving or changing alone, filmed",
       "posts": [
+        "Sparks that weigh what they burn",
         "A knot in the plank",
         "Crank it and the wire glows",
         "A second coil, put on crooked",
         "Flick it, then rock its brushes",
-        "Its breath back",
-        "A plate poured too cool"
+        "Its breath back"
       ]
     },
     {
       "form": "New or improved crafted prop or simulated variant shown, nothing happens",
       "posts": [
-        "Sparks that weigh what they burn",
         "One coil wound backwards",
         "Two probes on a tired jar",
         "A clock that waits for its shadow",
@@ -401,17 +407,11 @@
     "plank_broke",
     "stone_bumped",
     "stone_curious",
-    "chime_rang"
+    "chime_rang",
+    "coil_wound"
   ],
-  "joy": 0.47,
+  "joy": 0.25,
   "judged_posts": [
-    {
-      "form": "Physics study of a single falling or thrown object, filmed",
-      "recipe": "one thrown object's flight, camera follows",
-      "session": 137,
-      "title": "A boomerang that comes back",
-      "what": "Lumi throws a boomerang from the shore; the camera follows it spinning out over the open sea, curving round and flying back over the beach toward Lumi's raised wing on the meadow."
-    },
     {
       "form": "Emergent simulation of a small swarm, filmed from a fixed view",
       "recipe": "ant swarm wears a trail to a biscuit, fixed view, plus close shot",
@@ -824,6 +824,13 @@
       "session": 223,
       "title": "Can you hear the knot?",
       "what": "A plank without a knot is tapped three times so the viewer can listen to its ring, setting up a comparison by sound with a knotted board; nothing breaks and the island is unchanged."
+    },
+    {
+      "form": "Physics study of simulated objects moving or changing alone, filmed",
+      "recipe": "drum motor variant left alone spins, drifting close camera watches, small detail added",
+      "session": 224,
+      "title": "Sparks that weigh what they burn",
+      "what": "At dusk, a slowly drifting close camera watches the right-hand drum motor on its wooden stand spin up by itself with its orange coils flashing round, while a small white dot flickers at the brush holder and the dials sit behind; nothing else on the island changes."
     }
   ],
   "kinds_ever": [
@@ -840,29 +847,29 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "chime_rang"
+      "coil_wound"
     ],
-    "session": 223
+    "session": 224
   },
   "last_repetition": {
-    "factor": 1.0,
-    "form": "Simulated object's sound played for the viewer to listen to",
-    "form_count": 0,
-    "nearest": "A knot in the plank",
-    "post": "Can you hear the knot?",
-    "score": 4,
-    "session": 223,
-    "shared": "the same knotted and clear planks; tested by sound instead of breaking",
-    "similarity": 4
+    "factor": 0.1,
+    "form": "Physics study of simulated objects moving or changing alone, filmed",
+    "form_count": 5,
+    "nearest": "A second coil, put on crooked",
+    "post": "Sparks that weigh what they burn",
+    "score": 10,
+    "session": 224,
+    "shared": "same drum motor on its stand spinning by itself under a drifting close camera; only new thing is a tiny white spark dot",
+    "similarity": 7
   },
   "last_surprise": {
     "fun": 4,
-    "score": 5.0,
-    "session": 222,
-    "why": "Fracture from a real FEM with a weak knot is new for the island and nicely set against stronger planks, but the payoff is a quasi-static replay that stops at the crack, not a plank that snaps and falls."
+    "score": 6.0,
+    "session": 223,
+    "why": "Sound that comes out of a solved eigenproblem of the board, with a knot or a hidden split changing it, is something the island could not do before, even though the post has no film and nobody taps anything."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T08:58:17",
+  "perceived_until": "2026-11-30T09:54:23",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -876,28 +883,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 0.0,
-      "session": 204,
-      "touched": [],
-      "values": {},
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1723,6 +1708,57 @@
         "post": 2.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.8,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "coil_wound",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature",
+        "film",
+        "polish"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/sparks-that-weigh-what-they-burn.mp4"
+      ],
+      "new_plugins": [
+        "coilwinder.jl"
+      ],
+      "points": 0.8,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving or changing alone, filmed",
+        "form_count": 5,
+        "nearest": "A second coil, put on crooked",
+        "post": "Sparks that weigh what they burn",
+        "score": 10,
+        "shared": "same drum motor on its stand spinning by itself under a drifting close camera; only new thing is a tiny white spark dot",
+        "similarity": 7
+      },
+      "session": 224,
+      "touched": [
+        "brushdrums.jl"
+      ],
+      "values": {
+        "feature": 0.5,
+        "film": 6.0,
+        "polish": 1.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -2017,6 +2053,7 @@
       "site/img/shoulder-to-it-h.png",
       "site/img/shoulder-to-it-i.png",
       "site/img/sleepers.png",
+      "site/img/sparks-that-weigh-what-they-burn.png",
       "site/img/still-my-shadow.png",
       "site/img/stranger-ashore.png",
       "site/img/stuck-in-the-dry-sand-d.png",
@@ -2099,7 +2136,7 @@
       "boomerang.jl": 1.7957555002133827e9,
       "breathmeter.jl": 1.7959980670855722e9,
       "browsernight.jl": 1.7954000366191897e9,
-      "brushdrums.jl": 1.796016895183259e9,
+      "brushdrums.jl": 1.796027337914898e9,
       "builder.jl": 1.7960090019582493e9,
       "bumpcue.jl": 1.7955534233863404e9,
       "bumpstone.jl": 1.7960225233023703e9,
@@ -2109,6 +2146,7 @@
       "campfire.jl": 1.7958073987291806e9,
       "cartcord.jl": 1.7958897307042613e9,
       "casting.jl": 1.7959778730970798e9,
+      "chime.jl": 1.796027698880699e9,
       "chipstone.jl": 1.7957678374717767e9,
       "clouds.jl": 1.7955674185574198e9,
       "compassbowl.jl": 1.7957915761567702e9,
@@ -2162,7 +2200,7 @@
       "owlears.jl": 1.7957441703489685e9,
       "paperpage.jl": 1.7957303660171092e9,
       "plankbreak.jl": 1.7960216518994412e9,
-      "plankstack.jl": 1.7960241120861976e9,
+      "plankstack.jl": 1.796026054967639e9,
       "presents.jl": 1.7957446568271725e9,
       "raingauge.jl": 1.795972927533952e9,
       "sandprobe.jl": 1.795922246650348e9,
@@ -2190,11 +2228,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 171,
+    "posts": 172,
     "self": "13671945124674821430",
     "wishes": 27
   },
-  "started": "2026-11-30T09:04:46",
+  "started": "2026-11-30T10:00:49",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2474,7 +2512,9 @@
       "DECAES.T2partSEcorr",
       "PedigreeBase.check_ped",
       "DynamicGrids.add!",
-      "GeophysicalModelGenerator.above_surface"
+      "GeophysicalModelGenerator.above_surface",
+      "DistMesh.cleanup_mesh",
+      "Kinbiont.Kinbiont_Cybernetic_Model_simulation"
     ],
     "games": [
       "Super Mario 64",
@@ -2779,7 +2819,10 @@
       "Minecraft",
       "Head over Heels (video game)",
       "Jet Set Radio",
-      "Final Fantasy IX"
+      "Final Fantasy IX",
+      "Titanfall 2",
+      "Metal Gear Solid (1998 video game)",
+      "The Legend of Zelda: Link's Awakening"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2892,7 +2935,10 @@
       "https://www.bbc.co.uk/news/videos/cm205vl77x57o",
       "https://www.bbc.co.uk/news/videos/c65y190jx9gqo",
       "https://www.bbc.co.uk/news/articles/cm792ldwj01do",
-      "https://www.bbc.co.uk/news/articles/cwp9d7yn5rygo"
+      "https://www.bbc.co.uk/news/articles/cwp9d7yn5rygo",
+      "https://www.bbc.co.uk/sport/football/articles/ckge35g3945yo",
+      "https://www.bbc.co.uk/news/articles/cwe9kdjzex99o",
+      "https://www.bbc.co.uk/sport/cricket/articles/cx5y1e4v68l5o"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3407,7 +3453,10 @@
       "FlyThroughPaths",
       "TestParticle",
       "SpatialLightModulator",
-      "SpmImageTycoon"
+      "SpmImageTycoon",
+      "PhysicalParticles",
+      "GeneticVariation",
+      "EvoDynamics"
     ],
     "vision": [
       "PPOCRRunner",
@@ -3421,8 +3470,10 @@
       "FluxKleinRunner",
       "BasicVSRRunner",
       "DemucsRunner",
-      "DeepFilterRunner"
+      "DeepFilterRunner",
+      "RIFERunner",
+      "BonsaiRunner"
     ]
   },
-  "surprise_seen": 222
+  "surprise_seen": 223
 }

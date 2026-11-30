@@ -241,8 +241,11 @@ function bd_ensure!(game)
     for k in 1:3
         sp = GeometryBasics.normal_mesh(Sphere(Point3f(0), 0.008f0))
         p = mesh!(sc, sp; color = RGBf(0.55, 0.7, 1.0), name = bd_name("spark"),
-                  material = NG.Hikari.Emission(color = (0.45, 0.62, 1.0), strength = 60.0))
+                  material = NG.Hikari.Emission(color = (0.45, 0.62, 1.0), strength = 18.0))   # s224: 60 blew out white in the trace
         p.visible[] = false
+        # s224: parked at its commutator from the start. Built at the origin, a film's keep_near! (bbox 17 m from
+        # the rail) deleted it before the first break moved it: why no clip of s223 ever showed a spark.
+        Makie.translate!(p, Vec3f(centres[k] + Point3f(0.072f0, 0, 0.021f0)))
         push!(sparks, p); push!(plots, p)
     end
     BD[:sparks] = sparks; BD[:lastc] = [0, 0, 0]; BD[:sparkt] = [0.0, 0.0, 0.0]

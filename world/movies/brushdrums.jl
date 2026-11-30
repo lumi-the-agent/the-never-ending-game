@@ -7,10 +7,11 @@ const BDF_SPOT = (8.05f0, -15.35f0)
 
 function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, height = 540, fps = 24, seconds = 10.0,
                          hour = 14.0, keep_radius = 5, build = 0, close = false, fade = 0.3, gen = false, crank_at = 1.0,
-                         spark = false)
+                         spark = false, sdrum = 3, wide = false)
     ENV["MANTLE_COMPILE_TASKS"] = "1"
     s = BDF_SPOT
     G = Ref(0f0)
+    LOG = Any[]                                                 # s224: what the spark did in each frame
     setup = function (gm)
         for p in gm.stage.scene.plots
             haskey(p.attributes, :name) && p.attributes[:name][] in (:rain, :rainrings, :raincloud) && (p.visible[] = false)
@@ -42,8 +43,19 @@ function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, hei
             rig.target = Point3f(x + 0.025f0, s[2] - 0.04f0, gz + 0.15f0)
             return nothing
         end
+        if spark && isdefined(Main, :BRUSHDRUMS)
+            B = Main.BRUSHDRUMS; p = B[:sparks][sdrum]
+            push!(LOG, (t = round(t, digits = 3), vis = p.visible[], E = round(get(B, :sparkE, [0.0, 0.0, 0.0])[sdrum] * 1e3, digits = 3),
+                        inscene = any(x -> x === p, B[:scene].plots), I = round(B[:state][sdrum][3], digits = 3),
+                        w = round(B[:state][sdrum][2], digits = 2)))
+        end
         if spark                                                # s223: drum 1's commutator end from the south:
-            c = Main.BRUSHDRUMS[:centres][1]                    # the arcs burn at the brush's trailing edge (+y)
+            c = Main.BRUSHDRUMS[:centres][sdrum]                    # the arcs burn at the brush's trailing edge (+y)
+            if wide                                             # s224: the whole drum, its ring and brushes, slow push in
+                rig.eye = c + Point3f(0.10f0 - 0.03f0u, -0.30f0 + 0.08f0u, 0.09f0 - 0.02f0u)
+                rig.target = c + Point3f(0.04f0, 0.0f0, 0.005f0)
+                return nothing
+            end
             rig.eye = c + Point3f(0.03f0, -0.17f0 + 0.04f0u, 0.05f0 - 0.01f0u)   # south: the upper brush's trailing edge
             rig.target = c + Point3f(0.065f0, 0.0f0, 0.01f0)
             return nothing
@@ -61,7 +73,7 @@ function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, hei
     keep = keep_radius === nothing ? nothing : ((s[1], s[2], 1f0), keep_radius)
     res = NG.game_clip(path; size = (width, height), seconds, fps, samples, hour, warmup = 0.3, rasterize,
                        rig = NG.CameraRig(; mode = :fixed), setup, shot, fade, keep)
-    return merge(res, (; path))
+    return merge(res, (; path, sparklog = LOG))
 end
 
 brushdrums_still(path; t = 2.0, samples = 64, width = 960, height = 540, kw...) =

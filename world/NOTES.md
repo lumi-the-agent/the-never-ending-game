@@ -2194,3 +2194,4 @@ own lines got switched off on its 2nd load (breathmeter s212 looked like "regist
   The rail drums' meter dial stands just north of each drum: film the commutator from the south.
 - (s223) Spark energy: 1/2 L I^2 per break; rail drum coil L = 0.58 mH (scaled by N^2 and length from motor.jl's
   solved 8 mH); carbon arcs above ~20 V / 0.03 A (Holm). 2 A start: 1.2 mJ; running: 0.02-0.3 mJ (sub-mm glow).
+- (s224) Films drop far plots BEFORE frame 1 (`keep_near!` in film!, by bounding box). A plot that is hidden until an event and built at the origin (spark spheres, flashes, popups moved on first use) is deleted from every clip: build it AT its place, even while hidden. And log what a film's plugin does per frame from the clip's `shot()` into the job result (`merge(res, (; log))`): it found in one run what three takes of guessing did not (the s223 sparks: drum 1 stalled on its dead spot, ω = 0 all film; drum 3 with two coils always starts).

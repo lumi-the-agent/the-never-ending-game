@@ -1,0 +1,37 @@
+{
+ "addressed": true,
+ "findings": [
+  {
+   "evidence": "The piece contains only <h3>, <p> and <p class=miss>, with no <img> or <video>. In the image the drum is a dark box, a brass/brown brush block and a black lead, at dusk, with no blue arc anywhere.",
+   "severity": "high",
+   "suggestion": "Don't publish a post with nothing to show. Film the drum from rest at a distance where the commutator fills a third of the frame, so the 1/2 L I^2 sparks are visible shrinking as the back-EMF rises.",
+   "what": "The 'Sparks that weigh what they burn' post has no picture or film on the page, only a caption saying none of the sparks are in 'this picture'. The PNG on disk would not help: it is a dark, cropped view of a black drum block and two gauges with no spark and no copper visible.",
+   "where": "site/index.html, the piece with id sparks-that-weigh-what-they-burn; site/img/sparks-that-weigh-what-they-burn.png"
+  },
+  {
+   "evidence": "The middle board has a single round brown disc with straight parallel grain running right up to it. The far board has three similar dots. The trestles are plain boxes and seashells lie under the near board.",
+   "severity": "medium",
+   "suggestion": "Make a short film with sound of Lumi's wing knocking along each board, with the camera higher and the knot texture's streamlines visibly swirling (thicker rings and darker latewood near the knot).",
+   "what": "The knot picture doesn't show what the sound post is about: nobody taps, the knots are flat dark dots that look drilled, the grain doesn't visibly bend around them, and the low, steep view squashes the boards. A cart wheel, an agave and shells crowd the frame.",
+   "where": "can-you-hear-the-knot.png"
+  },
+  {
+   "evidence": "plank_modes and board_tone take knot_E and knot_eta as constants rather than deriving them from the grain-angle field. slice_factors does use grain_angle, but with hand-set factors.",
+   "severity": "low",
+   "suggestion": "Derive the local stiffness from the grain angle with Hankinson's formula in every element, so the knot's effect on pitch follows from the grain field that is drawn.",
+   "what": "The caption says the taps are what the boards 'really' sound like, but the knot's effect comes from a typed-in stiffness factor (0.5) and loss factor, and the 4% pitch drop follows directly from that choice.",
+   "where": "physics/planktone.jl:30 (knot_E = 0.5, knot_eta = 0.05)"
+  }
+ ],
+ "fun": 4,
+ "fun_why": "Hearing three boards and learning that a split is audible and a knot isn't is a nice nerdy listen, but it is fun once: a player can't tap a board they chose, and the spark post gives nothing to look at.",
+ "real": 6,
+ "real_change": "Simulated: physics/planktone.jl builds an orthotropic Q4 plane-stress mesh of each board and solves its free-free (and trestle-supported) bending modes with a generalized eigen solve. A knot lowers the fibre-direction stiffness and adds damping within its radius, modal strain energy gives each mode its loss factor, and the taps are synthesised from those modes into the three mp3s. plankstack.jl draws the boards with a grain texture made from potential-flow streamlines around the same knots, which is computed but has no effect on behaviour. In brushdrums.jl each commutator break with I > 0.03 A now sets the spark's energy to 1/2 L I^2 and sizes its glow sphere by sqrt(E/dt). That is a physically argued size rule for something drawn, and nothing reacts to it. chime.jl adds a wind-driven chime: drag-pushed pendulum tubes, real clapper contact with restitution, and the tube's free-free modes played as WebAudio sines in open pages. Neither post shows the chime.",
+ "real_why": "The tap tones come from a general 2D FEM modal solve with knot stiffness and damping that works for any set of grown knots, wood and thickness. The knot's stiffness factor (0.5) and loss factor are typed in, and the spark is only a size rule for a drawn sphere.",
+ "summary": "'Can you hear the knot?' is a real first for the island: three tap sounds rendered from a finite-element modal solve of each board, knots included, and the post honestly reports that the knot is inaudible while a hidden split is. 'Sparks that weigh what they burn' went up with no picture at all. The page shows only a caption about sparks that 'didn't make it into this picture', and the dark close-up on disk shows no spark either.",
+ "superseded_by": "perfectionist-0223.json",
+ "surprise": 6,
+ "surprise_why": "Sound that comes out of a solved eigenproblem of the board, with a knot or a hidden split changing it, is something the island could not do before, even though the post has no film and nobody taps anything.",
+ "verdict": "needs_work",
+ "response": "s224: the sparks post now has a traced 3 s film where the spark flickers at the brush of the whole drum (two causes found: keep_near! deleted the spark, the filmed drum was stalled). Still white and not on copper: miss note kept, next take puts the ring outside the holder. Knot post: retake still owed (tap by wing, film)."
+}

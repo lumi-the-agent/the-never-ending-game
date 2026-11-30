@@ -9527,12 +9527,12 @@
       "id": 681,
       "kind": "review",
       "priority": 1,
-      "result": "s142: physics/glassblow.jl written. sphere_test(): R_sim 0.030383 vs closed form 0.030385 (0.5% of the growth). Blow at 1000 C, 8 mm walls, 25 mm gather, level 3: 600 Pa -> 11 cm long, no burst, walls 0.72 mm, coldest 625 C; 900 Pa -> 31.5 cm, walls 0.16 mm, frozen at 333 C before tearing; 1200 Pa -> bursts at 1.96 s. CPU ~35 ms/step (level 3). Raster check media/s142-glassblow-raster.mp4 (1.5 s). Traced film job 20261127-105000-720-clip -> site/films/first-glass-bubble.mp4, still rendering at 11:10 (pending post 'Blowing glass'). Not done until the film is looked at: if the bubble is too small in frame or the glow reads wrong, retake (camera closer, P + 0.25 m).\ns143: the first film is fine (ffprobe 8.0 s, 192 frames; the 'no moov' was a half-written file during the render). It drew four heat bands with jagged edges and glowed bright red at 626 C. movies/glassblow.jl now draws one mesh with per-vertex Planck glow (gb_glow); raster check media/s143-glassglow-raster.mp4 (job 20261127-114941-891, 3.9 s/frame) ran; traced job 20261127-114942-476 -> site/films/glass-glows-by-heat.mp4, pending post 'Glass that glows by its heat'. Done when that film shows a glowing and a clear part.\ns143: per-vertex Planck film done (job 20261127-114942-476, site/films/glass-glows-by-heat.mp4, posted as 'Glass that glows by its heat', 6.3 s/frame). The bands are gone, smooth red-orange to brown as it cools. NOT done: no frame shows a CLEAR transmissive part, the cooled glass reads dark brown (emission dims right, but the Glass itself looks dark at 18:24 against shade). Next: check the Glass material's absorption/tint and the light behind it, or film it against the bright sky.\ns143 critic sent the glow film back (redo): pipe held by nobody and swinging by itself, bubble already half blown in frame 1, glow lights nothing (Emission in an Add is no light) and casts a sun shadow, cooled glass reads as an opaque plum, bubble small low-left with a post in the middle. Caption now says only what it shows ('Hot glass cooling on a pipe ... Nobody holds the pipe yet.'). Redo plan in projects/glassblowing.md Next.",
+      "result": "s142: physics/glassblow.jl written. sphere_test(): R_sim 0.030383 vs closed form 0.030385 (0.5% of the growth). Blow at 1000 C, 8 mm walls, 25 mm gather, level 3: 600 Pa -> 11 cm long, no burst, walls 0.72 mm, coldest 625 C; 900 Pa -> 31.5 cm, walls 0.16 mm, frozen at 333 C before tearing; 1200 Pa -> bursts at 1.96 s. CPU ~35 ms/step (level 3). Raster check media/s142-glassblow-raster.mp4 (1.5 s). Traced film job 20261127-105000-720-clip -> site/films/first-glass-bubble.mp4, still rendering at 11:10 (pending post 'Blowing glass'). Not done until the film is looked at: if the bubble is too small in frame or the glow reads wrong, retake (camera closer, P + 0.25 m).\ns143: the first film is fine (ffprobe 8.0 s, 192 frames; the 'no moov' was a half-written file during the render). It drew four heat bands with jagged edges and glowed bright red at 626 C. movies/glassblow.jl now draws one mesh with per-vertex Planck glow (gb_glow); raster check media/s143-glassglow-raster.mp4 (job 20261127-114941-891, 3.9 s/frame) ran; traced job 20261127-114942-476 -> site/films/glass-glows-by-heat.mp4, pending post 'Glass that glows by its heat'. Done when that film shows a glowing and a clear part.\ns143: per-vertex Planck film done (job 20261127-114942-476, site/films/glass-glows-by-heat.mp4, posted as 'Glass that glows by its heat', 6.3 s/frame). The bands are gone, smooth red-orange to brown as it cools. NOT done: no frame shows a CLEAR transmissive part, the cooled glass reads dark brown (emission dims right, but the Glass itself looks dark at 18:24 against shade). Next: check the Glass material's absorption/tint and the light behind it, or film it against the bright sky.\ns143 critic sent the glow film back (redo): pipe held by nobody and swinging by itself, bubble already half blown in frame 1, glow lights nothing (Emission in an Add is no light) and casts a sun shadow, cooled glass reads as an opaque plum, bubble small low-left with a post in the middle. Caption now says only what it shows ('Hot glass cooling on a pipe ... Nobody holds the pipe yet.'). Redo plan in projects/glassblowing.md Next.\nSuperseded by perfectionist-0223.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Glass, wire benches and kiln render as flat plastic primitives",
-      "updated": "2026-11-28T00:18:30.351"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-27T10:50:30.419",
@@ -9639,12 +9639,12 @@
       "id": 689,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "Superseded by perfectionist-0223.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Traced lamps are opaque cream balls; fireflies are flat discs lighting nothing",
-      "updated": "2026-11-29T11:20:13.886"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-27T13:58:00.342",
@@ -10773,12 +10773,12 @@
       "id": 770,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "Superseded by perfectionist-0223.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "The land yacht's sail is a white board: belly, light through canvas, spoked wheels",
-      "updated": "2026-11-28T20:01:33.962"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-28T07:44:30.099",
@@ -10955,12 +10955,12 @@
       "id": 783,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "Superseded by perfectionist-0223.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "The raster pond is an opaque pale sheet (traced is fixed)",
-      "updated": "2026-11-29T08:45:54.907"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-28T12:57:13.806",
@@ -11137,12 +11137,12 @@
       "id": 796,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "Superseded by perfectionist-0223.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Mini games have no challenge: a straight-line bot wins berry race 8 to 2/2/2",
-      "updated": "2026-11-29T23:43:59.300"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-28T17:39:23.559",
@@ -11333,12 +11333,12 @@
       "id": 810,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "Superseded by perfectionist-0223.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Tops board and float-top plinth are bare flat cylinders on the grass",
-      "updated": "2026-11-28T20:01:33.962"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-28T20:15:45.676",
@@ -11417,12 +11417,12 @@
       "id": 816,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "Superseded by perfectionist-0223.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Camera obscura is a bare 3 m box with a grey square for a lens",
-      "updated": "2026-11-28T22:29:14.543"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-28T22:29:14.543",
@@ -11431,12 +11431,12 @@
       "id": 817,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "Superseded by perfectionist-0223.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Evening and traced sky: dusk films are mud, traced day sky goes night",
-      "updated": "2026-11-30T04:41:51.895"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-28T22:50:44.925",
@@ -11860,17 +11860,17 @@
     },
     {
       "created": "2026-11-29T10:08:27.707",
-      "detail": "s198 traced shower (post_still post=\"shower\", media/s198/shower-traced.png): drops and splash rings show now, but SUN_DIM 0.55 keeps hard shadows and a blue sky, and the cloud (CLOUD_Z 24 m) is a puff at the frame edge. Done when a traced still during a shower shows a grey sky, soft shadows and the drops.",
+      "detail": "perfectionist-0223 [lighting, medium]: The side panel says Hopscotch dances in the rain and Pickles sits in the rain nose up, and Lumi holds an umbrella. Yet the sky is clear blue, shadows are hard, the sand is dry and no drops are visible.\nWhere: storm/showers systems, sky and sun in rain\nSuggestion: Tie rain to the weather you can see: grey overcast sky, dimmed sun and soft shadows, streaks visible in the browser, sand and wood darkening and glossy when wet (roughness down, and a coat in the trace), puddles with ripples.\nDone when: A screenshot during a :rain event shows an overcast sky, visible streaks and darker wet sand, compared with a dry screenshot at the same hour.\nEvidence: world/reviews/p223-follow.png, world/reviews/p223-orbit.png (10:56-10:57, raining per the panel)",
       "est_minutes": 15.0,
       "id": 848,
-      "kind": "look",
+      "kind": "review",
       "priority": 2,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Rain in the path tracer: grey overcast sky, soft shadows, the new streaks traced",
-      "updated": "2026-11-29T18:47:30.451"
+      "title": "Rain that nobody can see: friends dance in the rain under a blue sky",
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-29T10:08:27.714",
@@ -11991,12 +11991,12 @@
       "id": 857,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "Superseded by perfectionist-0223.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Torn meshes on the beach: a driftwood log with floating flaps, a hollow shell",
-      "updated": "2026-11-29T14:54:52.101"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-29T14:54:52.101",
@@ -12042,7 +12042,7 @@
     },
     {
       "created": "2026-11-29T17:30:55.974",
-      "detail": "perfectionist-0220 [performance, high]: Path tracing on, 10 s later the screenshot fails and the sandbox restarts. The log shows signal 15 while RayMakie's tracesample! (screen.jl:721) is compiling. It happened twice out of two attempts this review. The Path tracing button is a crash button for the human.\nWhere: dev/Makie/RayMakie/src/screen.jl:721, host memory budget (#905)\nSuggestion: Reuse the worker's per-material-type kernels in the live screen, or cap the live trace to a precompiled material set. Never let the toggle cost more than the memory budget.\nDone when: live_path_tracing(true), 30 s, live_screenshot shows a traced frame, live_path_tracing(false) and the sandbox is still running with all creatures.\nEvidence: .jail/logs/sandbox.log around lines 15949 and 16345+ (signal 15 Terminated, tracesample! in stack)",
+      "detail": "perfectionist-0223 [performance, high]: This review: live_path_tracing(true), and 15 s later both the screenshot and the status call fail with ECONNRESET. The sandbox restarts and is back about 90 s later. The dashboard's 'Path tracing' button is still a crash button.\nWhere: dashboard 'Path tracing' button / RayMakie live screen\nSuggestion: Compile the trace path ahead (precompile workload or warm it in the worker) or run the first samples asynchronously so the watchdog never sees a stalled frame. Raise the watchdog's limit while tracing compiles.\nDone when: live_path_tracing(true), then a screenshot 15 s later shows a traced image, and live_status still answers 60 s later.\nEvidence: bt_julia_eval in this review: (true, ArgumentError invalid JSON, IOError ECONNRESET, 88 s)",
       "est_minutes": 60.0,
       "id": 861,
       "kind": "review",
@@ -12052,7 +12052,7 @@
       "spent_minutes": 0.0,
       "status": "doing",
       "title": "Live path tracing still gets the sandbox killed within 10 s",
-      "updated": "2026-11-30T07:26:16.253"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-29T17:30:56.202",
@@ -12089,12 +12089,12 @@
       "id": 864,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "Superseded by perfectionist-0223.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Rain gauge is a cone and a cylinder on a faceted driftwood stick",
-      "updated": "2026-11-29T18:47:30.451"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-29T18:47:30.451",
@@ -12117,12 +12117,12 @@
       "id": 866,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "Superseded by perfectionist-0223.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Wet clay sheen vs fired pot, and hail that is ice not white plastic",
-      "updated": "2026-11-29T21:06:57.342"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-29T19:14:53.488",
@@ -12201,12 +12201,12 @@
       "id": 872,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "Superseded by perfectionist-0223.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Lead is a matte grey polygon: liquid metal, oxide skin, solid casting",
-      "updated": "2026-11-29T21:06:57.342"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-29T21:06:57.342",
@@ -12294,7 +12294,7 @@
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0220 [world, high]: session-0217 and session-0220 overview and eye-level differ only in the time of day (10:35 vs 17:40). Twelve sessions of work are invisible from both progress cameras.\nWhere: world/media/progress/session-0220 vs session-0217\nSuggestion: Put the machines where the island is seen: a workshop yard with the mill, the drum bench, the cart on its plank road and the lead jars together, lit at dusk, visible from the overview camera. Or bring one thing to the meadow where friends pass, like the pendulum stone.\nDone when: The next progress overview or eye-level shot shows a new built thing at least 60 px tall that was not there at s208.\nEvidence: media/progress/session-0220/eye-level.png vs session-0217/eye-level.png",
+      "detail": "perfectionist-0223 [world, high]: session-0223 and session-0220 eye-level and overview differ only in the time of day (10:54 vs 17:40) and where the creatures happen to be. Fifteen sessions of physics are invisible from the island's two main views.\nWhere: world/media/progress/session-0223 vs session-0220\nSuggestion: Make one built thing big and visible from the meadow: the cart actually driving its plank road across the visible beach face, or the chime on a tall driftwood post on the hill. The island should show what Lumi builds.\nDone when: The next progress eye-level or overview shot shows a new machine or structure that was not there at s208, identifiable without a caption.\nEvidence: world/media/progress/session-0223/eye-level.png, overview.png",
       "est_minutes": 30.0,
       "id": 879,
       "kind": "review",
@@ -12304,7 +12304,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Nothing a player sees has changed since s208: progress shots identical",
-      "updated": "2026-11-30T07:26:16.253"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-29T23:43:59.300",
@@ -12322,7 +12322,7 @@
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0220 [camera, medium]: In the creature sheet, 2 of 10 close-ups are from inside dark foliage. The crank shot hides its subject. The clay film puts the wheel in a green void.\nWhere: live_motion close-up camera, Jump in camera, film cameras\nSuggestion: One occlusion-aware framing helper (cast rays from camera to subject, move the camera to the first clear spot) used by close-ups, Jump in verbs and films.\nDone when: Creature sheet: all close-ups show the creature unobstructed. A Jump-in verb shot shows the object the verb acts on.\nEvidence: reviews/p220/motion/creatures.png (row 1 left, row 3 right), tests/shots/s220-crank.png, motion/perfectionist-0220/too-thin-to-stand-steps.jpg",
+      "detail": "perfectionist-0223 [camera, medium]: The follow camera stands behind the windmill's tower, which covers the left half of the frame. In the motion run the camera moves into a bush and shows nothing but green leaf for 18 of 24 frames.\nWhere: follow camera, live_motion close-ups\nSuggestion: Ray-cast from target to eye against props and foliage and pull the eye in front of the first hit, or swing it around to a clear side. Let the camera prefer the side where the subject's face is lit.\nDone when: Ten follow screenshots 5 s apart and one live_motion strip show the subject unobstructed in every frame.\nEvidence: world/reviews/p223-follow.png, world/reviews/motion/p223/motion-strip.png",
       "est_minutes": 30.0,
       "id": 881,
       "kind": "review",
@@ -12332,7 +12332,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Close-ups and films land inside bushes and frame the wrong thing",
-      "updated": "2026-11-30T07:26:16.253"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-30T00:04:04.695",
@@ -12649,12 +12649,12 @@
       "id": 904,
       "kind": "feature",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0223: Same goal as #919 (the spark at the brushes, filmed); keep #919.",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "A blue spark at the brushes where the current breaks: when a running drum's brush leaves a copper half with current flowing, a short blue arc flashes (emissive, path traced)",
-      "updated": "2026-11-30T04:31:38.858"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-30T04:39:11.942",
@@ -12775,12 +12775,12 @@
       "id": 913,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0223: s221-s223 posted planks, knot sounds and a chime; only one of the last three posts is drums. The new spark post is covered by #919.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Five of six posts are the same three drums: a different subject, filmed big",
-      "updated": "2026-11-30T07:26:16.253"
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-30T07:41:26.960",
@@ -12840,45 +12840,101 @@
     },
     {
       "created": "2026-11-30T08:28:53.447",
-      "detail": "s222 result: knots are not audible (40 mm knot: MOR x0.51, f1 -4%), a hidden 30 cm shake is (modes 2,4.. drop 12-17%, mode 1 stays). physics/planktone.jl board_tone(knots, shake). Next: (1) an :tap action in bird.jl (right wing fwd ~1.1 rad, quick strike down at the board, tip contact at the tapped x), (2) a tap verb at plugins/plankstack.jl playing the solved sound in the browser (voice.jl Audio route), (3) random shakes in some stack boards, (4) the short: Lumi taps along a board, tick tick, the off-key one. Done when: a traced short with sound shows the wing tip hitting the board on each tap and the split board's tap sounds different.",
+      "detail": "perfectionist-0223 [fun, medium]: The plank-tone physics (a hidden shake pulls the overtones down 12-17%) is the best idea in weeks, but the player can only listen to three sound files on the pages. In the game the stack is three boards on battens with no verb and no sound.\nWhere: plugins/plankstack.jl\nSuggestion: Make it a game: in Jump in, Lumi taps each board with its beak and the browser plays its solved modes. The player picks which boards go into the cart's road, and the cart then runs over the chosen ones, so a split board you missed snaps under it. Add a scoreboard of boards found.\nDone when: A UI test in Jump in taps a board, a :board_tapped event carries the solved frequencies, the browser plays them, and 'Things to try' names the verb.\nEvidence: world/reviews/p223-chime.png (the stack, left), Things to try lists no plank verb",
       "est_minutes": 90.0,
       "id": 918,
-      "kind": "feature",
-      "priority": 1,
+      "kind": "review",
+      "priority": 2,
       "result": "s222: physics + sounds (site/snd/board-a/b/split.mp3) + plankstack plugin published; pending post can-you-hear-the-knot (job 20261130-082644-463-clip). Pose and verb not yet.\ns222 b: :tap action (species.jl + bird.jl TAP_POSE/TAP_PERIOD, registered from plankstack.jl), Lumi held at the stack by PLANKSTACK[:tap_until]: wings swing forward (media/s222-tap-f1.png), tip on board not yet seen. Boards on 0.32 m trestles, ring texture from the knot flow (media/s222-tex-b3.png). Test take movies/planktap.jl raster job 20261130-083441-784-clip.\ns223: the stack's face textures were crosswise (matrix 1st index = v): permutedims, published; traced still media/s223-knot-still.png shows board B's knot and the grain; it replaced site/img/can-you-hear-the-knot.png. Still open: the wing tap pose on the board, the tap verb, and a film with sound.",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Tap the board with my own wing: the split you hear (closed-shake overtones -12..-17%) found in Jump in at the plank stack",
-      "updated": "2026-11-30T09:24:00"
+      "title": "Tap the boards yourself: the split you hear, in Jump in",
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-30T09:19:33.273",
-      "detail": "s223: brushdrums.jl spark = 1/2 L I^2 (L 0.58 mH scaled from the solved 8 mH drum; carbon arcs > 20 V / 0.03 A, Holm), area ~ frame power, at the upper brush's trailing edge. Measured live: ~1.1 mJ at the start, 0.02-0.3 mJ running. Film: movies/brushdrums.jl brushdrums_clip(spark = true) from the south. Done when: a traced dusk short shows the arc at the brush, big as the drum fights to start and shrinking as it runs up, and the post is up.",
+      "detail": "perfectionist-0223 [wow, high]: The post 'Sparks that weigh what they burn' is a dark close-up: a black drum in its holder, gauges cut off at both edges, a post's shadow, and no spark. The caption admits that none of them made it into the picture. A post about light that shows no light.\nWhere: site/img/sparks-that-weigh-what-they-burn.png\nSuggestion: Find out why the film never catches the 50 ms spark: sample the spark's energy over the exposure, or stretch the arc's emission over its real afterglow. Put the commutator out in the open and film from rest at dusk, so the blue emissive arc lights the copper and the brush around it. Then make the cart's drum spark harder in a rut. Until the spark shows, take the post down.\nDone when: A traced frame where a blue arc is visible at the brush and lights the copper around it (measurably brighter pixels on the ring next to it), with the whole drum in frame.\nEvidence: site/img/sparks-that-weigh-what-they-burn.png",
       "est_minutes": 60.0,
       "id": 919,
-      "kind": "feature",
+      "kind": "review",
       "priority": 1,
       "result": "s223: physics in and published (brushdrums.jl; live log ~1.1 mJ at the start, 0.02-0.3 mJ running; 0.3 ms/frame). Traced still media/s223-spark-still.png shows NO arc (fps 1 -> dt 1 s); film not made yet.",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "The commutator sparks blue: each spark the coil's own 1/2 L I^2, filmed at dusk from a drum's start, then the cart's drum sparking harder in a rut",
-      "updated": "2026-11-30T09:19:33.530"
+      "title": "A spark post without a spark: film the drum's start at dusk, whole and lit",
+      "updated": "2026-11-30T09:54:02.046"
     },
     {
       "created": "2026-11-30T09:33:50.830",
-      "detail": "s223: plugins/chime.jl published (5 copper tubes 388-872 Hz, rung by the clapper only on real contact in WIND[:ms] gusts). Done when: the browser plays a decaying tone at the tube's frequency on every strike, and a traced short shows the clapper hitting a tube with the sound in sync.",
+      "detail": "perfectionist-0223 [materials, high]: Five copper tubes read as pale grey-white sticks under a bare four-post gallows of wooden boxes, squeezed between the plank stack and the gauges. In the raster nothing says copper and nothing says it rings.\nWhere: plugins/chime.jl, beach at (7.2, -16.55)\nSuggestion: Give the raster a copper colour with a strong specular. Hang the chime from a driftwood branch or the windmill's beam, not a gallows, and give it room against the sky. In the trace, use a dusk rim light on polished copper with a thin-film tarnish mix. Make each strike visible: a short swing, a shiver of the tube, the browser playing its solved note.\nDone when: A live screenshot shows orange-copper tubes against open sky. A traced dusk short shows the clapper striking with copper highlights, and a sound file on the page matches the strikes.\nEvidence: world/reviews/p223-chime.png",
       "est_minutes": 60.0,
       "id": 920,
-      "kind": "feature",
+      "kind": "review",
       "priority": 1,
       "result": "s223: published. chime.jl ch_sound! plays the tube's 3 free-free modes (ratios 1, 2.757, 5.404, decay ~1/f) by WebAudio in voice.jl's open sessions, loudness from strike speed and camera distance. Sandbox: rings 78->84 in 5 s at 4.9 m/s, no errors; NOT yet heard: no browser was open on the sandbox. Next: open the page in the Firefox rig (tests/browser/pagewalk.mjs), check window.lumiChimeCtx exists and no console errors; then friends listen + traced dusk short.",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "The wind chime sings: each :chime_rang plays its tube's solved note in the browser, friends stop to listen, a traced dusk short",
-      "updated": "2026-11-30T09:33:50.830"
+      "title": "The chime: pale sticks in the browser, no sound, no dusk short",
+      "updated": "2026-11-30T09:54:02.046"
+    },
+    {
+      "created": "2026-11-30T09:54:02.046",
+      "detail": "perfectionist-0223 [creatures, high]: In the rain Lumi holds a red umbrella: a flat red disc on a black rod. The rod runs vertically through Lumi's beak and eyes instead of sitting in a wing. Lumi stands with both wings held stiffly sideways, a T-pose, and does not move them.\nWhere: Lumi's rain outfit / umbrella (outfits.jl?), live game during rain\nSuggestion: The pole goes into one wing tip held near the chest, offset from the head. The canopy gets ribs and a sag, and is translucent in the trace (light through red fabric is exactly what Hikari can show). The free wing gets an idle fidget, and Lumi tilts the umbrella into the wind it already knows from WIND.\nDone when: A live_motion strip during rain shows the pole beside Lumi's head held by a wing, the face unobstructed in all 24 frames, and the wings not frozen in one pose.\nEvidence: world/reviews/motion/p223/motion-strip.png (first 7 frames), world/reviews/motion/p223/creatures.png (top-left)",
+      "est_minutes": 30.0,
+      "id": 921,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Lumi's umbrella pole runs through its face; arms frozen spread out",
+      "updated": "2026-11-30T09:54:02.046"
+    },
+    {
+      "created": "2026-11-30T10:26:17.117",
+      "detail": "physics/windrod.jl winds on CPU (media/s224-windrod-2/3.png) at 1/3 real time. Done when: the player turns the core in Jump in, the wire lands turn by turn at 30 fps, turns()/resistance() shown, frame < 33 ms.",
+      "est_minutes": 15.0,
+      "id": 922,
+      "kind": "build",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Wind the coil live: windrod as a Mantle kernel, spool verb at the bench in Jump in",
+      "updated": "2026-11-30T10:26:17.117"
+    },
+    {
+      "created": "2026-11-30T10:26:17.351",
+      "detail": "Retake of 'sparks-that-weigh-what-they-burn' (miss). Done when: a traced frame shows the arc on a visible copper ring, the ring measurably brighter next to it, colour blue.",
+      "est_minutes": 15.0,
+      "id": 923,
+      "kind": "build",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Spark ring in the open: the arc lights the copper, blue not white",
+      "updated": "2026-11-30T10:26:17.351"
+    },
+    {
+      "created": "2026-11-30T10:30:08.184",
+      "detail": "UndefRefError: access to undefined reference\nStacktrace:\n  [1] getproperty\n    @ /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:943 [inlined]\n  [2] store!(node::ComputePipeline.Computed, value::Any)\n    @ ComputePipeline /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:1320\n  [3] macro expansion\n    @ /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:794 [inlined]\n  [4] macro expansion\n    @ ./lock.jl:376 [inlined]\n  [5] setindex!(computed::ComputePipeline.Computed, value::Any)\n    @ ComputePipeline /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:793\n  [6] cw_show!(k::Int64, θ::Float64)\n    @ Main.Plugin_coilwinder /sim/Programmieren/SimGame/world/plugins/coilwinder.jl:64\n  [7] cw_build!(game::Game)\n    @ Main.Plugin_coilwinder /sim/Programmieren/SimGame/world/plugins/coilwinder.jl:54\n  [8] step!(::Main.Plugin_coilwinder.CoilWinder, game::Game, dt::Float64)\n    @ Main.Plugin_coilwinder /sim/Programmieren/SimGame/world/plugins/coilwinder.jl:74\n  [9] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [10] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n [11] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n [12] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n [13] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [14] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n [15] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [16] top-level scope\n    @ none:1\n [17] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [18] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [19] _start()\n    @ Base ./client.jl:550",
+      "est_minutes": 15.0,
+      "id": 924,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-30T10:30:13.891: plugin coilwinder loaded cleanly.\nHappened again at 2026-11-30T10:30:14.060.\nClosed at 2026-11-30T10:30:41.739: plugin coilwinder loaded cleanly.\nHappened again at 2026-11-30T10:30:42.003.\nClosed at 2026-11-30T10:31:07.623: plugin coilwinder loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:coilwinder.CoilWinder failed in step! and was switched off",
+      "updated": "2026-11-30T10:31:07.623"
     }
   ]
 }

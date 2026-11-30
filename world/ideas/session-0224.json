@@ -1,0 +1,22 @@
+{"ideas": [
+{"title": "Wind the cart's field coil by hand, turn by turn",
+ "goal": "The player winds enamelled copper onto the cart motor's iron pole piece by turning the spool in Lumi's wing: every turn lands where the wire really lies, crossings and gaps included. More turns pull harder but the coil heats and the wire runs out; a sloppy winding wastes copper. The coil they wind is the one the cart drives on, so the dune run tells them if they wound it well.",
+ "toward": "The cart's motor, built by the player's hands, its strength decided by the physics: the 'iron-cored wound stator' step of the road.",
+ "idea": "The wire is a PrintSim rod (discrete elastic rod) fed from a spool onto the rotating pole, with contact against the iron and against itself, so turns stack, cross and slip. Turns are counted from the rod's actual winding number around the core axis and its resistance from its real length; the magnetostatic FEM (the filings solver) takes the coil's current density from where each segment lies, and gives the pole's pull on a test armature. Heat: I^2 R into the coil's thermal mass. Watching: copper climbing onto grey iron, a crossed turn bulging, the filings on the bench jumping into the new field.",
+ "form": "Interaction plugin in Jump in (a spool verb) + rod physics + field solve; a traced short of a winding, then the filings answering it."},
+{"title": "The iron that remembers: hysteresis in the cart's stator",
+ "goal": "The player chooses the stator's iron: wrought bar from the beach wreck, soft annealed strip, or cast iron from the sand mould. Each heats differently as the motor runs; a hot core weakens the pull and the cart slows on the dune, so the choice of iron is a choice of how far you get.",
+ "toward": "The iron-cored stator and the dune run: why the cart stops where it stops.",
+ "idea": "Jiles-Atherton hysteresis per material in the FEM field solve, loss per cycle = loop area, heat into the core, permeability falling with temperature. Annealing in Lumi's kiln changes the loop. Watching: the B-H loop drawn on a little oscilloscope-paper chart, the core glowing in a thermal view, the cart slowing.",
+ "form": "Physics module + plugin; a short of two cores side by side under the same current."},
+{"title": "Planté's cell grows its own sponge",
+ "goal": "The player forms the cart's lead plates by charging and reversing them, day after day; each cycle eats deeper into the lead, the plate darkens to brown PbO2 and holds more charge. Forming too fast sheds the crust. Players get good at the forming rhythm, and their plates carry the cart further.",
+ "toward": "The accumulator that stores yesterday's wind (the cart's fuel tank).",
+ "idea": "A 1D porous electrode model (Newman-type) on the plate surface: corrosion depth grows with charge passed, capacity follows the porous layer's area, acid diffusion limits the rate; the crust is a mesh grown by the computed depth. Watching: the plate's grey turn chocolate brown, gas bubbles at the end of charge, a crust flaking off when rushed.",
+ "form": "Physics + plugin at the jar; traced short of a plate after 1, 5 and 20 cycles."},
+{"title": "Weigh the load at the hitch",
+ "goal": "Before the dune run the player loads the cart (plates, friends, planks) and reads a spring scale at the hitch while pulling it on sand: they learn how heavy the cart is to drag and how many plates it can afford.",
+ "toward": "The budget behind 'stops one plank short': every kilo costs metres.",
+ "idea": "A real spring (PrintSim rod/spring joint) between Lumi's wing and the cart body; the needle shows the solved force from rolling resistance in the deforming sand. Watching: the spring stretching more in soft sand, less on planks.",
+ "form": "Interaction plugin; short of the same pull on sand vs plank."}
+]}

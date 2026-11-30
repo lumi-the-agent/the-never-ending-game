@@ -16,9 +16,9 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
   - [ ] Throw the pots that turn the wheel (projects/pottery.md; s206: kernel fixed, fold re-run w/o frozen shards; next: fingertips)
   - [ ] The friends carry the pots, cords clip by contact, the motor winds their berry basket (projects/friends-battery.md)
 - [ ] The bench motor runs on four clay pots, turning the potter's wheel
-- [ ] An iron-cored wound stator (electromagnet): the motor gets strong enough for a wheel
-  - [ ] Iron filings show the stator's field (projects/filings.md; s208: filings on the FEM field, leak below the poles; next: close the arch)
-  - [ ] Put the motor together and it turns (motorbench.md; s223: sparks = coil energy; next: the cart drum sparks in a rut)
+- [ ] An iron-cored wound stator (electromagnet): the motor gets strong enough for a wheel (filings: filings.md)
+  - [ ] Wind the coil by hand, turn by turn (fieldcoil.md; s224: the wire winds, CPU; next: Mantle kernel, spool verb)
+  - [ ] Put the motor together and it turns (motorbench.md; s224: sparks in the film at last; next: ring out of its holder)
 - [ ] The motor run backwards: a windmill generator that lights a wire (s220: cranked by hand, the wire glows)
   - [ ] The night's wind drives the morning cart (projects/windmill.md; s190: wheel, pinion, drum, jar drawn; next: a load draws the jar)
   - [ ] Land yacht: the cart sails on its own sail, axle dynamo charges the pots; sail it yourself (landyacht.md, #763)

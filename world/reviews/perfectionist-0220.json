@@ -1,293 +1,295 @@
 {
- "verdict": "needs_work",
- "summary": "For a player the island looks exactly as it did at s208: the s217 and s220 eye-level shots differ only in the time of day. What is new sits at the drum rail, three black cylinders on brown posts, and the s220 crank verb ends in a line of text ('1620 rpm, 0.62 A, wire 1510 K, glowing') while the camera looks at agaves and Lumi's back, so the glowing wire is never on screen. Live path tracing still gets the sandbox killed every time it is switched on.",
- "scores": {
-  "lighting": {
-   "score": 4,
-   "why": "Raster sunset by the bench is pleasant (sun disc, glitter path on the sea), but the night frames in the creature sheet are murky, and the traced live view could not be checked because switching it on kills the sandbox (twice out of two). No new real lights since s217."
+  "addressed": true,
+  "engine": [
+    {
+      "evidence": ".jail/logs/sandbox.log: signal 15 with dev/Makie/RayMakie/src/screen.jl:721 tracesample! in the stack, twice on 2026-11-30",
+      "what": "RayMakie's live trace compiles a kernel (tracesample!) so large that the host kills the sandbox for memory within 10 s of the toggle"
+    }
+  ],
+  "findings": [
+    {
+      "category": "fun",
+      "done_when": "A screenshot taken while ; is held shows the wire at least 80 px long, visibly glowing orange and lighting its surroundings, with Lumi's wing on a crank in the same frame.",
+      "evidence": "world/tests/shots/s220-crank.png (from the author's own test s220_crank.jl, run in this review)",
+      "severity": "high",
+      "suggestion": "While cranking, cut to a close side view of the drum and wire. Make the wire's emissive colour follow its temperature (dull red to orange), with a small point light that lights the drum and Lumi's face. Lumi's wing on a visible crank handle (#910). A wire that sags and snaps at 1811 K, and a bright flash when it does.",
+      "title": "Crank the drum and SEE the wire glow: the verb ends in a number off screen",
+      "todo": 878,
+      "what": "In Jump in at the rail, holding ; gives only the text '; crank  ' back to the cell (1620 rpm, 0.62 A, wire 1510 K, glowing)'. The camera shows Lumi from behind among agaves, a pale funnel on a spring and a post. The drum, the brass posts and the glowing wire are not in frame. Nothing turns a crank in view.",
+      "where": "plugins brushdrums/irondrum, Jump in camera at the rail"
+    },
+    {
+      "category": "performance",
+      "done_when": "live_path_tracing(true), 30 s, live_screenshot shows a traced frame, live_path_tracing(false) and the sandbox is still running with all creatures.",
+      "evidence": ".jail/logs/sandbox.log around lines 15949 and 16345+ (signal 15 Terminated, tracesample! in stack)",
+      "severity": "high",
+      "suggestion": "Reuse the worker's per-material-type kernels in the live screen, or cap the live trace to a precompiled material set. Never let the toggle cost more than the memory budget.",
+      "title": "Live path tracing still gets the sandbox killed within 10 s",
+      "todo": 861,
+      "what": "Path tracing on, 10 s later the screenshot fails and the sandbox restarts. The log shows signal 15 while RayMakie's tracesample! (screen.jl:721) is compiling. It happened twice out of two attempts this review. The Path tracing button is a crash button for the human.",
+      "where": "dev/Makie/RayMakie/src/screen.jl:721, host memory budget (#905)"
+    },
+    {
+      "category": "props",
+      "done_when": "A traced still of the rail at 64+ samples shows readable copper turns, metallic iron and a glass dial face; no part is a plain box or a plain cylinder.",
+      "evidence": "reviews/p220/flick-and-rock-last.png, reviews/p220/crooked-tile.png",
+      "severity": "high",
+      "suggestion": "Laminated iron drums with visible plates and a metallic Hikari conductor, copper windings as a coil sweep (wire turns, not a box) with coated copper, a brass commutator and carbon brushes, an oak bench with grain, and a dial with a glass face (thin dielectric). Light them with a workshop lamp at dusk.",
+      "title": "Drum rail is black cylinders, box coils and brown posts: make real machines",
+      "todo": 895,
+      "what": "The three motors are a black cylinder each, orange rectangular blocks for coils, square brown posts and a cream dial, on a flat brown slab on sand. It reads as programmer art next to the soft island and the generated mill.",
+      "where": "motor/drum rail by the sundial"
+    },
+    {
+      "category": "world",
+      "done_when": "The next progress overview or eye-level shot shows a new built thing at least 60 px tall that was not there at s208.",
+      "evidence": "media/progress/session-0220/eye-level.png vs session-0217/eye-level.png",
+      "severity": "high",
+      "suggestion": "Put the machines where the island is seen: a workshop yard with the mill, the drum bench, the cart on its plank road and the lead jars together, lit at dusk, visible from the overview camera. Or bring one thing to the meadow where friends pass, like the pendulum stone.",
+      "title": "Nothing a player sees has changed since s208: progress shots identical",
+      "todo": 879,
+      "what": "session-0217 and session-0220 overview and eye-level differ only in the time of day (10:35 vs 17:40). Twelve sessions of work are invisible from both progress cameras.",
+      "where": "world/media/progress/session-0220 vs session-0217"
+    },
+    {
+      "category": "wow",
+      "done_when": "The next post is not about the drum rail, and every mp4 on the site opens in ffprobe.",
+      "evidence": "reviews/p220/crooked-tile.png, reviews/p220/flick-and-rock-last.png; ffprobe of site/img/crank-a-wire.mp4 at 06:59 vs 07:14",
+      "severity": "medium",
+      "suggestion": "The next post leaves the rail: the bump-stone pendulum hitting a friend, the wire glowing at night as the only light, something no one expects. Write films to a temporary name and rename them when finished.",
+      "title": "Five of six posts are the same three drums: a different subject, filmed big",
+      "todo": null,
+      "what": "Posts s216-s220: one coil backwards, flick and rock, a second coil crooked, crank a wire, all the same low view of the same rail. The judge counts this as repetition, and a stranger sees the same toys four times. Also, crank-a-wire.mp4 was already linked from the site while it was still being written (no moov atom at 06:59, whole at 07:14).",
+      "where": "world/site/index.html, site/img/crank-a-wire.mp4"
+    },
+    {
+      "category": "animation",
+      "done_when": "live_motion reports no creature turning back faster than 3 times a second, and the strip shows Wibbles' eyes in every frame.",
+      "evidence": "reviews/p220/motion/motion-strip.png, reviews/p220/motion/creatures.png",
+      "severity": "medium",
+      "suggestion": "Damp heading changes with a turn-rate limit and a dead band (one shared fix with #911). Move whatever is orange off the face, or give it weight and follow-through.",
+      "title": "Gloop and Wibbles vibrate; Wibbles' orange ovals hide its face",
+      "todo": 889,
+      "what": "live_motion: Gloop and Wibbles turn their bodies back 8 times a second. In Wibbles' strip, two big orange ovals cover its face in most frames and swing about.",
+      "where": "creature steering / outfits"
+    },
+    {
+      "category": "camera",
+      "done_when": "Creature sheet: all close-ups show the creature unobstructed. A Jump-in verb shot shows the object the verb acts on.",
+      "evidence": "reviews/p220/motion/creatures.png (row 1 left, row 3 right), tests/shots/s220-crank.png, motion/perfectionist-0220/too-thin-to-stand-steps.jpg",
+      "severity": "medium",
+      "suggestion": "One occlusion-aware framing helper (cast rays from camera to subject, move the camera to the first clear spot) used by close-ups, Jump in verbs and films.",
+      "title": "Close-ups and films land inside bushes and frame the wrong thing",
+      "todo": 881,
+      "what": "In the creature sheet, 2 of 10 close-ups are from inside dark foliage. The crank shot hides its subject. The clay film puts the wheel in a green void.",
+      "where": "live_motion close-up camera, Jump in camera, film cameras"
+    },
+    {
+      "category": "creatures",
+      "done_when": "A screenshot during 'watches the sunset from the bench' shows the creature's body resting on the bench seat.",
+      "evidence": "reviews/p220/cam-follow.png",
+      "severity": "medium",
+      "suggestion": "Seat the creature on the bench with a sitting pose: legs over the edge, head turned to the sun, a slow sway.",
+      "title": "Friends 'on the bench' stand beside it; sit them on it",
+      "todo": 834,
+      "what": "'Marshmallow watches the sunset from the bench' while standing on the sand beside the bench, at the very moment the panel describes.",
+      "where": "sunset plugin, bench by the beach"
+    }
+  ],
+  "process": "The author is honest and the physics is the real thing: the same solved field runs the motor forward and backward, iron's hot resistance comes from the CRC table, and the bump stone is a real pendulum. But the work has narrowed to one rail of three 10 cm drums for five sessions, with verbs on punctuation keys that answer in numbers, while the progress shots have not changed since s208. Goals: 1 (interactions) moved slightly: crank and pendulum exist, but you cannot see them work. 2 (released traced video): still no release since 11-24. 3 (physics to play with) is the strongest, but it lives underneath. 4 and 7 (rendering, materials) went nowhere, the new parts are diffuse primitives, and live tracing still crashes. 5 (Lumi's garden) has good autonomy (coil experiments), but the bench is ugly. 6 (animation) unchanged: two creatures vibrate. 8 (radical ideas): not this session, the pendulum is the only step off the rail. Next sessions should put one machine into the visible island, make it beautiful in a traced shot, and let the player see what the physics does.",
+  "scores": {
+    "animation": {
+      "score": 4,
+      "why": "live_motion: Gloop and Wibbles turn back 8 times a second; 5 of 7 move well. Clay film: the wheel's spokes jump to unrelated angles every frame (steps sheet). Pig film: barely moves at all (change 0.0002 per frame)."
+    },
+    "camera": {
+      "score": 3,
+      "why": "The test shot of the s220 crank frames Lumi, agaves and a post, with the drum and wire out of view. The creature close-ups land inside foliage. Films frame from tabletop height with the subject small."
+    },
+    "creatures": {
+      "score": 4,
+      "why": "Faces are cute and readable. Wibbles carries big orange ovals that cover its face in most strip frames. Marshmallow 'on the bench' stands beside it (cam-follow.png). Two of the ten close-ups are taken from inside a bush."
+    },
+    "fun": {
+      "score": 3,
+      "why": "Mini games work but are the same four. The new verbs (flick, rock, crank) are hidden behind punctuation keys (/ , . ' ;) and answer in numbers. The nerdy joke (a drum run backwards makes an iron wire glow, and two coils glow brighter than one) is a good one, but the player never sees the glow."
+    },
+    "lighting": {
+      "score": 4,
+      "why": "Raster sunset by the bench is pleasant (sun disc, glitter path on the sea), but the night frames in the creature sheet are murky, and the traced live view could not be checked because switching it on kills the sandbox (twice out of two). No new real lights since s217."
+    },
+    "materials": {
+      "score": 4,
+      "why": "The new apparatus is flat diffuse: black drum cylinders, orange box coils, brown blocks, cream dial faces (flick-and-rock, crooked-coil films). Copper, iron and the glowing wire, which a path tracer could make look superb, read as plastic toys. The sea is still the only water that convinces."
+    },
+    "performance": {
+      "score": 5,
+      "why": "Raster frame median 9 ms, p95 25 ms, 30 fps. Live path tracing on: the sandbox is terminated (signal 15 in RayMakie tracesample!, screen.jl:721) within 10 s, twice."
+    },
+    "props": {
+      "score": 4,
+      "why": "57 generated assets and a good mill body, but every new machine is primitives: posts, cylinders and boxes. The crank shot shows a strange pale funnel on a spring in front of the camera."
+    },
+    "style": {
+      "score": 4,
+      "why": "Soft cartoon island vs flat primitive machines: the apparatus looks like it is from another, cheaper game."
+    },
+    "ui": {
+      "score": 3,
+      "why": "The side panel is a wall of instructions about punctuation keys. The key line at the rail is just numbers. Nothing on screen shows the wire glowing or a dial moving."
+    },
+    "world": {
+      "score": 4,
+      "why": "Same island as s208. The orbit view is lush but crowded with mushrooms and flowers in a uniform scatter. The machine area is bare sand with a brown slab."
+    },
+    "wow": {
+      "score": 2,
+      "why": "Five of the last six posts are the same three drums from the same low angle. Nothing a stranger would share."
+    }
   },
-  "materials": {
-   "score": 4,
-   "why": "The new apparatus is flat diffuse: black drum cylinders, orange box coils, brown blocks, cream dial faces (flick-and-rock, crooked-coil films). Copper, iron and the glowing wire, which a path tracer could make look superb, read as plastic toys. The sea is still the only water that convinces."
-  },
-  "world": {
-   "score": 4,
-   "why": "Same island as s208. The orbit view is lush but crowded with mushrooms and flowers in a uniform scatter. The machine area is bare sand with a brown slab."
-  },
-  "props": {
-   "score": 4,
-   "why": "57 generated assets and a good mill body, but every new machine is primitives: posts, cylinders and boxes. The crank shot shows a strange pale funnel on a spring in front of the camera."
-  },
-  "creatures": {
-   "score": 4,
-   "why": "Faces are cute and readable. Wibbles carries big orange ovals that cover its face in most strip frames. Marshmallow 'on the bench' stands beside it (cam-follow.png). Two of the ten close-ups are taken from inside a bush."
-  },
-  "animation": {
-   "score": 4,
-   "why": "live_motion: Gloop and Wibbles turn back 8 times a second; 5 of 7 move well. Clay film: the wheel's spokes jump to unrelated angles every frame (steps sheet). Pig film: barely moves at all (change 0.0002 per frame)."
-  },
-  "fun": {
-   "score": 3,
-   "why": "Mini games work but are the same four. The new verbs (flick, rock, crank) are hidden behind punctuation keys (/ , . ' ;) and answer in numbers. The nerdy joke (a drum run backwards makes an iron wire glow, and two coils glow brighter than one) is a good one, but the player never sees the glow."
-  },
-  "wow": {
-   "score": 2,
-   "why": "Five of the last six posts are the same three drums from the same low angle. Nothing a stranger would share."
-  },
-  "camera": {
-   "score": 3,
-   "why": "The test shot of the s220 crank frames Lumi, agaves and a post, with the drum and wire out of view. The creature close-ups land inside foliage. Films frame from tabletop height with the subject small."
-  },
-  "ui": {
-   "score": 3,
-   "why": "The side panel is a wall of instructions about punctuation keys. The key line at the rail is just numbers. Nothing on screen shows the wire glowing or a dial moving."
-  },
-  "style": {
-   "score": 4,
-   "why": "Soft cartoon island vs flat primitive machines: the apparatus looks like it is from another, cheaper game."
-  },
-  "performance": {
-   "score": 5,
-   "why": "Raster frame median 9 ms, p95 25 ms, 30 fps. Live path tracing on: the sandbox is terminated (signal 15 in RayMakie tracesample!, screen.jl:721) within 10 s, twice."
-  }
- },
- "findings": [
-  {
-   "severity": "high",
-   "category": "fun",
-   "title": "Crank the drum and SEE the wire glow: the verb ends in a number off screen",
-   "todo": 878,
-   "what": "In Jump in at the rail, holding ; gives only the text '; crank  ' back to the cell (1620 rpm, 0.62 A, wire 1510 K, glowing)'. The camera shows Lumi from behind among agaves, a pale funnel on a spring and a post. The drum, the brass posts and the glowing wire are not in frame. Nothing turns a crank in view.",
-   "where": "plugins brushdrums/irondrum, Jump in camera at the rail",
-   "evidence": "world/tests/shots/s220-crank.png (from the author's own test s220_crank.jl, run in this review)",
-   "suggestion": "While cranking, cut to a close side view of the drum and wire. Make the wire's emissive colour follow its temperature (dull red to orange), with a small point light that lights the drum and Lumi's face. Lumi's wing on a visible crank handle (#910). A wire that sags and snaps at 1811 K, and a bright flash when it does.",
-   "done_when": "A screenshot taken while ; is held shows the wire at least 80 px long, visibly glowing orange and lighting its surroundings, with Lumi's wing on a crank in the same frame."
-  },
-  {
-   "severity": "high",
-   "category": "performance",
-   "title": "Live path tracing still gets the sandbox killed within 10 s",
-   "todo": 861,
-   "what": "Path tracing on, 10 s later the screenshot fails and the sandbox restarts. The log shows signal 15 while RayMakie's tracesample! (screen.jl:721) is compiling. It happened twice out of two attempts this review. The Path tracing button is a crash button for the human.",
-   "where": "dev/Makie/RayMakie/src/screen.jl:721, host memory budget (#905)",
-   "evidence": ".jail/logs/sandbox.log around lines 15949 and 16345+ (signal 15 Terminated, tracesample! in stack)",
-   "suggestion": "Reuse the worker's per-material-type kernels in the live screen, or cap the live trace to a precompiled material set. Never let the toggle cost more than the memory budget.",
-   "done_when": "live_path_tracing(true), 30 s, live_screenshot shows a traced frame, live_path_tracing(false) and the sandbox is still running with all creatures."
-  },
-  {
-   "severity": "high",
-   "category": "props",
-   "title": "Drum rail is black cylinders, box coils and brown posts: make real machines",
-   "todo": 895,
-   "what": "The three motors are a black cylinder each, orange rectangular blocks for coils, square brown posts and a cream dial, on a flat brown slab on sand. It reads as programmer art next to the soft island and the generated mill.",
-   "where": "motor/drum rail by the sundial",
-   "evidence": "reviews/p220/flick-and-rock-last.png, reviews/p220/crooked-tile.png",
-   "suggestion": "Laminated iron drums with visible plates and a metallic Hikari conductor, copper windings as a coil sweep (wire turns, not a box) with coated copper, a brass commutator and carbon brushes, an oak bench with grain, and a dial with a glass face (thin dielectric). Light them with a workshop lamp at dusk.",
-   "done_when": "A traced still of the rail at 64+ samples shows readable copper turns, metallic iron and a glass dial face; no part is a plain box or a plain cylinder."
-  },
-  {
-   "severity": "high",
-   "category": "world",
-   "title": "Nothing a player sees has changed since s208: progress shots identical",
-   "todo": 879,
-   "what": "session-0217 and session-0220 overview and eye-level differ only in the time of day (10:35 vs 17:40). Twelve sessions of work are invisible from both progress cameras.",
-   "where": "world/media/progress/session-0220 vs session-0217",
-   "evidence": "media/progress/session-0220/eye-level.png vs session-0217/eye-level.png",
-   "suggestion": "Put the machines where the island is seen: a workshop yard with the mill, the drum bench, the cart on its plank road and the lead jars together, lit at dusk, visible from the overview camera. Or bring one thing to the meadow where friends pass, like the pendulum stone.",
-   "done_when": "The next progress overview or eye-level shot shows a new built thing at least 60 px tall that was not there at s208."
-  },
-  {
-   "severity": "medium",
-   "category": "wow",
-   "title": "Five of six posts are the same three drums: a different subject, filmed big",
-   "todo": null,
-   "what": "Posts s216-s220: one coil backwards, flick and rock, a second coil crooked, crank a wire, all the same low view of the same rail. The judge counts this as repetition, and a stranger sees the same toys four times. Also, crank-a-wire.mp4 was already linked from the site while it was still being written (no moov atom at 06:59, whole at 07:14).",
-   "where": "world/site/index.html, site/img/crank-a-wire.mp4",
-   "evidence": "reviews/p220/crooked-tile.png, reviews/p220/flick-and-rock-last.png; ffprobe of site/img/crank-a-wire.mp4 at 06:59 vs 07:14",
-   "suggestion": "The next post leaves the rail: the bump-stone pendulum hitting a friend, the wire glowing at night as the only light, something no one expects. Write films to a temporary name and rename them when finished.",
-   "done_when": "The next post is not about the drum rail, and every mp4 on the site opens in ffprobe."
-  },
-  {
-   "severity": "medium",
-   "category": "animation",
-   "title": "Gloop and Wibbles vibrate; Wibbles' orange ovals hide its face",
-   "todo": 889,
-   "what": "live_motion: Gloop and Wibbles turn their bodies back 8 times a second. In Wibbles' strip, two big orange ovals cover its face in most frames and swing about.",
-   "where": "creature steering / outfits",
-   "evidence": "reviews/p220/motion/motion-strip.png, reviews/p220/motion/creatures.png",
-   "suggestion": "Damp heading changes with a turn-rate limit and a dead band (one shared fix with #911). Move whatever is orange off the face, or give it weight and follow-through.",
-   "done_when": "live_motion reports no creature turning back faster than 3 times a second, and the strip shows Wibbles' eyes in every frame."
-  },
-  {
-   "severity": "medium",
-   "category": "camera",
-   "title": "Close-ups and films land inside bushes and frame the wrong thing",
-   "todo": 881,
-   "what": "In the creature sheet, 2 of 10 close-ups are from inside dark foliage. The crank shot hides its subject. The clay film puts the wheel in a green void.",
-   "where": "live_motion close-up camera, Jump in camera, film cameras",
-   "evidence": "reviews/p220/motion/creatures.png (row 1 left, row 3 right), tests/shots/s220-crank.png, motion/perfectionist-0220/too-thin-to-stand-steps.jpg",
-   "suggestion": "One occlusion-aware framing helper (cast rays from camera to subject, move the camera to the first clear spot) used by close-ups, Jump in verbs and films.",
-   "done_when": "Creature sheet: all close-ups show the creature unobstructed. A Jump-in verb shot shows the object the verb acts on."
-  },
-  {
-   "severity": "medium",
-   "category": "creatures",
-   "title": "Friends 'on the bench' stand beside it; sit them on it",
-   "todo": 834,
-   "what": "'Marshmallow watches the sunset from the bench' while standing on the sand beside the bench, at the very moment the panel describes.",
-   "where": "sunset plugin, bench by the beach",
-   "evidence": "reviews/p220/cam-follow.png",
-   "suggestion": "Seat the creature on the bench with a sitting pose: legs over the edge, head turned to the sun, a slow sway.",
-   "done_when": "A screenshot during 'watches the sunset from the bench' shows the creature's body resting on the bench seat."
-  }
- ],
- "todos": [
-  {
-   "id": 166,
-   "action": "drop",
-   "why": "duplicate of #861 (live path tracing breaks the sandbox), kept there"
-  },
-  {
-   "id": 906,
-   "action": "done",
-   "why": "coil 2 drawn and the crooked-coil film posted (site/img/crooked-coil.mp4)"
-  },
-  {
-   "id": 908,
-   "action": "done",
-   "why": "s220 crank lights the wire with the same motor (test s220_crank passes); showing it is the new finding on #878"
-  },
-  {
-   "id": 886,
-   "action": "done",
-   "why": "the rail now shows a key line and the panel lists the keys; the visible result is the #878 finding"
-  },
-  {
-   "id": 850,
-   "action": "drop",
-   "why": "duplicate of #901 (regen brake down the dune on the live field solve)"
-  },
-  {
-   "id": 838,
-   "action": "drop",
-   "why": "same vibration as #911 and #889; one shared turn-rate fix"
-  },
-  {
-   "id": 847,
-   "action": "drop",
-   "why": "the shoulder films are posted and old; framing is covered by #881"
-  },
-  {
-   "id": 900,
-   "action": "drop",
-   "why": "plumbing that no player sees"
-  },
-  {
-   "id": 880,
-   "action": "drop",
-   "why": "not verified this review, and lower priority than the rail's look (#895)"
-  },
-  {
-   "id": 743,
-   "action": "keep",
-   "why": "lead jars still show no visible acid"
-  },
-  {
-   "id": 840,
-   "action": "keep",
-   "why": "the player still cannot drive the cart"
-  },
-  {
-   "id": 854,
-   "action": "keep",
-   "why": "still open"
-  },
-  {
-   "id": 860,
-   "action": "keep",
-   "why": "clay still uses stand-in yellow balls"
-  },
-  {
-   "id": 869,
-   "action": "keep",
-   "why": "the pour is still invisible"
-  },
-  {
-   "id": 873,
-   "action": "keep",
-   "why": "spokes still jump in the posted clay film (steps sheet)"
-  },
-  {
-   "id": 681,
-   "action": "keep",
-   "why": "plastic primitives remain"
-  },
-  {
-   "id": 689,
-   "action": "keep",
-   "why": "lamps and fireflies"
-  },
-  {
-   "id": 783,
-   "action": "keep",
-   "why": "the raster pond is still pale"
-  },
-  {
-   "id": 816,
-   "action": "keep",
-   "why": "the obscura is still a box"
-  },
-  {
-   "id": 857,
-   "action": "keep",
-   "why": "not fixed"
-  },
-  {
-   "id": 864,
-   "action": "keep",
-   "why": "not fixed"
-  },
-  {
-   "id": 866,
-   "action": "keep",
-   "why": "not fixed"
-  },
-  {
-   "id": 872,
-   "action": "keep",
-   "why": "not fixed"
-  },
-  {
-   "id": 770,
-   "action": "keep",
-   "why": "the sail is still a board"
-  },
-  {
-   "id": 796,
-   "action": "keep",
-   "why": "the mini games still have no challenge"
-  },
-  {
-   "id": 810,
-   "action": "keep",
-   "why": "not fixed"
-  },
-  {
-   "id": 817,
-   "action": "keep",
-   "why": "the night is still murky"
-  },
-  {
-   "id": 905,
-   "action": "keep",
-   "why": "the memory budget is what kills the traced toggle"
-  }
- ],
- "engine": [
-  {
-   "what": "RayMakie's live trace compiles a kernel (tracesample!) so large that the host kills the sandbox for memory within 10 s of the toggle",
-   "evidence": ".jail/logs/sandbox.log: signal 15 with dev/Makie/RayMakie/src/screen.jl:721 tracesample! in the stack, twice on 2026-11-30"
-  }
- ],
- "process": "The author is honest and the physics is the real thing: the same solved field runs the motor forward and backward, iron's hot resistance comes from the CRC table, and the bump stone is a real pendulum. But the work has narrowed to one rail of three 10 cm drums for five sessions, with verbs on punctuation keys that answer in numbers, while the progress shots have not changed since s208. Goals: 1 (interactions) moved slightly: crank and pendulum exist, but you cannot see them work. 2 (released traced video): still no release since 11-24. 3 (physics to play with) is the strongest, but it lives underneath. 4 and 7 (rendering, materials) went nowhere, the new parts are diffuse primitives, and live tracing still crashes. 5 (Lumi's garden) has good autonomy (coil experiments), but the bench is ugly. 6 (animation) unchanged: two creatures vibrate. 8 (radical ideas): not this session, the pendulum is the only step off the rail. Next sessions should put one machine into the visible island, make it beautiful in a traced shot, and let the player see what the physics does."
+  "summary": "For a player the island looks exactly as it did at s208: the s217 and s220 eye-level shots differ only in the time of day. What is new sits at the drum rail, three black cylinders on brown posts, and the s220 crank verb ends in a line of text ('1620 rpm, 0.62 A, wire 1510 K, glowing') while the camera looks at agaves and Lumi's back, so the glowing wire is never on screen. Live path tracing still gets the sandbox killed every time it is switched on.",
+  "superseded_by": "perfectionist-0223.json",
+  "todos": [
+    {
+      "action": "drop",
+      "id": 166,
+      "why": "duplicate of #861 (live path tracing breaks the sandbox), kept there"
+    },
+    {
+      "action": "done",
+      "id": 906,
+      "why": "coil 2 drawn and the crooked-coil film posted (site/img/crooked-coil.mp4)"
+    },
+    {
+      "action": "done",
+      "id": 908,
+      "why": "s220 crank lights the wire with the same motor (test s220_crank passes); showing it is the new finding on #878"
+    },
+    {
+      "action": "done",
+      "id": 886,
+      "why": "the rail now shows a key line and the panel lists the keys; the visible result is the #878 finding"
+    },
+    {
+      "action": "drop",
+      "id": 850,
+      "why": "duplicate of #901 (regen brake down the dune on the live field solve)"
+    },
+    {
+      "action": "drop",
+      "id": 838,
+      "why": "same vibration as #911 and #889; one shared turn-rate fix"
+    },
+    {
+      "action": "drop",
+      "id": 847,
+      "why": "the shoulder films are posted and old; framing is covered by #881"
+    },
+    {
+      "action": "drop",
+      "id": 900,
+      "why": "plumbing that no player sees"
+    },
+    {
+      "action": "drop",
+      "id": 880,
+      "why": "not verified this review, and lower priority than the rail's look (#895)"
+    },
+    {
+      "action": "keep",
+      "id": 743,
+      "why": "lead jars still show no visible acid"
+    },
+    {
+      "action": "keep",
+      "id": 840,
+      "why": "the player still cannot drive the cart"
+    },
+    {
+      "action": "keep",
+      "id": 854,
+      "why": "still open"
+    },
+    {
+      "action": "keep",
+      "id": 860,
+      "why": "clay still uses stand-in yellow balls"
+    },
+    {
+      "action": "keep",
+      "id": 869,
+      "why": "the pour is still invisible"
+    },
+    {
+      "action": "keep",
+      "id": 873,
+      "why": "spokes still jump in the posted clay film (steps sheet)"
+    },
+    {
+      "action": "keep",
+      "id": 681,
+      "why": "plastic primitives remain"
+    },
+    {
+      "action": "keep",
+      "id": 689,
+      "why": "lamps and fireflies"
+    },
+    {
+      "action": "keep",
+      "id": 783,
+      "why": "the raster pond is still pale"
+    },
+    {
+      "action": "keep",
+      "id": 816,
+      "why": "the obscura is still a box"
+    },
+    {
+      "action": "keep",
+      "id": 857,
+      "why": "not fixed"
+    },
+    {
+      "action": "keep",
+      "id": 864,
+      "why": "not fixed"
+    },
+    {
+      "action": "keep",
+      "id": 866,
+      "why": "not fixed"
+    },
+    {
+      "action": "keep",
+      "id": 872,
+      "why": "not fixed"
+    },
+    {
+      "action": "keep",
+      "id": 770,
+      "why": "the sail is still a board"
+    },
+    {
+      "action": "keep",
+      "id": 796,
+      "why": "the mini games still have no challenge"
+    },
+    {
+      "action": "keep",
+      "id": 810,
+      "why": "not fixed"
+    },
+    {
+      "action": "keep",
+      "id": 817,
+      "why": "the night is still murky"
+    },
+    {
+      "action": "keep",
+      "id": 905,
+      "why": "the memory budget is what kills the traced toggle"
+    }
+  ],
+  "verdict": "needs_work"
 }
