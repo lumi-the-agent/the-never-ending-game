@@ -1,0 +1,9 @@
+{"ideas": [{"title": "Down the dune on a belt with the switch in your wing: the cart brakes on its own field, live",
+            "similarity": 4,
+            "nearest": "It drives itself",
+            "same_form": [],
+            "surprise": 7,
+            "fun": 7,
+            "real": 7,
+            "toward": 8,
+            "critique": "This is round 2's cart brake again. The new parts are real ones: the field solve runs live at the true angle every frame instead of a lookup, the drive goes through the belt slip already measured instead of the pinion that penetrates, and the player's wing holds the switch. Open, short and jars become a stopping skill, and each load and slope changes the run. The risks: one warm-started Newton iteration per frame can lag or diverge exactly when braking is hardest, so the torque must be checked against a fully converged solve. And a cart crawling down planks has been a dull film before, so the three runs only work if the runaway, the grind and the soft stop are big enough to see, with the needle in frame."}]}

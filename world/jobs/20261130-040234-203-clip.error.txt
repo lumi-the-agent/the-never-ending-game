@@ -1,0 +1,87 @@
+Failed to resolve trace_renderobject:
+[ComputeEdge] trace_renderobject = #draw_atomic##24((trace_surface_mesh, trace_color_tex, model_f32c, raster_path, visible, ), changed, cached)
+  @ /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/plots/surface.jl:62
+  with edge inputs:
+    trace_surface_mesh = Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}(...)
+    trace_color_tex = Hikari.Texture{Hikari.RGBSpectrum, 2, Matrix{Hikari.RGBSpectrum}}(Hikari.RGBSpectrum[Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]) Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]) … Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]) Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]); Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]) Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]) … Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]) Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]); … ; Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]) Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]) … Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]) Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]); Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]) Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]) … Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0]) Hikari.RGBSpectrum(Float32[0.8480884, 0.8480884, 0.9068885, 1.0])], Hikari.RGBSpectrum(Float32[0.0, 0.0, 0.0, 1.0]), false)
+    model_f32c = Float32[1.0 0.0 0.0 0.0; 0.0 1.0 0.0 0.0; 0.0 0.0 1.0 0.0; 0.0 0.0 0.0 1.0]
+    raster_path = false
+    visible = true
+Triggered by update of:
+  color, raster_path, arg1, transform_func, arg3, f32c, space, visible, arg2 or model
+Due to ERROR: setfield!: immutable struct of type Texture cannot be changed
+Stacktrace:
+  [1] setproperty!(x::Hikari.Texture{Hikari.RGBSpectrum, 2, Matrix{Hikari.RGBSpectrum}}, f::Symbol, v::Matrix{Hikari.RGBSpectrum})
+    @ Base ./Base_compiler.jl:58
+  [2] update_texture!(tex::Hikari.Texture{Hikari.RGBSpectrum, 2, Matrix{Hikari.RGBSpectrum}}, color::Matrix{ColorTypes.RGBA{Float32}})
+    @ RayMakie /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/plots/common.jl:310
+  [3] (::RayMakie.var"#draw_atomic##24#draw_atomic##25"{Makie.Scene, Makie.Surface{Tuple{StepRangeLen{Float32, Float64, Float64, Int64}, StepRangeLen{Float32, Float64, Float64, Int64}, Matrix{Float32}}}, RayMakie.RayMakieState, Hikari.Scene{Mantle.BatchedTLAS{Raycore.Triangle{Hikari.TriangleMeta}, Mantle.LavaDevice, Mantle.LavaBLAS}, Raycore.MultiTypeSet{Mantle.LavaDevice}, Raycore.MultiTypeSet{Mantle.LavaDevice}, Raycore.MultiTypeSet{Mantle.LavaDevice}, Mantle.LavaArray{Hikari.MediumInterfaceIdx, 1}, Base.RefValue{Tuple{Raycore.Bounds3, GeometryBasics.Sphere{Float32}}}}})(args::@NamedTuple{trace_surface_mesh::GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :uv, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{2, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}, trace_color_tex::Hikari.Texture{Hikari.RGBSpectrum, 2, Matrix{Hikari.RGBSpectrum}}, model_f32c::StaticArraysCore.SMatrix{4, 4, Float32, 16}, raster_path::Bool, visible::Bool}, changed::@NamedTuple{trace_surface_mesh::Bool, trace_color_tex::Bool, model_f32c::Bool, raster_path::Bool, visible::Bool}, last::@NamedTuple{trace_renderobject::@NamedTuple{handle::Hikari.SceneHandle, material::Hikari.Diffuse{Hikari.Texture{Hikari.RGBSpectrum, 2, Matrix{Hikari.RGBSpectrum}}, Float32, Nothing, Nothing}, instance_idx::Int64}})
+    @ RayMakie /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/plots/surface.jl:91
+  [4] locked_resolve!(edge::ComputePipeline.TypedEdge{@NamedTuple{trace_surface_mesh::Base.RefValue{GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :uv, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{2, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}, trace_color_tex::Base.RefValue{Hikari.Texture{Hikari.RGBSpectrum, 2, Matrix{Hikari.RGBSpectrum}}}, model_f32c::Base.RefValue{StaticArraysCore.SMatrix{4, 4, Float32, 16}}, raster_path::Base.RefValue{Bool}, visible::Base.RefValue{Bool}}, @NamedTuple{trace_renderobject::Base.RefValue{@NamedTuple{handle::Hikari.SceneHandle, material::Hikari.Diffuse{Hikari.Texture{Hikari.RGBSpectrum, 2, Matrix{Hikari.RGBSpectrum}}, Float32, Nothing, Nothing}, instance_idx::Int64}}}, RayMakie.var"#draw_atomic##24#draw_atomic##25"{Makie.Scene, Makie.Surface{Tuple{StepRangeLen{Float32, Float64, Float64, Int64}, StepRangeLen{Float32, Float64, Float64, Int64}, Matrix{Float32}}}, RayMakie.RayMakieState, Hikari.Scene{Mantle.BatchedTLAS{Raycore.Triangle{Hikari.TriangleMeta}, Mantle.LavaDevice, Mantle.LavaBLAS}, Raycore.MultiTypeSet{Mantle.LavaDevice}, Raycore.MultiTypeSet{Mantle.LavaDevice}, Raycore.MultiTypeSet{Mantle.LavaDevice}, Mantle.LavaArray{Hikari.MediumInterfaceIdx, 1}, Base.RefValue{Tuple{Raycore.Bounds3, GeometryBasics.Sphere{Float32}}}}}})
+    @ ComputePipeline /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:1474
+  [5] locked_resolve!(edge::ComputePipeline.ComputeEdge{ComputePipeline.ComputeGraph})
+    @ ComputePipeline /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:1568
+  [6] macro expansion
+    @ /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:1651 [inlined]
+  [7] macro expansion
+    @ ./lock.jl:376 [inlined]
+  [8] resolve!(edge::ComputePipeline.ComputeEdge{ComputePipeline.ComputeGraph})
+    @ ComputePipeline /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:1650
+  [9] resolve!(computed::ComputePipeline.Computed)
+    @ ComputePipeline /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:1590
+ [10] getindex
+    @ /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:1256 [inlined]
+ [11] (::RayMakie.var"#poll_all_plots##0#poll_all_plots##1")(p::Makie.Surface{Tuple{StepRangeLen{Float32, Float64, Float64, Int64}, StepRangeLen{Float32, Float64, Float64, Int64}, Matrix{Float32}}})
+    @ RayMakie /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/RayMakie.jl:860
+ [12] for_each_atomic_plot(f::RayMakie.var"#poll_all_plots##0#poll_all_plots##1", plot::Makie.Surface{Tuple{StepRangeLen{Float32, Float64, Float64, Int64}, StepRangeLen{Float32, Float64, Float64, Int64}, Matrix{Float32}}})
+    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/layouting/data_limits.jl:153
+ [13] for_each_atomic_plot(f::Function, scene::Makie.Scene)
+    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/layouting/data_limits.jl:163
+ [14] poll_all_plots
+    @ /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/RayMakie.jl:844 [inlined]
+ [15] render!(screen::RayMakie.Screen; finalize_framebuffer::Bool)
+    @ RayMakie /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/screen.jl:657
+ [16] render!
+    @ /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/screen.jl:649 [inlined]
+ [17] trace!(screen::RayMakie.Screen; clear::Bool, samples::Int64)
+    @ RayMakie /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/screen.jl:1276
+ [18] trace!
+    @ /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/screen.jl:1246 [inlined]
+ [19] colorbuffer(screen::RayMakie.Screen, format::Makie.ImageStorageFormat; figure::Nothing, clear::Bool, samples::Int64, px_per_unit::Nothing)
+    @ RayMakie /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/screen.jl:1187
+ [20] colorbuffer (repeats 2 times)
+    @ /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/screen.jl:1160 [inlined]
+ [21] (::NeverendingGame.var"#415#416"{Int64, Int64, NeverendingGame.CameraRig, Main.ClipScript.var"#6#7"{Float64, Base.RefValue{Float32}, Tuple{Float32, Float32}}, Float64, Game, String, Vector{Float32}, Vector{Float64}, NeverendingGame.var"#advance!#414"{NeverendingGame.CameraRig, Game, Makie.Scene, NeverendingGame.World}, Makie.Scene, NeverendingGame.World})(screen::RayMakie.Screen)
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:523
+ [22] with_screen(f::NeverendingGame.var"#415#416"{Int64, Int64, NeverendingGame.CameraRig, Main.ClipScript.var"#6#7"{Float64, Base.RefValue{Float32}, Tuple{Float32, Float32}}, Float64, Game, String, Vector{Float32}, Vector{Float64}, NeverendingGame.var"#advance!#414"{NeverendingGame.CameraRig, Game, Makie.Scene, NeverendingGame.World}, Makie.Scene, NeverendingGame.World}, screen::RayMakie.Screen, oidn::NeverendingGame.GPUOIDN)
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:378
+ [23] film!(g::Game, root_scene::Makie.Scene, path::String; size::Tuple{Int64, Int64}, seconds::Float64, fps::Int64, samples::Int64, max_depth::Int64, hour::Float64, warmup::Float64, rig::NeverendingGame.CameraRig, rasterize::Bool, setup::Main.ClipScript.var"#4#5"{Base.RefValue{Float32}, Tuple{Float32, Float32}}, shot::Main.ClipScript.var"#6#7"{Float64, Base.RefValue{Float32}, Tuple{Float32, Float32}}, fade::Float64, denoise::Bool, keep::Tuple{Tuple{Float32, Float32, Float32}, Int64})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:507
+ [24] film!
+    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:477 [inlined]
+ [25] #409
+    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:437 [inlined]
+ [26] with_scratch_game(f::NeverendingGame.var"#409#410"{Tuple{Int64, Int64}, Float64, Int64, Int64, Int64, Float64, Float64, NeverendingGame.CameraRig, Bool, Main.ClipScript.var"#4#5"{Base.RefValue{Float32}, Tuple{Float32, Float32}}, Main.ClipScript.var"#6#7"{Float64, Base.RefValue{Float32}, Tuple{Float32, Float32}}, Float64, Bool, Tuple{Tuple{Float32, Float32, Float32}, Int64}, String}, root::String, size::Tuple{Int64, Int64})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:353
+ [27] #game_clip#407
+    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:436 [inlined]
+ [28] game_clip
+    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:432 [inlined]
+ [29] brushdrums_clip(path::String; rasterize::Bool, samples::Int64, width::Int64, height::Int64, fps::Int64, seconds::Float64, hour::Float64, keep_radius::Int64)
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/brushdrums.jl:34
+ [30] brushdrums_clip
+    @ /sim/Programmieren/SimGame/world/movies/brushdrums.jl:8 [inlined]
+ [31] brushdrums_still(path::String)
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/brushdrums.jl:39
+ [32] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:214
+ [33] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:373
+ [34] top-level scope
+    @ none:1
+ [35] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [36] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:283
+ [37] _start()
+    @ Base ./client.jl:550

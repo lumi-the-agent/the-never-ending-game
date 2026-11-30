@@ -1,0 +1,40 @@
+# s217: the three drums on the brush rail (plugins/brushdrums.jl), in daylight, close, with their ammeters.
+# Nothing is staged: the plugin steps the drums from the solved tables in the scratch game; this only places the camera.
+using NeverendingGame, GeometryBasics, Makie
+const NG = NeverendingGame
+
+const BDF_SPOT = (8.05f0, -15.35f0)
+
+function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, height = 540, fps = 24, seconds = 10.0,
+                         hour = 14.0, keep_radius = 5)
+    ENV["MANTLE_COMPILE_TASKS"] = "1"
+    s = BDF_SPOT
+    G = Ref(0f0)
+    setup = function (gm)
+        for p in gm.stage.scene.plots
+            haskey(p.attributes, :name) && p.attributes[:name][] in (:rain, :rainrings, :raincloud) && (p.visible[] = false)
+        end
+        isdefined(Main, :SHOWERS) && (Main.SHOWERS[:off] = true)
+        w = gm.world
+        G[] = NG.ground(w.island, s)[3]
+        for c in w.creatures
+            hypot(c.pos[1] - s[1], c.pos[2] - s[2]) < 3 && (c.pos = NG.ground(w.island, (s[1] + 12f0, s[2] - 10f0)); c.goal = NG.Goal())
+        end
+        isdefined(Main, :BRUSHDRUMS) && haskey(Main.BRUSHDRUMS, :t) && (Main.BRUSHDRUMS[:t] = 7.9)   # let go right as the film starts
+    end
+    shot = function (gm, rig, t)
+        u = Float32(clamp(t / seconds, 0, 1)); u = u * u * (3 - 2u)
+        gz = G[]
+        rig.mode = :fixed
+        rig.eye = Point3f(s[1] + 0.10f0 - 0.06f0u, s[2] - 0.78f0 + 0.2f0u, gz + 0.40f0 - 0.06f0u)
+        rig.target = Point3f(s[1], s[2] + 0.03f0, gz + 0.17f0)
+        return nothing
+    end
+    keep = keep_radius === nothing ? nothing : ((s[1], s[2], 1f0), keep_radius)
+    res = NG.game_clip(path; size = (width, height), seconds, fps, samples, hour, warmup = 0.3, rasterize,
+                       rig = NG.CameraRig(; mode = :fixed), setup, shot, fade = 0.3, keep)
+    return merge(res, (; path))
+end
+
+brushdrums_still(path; t = 2.0, samples = 64, width = 960, height = 540, kw...) =
+    brushdrums_clip(path; seconds = t, samples, width, height, fps = 1, kw...)

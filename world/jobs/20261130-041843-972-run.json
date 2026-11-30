@@ -1,0 +1,20 @@
+{
+  "cause": "film /sim/Programmieren/SimGame/world/media/brushdrums-s217c.mp4 missing or too small (0 bytes)",
+  "created": "2026-11-30T04:18:43.972",
+  "error": "film /sim/Programmieren/SimGame/world/media/brushdrums-s217c.mp4 missing or too small (0 bytes)\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] copy_film(; src::String, dst::String)\n   @ Main.RunScript /sim/Programmieren/SimGame/world/tools/copyfilm.jl:3\n [3] invokelatest\n   @ ./Base_compiler.jl:250 [inlined]\n [4] run_job(::Val{:run}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:231\n [5] run_worker(; root::String, kinds::Vector{String}, skip::Vector{String})\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:370\n [6] top-level scope\n   @ none:1\n [7] eval(m::Module, e::Any)\n   @ Core ./boot.jl:489\n [8] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:283\n [9] _start()\n   @ Base ./client.jl:550",
+  "error_file": "/sim/Programmieren/SimGame/world/jobs/20261130-041843-972-run.error.txt",
+  "finished": "2026-11-30T04:18:45.621",
+  "id": "20261130-041843-972-run",
+  "kind": "run",
+  "params": {
+    "call": "copy_film",
+    "kwargs": {
+      "dst": "/sim/Programmieren/SimGame/world/site/img/flick-and-rock.mp4",
+      "src": "/sim/Programmieren/SimGame/world/media/brushdrums-s217c.mp4"
+    },
+    "script": "tools/copyfilm.jl"
+  },
+  "seconds": 0.0,
+  "started": "2026-11-30T04:18:45.607",
+  "status": "failed"
+}

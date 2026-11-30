@@ -2148,3 +2148,7 @@ own lines got switched off on its 2nd load (breathmeter s212 looked like "regist
 - Light: no hour >= 17 this season; check a traced frame's light first. No stray props (the stick) in the foreground.
 - Filings films: every=0.55 s taps with no visible tapper read as flicker. Show the tap (a finger/wing, the card jumping) and tap rarely (every 2-3 s), so the settled pattern stays on screen.
 - Probe dial: bm_label prints '1.7' then '18 19..' (decimal only on the first): fix the label code, not the caption.
+
+- s217: a plugin's Main dict (e.g. BRUSHDRUMS) survives live_reload, but its plots do too until stop!; a load guard like `haskey(D, :tab) && return` then skips NEW keys you added (KeyError every frame, system switched off). Guard on the newest key, and call the loader from step! (cheap after the first time). live_eval runs in Main.Live: reach a plugin's functions by copying the maths into your own session instead of hunting its module.
+- s217: RayMakie traced surfaces whose colour changes (any animated surface plot) killed clips with 'setfield!: immutable struct of type Texture'; fixed in RayMakie/src/plots/surface.jl by rebuilding the instance on a colour change. Worker needs :restart to see renderer edits.
+- s217: worker jobs run in ID order, and ids submitted in the same millisecond differ only in the kind suffix: submit_job(:restart) then submit_job(:clip) in one call gave '...-488-clip' BEFORE '...-488-restart'. Submit the restart in a separate eval (a later millisecond) before the clip.

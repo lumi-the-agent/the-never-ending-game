@@ -18,7 +18,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
 - [ ] The bench motor runs on four clay pots, turning the potter's wheel
 - [ ] An iron-cored wound stator (electromagnet): the motor gets strong enough for a wheel
   - [ ] Iron filings show the stator's field (projects/filings.md; s208: filings on the FEM field, leak below the poles; next: close the arch)
-  - [ ] Put the motor together and it turns (motorbench.md; s216: brushes by contact; next: 2-coil drum)
+  - [ ] Put the motor together and it turns (motorbench.md; s217: rocker key + ammeters live; next: PrintSim armature)
 - [ ] The motor run backwards: a windmill generator that lights a wire
   - [ ] The night's wind drives the morning cart (projects/windmill.md; s190: wheel, pinion, drum, jar drawn; next: a load draws the jar)
   - [ ] Land yacht: the cart sails on its own sail, axle dynamo charges the pots; sail it yourself (landyacht.md, #763)
@@ -37,4 +37,4 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
   - [ ] Carve the pinion (projects/gears.md; s211: oak gears mesh by contact, freeze at 0.1 rad; next: the penetration)
   - [ ] The cart takes the dune (shelf/dune.md; s192: rims press real ruts; next: ruts live, friends push)
   - [ ] The cart is one body: PrintSim frame, jointed wheels on the sand, jars loose (cartbody.md; s196 drives itself on its jars; next: the solver's brake)
-  - [ ] Brake that charges: feather the dynamo down the dune; greed squeals the belt (projects/regen.md; s200 slip measured; next: squeal)
+  - [ ] Down the dune, switch in wing: the cart brakes on its own live field (regenbrake.md; s217: warm Newton diverges; next: GPU solve)

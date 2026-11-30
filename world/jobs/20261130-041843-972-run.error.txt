@@ -1,0 +1,20 @@
+film /sim/Programmieren/SimGame/world/media/brushdrums-s217c.mp4 missing or too small (0 bytes)
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:44
+ [2] copy_film(; src::String, dst::String)
+   @ Main.RunScript /sim/Programmieren/SimGame/world/tools/copyfilm.jl:3
+ [3] invokelatest
+   @ ./Base_compiler.jl:250 [inlined]
+ [4] run_job(::Val{:run}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:231
+ [5] run_worker(; root::String, kinds::Vector{String}, skip::Vector{String})
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:370
+ [6] top-level scope
+   @ none:1
+ [7] eval(m::Module, e::Any)
+   @ Core ./boot.jl:489
+ [8] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:283
+ [9] _start()
+   @ Base ./client.jl:550

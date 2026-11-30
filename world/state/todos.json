@@ -12537,12 +12537,12 @@
       "id": 896,
       "kind": "feature",
       "priority": 1,
-      "result": "s216: plugins/brushdrums.jl published (three builds live from brushes-s216.jls, release from 30 deg every 8 s, 0.2 ms/frame in sandbox and live; raster media/brushdrums-s216.png). Not done: brush rocker key in Jump in, current dials, lit traced film (keep=(centre,12)); the spot is crowded by agave plants.",
+      "result": "s216: plugins/brushdrums.jl published (three builds live from brushes-s216.jls, release from 30 deg every 8 s, 0.2 ms/frame in sandbox and live; raster media/brushdrums-s216.png). Not done: brush rocker key in Jump in, current dials, lit traced film (keep=(centre,12)); the spot is crowded by agave plants.\ns217: rail moved to open sand (8.05,-15.35), ammeters + copper coils (media/s217-dials2.png); rocker live from kt(θ)*commutated(θ,β) (exact rebuild of the 60-deg table); Jump in: / flicks drum 1, , and . rock brushes (tested by key injection: β 0->81 deg, drum 627->1063 rpm; media/s217-rocker.png); Lumi tinkers by itself every 150 s (media/s217-tinker.png, walks there, flicks, rocks to 75 deg, 671 rpm). Published 3x; 0.18 ms/frame. Finding: from 30-deg rest no brush angle starts a one-coil drum. Daylight film pending (job 20261130-041010-488 -> pending/flick-and-rock.json).",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "done",
       "title": "Rock the brushes until it wakes: three bench drums from one rest angle, stall / creep back / spin, brush rocker in Jump in",
-      "updated": "2026-11-30T03:37:46.813"
+      "updated": "2026-11-30T04:17:52.758"
     },
     {
       "created": "2026-11-30T03:31:50.569",
@@ -12560,17 +12560,17 @@
     },
     {
       "created": "2026-11-30T03:35:00.222",
-      "detail": "KeyError: key \"one coil, brushes right\" not found\nStacktrace:\n  [1] getindex(h::Dict{String, Vector{Float64}}, key::String)\n    @ Base ./dict.jl:477\n  [2] bd_step(name::String, θ::Float64, ω::Float64, h::Float64)\n    @ Main.Plugin_brushdrums /sim/Programmieren/SimGame/world/plugins/brushdrums.jl:45\n  [3] step!(::Main.Plugin_brushdrums.BrushDrums, game::Game, dt::Float64)\n    @ Main.Plugin_brushdrums /sim/Programmieren/SimGame/world/plugins/brushdrums.jl:127\n  [4] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [5] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [6] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [7] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [8] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [9] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n [10] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [11] top-level scope\n    @ none:1\n [12] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [13] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [14] _start()\n    @ Base ./client.jl:550",
+      "detail": "KeyError: key :kt not found\nStacktrace:\n  [1] getindex(h::Dict{Symbol, Any}, key::Symbol)\n    @ Base ./dict.jl:477\n  [2] bd_step(name::String, θ::Float64, ω::Float64, h::Float64)\n    @ Main.Plugin_brushdrums /sim/Programmieren/SimGame/world/plugins/brushdrums.jl:54\n  [3] step!(::Main.Plugin_brushdrums.BrushDrums, game::Game, dt::Float64)\n    @ Main.Plugin_brushdrums /sim/Programmieren/SimGame/world/plugins/brushdrums.jl:180\n  [4] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [5] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [6] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [7] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [8] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [9] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n [10] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [11] top-level scope\n    @ none:1\n [12] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [13] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [14] _start()\n    @ Base ./client.jl:550",
       "est_minutes": 15.0,
       "id": 898,
       "kind": "fix",
       "priority": 1,
-      "result": "Closed at 2026-11-30T03:35:16.228: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:35:16.408.\nClosed at 2026-11-30T03:35:50.315: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:35:50.558.\nClosed at 2026-11-30T03:36:16.134: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:36:16.404.\nClosed at 2026-11-30T03:36:40.022: plugin brushdrums loaded cleanly.",
+      "result": "Closed at 2026-11-30T03:35:16.228: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:35:16.408.\nClosed at 2026-11-30T03:35:50.315: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:35:50.558.\nClosed at 2026-11-30T03:36:16.134: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:36:16.404.\nClosed at 2026-11-30T03:36:40.022: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:01:24.844.\nClosed at 2026-11-30T04:01:29.298: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:04:11.938.\nClosed at 2026-11-30T04:04:23.854: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:04:24.210.\nClosed at 2026-11-30T04:04:28.026: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:04:28.388.\nClosed at 2026-11-30T04:05:27.482: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:05:27.879.\nClosed at 2026-11-30T04:05:32.694: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:05:33.049.\nClosed at 2026-11-30T04:05:59.309: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:05:59.709.\nClosed at 2026-11-30T04:06:23.752: plugin brushdrums loaded cleanly.",
       "source": "system",
       "spent_minutes": 0.0,
       "status": "dropped",
       "title": "system:brushdrums.BrushDrums failed in step! and was switched off",
-      "updated": "2026-11-30T03:36:40.022"
+      "updated": "2026-11-30T04:06:23.752"
     },
     {
       "created": "2026-11-30T03:35:36.871",
@@ -12585,6 +12585,76 @@
       "status": "dropped",
       "title": "Plugin brushdrums does not load",
       "updated": "2026-11-30T03:35:50.315"
+    },
+    {
+      "created": "2026-11-30T04:07:34.089",
+      "detail": "s217 plugins/brushdrums.jl rocker uses drive_beta = kt(θ)*commutated(θ,β); ks uses |c|. Done when: a Motor2D Newton solve at β = 0, 40, 80 deg gives drive tables, and the plugin's top speeds match them within 10%.",
+      "est_minutes": 15.0,
+      "id": 900,
+      "kind": "feature",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Check the brush-shift speed-up: the rocker drum runs ~1060 rpm with brushes 80 deg forward (627 rpm at 20). Solve the armature reaction at shifted brushes in Motor2D (not the kt*c product) and see if field weakening holds",
+      "updated": "2026-11-30T04:07:34.089"
+    },
+    {
+      "created": "2026-11-30T04:11:47.392",
+      "detail": "Idea passed s217. Step 1: one warm Newton pass per frame that converges (rotor A moves with the rotor, damped step) on Mantle, < 5 ms. Done when: in Jump in the cart rolls down the plank ramp with open / short / jars giving runaway / grind / soft stop, jar needle climbing, torque within 10% of a converged solve, traced film posted.",
+      "est_minutes": 15.0,
+      "id": 901,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "Down the dune with the switch in your wing: cart brakes on its own live field solve (projects/regenbrake.md)",
+      "updated": "2026-11-30T04:11:47.442"
+    },
+    {
+      "created": "2026-11-30T04:27:49.622",
+      "detail": "s217: plugins/brushdrums.jl tinker errand gives up after 6 s stuck. Find what blocks the walk (slope limit? a prop?) and add steps or a path down. Done when: from (-9,6) Lumi's :tinker errand reaches (7.7,-15.9) in the human's game.",
+      "est_minutes": 15.0,
+      "id": 902,
+      "kind": "world",
+      "priority": 2,
+      "result": "s217: the block was a thicket (trees at (-0.5,-7.2),(-0.2,-5.6), bushes (-0.7,-6.8),(-1.7,-7.4)), not a ledge. brushdrums.jl tinker errand now routes north starts via (2.3,-4.4),(2.3,-9.2),(4.2,-11.6),(7,-14.1): sandbox from (-3,0) arrived in ~18 s, flicked, 675 rpm. Published.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "done",
+      "title": "A way down the ledge: Lumi walking south from the cottage side stops at about (-1.7,-6.3) / (0.4,-7.0) and can't reach the drum rail or the bench below",
+      "updated": "2026-11-30T04:29:16.166"
+    },
+    {
+      "created": "2026-11-30T04:31:11.026",
+      "detail": "Done when: a sunset screenshot shows the friends seated ON a bench sized for them (a longer, sturdier bench, or the pig sits on the sand beside a Lumi-sized bench with a sit pose that reads).",
+      "est_minutes": 15.0,
+      "id": 903,
+      "kind": "world",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Pickles can't sit on the sunset bench: the pig is bigger than the bench (seen s217, media/s217-bench2.png); lifting sitters to seat height just makes it float in front",
+      "updated": "2026-11-30T04:31:11.026"
+    },
+    {
+      "created": "2026-11-30T04:31:38.858",
+      "detail": "Toward the big goal's moment ('the commutator sparks blue in the dark'). brushdrums.jl knows c(θ,β) for drum 1; the two-coil drum needs its own commutation per coil. Done when: a traced dusk still shows the arc on the spinning drum and not on the stuck one.",
+      "est_minutes": 15.0,
+      "id": 904,
+      "kind": "feature",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "A blue spark at the brushes where the current breaks: when a running drum's brush leaves a copper half with current flowing, a short blue arc flashes (emissive, path traced)",
+      "updated": "2026-11-30T04:31:38.858"
     }
   ]
 }

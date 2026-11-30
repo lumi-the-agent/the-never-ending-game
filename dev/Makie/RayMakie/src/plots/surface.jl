@@ -75,7 +75,9 @@ function draw_atomic(screen::Screen, scene::Scene, plot::Makie.Surface)
 
         robj = last.trace_renderobject
 
-        if changed.trace_surface_mesh
+        # s217 (Lumi): a changed colour rebuilds the instance too. Hikari.Texture is immutable, so the old in-place
+        # `update_texture!` (tex.data = ...) threw setfield! and killed every traced clip with an animated surface colour.
+        if changed.trace_surface_mesh || changed.trace_color_tex
             delete_trace_handles!(hikari_scene, robj)
             mat = extract_material(plot, color_tex)
             handle = push!(hikari_scene, gb_mesh, mat; transform=transform)

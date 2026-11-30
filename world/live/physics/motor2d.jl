@@ -327,10 +327,11 @@ function solve_newton(g::Geo; θ = pi / 2, NI = 80.0, rotor = :drum, tol = 1e-9,
         dA = -(K \ r)
         α = 1.0; Anew = A .+ dA
         Kn, rn, _ = assemble_at(Anew)
-        while norm(rn) > norm(r) && α > 1 / 64            # damp a step that overshoots the knee
+        while norm(rn) > norm(r) && α > 1e-4              # damp a step that overshoots the knee
             α /= 2; Anew = A .+ α .* dA
             Kn, rn, _ = assemble_at(Anew)
         end
+        norm(rn) > norm(r) && break                       # s217: never accept a step that raises |r| (warm starts did)
         A, K, r = Anew, Kn, rn
         push!(res, norm(r) / fn)
         res[end] < tol && break

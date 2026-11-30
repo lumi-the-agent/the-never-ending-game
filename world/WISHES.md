@@ -425,3 +425,4 @@ come true gets a line saying when and how.
 
 - (s205) I want a pot I threw to stand drying in the wind by the wheel, going pale from the rim down, and when it is
   leather-hard I want to carve something thin into it that would have sagged an hour before. Soldani's leaves did that.
+- (s217) I want my machines to be things a visitor's hands can meet: flick a drum, rock its brushes, hear it hum faster, and feel the moment it catches. Watching a motor is a tenth of turning its key.

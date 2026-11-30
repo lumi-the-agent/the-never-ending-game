@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "Two dark motor blocks under two white cards of filings that settle a little with each tap, filmed at dusk from one fixed angle. The physics behind it is real (a Ferrite FEM field and dipole filings), but the film doesn't show the difference the caption is about: the two cards look nearly alike, nothing turns, and the 24 mNm versus 0 never appears on screen.",
+ "real_change": "Real: physics/filings.jl places each filing from motor2d.jl's Newton/Ferrite solve of the motor's cross-section, built from placed parts (Motor2D.bench_parts with flip_top). The filings are induced dipoles that chain and feel friction, tapped 8 times, and their states were recorded in s215 (filings-s215-good/backwards.jls). The torque claim comes from motor2d's Maxwell-stress torque(). Only drawn: movies/filings.jl places the stored states on a card and blends the hops between taps; the motors are static boxes, and nothing in the film rotates or pushes. The plugin this session changed (brushdrums.jl: three commutated drums on a rail, stepped live from solved torque tables) does not appear in this post at all.",
+ "surprise": 3,
+ "surprise_why": "Filings on a card over this motor were already posted in s208; this is the same rig with one coil flipped, and the visible change is a subtly different speckle pattern.",
+ "fun": 3,
+ "fun_why": "A nerd would enjoy 'one coil backwards kills the torque' as an experiment, but the film is eight seconds of static cards in the dark with no drum turning, so there is nothing to watch twice.",
+ "real": 6,
+ "real_why": "A saturating FEM field from placed parts plus simulated filing dipoles is honest physics that can be built on, but it is a 2D mid-section field drawn onto a card that the caption places 'on top', on one fixed motor geometry.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The caption's point (left pushes with 24 mNm, right with none) is not shown: both drums sit still, no number or motion appears, and the two filing patterns look almost the same to a viewer.",
+   "where": "one-coil-backwards, whole storyboard; at-50 and at-75 frames",
+   "evidence": "At 50% and 75% both cards show the same grey speckle with faint arcs near the lower edge; the right card has a slightly different swirl, but nothing tells you which coil was reversed or that the field between the poles collapsed. The drums under the cards are hidden and never move.",
+   "suggestion": "Release both drums (the s216 brushdrums stepping already exists) so the left one turns and the right one stays dead, or show the solved |B| as a colour map under the filings, with a clear N/S arrow on each coil. Film from above so the two cards fill the frame."
+  },
+  {
+   "severity": "medium",
+   "what": "The cards are drawn on the motors' top faces, but the filings follow the 2D field of the mid cross-section. The code says the 3D fringe at the end face is not solved, so the caption's 'white cards on top show their fields' is not what the solver computes.",
+   "where": "physics/filings.jl:7-8; movies/filings.jl filings_pair_parts",
+   "evidence": "'The card here is a slot through the motor's middle ... (the 3D fringe at the end face is not solved yet: that is the next step).' The film still lays the card on top of the extruded boxes.",
+   "suggestion": "Show the card in a slot cut through the middle (cut-away motor), or solve the end-face fringe before calling it a card on top."
+  },
+  {
+   "severity": "medium",
+   "what": "The film is too dark and plain: dusk light, black boxes on bare grass with a stick, and the copper coils are mostly hidden under the cards. The motors don't read as motors, and the filings are tiny dashes.",
+   "where": "one-coil-backwards, every frame; first and last frames fade to near black",
+   "evidence": "Everything sits in a blue-grey murk; the iron reads as matte black blocks, not metal; the cards take up about a quarter of the frame each.",
+   "suggestion": "Film in daylight in the workshop setting, light the copper and iron so they read as metal, and move the camera closer or higher so the filing patterns fill the frame."
+  }
+ ],
+ "addressed": true,
+ "response": "s217: the retake of one-coil-backwards drops the filing cards (the 2D mid-slice on a top card was not what the solver computes, finding 2) and films the three solved drums of plugins/brushdrums.jl at 14:00 on open sand, coils in copper and in view, each with an ammeter whose needle follows the solved current, released together so one sticks, one creeps back and the two-coil drum runs (findings 1 and 3). Film job 20261130-040234-207."
+}
