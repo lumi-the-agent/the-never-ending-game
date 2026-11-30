@@ -4,7 +4,7 @@ using NeverendingGame, GeometryBasics, Makie
 const NG = NeverendingGame
 const PFM_SPOT = (-2.3f0, -17.6f0)
 function pitfire_clip(path; rasterize = false, samples = 24, width = 960, height = 540, fps = 24, seconds = 10.0,
-                      hour = 21.5, fade = 0.4, start = 2400.0, speed = 180.0, keep_radius = 1.3)
+                      hour = 23.0, fade = 0.4, start = 2400.0, speed = 180.0, keep_radius = 1.3)
     ENV["MANTLE_COMPILE_TASKS"] = "1"
     s = PFM_SPOT
     G = Ref(0f0)
@@ -27,8 +27,10 @@ function pitfire_clip(path; rasterize = false, samples = 24, width = 960, height
         isdefined(Main, :PITFIRE) && push!(LOG, (t = round(t, digits = 2), fire_s = round(get(Main.PITFIRE, :t, -1.0))))
         rig.mode = :fixed
         # the near pot stands at angle 0 (+x): look at it across the bed from -x, a little to the south
-        rig.eye = Point3f(s[1] + 0.1f0, s[2] - 0.95f0 + 0.1f0u, gz + 0.95f0 - 0.05f0u)   # s227 take 2: above, all three pots and the bed
-        rig.target = Point3f(s[1] + 0.0f0, s[2] + 0.2f0, gz + 0.02f0)
+        # s228 take 3: from the east, the hollow in the middle, the cracking pot right, the glowing one behind, the
+        # far green one left; a slow push in
+        rig.eye = Point3f(s[1] + 1.25f0 - 0.15f0u, s[2] - 0.15f0 - 0.03f0u, gz + 0.95f0 - 0.08f0u)
+        rig.target = Point3f(s[1] - 0.1f0, s[2] - 0.25f0, gz + 0.0f0)
         return nothing
     end
     keep = keep_radius === nothing ? nothing : ((s[1], s[2], 1f0), keep_radius)

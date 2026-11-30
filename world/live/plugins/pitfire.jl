@@ -57,6 +57,41 @@ function pf_glow(T)
     return (1.0, 0.12 + 0.45 * x, 0.02 + 0.25 * x^2), min(60.0, 6 * planck(T) / planck(900.0))
 end
 
+# s228: the clay's own colour follows the solved chemistry. Green clay is grey-brown; where the outer face has
+# dehydroxylated it turns the orange-red of fired earthenware (iron oxide in the clay oxidising), and soot from the
+# embers darkens the side that faces the bed. Each vertex sits between the solved near side (facing the bed) and far
+# side by its angle round the pot.
+const PF_GREEN = RGBf(0.44, 0.41, 0.36)
+const PF_FIRED = RGBf(0.74, 0.36, 0.19)
+function pf_colours(m, face, xn, xf, soot)
+    map(GeometryBasics.coordinates(m)) do q
+        w = Float32((1 + cos(atan(q[2], q[1]) - face)) / 2)          # 1 on the bed side, 0 away
+        x = clamp(w * xn + (1 - w) * xf, 0f0, 1f0)
+        c = PF_GREEN * (1 - x) + PF_FIRED * x
+        c * (1 - 0.45f0 * soot * w^2)
+    end
+end
+
+# The pit: the sand scooped out of it lies as a low berm round the lip (the terrain itself cannot be cut yet), so the
+# floor reads as a hollow: charcoal-black floor, white-grey ash up the inner slope, sand on the berm.
+const PF_PITR, PF_PITD = 0.5f0, 0.045f0
+pf_dish(r) = 0.004f0 + PF_PITD * exp(-((r - PF_PITR) / 0.09f0)^2)
+function pf_pit(C)
+    P = Point3f[]; cols = RGBf[]; F = TriangleFace{Int}[]
+    nr, na = 20, 56
+    for i in 0:nr, j in 0:na-1
+        r = 0.8f0 * i / nr; a = 2f0pi * j / na
+        push!(P, C + Point3f(r * cos(a), r * sin(a), pf_dish(r) + 0.004f0 * sin(7a + 3r)))
+        u = clamp(r / PF_PITR, 0, 1)
+        push!(cols, u < 0.6 ? RGBf(0.05, 0.045, 0.04) * (1 + u) : u < 0.92 ? RGBf(0.55, 0.54, 0.52) * (0.35 + 0.65(u - 0.6) / 0.32) : RGBf(0.66, 0.58, 0.46))
+    end
+    for i in 0:nr-1, j in 0:na-1
+        a = i * na + j + 1; b = i * na + mod(j + 1, na) + 1; c = a + na; d = b + na
+        push!(F, TriangleFace(a, b, d)); push!(F, TriangleFace(a, d, c))
+    end
+    return GeometryBasics.normal_mesh(P, F), cols
+end
+
 function pf_drop!(scene)
     for p in copy(scene.plots)
         haskey(p.attributes, :name) && startswith(string(p.attributes[:name][]), "pitfire_") && delete!(scene, p)
@@ -65,13 +100,15 @@ end
 
 function pf_build!(game)
     scene = game.stage.scene; pf_drop!(scene)
-    haskey(PF, :sol) || (PF[:sol] = pf_solve())
+    (haskey(PF, :sol) && hasproperty(PF[:sol][1], :porosity)) || (PF[:sol] = pf_solve())   # re-solve when the cache is from an older solver
     c = NG.ground(game.world.island, PF_SPOT)
     C = Point3f(c[1], c[2], c[3] - 0.01f0); PF[:centre] = C
     clay = NG.Hikari.Diffuse(); col = RGBf(0.58, 0.50, 0.42)
+    pm, pc = pf_pit(C)
+    mesh!(scene, pm; color = pc, material = NG.Hikari.Diffuse(), name = pfn())
     # the ember bed: lumps of charcoal, each glowing by the bed's temperature in steps
     rng = Random.MersenneTwister(227)
-    pts = [C + Point3f(r * cos(a), r * sin(a), 0.012f0 + 0.02f0 * rand(rng)) for (r, a) in
+    pts = [C + Point3f(r * cos(a), r * sin(a), pf_dish(r) + 0.012f0 + 0.02f0 * rand(rng)) for (r, a) in
            ((Float32(PF_R) * sqrt(rand(rng)), 2f0pi * rand(rng)) for _ in 1:160)]
     sz = [Vec3f(0.035f0 + 0.03f0rand(rng), 0.03f0 + 0.02f0rand(rng), 0.02f0 + 0.015f0rand(rng)) for _ in pts]
     PF[:bed] = map((800.0, 900.0, 1000.0, 1100.0)) do T
@@ -79,17 +116,20 @@ function pf_build!(game)
         meshscatter!(scene, pts; markersize = sz, marker = Sphere(Point3f(0), 0.5f0), rotation = [Float32(2pi * rand(rng)) for _ in pts],
                      color = RGBf(gc...), material = NG.Hikari.Emission(color = gc, strength = k * 0.2), name = pfn(), visible = false)
     end
-    meshscatter!(scene, [C + Point3f(0.3f0cos(a), 0.3f0sin(a), 0.03f0) for a in (0.9, 3.4, 5.6)];
+    meshscatter!(scene, [C + Point3f(0.3f0cos(a), 0.3f0sin(a), pf_dish(0.3f0) + 0.03f0) for a in (0.9, 3.4, 5.6)];
                  marker = Cylinder(Point3f(-0.5, 0, 0), Point3f(0.5, 0, 0), 0.5f0), markersize = Vec3f(0.36, 0.055, 0.055), rotation = [0.9f0 + 1.57f0, 3.4f0 + 1.57f0, 5.6f0 + 1.57f0],
                  color = RGBf(0.06, 0.045, 0.035), name = pfn())          # charred sticks at the edge
     PF[:pots] = map(enumerate(PF[:sol])) do (k, s)
         a = PF_DIRS[k]; r = Float32(PF_R + s.d + 0.07)
-        b = C + Point3f(r * cos(a), r * sin(a), 0.01f0)
+        b = C + Point3f(r * cos(a), r * sin(a), pf_dish(r - 0.06f0) - 0.004f0)
         face = a + pi                                   # the side that looks at the bed
-        whole = mesh!(scene, pf_pot(0, 2pi); color = col, material = clay, name = pfn())
+        wm = pf_pot(0, 2pi)
+        wc = Observable(pf_colours(wm, face, 0f0, 0f0, 0f0))
+        whole = mesh!(scene, wm; color = wc, material = clay, name = pfn())
         translate!(whole, b...)
         halves = map((-1, 1)) do sgn                    # split across the bed's line of sight
-            h = mesh!(scene, pf_pot(face + (sgn < 0 ? -pi : 0.0), face + (sgn < 0 ? 0.0 : pi)); color = col, material = clay, name = pfn(), visible = false)
+            hm = pf_pot(face + (sgn < 0 ? -pi : 0.0), face + (sgn < 0 ? 0.0 : pi))
+            h = mesh!(scene, hm; color = pf_colours(hm, face, Float32(s.near[end].xout), Float32(s.far[end].xout), 1f0), material = clay, name = pfn(), visible = false)
             translate!(h, b + Point3f(0.012f0 * sgn * cos(face + pi / 2), 0.012f0 * sgn * sin(face + pi / 2), 0)...)
             Makie.rotate!(h, Makie.qrotation(Vec3f(cos(face), sin(face), 0), Float32(sgn * 0.3)))
             h
@@ -100,7 +140,7 @@ function pf_build!(game)
                       material = NG.Hikari.Emission(color = gc, strength = kk), name = pfn(), visible = false)
             translate!(g, b...); g
         end
-        (; whole, halves, glows, s)
+        (; whole, wm, wc, face, halves, glows, s)
     end
     PF[:scene] = scene; PF[:t] = get(PF, :t, 0.0); PF[:shown] = nothing
 end
@@ -112,10 +152,14 @@ function pf_show!(t)
         n = clamp(1 + floor(Int, t / 10), 1, length(p.s.near)); T = p.s.near[n].Tout
         cracked = p.s.crack !== nothing && t >= p.s.crack
         p.whole.visible[] = !cracked
+        if !cracked && (t - get(PF, :colt, -1e9) > 20 || t < get(PF, :colt, 0.0))
+            p.wc[] = pf_colours(p.wm, p.face, Float32(p.s.near[n].xout), Float32(p.s.far[n].xout), Float32(min(1, t / 3000)))
+        end
         for h in p.halves; h.visible[] = cracked; end
         g = cracked ? 0 : searchsortedlast(PF_GLOWT, T)
         for (j, q) in enumerate(p.glows); q.visible[] = j == g; end
     end
+    (t - get(PF, :colt, -1e9) > 20 || t < get(PF, :colt, 0.0)) && (PF[:colt] = t)
 end
 
 function NG.step!(::PitFire, game, dt)

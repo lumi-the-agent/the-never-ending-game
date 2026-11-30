@@ -5,60 +5,60 @@
       "post": "sparks-that-weigh-what-they-burn",
       "session": 227,
       "title": "Sparks that weigh what they burn",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "Caption says the copper ring is 'split in four', but in every frame (storyboard and all three full-size shots) the ring looks like a log of many irregular ridges with a bark-like streaky texture, more burnt wood than copper. Four segments and the gaps between them never show up."
     },
     {
       "post": "careful-hand-hasty-hand",
       "session": 227,
       "title": "A careful hand and a hasty one",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The caption's result, ten turns lying nearly side by side on each core, cannot be seen. In all three full-size frames the black cores look the same as at the start: a dark cylinder with no turns on it, open or tight. Nothing in the film backs up 'both ended with ten turns', and the 26 and 27 milliohms never appear anywhere."
     },
     {
       "post": "pots-in-the-pit",
       "session": 227,
       "title": "Three pots round the embers",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The caption says \"three pots round the embers\", but every frame of the storyboard and all three full-size stills show only two pots, one on each side. The small red thing beside the wagon in the background is a flower or wreckage, not a third pot. The left edge also has an odd pale lump casting a long shadow (at-25, at-50, at-75, around x=100, y=210), which may be the third pot cut off by the frame."
+    },
+    {
+      "post": "",
+      "session": 227,
+      "title": "post pots-in-the-pit caption; physics/pitfire.jl (pf_solve returns d, near, far, crack only)",
+      "weight": 0.6,
+      "what": "The caption says 'the farther two stayed too soft to hold brine', but nothing in the game models how hard or porous the clay gets. The code only tracks temperature and stress, and never decides whether a pot was fired hard enough."
+    },
+    {
+      "post": "",
+      "session": 227,
+      "title": "storyboard frames 10-11 (right pot next to the agave); full frame at 75%; plugins/pitfire.jl:91-95, 113-115",
+      "weight": 0.6,
+      "what": "The 'split' is not a crack: at the solved time the whole pot disappears and two pre-cut halves, already offset 1.2 cm and tilted 0.3 rad, appear in the same frame. Nothing opens, falls or settles. Also, only two pots can clearly be seen, while the caption promises three."
     },
     {
       "post": "",
       "session": 226,
       "title": "careful-hand-hasty-hand.mp4, the whole storyboard; a crop of the left crank every 6 frames",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The film is frozen. Neither crank turns, no copper goes onto either core, and the coils are already finished when the picture fades in. The caption describes a winding happening ('pulling copper off its own spool, turn by turn', 'the right one three times as fast'), and the film shows none of it."
     },
     {
       "post": "",
       "session": 226,
       "title": "coilwinder.jl:103-106 and 96-101; frames at 25/50/75%",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The cranks turn with nothing turning them, and the 'hand' that walks the wire along the core doesn't exist. A wire comes off the spool and ends in the air beside the core, with no guide, wingtip or body that moves to lay it."
-    },
-    {
-      "post": "can-you-hear-the-knot",
-      "session": 224,
-      "title": "Can you hear the knot?",
-      "weight": 0.216,
-      "what": "The caption is cut off: it ends with '(play it here):' and is followed only by a still picture. There is no sound or player, so nobody can hear anything, and the title asks exactly that."
-    },
-    {
-      "post": "",
-      "session": 224,
-      "title": "sparks-that-weigh-what-they-burn: all 16 storyboard frames, and the -at-25, -at-50 and -at-75 frames",
-      "weight": 0.216,
-      "what": "The 'spark' is a steady white ball floating beside the brush, not an arc at the carbon/copper contact, and it never visibly grows or shrinks, so the film doesn't show the caption's point that the spark's size carries the burnt energy."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T13:20:26",
+  "ended": "2026-11-30T14:06:15",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.43,
-    "picture": 0.13,
-    "self": 0.08,
-    "sound": 0.08
+    "feature": 0.86,
+    "picture": 0.08,
+    "self": 0.05,
+    "sound": 0.05
   },
   "forms": [
     {
@@ -404,7 +404,7 @@
     "coil_wound",
     "pot_cracked"
   ],
-  "joy": 0.16,
+  "joy": 0.06,
   "judged_posts": [
     {
       "form": "Artwork or a new way of seeing the island, a still, not a film",
@@ -857,13 +857,13 @@
     "similarity": 6
   },
   "last_surprise": {
-    "fun": 1,
-    "score": 3.0,
-    "session": 226,
-    "why": "This is the s224 coil winder copied a second time with a second table, and the film shows no motion at all, so a viewer who knows the island sees two props they have already seen, standing still."
+    "fun": 3,
+    "score": 4.5,
+    "session": 227,
+    "why": "Heat flowing through a wall with boiling water and a stress crack is new physics for the island, but it follows the island's usual recipe: a solve played back as colour swaps on props, and the one event, the crack, is a mesh swap."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T12:32:41",
+  "perceived_until": "2026-11-30T13:20:58",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -877,28 +877,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 0.0,
-      "session": 208,
-      "touched": [],
-      "values": {},
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1739,6 +1717,34 @@
         "wish": 3.0
       },
       "wishes": 1
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "polish"
+      ],
+      "new_assets": 0,
+      "new_pages": [],
+      "new_plugins": [],
+      "points": 1.0,
+      "session": 228,
+      "touched": [
+        "pitfire.jl"
+      ],
+      "values": {
+        "polish": 1.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1903,6 +1909,7 @@
       "site/films/paper-letter-1.mp4",
       "site/films/planks-that-stop-in-the-air.mp4",
       "site/films/plante-swaps-the-leads.mp4",
+      "site/films/pots-in-the-pit.mp4",
       "site/films/pumpkins-silent.mp4",
       "site/films/pumpkins.mp4",
       "site/films/pumpkins.wav",
@@ -2131,7 +2138,7 @@
       "chime.jl": 1.796027698880699e9,
       "chipstone.jl": 1.7957678374717767e9,
       "clouds.jl": 1.7955674185574198e9,
-      "coilwinder.jl": 1.7960351923065903e9,
+      "coilwinder.jl": 1.7960400193940473e9,
       "compassbowl.jl": 1.7957915761567702e9,
       "dancecircle.jl": 1.79565200797462e9,
       "dandelion.jl": 1.795755811477013e9,
@@ -2150,7 +2157,7 @@
       "gait.jl": 1.7956674033999517e9,
       "garden.jl": 1.7955517980775137e9,
       "greetings.jl": 1.7959853244196732e9,
-      "hail.jl": 1.7955962775824723e9,
+      "hail.jl": 1.7960407279317534e9,
       "haze.jl": 1.7955554368784842e9,
       "hideseek.jl": 1.7955473519066024e9,
       "irondrum.jl": 1.7958895715975273e9,
@@ -2182,6 +2189,7 @@
       "outfits.jl": 1.795744986690093e9,
       "owlears.jl": 1.7957441703489685e9,
       "paperpage.jl": 1.7957303660171092e9,
+      "pitfire.jl": 1.7960405801435516e9,
       "plankbreak.jl": 1.7960216518994412e9,
       "plankstack.jl": 1.796026054967639e9,
       "presents.jl": 1.7957446568271725e9,
@@ -2211,11 +2219,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 173,
+    "posts": 174,
     "self": "13671945124674821430",
-    "wishes": 27
+    "wishes": 28
   },
-  "started": "2026-11-30T12:39:17",
+  "started": "2026-11-30T13:27:31",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2503,7 +2511,9 @@
       "ToolipsSession.call!",
       "RigorousInvariantMeasures.mod1_dynamic",
       "MinkowskiReduction.mink_reduce",
-      "LatticeModels.diagonalize"
+      "LatticeModels.diagonalize",
+      "VLBISkyModels.modify",
+      "CausalDynamics.get_data_for_ppl"
     ],
     "games": [
       "Super Mario 64",
@@ -2820,7 +2830,10 @@
       "Dishonored 2",
       "Phantasy Star IV",
       "PaRappa the Rapper",
-      "Golden Axe (video game)"
+      "Golden Axe (video game)",
+      "Fallout (franchise)",
+      "Max Payne 2: The Fall of Max Payne",
+      "Alien: Isolation"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2943,7 +2956,9 @@
       "https://www.bbc.co.uk/news/articles/cq39g7dxl293o",
       "https://www.bbc.co.uk/sport/tennis/articles/c6174941dke1o",
       "https://www.bbc.co.uk/news/videos/cqy0eywzln33o",
-      "https://www.bbc.co.uk/news/articles/cwp835zjx5d8o"
+      "https://www.bbc.co.uk/news/articles/cwp835zjx5d8o",
+      "https://www.bbc.co.uk/news/articles/c3y0xk5488v9o",
+      "https://www.bbc.co.uk/news/articles/ckge3rzjv0wvo"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3470,29 +3485,15 @@
       "GrasslandTraitSim",
       "Corpuscles",
       "GmshTools",
-      "SoilHydraulics"
+      "SoilHydraulics",
+      "SDFReader",
+      "RoomAcoustics",
+      "CellularPotts"
     ],
     "vision": [
-      "PPOCRRunner",
-      "SAM2Runner",
-      "ZImageRunner",
-      "Hunyuan3DRunner",
-      "QwenImageEditRunner",
-      "DepthAnythingRunner",
-      "Qwen3EmbeddingRunner",
-      "ProPainterRunner",
-      "FluxKleinRunner",
       "BasicVSRRunner",
-      "DemucsRunner",
-      "DeepFilterRunner",
-      "RIFERunner",
-      "BonsaiRunner",
-      "UVDocRunner",
-      "MatAnyoneRunner",
-      "PPDocLayoutRunner",
-      "HorizonRunner",
-      "NeuralLUTRunner"
+      "HorizonRunner"
     ]
   },
-  "surprise_seen": 226
+  "surprise_seen": 227
 }

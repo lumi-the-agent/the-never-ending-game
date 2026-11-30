@@ -2219,3 +2219,7 @@ own lines got switched off on its 2nd load (breathmeter s212 looked like "regist
 - (s227) A film's `setup` writes plugin state BEFORE the plugin's first build: a build that (re)sets that state
   (coilwinder's `CW[:t] = rest`) silently undoes the film's start. Builds must keep state that is already set
   (`get(D, :t, default)`). This froze the whole s226 winder film. Check a raster sheet of the FIRST seconds of every film.
+- s228: `pitfire_still` (movies/pitfire.jl: game_clip with fps=1, seconds=t) FAILS on a .png path: game_clip always
+  encodes video ("Could not set class option crf"), after rendering the whole frame. Give stills an .mp4 path and pull
+  the frame, or use post_still. Plugin state kept in a Main dict (Main.PITFIRE[:sol]) survives plugin reloads: when the
+  solver's return shape changes, the plugin must detect a stale cache and re-solve.

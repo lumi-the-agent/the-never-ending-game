@@ -1,0 +1,44 @@
+{
+  "created": "2026-11-30T13:54:26.315",
+  "finished": "2026-11-30T14:02:45.512",
+  "id": "20261130-135426-315-clip",
+  "interrupted": 1,
+  "kind": "clip",
+  "params": {
+    "call": "pitfire_clip",
+    "kwargs": {
+      "fade": 0.0,
+      "fps": 2,
+      "keep_radius": 0.95,
+      "samples": 64,
+      "seconds": 1.0,
+      "speed": 0.0,
+      "start": 3500.0
+    },
+    "path": "/sim/Programmieren/SimGame/world/media/s228-pit-still.mp4",
+    "script": "movies/pitfire.jl"
+  },
+  "result": {
+    "firelog": [
+      {
+        "t": 0.0,
+        "fire_s": 3500.0
+      },
+      {
+        "t": 0.5,
+        "fire_s": 3500.0
+      }
+    ],
+    "frames": 2,
+    "hour": 23.00293230283484,
+    "path": "/sim/Programmieren/SimGame/world/media/s228-pit-still.mp4",
+    "seconds_per_frame": 55.018714904785156,
+    "sun_dim": [
+      1.0,
+      1.0
+    ]
+  },
+  "seconds": 269.5,
+  "started": "2026-11-30T13:58:15.964",
+  "status": "done"
+}

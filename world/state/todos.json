@@ -12994,17 +12994,17 @@
     },
     {
       "created": "2026-11-30T12:45:13.303",
-      "detail": "MethodError: no method matching searchsortedlast(::NTuple{4, Float64}, ::Float64)\nThe function `searchsortedlast` exists, but no method is defined for this combination of argument types.\n\nClosest candidates are:\n  searchsortedlast(!Matched::AbstractVector, ::Any, !Matched::T, !Matched::T, !Matched::Base.Order.Ordering) where T<:Integer\n   @ Base sort.jl:205\n  searchsortedlast(!Matched::AbstractRange{<:Integer}, ::Real, !Matched::Union{Base.Order.Lt{typeof(<)}, Base.Order.ReverseOrdering{Base.Order.Lt{typeof(<)}}, Base.Order.DirectOrdering})\n   @ Base sort.jl:271\n  searchsortedlast(!Matched::AbstractRange{<:Real}, ::Real, !Matched::Union{Base.Order.Lt{typeof(<)}, Base.Order.ReverseOrdering{Base.Order.Lt{typeof(<)}}, Base.Order.DirectOrdering})\n   @ Base sort.jl:245\n  ...\n\nStacktrace:\n  [1] pf_show!(t::Float64)\n    @ Main.Plugin_pitfire /sim/Programmieren/SimGame/world/plugins/pitfire.jl:109\n  [2] step!(::Main.Plugin_pitfire.PitFire, game::Game, dt::Float64)\n    @ Main.Plugin_pitfire /sim/Programmieren/SimGame/world/plugins/pitfire.jl:124\n  [3] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [4] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [5] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [6] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [7] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [8] (::NeverendingGame.var\"#advance!#414\"{NeverendingGame.CameraRig, Game, Scene, NeverendingGame.World})(dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:488\n  [9] film!(g::Game, root_scene::Scene, path::String; size::Tuple{Int64, Int64}, seconds::Float64, fps::Int64, samples::Int64, max_depth::Int64, hour::Float64, warmup::Float64, rig::NeverendingGame.CameraRig, rasterize::Bool, setup::var\"#33#34\"{Float64, Float64, Base.RefValue{Float32}, Tuple{Float32, Float32}}, shot::var\"#35#36\"{Float64, Vector{Any}, Base.RefValue{Float32}, Tuple{Float32, Float32}}, fade::Int64, denoise::Bool, keep::Tuple{Tuple{Float32, Float32, Float32}, Int64})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:495\n [10] film!\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:477 [inlined]\n [11] #409\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:437 [inlined]\n [12] with_scratch_game(f::NeverendingGame.var\"#409#410\"{Tuple{Int64, Int64}, Float64, Int64, Int64, Int64, Float64, Float64, NeverendingGame.CameraRig, Bool, var\"#33#34\"{Float64, Float64, Base.RefValue{Float32}, Tuple{Float32, Float32}}, var\"#35#36\"{Float64, Vector{Any}, Base.RefValue{Float3",
+      "detail": "FieldError: type NamedTuple has no field `xout`, available fields: `t`, `Tout`, `Tin`, `sigma`\nStacktrace:\n  [1] getproperty\n    @ ./Base_compiler.jl:54 [inlined]\n  [2] (::Main.Plugin_pitfire.var\"#pf_build!##14#pf_build!##15\"{@NamedTuple{d::Float64, near::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, far::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, crack::Float64}, Float64, GeometryBasics.Point{3, Float32}, Hikari.Diffuse{Tuple{Float64, Float64, Float64}, Int64, Nothing, Nothing}, Makie.Scene})(sgn::Int64)\n    @ Main.Plugin_pitfire /sim/Programmieren/SimGame/world/plugins/pitfire.jl:131\n  [3] map\n    @ ./tuple.jl:359 [inlined]\n  [4] (::Main.Plugin_pitfire.var\"#pf_build!##12#pf_build!##13\"{Hikari.Diffuse{Tuple{Float64, Float64, Float64}, Int64, Nothing, Nothing}, GeometryBasics.Point{3, Float32}, Makie.Scene})(::Tuple{Int64, @NamedTuple{d::Float64, near::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, far::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, crack::Float64}})\n    @ Main.Plugin_pitfire /sim/Programmieren/SimGame/world/plugins/pitfire.jl:129\n  [5] iterate\n    @ ./generator.jl:48 [inlined]\n  [6] collect(itr::Base.Generator{Base.Iterators.Enumerate{Tuple{@NamedTuple{d::Float64, near::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, far::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, crack::Float64}, @NamedTuple{d::Float64, near::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, far::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, crack::Nothing}, @NamedTuple{d::Float64, near::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, far::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, crack::Nothing}}}, Main.Plugin_pitfire.var\"#pf_build!##12#pf_build!##13\"{Hikari.Diffuse{Tuple{Float64, Float64, Float64}, Int64, Nothing, Nothing}, GeometryBasics.Point{3, Float32}, Makie.Scene}})\n    @ Base ./array.jl:790\n  [7] map(f::Function, A::Base.Iterators.Enumerate{Tuple{@NamedTuple{d::Float64, near::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, far::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, crack::Float64}, @NamedTuple{d::Float64, near::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, far::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, crack::Nothing}, @NamedTuple{d::Float64, near::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, far::Vector{@NamedTuple{t::Float64, Tout::Float64, Tin::Float64, sigma::Float64}}, crack::Nothing}}})\n    @ Base ./abstractarray.jl:3405\n  [8] pf_build!(game::Game)\n    @ Main.Plugin_pitfire /sim/Programmieren/SimGame/world/plugins/pitfire.jl:121\n  [9] step!(::Main.Plugin_pitfire.Pi",
       "est_minutes": 15.0,
       "id": 929,
       "kind": "fix",
       "priority": 1,
-      "result": "Closed at 2026-11-30T12:45:18.811: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T12:45:19.117.\nClosed at 2026-11-30T12:46:14.343: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T12:46:14.765.\nClosed at 2026-11-30T12:46:29.877: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T12:46:30.610.\nClosed at 2026-11-30T12:47:23.770: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T12:49:05.405.\nClosed at 2026-11-30T12:51:03.546: plugin pitfire loaded cleanly.",
+      "result": "Closed at 2026-11-30T12:45:18.811: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T12:45:19.117.\nClosed at 2026-11-30T12:46:14.343: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T12:46:14.765.\nClosed at 2026-11-30T12:46:29.877: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T12:46:30.610.\nClosed at 2026-11-30T12:47:23.770: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T12:49:05.405.\nClosed at 2026-11-30T12:51:03.546: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T13:29:42.826.\nClosed at 2026-11-30T13:29:53.233: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T13:29:53.704.\nClosed at 2026-11-30T13:29:57.392: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T13:29:57.856.\nClosed at 2026-11-30T13:30:47.959: plugin pitfire loaded cleanly.",
       "source": "system",
       "spent_minutes": 0.0,
       "status": "dropped",
       "title": "system:pitfire.PitFire failed in step! and was switched off",
-      "updated": "2026-11-30T12:51:03.546"
+      "updated": "2026-11-30T13:30:47.959"
     },
     {
       "created": "2026-11-30T12:56:30.990",
@@ -13019,6 +13019,48 @@
       "status": "doing",
       "title": "Fire the pots in a pit: wall stress cracks the near pot, the fired pot sets the cell's current (projects/kiln.md)",
       "updated": "2026-11-30T12:56:31.033"
+    },
+    {
+      "created": "2026-11-30T13:54:43.504",
+      "detail": "s228 pit take3: worker SIGTERM at RSS 11.3 GB, then GPUVM fault at 0x3f800000 (1.0f0 used as an address) and device lost. New in the scene: per-vertex colour Observables on pots (updated every 20 sim-s) and the pit mesh. Find it in RayMakie's vertex-colour update path / Hikari TexKind.VERTEX_COLOR (tex-handle.jl). Done when: movies/pitfire.jl renders 10 s with the colours changing and media/s228-pit-take3.mp4 exists.",
+      "est_minutes": 60.0,
+      "id": 931,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Merged into 933, which has the host's GPU memory numbers.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "Traced films crash when a mesh's per-vertex colours change during the film (pit film: GPU device lost)",
+      "updated": "2026-11-30T14:03:43.732"
+    },
+    {
+      "created": "2026-11-30T13:54:43.762",
+      "detail": "s228 solver: radiation from a 22 cm bed never makes any pot ceramic in 2 h (near x 0.73). Real pit firings bury pots in fuel: contact conduction + covering fuel's radiation on all sides. Done when: a pot in the embers reaches s.ceramic = true while one at the edge does not, and the player can place pots and add wood with Lumi's wing.",
+      "est_minutes": 120.0,
+      "id": 932,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Pit firing: pots set INTO the embers and covered with fuel, so they really fire; player places and feeds them in Jump in",
+      "updated": "2026-11-30T13:54:43.762"
+    },
+    {
+      "created": "2026-11-30T14:03:43.697",
+      "detail": "Refines #931 with the host's numbers: the worker was stopped 4 times at 16.7-20.0 GB, with GPU 10.3-12.3 GB. The pot colours update every 20 sim-s, so each update probably uploads a new VERTEX_COLOR buffer in RayMakie/Hikari and never frees the old one; the later device loss likely follows from that. Measure GPU memory across 50 colour updates in one traced render, find where the buffer is reallocated, and update it in place or free the old one. Done when: the pit film renders 10 s with colours changing and the worker stays under 10 GB.",
+      "est_minutes": 60.0,
+      "id": 933,
+      "kind": "fix",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Traced films leak GPU memory when per-vertex colours change mid-film (pit film killed at 17-20 GB)",
+      "updated": "2026-11-30T14:03:43.697"
     }
   ]
 }

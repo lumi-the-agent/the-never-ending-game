@@ -18,13 +18,26 @@ const PF_FEED = 600.0
 pf_bed(t) = min(1100.0, 700.0 + 60.0 * floor(t / PF_FEED))
 pf_view(d) = PF_R^2 / (PF_R^2 + d^2)   # disc on its axis, seen from distance d
 
-"Solve one wall column at distance d from the bed's edge for `secs`; returns (t, Tout, Tin, sigma) sampled every `every` s."
+# s228: what the fire does to the clay itself. Two first-order Arrhenius reactions per wall node, integrated with the
+# temperature: (1) dehydroxylation of kaolinite to metakaolin (~450-650 C, Ea ~170 kJ/mol; Ptacek et al. 2010 give
+# 150-250): below it the "pot" is dried mud and slakes back to mud in brine, after it the clay is ceramic. (2) early
+# sintering (glassy necks between grains from ~800 C, Ea ~300 kJ/mol): it closes pores. Porosity = 0.36 green,
+# minus 0.04 on dehydroxylation (shrink), minus 0.14 x sintering. A pot holds brine only when every node of its
+# wall (inner face of the far side is the coldest) passed dehydroxylation (x > 0.95).
+const PF_RG = 8.314
+const PF_DH = (Ea = 170e3, T50 = 820.0, tau = 600.0)    # rate 1/tau at T50 K
+const PF_SN = (Ea = 300e3, T50 = 1150.0, tau = 3600.0)
+pf_rate(r, T) = exp(-r.Ea / PF_RG * (1 / T - 1 / r.T50)) / r.tau
+pf_porosity(x, s) = 0.36 - 0.04x - 0.14s
+
+"Solve one wall column at distance d from the bed's edge for `secs`; returns (t, Tout, Tin, sigma, xmin, smean) sampled every `every` s."
 function pf_column(d; secs = 7200.0, dt = 0.05, every = 10.0)
     dx = PF_WALL / (PF_N - 1)
     T = fill(290.0, PF_N); W = fill(PF_WATER * PF_RHO * dx, PF_N)    # kg water per m^2 per node
     m = PF_RHO * PF_C * dx                                            # J/K per m^2 per node
     F = pf_view(d)
-    out = NamedTuple{(:t, :Tout, :Tin, :sigma), NTuple{4,Float64}}[]
+    X = zeros(PF_N); S = zeros(PF_N)                                  # dehydroxylated, sintered fractions
+    out = NamedTuple{(:t, :Tout, :Tin, :sigma, :xmin, :smean, :xout), NTuple{7,Float64}}[]
     t = 0.0; nxt = 0.0
     while t <= secs
         Tb = pf_bed(t)
@@ -45,9 +58,12 @@ function pf_column(d; secs = 7200.0, dt = 0.05, every = 10.0)
             else
                 T[i] += dT
             end
+            X[i] += (1 - X[i]) * (1 - exp(-pf_rate(PF_DH, T[i]) * dt))
+            S[i] += (1 - S[i]) * (1 - exp(-pf_rate(PF_SN, T[i]) * dt))
         end
         if t >= nxt
-            push!(out, (t = t, Tout = T[1], Tin = T[end], sigma = PF_E * PF_ALPHA * (T[1] - T[end]) / (2 * (1 - PF_NU))))
+            push!(out, (t = t, Tout = T[1], Tin = T[end], sigma = PF_E * PF_ALPHA * (T[1] - T[end]) / (2 * (1 - PF_NU)),
+                        xmin = minimum(X), smean = sum(S) / PF_N, xout = X[1]))
             nxt += every
         end
         t += dt
@@ -60,6 +76,7 @@ function pf_solve(; dists = (0.06, 0.25, 0.55), dia = 0.14, kw...)
     map(dists) do d
         near = pf_column(d; kw...); far = pf_column(d + dia; kw...)
         k = findfirst(s -> s.sigma > PF_STRENGTH, near)
-        (; d, near, far, crack = k === nothing ? nothing : near[k].t)
+        x = min(near[end].xmin, far[end].xmin); sm = (near[end].smean + far[end].smean) / 2
+        (; d, near, far, crack = k === nothing ? nothing : near[k].t, x, porosity = pf_porosity(x, sm), ceramic = x > 0.95)
     end
 end

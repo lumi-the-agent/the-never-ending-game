@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "A real little solver sits behind this: a 1D wall conduction with steam held at 373 K and a through-wall stress test, and it does pick out the near pot to crack. The film itself shows two pots slowly turning orange beside a blown-out quilt of yellow shards between two black bricks. The 'split' is a swap to a pre-cut, pre-tilted mesh, and the caption's 'too soft to hold brine' is never computed.",
+ "real_change": "Simulated (physics/pitfire.jl): for each of three pot distances (6, 25, 55 cm), an explicit 12-node 1D conduction through an 8 mm clay wall. Radiation from an ember disc comes in through an on-axis view factor, with convection and radiation to the sky, 4% water whose latent heat pins nodes at 373 K, and thermal stress E*alpha*dT/(2(1-nu)) checked against 2 MPa, which gives a crack time. All of it is solved once ahead of time and played back. The bed temperature is a typed feed schedule (700 K, +60 K every 600 s up to 1100 K), not fuel the player adds. Drawn only: the ember bed is four pre-made emissive meshscatters swapped by temperature step, and the pot glow is five pre-made emissive shells over the near side swapped by the solved outer-face temperature. The crack hides the whole pot and shows two pre-cut halves, each offset 1.2 cm and tilted by a fixed 0.3 rad. Nothing breaks, falls or moves, and the 'far' wall columns are solved but never used. Pot hardness, sintering, porosity and brine are not in the code at all.",
+ "surprise": 4,
+ "surprise_why": "Heat flowing through a wall with boiling water and a stress crack is new physics for the island, but it follows the island's usual recipe: a solve played back as colour swaps on props, and the one event, the crack, is a mesh swap.",
+ "fun": 3,
+ "fun_why": "Watching two pots warm up while one gets a notch is fun once. The pot distances, the feed schedule and the clay are all typed in, so there is nothing to choose that changes what happens.",
+ "real": 5,
+ "real_why": "The wall solve is honest (latent heat plateau, Stefan-Boltzmann, a textbook stress formula), but it is a rig for one case: three distances typed in, one clay's numbers, a scripted bed temperature, a 1D slab instead of a curved pot wall, and the crack is a visibility flag.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The caption says 'the farther two stayed too soft to hold brine', but nothing in the game models how hard or porous the clay gets. The code only tracks temperature and stress, and never decides whether a pot was fired hard enough.",
+   "where": "post pots-in-the-pit caption; physics/pitfire.jl (pf_solve returns d, near, far, crack only)",
+   "evidence": "There is no sintering or firing-degree measure, no porosity and no water uptake anywhere in physics/pitfire.jl or plugins/pitfire.jl. The 'far' columns are computed and never read.",
+   "suggestion": "Add a firing-degree measure, for example time spent above ~850 K at the wall per pot (a simple sintering integral), and show or say the result. Otherwise drop the brine claim."
+  },
+  {
+   "severity": "high",
+   "what": "The 'split' is not a crack: at the solved time the whole pot disappears and two pre-cut halves, already offset 1.2 cm and tilted 0.3 rad, appear in the same frame. Nothing opens, falls or settles. Also, only two pots can clearly be seen, while the caption promises three.",
+   "where": "storyboard frames 10-11 (right pot next to the agave); full frame at 75%; plugins/pitfire.jl:91-95, 113-115",
+   "evidence": "In frame 10 the right pot is whole and orange. In frame 11 it is suddenly a dull pot with a wedge-shaped notch, with no movement in between. pf_show! only toggles whole.visible and halves.visible. Pot 3 (at 5.2 rad, 84 cm out) is at most a sliver at the left edge of the frame.",
+   "suggestion": "Let the crack open from the rim along the hot face over a few frames, with the halves falling under gravity onto the sand. Frame the shot so all three pots and their distances to the bed can be read."
+  },
+  {
+   "severity": "medium",
+   "what": "The scene does not look like a pit firing. The ember bed is an overexposed flat patch of yellow-white shards that goes completely white in the last frame. The 'charred sticks' render as matte black boxes, one standing on end. There is no pit, no ash, no smoke and no heat shimmer, and the pots glow orange over their whole visible side from the very first frame.",
+   "where": "storyboard frames 1-16, especially frame 16 (bed blown out to white); full frames at 25/50/75%",
+   "evidence": "Emission strength reaches 60*0.2 at 1100 K, which saturates the bed. The sticks are untextured cylinders of radius 0.0275 coloured RGB(0.06, 0.045, 0.035), which read as bricks. The right pot is already red-orange in frame 1, before it could have heated.",
+   "suggestion": "Tone the bed emission down with darker charcoal lumps and glowing edges. Use real wood (a mesh with bark) for the sticks, dig a shallow pit with an ash rim, add smoke particles, and start the pots at their green-clay colour."
+  }
+ ],
+ "addressed": true,
+ "response": "s228: porosity/ceramic now computed (Arrhenius dehydroxylation + sintering per wall node in physics/pitfire.jl); it shows no pot becomes ceramic by radiation alone, so the caption changes to say that. Pit hollow (ash berm, char floor) and the third pot in frame in retake 20261130-133328-140-clip. Still open: the split is still a swap to pre-cut halves (next: PrintSim shard), glow still a flat emissive cap."
+}

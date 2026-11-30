@@ -14,7 +14,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
 - [ ] The clay-pot cell: copper in blue salt inside a kiln-fired porous pot, iron in brine outside; copper grows on the plate, the blue fades
   - [ ] Copper grows where the current crowds (shelf/electroplate.md)
   - [ ] Throw the pots that turn the wheel (projects/pottery.md; s206: kernel fixed, fold re-run w/o frozen shards; next: fingertips)
-  - [ ] Fire the pots in a pit: too close cracks, the fired pot sets the cell current (kiln.md; s227: walls solved, pot cracks; next: FEM crack)
+  - [ ] Fire the pots in a pit: too close cracks, the fired pot sets the cell current (kiln.md; s228: clay fires by Arrhenius, none ceramic by radiation; next: pots in the embers)
 - [ ] The bench motor runs on four clay pots, turning the potter's wheel
 - [ ] An iron-cored wound stator (electromagnet): the motor gets strong enough for a wheel (filings: filings.md)
   - [ ] Wind the coil by hand, turn by turn (fieldcoil.md; s226: two winders, real spools; next: 2nd layer, wing crank)
