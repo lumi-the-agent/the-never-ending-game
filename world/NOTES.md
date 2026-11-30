@@ -2245,3 +2245,10 @@ own lines got switched off on its 2nd load (breathmeter s212 looked like "regist
 - s230 WORKER KILLS: the host's 14 GB cap counts RAM + GPU together (RSS in worker.log shows only RAM: 7 GB looked
   fine while the GPU held 13-15 GB). post_still builds the whole island with no culling -> killed. Use game_clip's
   `keep = ((x, y, z), radius)` (keep_near!) or add the same to post_still before any traced still of a small thing.
+
+## Drawn heading: low-pass, never pass-through (s231)
+scenery.jl turn_drawn! let any heading change under 0.08 rad/frame through untouched, so steering noise that flips
+yaw back and forth (a few deg each frame) went straight to the screen: Lumi's body/beak 'vibrating' 9x a second,
+beak 13-16 m/s ('too fast'). Now a first-order low-pass (DRAWN_TAU 0.08 s) capped at DRAWN_TURN. Sandbox
+live_motion 7/7 twice; live had 1 leftover one-off beak/wing snap (other cause: pose/wing, not heading).
+Lesson: any 'small changes pass straight through' threshold is a vibration amplifier; filter, don't gate.

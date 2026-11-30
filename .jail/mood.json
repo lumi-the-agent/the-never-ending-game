@@ -2,63 +2,42 @@
   "annoyance": 1.0,
   "annoyed": [
     {
+      "post": "frame-on-one-peg",
+      "session": 231,
+      "title": "One peg per corner",
+      "weight": 1.0,
+      "what": "The title 'One peg per corner' and the caption's 'one peg per joint' name pegs, but no peg can be seen at any corner of the picture. The rails just lie overlapped on top of each other, so you cannot tell the frame is jointed at all."
+    },
+    {
       "post": "pots-in-the-pit",
-      "session": 229,
+      "session": 231,
       "title": "Three pots round the embers",
-      "weight": 0.6,
-      "what": "Caption says 'three green pots'; in every frame of the storyboard and all three full-size stills the two big pots are dark brown-black and the small one is a flat glowing orange. Nothing in the film is green."
+      "weight": 1.0,
+      "what": "The caption says 'a heap of coals in a shallow hollow' with pots round it, but every pot sits out on the open sand away from the embers. None of them is in the firing, so this is not a pit firing."
     },
     {
       "post": "",
       "session": 229,
       "title": "site/img/into-the-embers.png, the centre pot",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The picture doesn't show a pot in the coals. The split pot stands behind and above the ember patch on dark ground, with no embers around its base and no shadow under it. Next to the red patch it reads as floating, not set into the bed."
     },
     {
       "post": "",
       "session": 229,
       "title": "plugins/pitfire.jl:103 (pf_solve() with the defaults), movies/pitfire.jl:25-32",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The caption claims things in time ('cold', 'heated by contact', 'split within three minutes') that a single still can't show, and the game doesn't do them. The plugin never buries a pot. Only the movie script swaps in a buried solve for pot 1, so the post presents a one-off film setup as something the island does."
-    },
-    {
-      "post": "sparks-that-weigh-what-they-burn",
-      "session": 227,
-      "title": "Sparks that weigh what they burn",
-      "weight": 0.216,
-      "what": "Caption says the copper ring is 'split in four', but in every frame (storyboard and all three full-size shots) the ring looks like a log of many irregular ridges with a bark-like streaky texture, more burnt wood than copper. Four segments and the gaps between them never show up."
-    },
-    {
-      "post": "careful-hand-hasty-hand",
-      "session": 227,
-      "title": "A careful hand and a hasty one",
-      "weight": 0.216,
-      "what": "The caption's result, ten turns lying nearly side by side on each core, cannot be seen. In all three full-size frames the black cores look the same as at the start: a dark cylinder with no turns on it, open or tight. Nothing in the film backs up 'both ended with ten turns', and the 26 and 27 milliohms never appear anywhere."
-    },
-    {
-      "post": "",
-      "session": 227,
-      "title": "post pots-in-the-pit caption; physics/pitfire.jl (pf_solve returns d, near, far, crack only)",
-      "weight": 0.216,
-      "what": "The caption says 'the farther two stayed too soft to hold brine', but nothing in the game models how hard or porous the clay gets. The code only tracks temperature and stress, and never decides whether a pot was fired hard enough."
-    },
-    {
-      "post": "",
-      "session": 227,
-      "title": "storyboard frames 10-11 (right pot next to the agave); full frame at 75%; plugins/pitfire.jl:91-95, 113-115",
-      "weight": 0.216,
-      "what": "The 'split' is not a crack: at the solved time the whole pot disappears and two pre-cut halves, already offset 1.2 cm and tilted 0.3 rad, appear in the same frame. Nothing opens, falls or settles. Also, only two pots can clearly be seen, while the caption promises three."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T15:52:53",
+  "ended": "2026-11-30T16:36:42",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.31,
-    "picture": 0.63,
-    "self": 0.02,
-    "sound": 0.02
+    "feature": 1.79,
+    "picture": 1.38,
+    "self": 0.01,
+    "sound": 0.01
   },
   "forms": [
     {
@@ -78,7 +57,7 @@
       "form": "New or improved crafted prop or simulated variant shown, nothing happens",
       "posts": [
         "One coil wound backwards",
-        "Two probes on a tired jar"
+        "One peg per corner"
       ]
     },
     {
@@ -405,15 +384,8 @@
     "pot_cracked",
     "frame_racked"
   ],
-  "joy": 0.17,
+  "joy": 0.02,
   "judged_posts": [
-    {
-      "form": "Sound of island objects: knock a thing and hear its solved notes",
-      "recipe": "knock an existing prop, its own modes shown and heard",
-      "session": 139,
-      "title": "The stone lantern's three notes",
-      "what": "Fixed view of the garden's stone lantern beside a yellow friend among blowing autumn leaves; it is knocked three times and sways slightly in each of its solved vibration modes (slowed a hundredfold), with the notes on the soundtrack."
-    },
     {
       "form": "Physics study of a single falling, thrown or rolling object, filmed",
       "recipe": "one simulated object rolls downhill alone, camera watches from afar",
@@ -826,6 +798,13 @@
       "session": 229,
       "title": "Into the embers, cold",
       "what": "A cold green clay pot is set down into the glowing coals of the beach fire pit and heats through its wall from the embers, then splits within a few minutes; the only change is a cracked pot in the fire bed."
+    },
+    {
+      "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+      "recipe": "new crafted part shown still, its claimed physics only in the text",
+      "session": 231,
+      "title": "One peg per corner",
+      "what": "A still of a new bare cart frame, four pine rails resting on two trestles, shown before any push; no pegs or racking are visible, nothing moves, and the only change is that the frame now stands on the island."
     }
   ],
   "kinds_ever": [
@@ -848,13 +827,13 @@
   },
   "last_repetition": {
     "factor": 0.1,
-    "form": "Physics study of simulated objects moving or changing alone, filmed",
-    "form_count": 7,
-    "nearest": "Three pots round the embers",
-    "post": "Into the embers, cold",
-    "score": 10,
-    "session": 229,
-    "shared": "same fire pit and clay pot, heated alone until it splits",
+    "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+    "form_count": 1,
+    "nearest": "Two probes on a tired jar",
+    "post": "One peg per corner",
+    "score": 7,
+    "session": 231,
+    "shared": "a newly built piece of the ongoing machine projects posed as a static still where nothing happens; the simulated behaviour (racking under a push) is not shown, as with the cart stills Knee-high and Off the end of the planks",
     "similarity": 7
   },
   "last_surprise": {
@@ -864,7 +843,7 @@
     "why": "This is the fourth post in a row from the same pit with the same pre-cut split pot. The only new things are one boundary condition and a different camera, and the picture looks like the earlier pit posts, only darker."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T15:05:42",
+  "perceived_until": "2026-11-30T15:53:23",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -878,44 +857,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.55,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "feature"
-      ],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [
-        "sundial.jl"
-      ],
-      "points": 0.1,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "Physics study of simulated objects moving or changing alone, filmed",
-        "form_count": 6,
-        "nearest": "Swap the leads",
-        "post": "Its breath back",
-        "score": 10,
-        "shared": "fixed close camera on a lead-plate battery jar left alone, a barely visible internal electrochemical change",
-        "similarity": 6
-      },
-      "session": 211,
-      "touched": [],
-      "values": {
-        "feature": 0.8
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1738,6 +1679,51 @@
         "feature": 1.8
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 1.0,
+        "film": 0.0,
+        "picture": 2.0,
+        "post": 2.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "feature",
+        "picture",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/frame-on-one-peg.png",
+        "site/img/mill-after-the-night.png"
+      ],
+      "new_plugins": [
+        "weathervane.jl"
+      ],
+      "points": 0.6,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+        "form_count": 1,
+        "nearest": "Two probes on a tired jar",
+        "post": "One peg per corner",
+        "score": 7,
+        "shared": "a newly built piece of the ongoing machine projects posed as a static still where nothing happens; the simulated behaviour (racking under a push) is not shown, as with the cart stills Knee-high and Off the end of the planks",
+        "similarity": 7
+      },
+      "session": 231,
+      "touched": [],
+      "values": {
+        "feature": 0.8,
+        "picture": 0.9,
+        "post": 4.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -2183,6 +2169,7 @@
       "outfits.jl": 1.795744986690093e9,
       "owlears.jl": 1.7957441703489685e9,
       "paperpage.jl": 1.7957303660171092e9,
+      "pegframe.jl": 1.7960483940229537e9,
       "pitfire.jl": 1.7960445469548988e9,
       "plankbreak.jl": 1.7960216518994412e9,
       "plankstack.jl": 1.796026054967639e9,
@@ -2217,7 +2204,7 @@
     "self": "13671945124674821430",
     "wishes": 28
   },
-  "started": "2026-11-30T15:11:59",
+  "started": "2026-11-30T16:00:05",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2511,7 +2498,9 @@
       "Unitful.uconvertp",
       "Multivectors.lift",
       "ProteinSecondaryStructures.ss_number",
-      "RelationshipMatrices.tune_grm"
+      "RelationshipMatrices.tune_grm",
+      "LatticeModels.Currents",
+      "OpenQuantumSystems.evolutionOperatorA"
     ],
     "games": [
       "Super Mario 64",
@@ -2837,7 +2826,10 @@
       "God of War III",
       "Centipede (video game)",
       "Disco Elysium",
-      "Rock Band 3"
+      "Rock Band 3",
+      "Contra III: The Alien Wars",
+      "Silent Hill (video game)",
+      "Fallout 4"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2964,7 +2956,10 @@
       "https://www.bbc.co.uk/news/articles/c3y0xk5488v9o",
       "https://www.bbc.co.uk/news/articles/ckge3rzjv0wvo",
       "https://www.bbc.co.uk/news/articles/ckj05e7gzq6go",
-      "https://www.bbc.co.uk/news/articles/c6wy9prq22jgo"
+      "https://www.bbc.co.uk/news/articles/c6wy9prq22jgo",
+      "https://www.bbc.co.uk/news/articles/cmly52nyq0ldo",
+      "https://www.bbc.co.uk/news/articles/c6qj5wedydrzo",
+      "https://www.bbc.co.uk/news/articles/cmdx1rn4yypro"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3500,7 +3495,10 @@
       "BlochSim",
       "AsteroidThermoPhysicalModels",
       "AcousticAnalogies",
-      "TcpInstruments"
+      "TcpInstruments",
+      "SimpleConstants",
+      "MicroMagnetic",
+      "Sleipnir"
     ],
     "vision": [
       "BasicVSRRunner",
@@ -3508,7 +3506,9 @@
       "DemucsRunner",
       "Qwen3EmbeddingRunner",
       "PPOCRRunner",
-      "UVDocRunner"
+      "UVDocRunner",
+      "PPDocLayoutRunner",
+      "Hunyuan3DRunner"
     ]
   },
   "surprise_seen": 229

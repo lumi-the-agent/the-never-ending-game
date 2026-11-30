@@ -709,11 +709,24 @@ function setup_post!(g, post)
         c = o + Point3f(0.25f0, 0.17f0, 0.0f0)
         return c + Point3f(-0.45f0, -0.75f0, 0.85f0), c + Point3f(0, 0, -0.06f0)
     end
+    if post == "nightshift"
+        # s231: dawn after a night at the mill (physics/nightshift.jl): Lumi at the post's foot, the sails still turning
+        for c in w.creatures
+            c.name == "Lumi" && continue
+            flatd(c.pos, (5f0, -12.9f0)) < 6 && (c.pos = NG.ground(w.island, (2f0, -2f0)); c.goal = NG.Goal())
+        end
+        lumi = w.creatures[findfirst(c -> c.name == "Lumi", w.creatures)]
+        lp = (7.0f0, -15.4f0)              # s231 retake: in front of the trestle, nearer the camera
+        pose!(w, lumi, lp, atan(-12.9f0 - lp[2], 5f0 - lp[1]) - NG.species_of(lumi).heading, :idle)
+        z = NG.terrain_height(w.island, 5f0, -12.9f0)
+        c = Point3f(4.8f0, -13.6f0, z + 2.3f0)
+        return c + Point3f(6.6f0, -7.4f0, -1.0f0), c
+    end
     error("post_still: no moment set up for post \"$post\"")
 end
 
 function post_still(path; post = "visit", size = (1280, 720), samples = 256, hour = 11.0, rasterize = false,
-                    keep = post == "pegframe" ? ((9.45f0, -16.55f0, 0.5f0), 2.5) : nothing)
+                    keep = post == "pegframe" ? ((9.45f0, -16.55f0, 0.5f0), 2.5) : post == "nightshift" ? ((5.0f0, -13.0f0, 2.0f0), 5.0) : nothing)
     # s207: the castplate trace was killed twice at the 14 GB limit; the clay film got through with one compile at a
     # time and no warm-up step_systems! (NOTES 'Traced render memory'): do the same for the newer posts
     lean = post in ("castplate",)

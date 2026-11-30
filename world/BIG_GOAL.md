@@ -20,7 +20,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
   - [ ] Wind the coil by hand, turn by turn (fieldcoil.md; s226: two winders, real spools; next: 2nd layer, wing crank)
   - [ ] Put the motor together and it turns (motorbench.md; s226: arc shows on ring; next: wing loads the drum)
 - [ ] The motor run backwards: a windmill generator that lights a wire (s220: cranked by hand, the wire glows)
-  - [ ] The night's wind drives the morning cart (projects/windmill.md; s190: wheel, pinion, drum, jar drawn; next: a load draws the jar)
+  - [ ] The night's wind drives the morning cart (nightshift.md; s231: 7 nights solved, calm night = no charge; next: cart spends it)
   - [ ] Land yacht: the cart sails on its own sail, axle dynamo charges the pots; sail it yourself (landyacht.md, #763)
 - [ ] Lead plates in acid that store what the windmill makes (Plante's accumulator: charge, fizz, discharge)
   - [ ] Form the plates the way Plante did (projects/plante.md; hourly swaps hold 0.25 Ah; next: fast plugin, bubbles, swap by wing)

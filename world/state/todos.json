@@ -12750,9 +12750,9 @@
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "doing",
       "title": "Lumi's body stops vibrating (beak/body/crest turn back 9x a second)",
-      "updated": "2026-11-30T15:05:20.735"
+      "updated": "2026-11-30T16:11:53.278"
     },
     {
       "created": "2026-11-30T06:56:44.795",
@@ -13117,6 +13117,48 @@
       "status": "open",
       "title": "Hopscotch vibrates: body and claws turn back 8x a second; Lumi's wings snap 0.28 m (live_motion)",
       "updated": "2026-11-30T15:21:14.630"
+    },
+    {
+      "created": "2026-11-30T16:12:07.096",
+      "detail": "projects/nightshift.md. physics/nightshift.jl night(day) gives the morning plates (Plante). Write them into the jar the cart drives on (cart plugin / Downhill.jars) at session start for the island's real last night, and make the dawn run stop where that charge runs out. Done when: two different nights (calm vs windy) give visibly different dawn runs in the sandbox, traced short of both. Also: gusts (Weather.wind) instead of mean wind; more plates so a gale isn't all gas.",
+      "est_minutes": 15.0,
+      "id": 938,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The cart wakes on what the night left: the dawn run spends nightshift's charge",
+      "updated": "2026-11-30T16:12:07.096"
+    },
+    {
+      "created": "2026-11-30T16:12:07.104",
+      "detail": "s231: vibrating gone (turn_drawn! low-pass), but live_motion on :live still showed once a beak 0.43 m snap + 13 m/s and once wing_l 0.24 m. Not the heading: find the pose/jaw/wing source (bird.jl pose, action switch). Done when: 5 live_motion runs in a row, watching and in Jump in, show no Lumi entry.",
+      "est_minutes": 15.0,
+      "id": 939,
+      "kind": "feature",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Lumi's beak/wing one-off snaps (0.2-0.4 m in one frame) after the heading low-pass",
+      "updated": "2026-11-30T16:12:07.104"
+    },
+    {
+      "created": "2026-11-30T16:31:46.661",
+      "detail": "UndefVarError: `from!` not defined in `Main.Plugin_weathervane`\nSuggestion: check for spelling errors or missing imports.\nStacktrace:\n  [1] step!(::Main.Plugin_weathervane.WeatherVane, game::Game, dt::Float64)\n    @ Main.Plugin_weathervane /sim/Programmieren/SimGame/world/plugins/weathervane.jl:124\n  [2] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [3] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [4] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [5] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [6] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [7] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n  [8] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n  [9] top-level scope\n    @ none:1\n [10] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [11] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [12] _start()\n    @ Base ./client.jl:550",
+      "est_minutes": 15.0,
+      "id": 940,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-30T16:32:08.980: plugin weathervane loaded cleanly.\nHappened again at 2026-11-30T16:32:09.240.\nClosed at 2026-11-30T16:32:39.015: plugin weathervane loaded cleanly.\nHappened again at 2026-11-30T16:35:34.864.\nClosed at 2026-11-30T16:36:02.003: plugin weathervane loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:weathervane.WeatherVane failed in step! and was switched off",
+      "updated": "2026-11-30T16:36:02.003"
     }
   ]
 }

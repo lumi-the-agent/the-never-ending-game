@@ -277,7 +277,7 @@ anim_time(w::World) = Float32(mod(w.t, 4096.0))
 # at 7 m/s whenever it turned (host motion 'snapping' + 'too fast', both wings at once, body still); 4.5 rad/s turns
 # an about-face in 0.7 s, like a walking bird, and keeps a wing tip under ~0.1 m a frame
 const DRAWN_TURN = 4.5f0
-const DRAWN_FREE = 0.08f0             # rad per frame that pass straight through
+const DRAWN_TAU = 0.08f0              # s: time constant of the drawn heading's low-pass (s231)
 const DRAWN_ON = Ref(true)            # false: drawn = real heading (to compare)
 
 "The heading `c` is drawn with (see `DRAWN_YAW`)."
@@ -288,11 +288,16 @@ function turn_drawn!(w::World)
     t = w.t; dt = Float32(t - get(DRAWN_T, w, t)); DRAWN_T[w] = t
     # s159: a frame drawn without a sim step (dt == 0) used to fall into the 10 rad branch and let any heading
     # jump in one frame (live_motion: Pickles turned 131 deg in one frame); only a real gap (>= 0.5 s) may snap now
-    step = dt <= 0.0f0 ? DRAWN_FREE : dt < 0.5f0 ? max(DRAWN_FREE, DRAWN_TURN * dt) : 10.0f0
+    step = dt <= 0.0f0 ? 0.0f0 : dt < 0.5f0 ? DRAWN_TURN * dt : 10.0f0
+    # s231: small changes no longer pass straight through: a heading that flips back and forth by a few degrees each
+    # frame (steering noise) shook Lumi's body and beak 9 times a second (host motion 'vibrating', beak 13-16 m/s).
+    # The drawn heading now follows the real one through a first-order low-pass (DRAWN_TAU), still capped at
+    # DRAWN_TURN: a 9 Hz wobble is cut to a fifth, a deliberate turn lags by DRAWN_TAU.
+    a = dt <= 0.0f0 ? 0.0f0 : dt < 0.5f0 ? 1.0f0 - exp(-dt / DRAWN_TAU) : 1.0f0
     for c in w.creatures
         y = get(DRAWN_YAW, c, c.yaw)
         d = wrap_angle(c.yaw - y)
-        DRAWN_YAW[c] = !DRAWN_ON[] || abs(d) <= step ? c.yaw : wrap_angle(y + sign(d) * step)
+        DRAWN_YAW[c] = !DRAWN_ON[] || a >= 1.0f0 ? c.yaw : wrap_angle(y + clamp(a * d, -step, step))
     end
     return
 end
