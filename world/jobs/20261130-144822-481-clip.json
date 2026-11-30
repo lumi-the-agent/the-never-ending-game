@@ -1,0 +1,45 @@
+{
+  "created": "2026-11-30T14:48:22.481",
+  "finished": "2026-11-30T14:56:07.553",
+  "id": "20261130-144822-481-clip",
+  "interrupted": 1,
+  "kind": "clip",
+  "params": {
+    "call": "pitfire_clip",
+    "kwargs": {
+      "bury": true,
+      "fade": 0.0,
+      "fps": 2,
+      "keep_radius": 1.3,
+      "samples": 32,
+      "seconds": 1.0,
+      "speed": 0.0,
+      "start": 900.0
+    },
+    "path": "/sim/Programmieren/SimGame/world/site/films/into-the-embers-still.mp4",
+    "script": "movies/pitfire.jl"
+  },
+  "result": {
+    "firelog": [
+      {
+        "t": 0.0,
+        "fire_s": 900.0
+      },
+      {
+        "t": 0.5,
+        "fire_s": 900.0
+      }
+    ],
+    "frames": 2,
+    "hour": 23.00293230283513,
+    "path": "/sim/Programmieren/SimGame/world/site/films/into-the-embers-still.mp4",
+    "seconds_per_frame": 100.67491888999939,
+    "sun_dim": [
+      1.0,
+      1.0
+    ]
+  },
+  "seconds": 361.4,
+  "started": "2026-11-30T14:50:06.175",
+  "status": "done"
+}

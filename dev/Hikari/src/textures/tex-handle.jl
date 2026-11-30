@@ -375,6 +375,23 @@ Raycore.update_item(dhv::Raycore.MultiTypeSet, old::TexHandle, new::AbstractMatr
     Raycore.update_item(dhv, old, to_texture(new))
 
 
+"""
+    update_item(dhv, old::TexHandle, new::VertexColorTexture)
+
+Per-vertex colours set again copy into the `(3, n_faces)` array the handle
+already names. Without this they fell to the generic method above, which
+stores: every colour update appended a new GPU array and one more slot, so a
+film recolouring a mesh each frame grew GPU memory until the worker was killed
+or the device was lost (s228, the fired pots).
+"""
+function Raycore.update_item(dhv::Raycore.MultiTypeSet, old::TexHandle, new::VertexColorTexture{<:AbstractArray})
+    (old.kind != TexKind.VERTEX_COLOR || old.slot <= 0) && return device_param(dhv, new)
+    AT = dhv.texture_order[old.slot]
+    ref = Raycore.TextureRef{AT, eltype(AT), ndims(AT), Int(old.slot)}(Int(old.idx))
+    Raycore.copyto_texture!(dhv, ref, new.face_colors)
+    return old
+end
+
 # A procedural parameter has a reusable record just like an image parameter.
 # Rebuild its nested references before copying, so edits retain child image
 # slots as well as the one-element procedural array itself.

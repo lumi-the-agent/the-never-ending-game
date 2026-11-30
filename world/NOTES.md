@@ -2223,3 +2223,17 @@ own lines got switched off on its 2nd load (breathmeter s212 looked like "regist
   encodes video ("Could not set class option crf"), after rendering the whole frame. Give stills an .mp4 path and pull
   the frame, or use post_still. Plugin state kept in a Main dict (Main.PITFIRE[:sol]) survives plugin reloads: when the
   solver's return shape changes, the plugin must detect a stale cache and re-solve.
+- s229: GPU LEAK on per-vertex colour updates (RayMakie mesh `color = Vector{RGBf}` changed during a traced film):
+  materials store `TexHandle`s, and `Raycore.update_item(::TexHandle, new)` without a specific method falls to
+  `device_param` = `store_texture` = a NEW GPU array + slot each update. Fixed for VertexColorTexture in
+  Hikari/src/textures/tex-handle.jl. Rule: every texture kind a plot can re-set needs an `update_item(::TexHandle, ::Kind)`
+  that copies in place; test by counting `length(dhv.texture_gpu_arrays)` over 20 updates (must stay put).
+- s229: a Main-dict cache check must look at the deepest field the plugin reads (pitfire read `near[n].xout`; the check
+  only looked for `:porosity`, so a middle-version cache passed and switched the system off in the sandbox).
+- s229: LEAK CHECK RECIPE for the tracer: `using Mantle; gb() = (Mantle.live_buffer_count(), Mantle.gpu_live_bytes()/2^20)`,
+  then `GC.gc(true)` + gb() before/after N `colorbuffer(scene)` with the change applied. Per-vertex recolour, material'd
+  recolour, visibility and emitter toggles all hold flat (s229). An emitter shown/hidden changes the scene's SetView
+  TYPE, so Hikari's shade kernels recompile for each light-set combination (seen in the Lava log): a film that toggles
+  N glow shells may compile many variants. Prefer changing an emitter's strength over toggling its visibility.
+- s229 lesson: a retake of a missed post is not the session's post (rule 14). Queue the session's own new post by the
+  middle of the session, independent of any retake; the end-of-session window is too short for plugin change + render + look.

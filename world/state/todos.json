@@ -11076,17 +11076,17 @@
     },
     {
       "created": "2026-11-28T16:29:09.412",
-      "detail": "DomainError with Inf:\nsin(x) is only defined for finite x.\nStacktrace:\n  [1] sin_domain_error(x::Float32)\n    @ Base.Math ./special/trig.jl:28\n  [2] sin(x::Float32)\n    @ Base.Math ./special/trig.jl:39\n  [3] #_growend!##0\n    @ ./array.jl:1154\n  [4] iterate\n    @ ./range.jl:921 [inlined]\n  [5] skip_deleted\n    @ ./dict.jl:688 [inlined]\n  [6] iterate\n    @ ./dict.jl:703 [inlined]\n  [7] mergeleft!\n    @ /sim/Programmieren/SimGame/dev/Makie/Makie/src/attributes.jl:140\n  [8] ck_draw!(w::NeverendingGame.World)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/live/plugins/cartcord.jl:201\n  [9] step!(::Main.Plugin_cartcord.CartCordSys, game::Game, dt::Float64)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/live/plugins/cartcord.jl:307\n [10] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [11] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n [12] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n [13] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n [14] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [15] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n [16] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:475\n [17] top-level scope\n    @ none:1\n [18] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [19] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [20] _start()\n    @ Base ./client.jl:550",
+      "detail": "DomainError with Inf:\nsin(x) is only defined for finite x.\nStacktrace:\n  [1] sin_domain_error(x::Float32)\n    @ Base.Math ./special/trig.jl:28\n  [2] sin(x::Float32)\n    @ Base.Math ./special/trig.jl:39\n  [3] qrotation(axis::GeometryBasics.Vec{3, Float32}, theta::Float32)\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/utilities/quaternions.jl:43\n  [4] ck_draw!(w::NeverendingGame.World)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/plugins/cartcord.jl:201\n  [5] step!(::Main.Plugin_cartcord.CartCordSys, game::Game, dt::Float64)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/plugins/cartcord.jl:307\n  [6] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [7] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [8] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [9] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n [10] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [11] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n [12] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [13] top-level scope\n    @ none:1\n [14] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [15] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [16] _start()\n    @ Base ./client.jl:550",
       "est_minutes": 15.0,
       "id": 792,
       "kind": "fix",
       "priority": 1,
-      "result": "Closed at 2026-11-28T16:29:43.719: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:45.176.\nClosed at 2026-11-28T16:29:55.716: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:57.163.\nClosed at 2026-11-28T16:30:18.441: plugin cartcord loaded cleanly.\nHappened again at 2026-11-29T05:23:21.635.\nClosed at 2026-11-29T05:34:13.970: plugin cartcord loaded cleanly.\nHappened again at 2026-11-29T15:39:43.614.\nClosed at 2026-11-29T15:40:38.411: plugin cartcord loaded cleanly.",
+      "result": "Closed at 2026-11-28T16:29:43.719: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:45.176.\nClosed at 2026-11-28T16:29:55.716: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:57.163.\nClosed at 2026-11-28T16:30:18.441: plugin cartcord loaded cleanly.\nHappened again at 2026-11-29T05:23:21.635.\nClosed at 2026-11-29T05:34:13.970: plugin cartcord loaded cleanly.\nHappened again at 2026-11-29T15:39:43.614.\nClosed at 2026-11-29T15:40:38.411: plugin cartcord loaded cleanly.\nHappened again at 2026-11-30T14:20:00.516.\nClosed at 2026-11-30T14:20:58.480: plugin cartcord loaded cleanly.",
       "source": "system",
       "spent_minutes": 0.0,
       "status": "dropped",
       "title": "system:cartcord.CartCordSys failed in step! and was switched off",
-      "updated": "2026-11-29T15:40:38.411"
+      "updated": "2026-11-30T14:20:58.480"
     },
     {
       "created": "2026-11-28T16:37:01.611",
@@ -13061,6 +13061,34 @@
       "status": "open",
       "title": "Traced films leak GPU memory when per-vertex colours change mid-film (pit film killed at 17-20 GB)",
       "updated": "2026-11-30T14:03:43.697"
+    },
+    {
+      "created": "2026-11-30T14:30:34.450",
+      "detail": "physics/pitfire.jl pf_strength(xin, gain), default gain 0. s229 trials (kiln.md): with gain 4e6 only a cold-buried pot cracks; margins 0.13-0.71 MPa, so the number decides the game. Done when: gain has a cited value (MOR/tensile of kaolinitic bodies vs firing T) and the trials are re-run.",
+      "est_minutes": 30.0,
+      "id": 934,
+      "kind": "explore",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Fired clay grows stronger: source the strength of clay fired 500-800 C before `gain` decides which pots crack",
+      "updated": "2026-11-30T14:30:34.450"
+    },
+    {
+      "created": "2026-11-30T14:34:15.071",
+      "detail": "Seen s229 playing (media/s229-play.png, garden follow cam): the made-over Snootle (plugins/makeover.jl, generated piglet asset) has a dark purple flat snout face. Fix its texture/material to a pink nostrilled snout. Done when: a follow-cam screenshot and a traced close-up show a pink snout with two nostrils.",
+      "est_minutes": 30.0,
+      "id": 935,
+      "kind": "look",
+      "priority": 3,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Truffle's snout end reads as a flat dark-purple disc",
+      "updated": "2026-11-30T14:34:15.071"
     }
   ]
 }

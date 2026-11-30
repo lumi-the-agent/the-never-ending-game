@@ -100,7 +100,7 @@ end
 
 function pf_build!(game)
     scene = game.stage.scene; pf_drop!(scene)
-    (haskey(PF, :sol) && hasproperty(PF[:sol][1], :porosity)) || (PF[:sol] = pf_solve())   # re-solve when the cache is from an older solver
+    (haskey(PF, :sol) && hasproperty(PF[:sol][1], :porosity) && hasproperty(PF[:sol][1].near[1], :xout)) || (PF[:sol] = pf_solve())   # re-solve when the cache is from an older solver
     c = NG.ground(game.world.island, PF_SPOT)
     C = Point3f(c[1], c[2], c[3] - 0.01f0); PF[:centre] = C
     clay = NG.Hikari.Diffuse(); col = RGBf(0.58, 0.50, 0.42)

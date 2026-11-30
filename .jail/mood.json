@@ -2,68 +2,69 @@
   "annoyance": 1.0,
   "annoyed": [
     {
+      "post": "pots-in-the-pit",
+      "session": 229,
+      "title": "Three pots round the embers",
+      "weight": 1.0,
+      "what": "Caption says 'three green pots'; in every frame of the storyboard and all three full-size stills the two big pots are dark brown-black and the small one is a flat glowing orange. Nothing in the film is green."
+    },
+    {
       "post": "sparks-that-weigh-what-they-burn",
       "session": 227,
       "title": "Sparks that weigh what they burn",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "Caption says the copper ring is 'split in four', but in every frame (storyboard and all three full-size shots) the ring looks like a log of many irregular ridges with a bark-like streaky texture, more burnt wood than copper. Four segments and the gaps between them never show up."
     },
     {
       "post": "careful-hand-hasty-hand",
       "session": 227,
       "title": "A careful hand and a hasty one",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The caption's result, ten turns lying nearly side by side on each core, cannot be seen. In all three full-size frames the black cores look the same as at the start: a dark cylinder with no turns on it, open or tight. Nothing in the film backs up 'both ended with ten turns', and the 26 and 27 milliohms never appear anywhere."
-    },
-    {
-      "post": "pots-in-the-pit",
-      "session": 227,
-      "title": "Three pots round the embers",
-      "weight": 0.6,
-      "what": "The caption says \"three pots round the embers\", but every frame of the storyboard and all three full-size stills show only two pots, one on each side. The small red thing beside the wagon in the background is a flower or wreckage, not a third pot. The left edge also has an odd pale lump casting a long shadow (at-25, at-50, at-75, around x=100, y=210), which may be the third pot cut off by the frame."
     },
     {
       "post": "",
       "session": 227,
       "title": "post pots-in-the-pit caption; physics/pitfire.jl (pf_solve returns d, near, far, crack only)",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The caption says 'the farther two stayed too soft to hold brine', but nothing in the game models how hard or porous the clay gets. The code only tracks temperature and stress, and never decides whether a pot was fired hard enough."
     },
     {
       "post": "",
       "session": 227,
       "title": "storyboard frames 10-11 (right pot next to the agave); full frame at 75%; plugins/pitfire.jl:91-95, 113-115",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The 'split' is not a crack: at the solved time the whole pot disappears and two pre-cut halves, already offset 1.2 cm and tilted 0.3 rad, appear in the same frame. Nothing opens, falls or settles. Also, only two pots can clearly be seen, while the caption promises three."
     },
     {
       "post": "",
       "session": 226,
       "title": "careful-hand-hasty-hand.mp4, the whole storyboard; a crop of the left crank every 6 frames",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The film is frozen. Neither crank turns, no copper goes onto either core, and the coils are already finished when the picture fades in. The caption describes a winding happening ('pulling copper off its own spool, turn by turn', 'the right one three times as fast'), and the film shows none of it."
     },
     {
       "post": "",
       "session": 226,
       "title": "coilwinder.jl:103-106 and 96-101; frames at 25/50/75%",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The cranks turn with nothing turning them, and the 'hand' that walks the wire along the core doesn't exist. A wire comes off the spool and ends in the air beside the core, with no guide, wingtip or body that moves to lay it."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T14:06:15",
+  "ended": "2026-11-30T14:57:02",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.86,
-    "picture": 0.08,
-    "self": 0.05,
-    "sound": 0.05
+    "feature": 0.52,
+    "picture": 1.05,
+    "self": 0.03,
+    "sound": 0.03
   },
   "forms": [
     {
       "form": "Physics study of simulated objects moving or changing alone, filmed",
       "posts": [
+        "Into the embers, cold",
         "Three pots round the embers",
         "A careful hand and a hasty one",
         "Sparks that weigh what they burn",
@@ -77,8 +78,7 @@
       "form": "New or improved crafted prop or simulated variant shown, nothing happens",
       "posts": [
         "One coil wound backwards",
-        "Two probes on a tired jar",
-        "A clock that waits for its shadow"
+        "Two probes on a tired jar"
       ]
     },
     {
@@ -404,15 +404,8 @@
     "coil_wound",
     "pot_cracked"
   ],
-  "joy": 0.06,
+  "joy": 0.02,
   "judged_posts": [
-    {
-      "form": "Artwork or a new way of seeing the island, a still, not a film",
-      "recipe": "a new way of seeing the island, a still, missed",
-      "session": 139,
-      "title": "An ant's-eye view, a try that misses",
-      "what": "A still from a camera down in the grass meant to make something huge loom like a Piranesi print, but it only shows grass blades and sky; nothing on the island changes."
-    },
     {
       "form": "Sound of island objects: knock a thing and hear its solved notes",
       "recipe": "knock an existing prop, its own modes shown and heard",
@@ -825,6 +818,13 @@
       "session": 227,
       "title": "Three pots round the embers",
       "what": "At dusk a nearly fixed low camera watches a glowing bed of ember blocks on the sand with two small clay pots at different distances; the bed brightens, the near pot glows orange on its hot side and then dims, the far one barely warms, and the promised split of the near pot is not clearly readable; the only change is a fire pit with pots on the beach."
+    },
+    {
+      "form": "Physics study of simulated objects moving or changing alone, filmed",
+      "recipe": "simulated pot left in the fire, camera watches it crack",
+      "session": 229,
+      "title": "Into the embers, cold",
+      "what": "A cold green clay pot is set down into the glowing coals of the beach fire pit and heats through its wall from the embers, then splits within a few minutes; the only change is a cracked pot in the fire bed."
     }
   ],
   "kinds_ever": [
@@ -848,13 +848,13 @@
   "last_repetition": {
     "factor": 0.1,
     "form": "Physics study of simulated objects moving or changing alone, filmed",
-    "form_count": 6,
-    "nearest": "A knot in the plank",
-    "post": "Three pots round the embers",
+    "form_count": 7,
+    "nearest": "Three pots round the embers",
+    "post": "Into the embers, cold",
     "score": 10,
-    "session": 227,
-    "shared": "variants side by side left alone, near-fixed camera, one fails while others don't; heat-glow like the glowing wire",
-    "similarity": 6
+    "session": 229,
+    "shared": "same fire pit and clay pot, heated alone until it splits",
+    "similarity": 7
   },
   "last_surprise": {
     "fun": 3,
@@ -863,7 +863,7 @@
     "why": "Heat flowing through a wall with boiling water and a stress crack is new physics for the island, but it follows the island's usual recipe: a solve played back as colour swaps on props, and the one event, the crack, is a mesh swap."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T13:20:58",
+  "perceived_until": "2026-11-30T14:06:44",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -877,63 +877,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.8666666666666667,
-        "film": 0.0,
-        "picture": 2.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 1.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "lead_remelt",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "feature",
-        "picture",
-        "polish",
-        "post",
-        "sound"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/grains-slow-and-chilled-c.png",
-        "site/img/too-greedy-a-pull-t.png",
-        "site/voice/game/lead-sizzle.wav"
-      ],
-      "new_plugins": [
-        "leadfreeze.jl"
-      ],
-      "points": 4.3,
-      "repeat_factor": 0.4641588833612779,
-      "repetition": {
-        "form": "New or improved crafted prop shown, nothing happens",
-        "form_count": 1,
-        "nearest": "Copper where the current crowds",
-        "post": "Slow and chilled",
-        "score": 5,
-        "shared": "a traced still of a cast/plated object's simulated material finish, nothing happens; continues the lead casting thread",
-        "similarity": 5
-      },
-      "session": 209,
-      "touched": [
-        "greetings.jl"
-      ],
-      "values": {
-        "feature": 1.7,
-        "picture": 0.6,
-        "polish": 1.0,
-        "post": 2.0,
-        "sound": 4.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1745,6 +1688,50 @@
         "polish": 1.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 1.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "picture",
+        "polish",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/into-the-embers.png"
+      ],
+      "new_plugins": [],
+      "points": 0.4,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving or changing alone, filmed",
+        "form_count": 7,
+        "nearest": "Three pots round the embers",
+        "post": "Into the embers, cold",
+        "score": 10,
+        "shared": "same fire pit and clay pot, heated alone until it splits",
+        "similarity": 7
+      },
+      "session": 229,
+      "touched": [
+        "pitfire.jl"
+      ],
+      "values": {
+        "picture": 0.9,
+        "polish": 1.0,
+        "post": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -2189,7 +2176,7 @@
       "outfits.jl": 1.795744986690093e9,
       "owlears.jl": 1.7957441703489685e9,
       "paperpage.jl": 1.7957303660171092e9,
-      "pitfire.jl": 1.7960405801435516e9,
+      "pitfire.jl": 1.796041924656995e9,
       "plankbreak.jl": 1.7960216518994412e9,
       "plankstack.jl": 1.796026054967639e9,
       "presents.jl": 1.7957446568271725e9,
@@ -2223,7 +2210,7 @@
     "self": "13671945124674821430",
     "wishes": 28
   },
-  "started": "2026-11-30T13:27:31",
+  "started": "2026-11-30T14:13:25",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2513,7 +2500,9 @@
       "MinkowskiReduction.mink_reduce",
       "LatticeModels.diagonalize",
       "VLBISkyModels.modify",
-      "CausalDynamics.get_data_for_ppl"
+      "CausalDynamics.get_data_for_ppl",
+      "Unitful.uconvertp",
+      "Multivectors.lift"
     ],
     "games": [
       "Super Mario 64",
@@ -2833,7 +2822,10 @@
       "Golden Axe (video game)",
       "Fallout (franchise)",
       "Max Payne 2: The Fall of Max Payne",
-      "Alien: Isolation"
+      "Alien: Isolation",
+      "Left 4 Dead",
+      "Super Smash Bros. Brawl",
+      "God of War III"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2958,7 +2950,9 @@
       "https://www.bbc.co.uk/news/videos/cqy0eywzln33o",
       "https://www.bbc.co.uk/news/articles/cwp835zjx5d8o",
       "https://www.bbc.co.uk/news/articles/c3y0xk5488v9o",
-      "https://www.bbc.co.uk/news/articles/ckge3rzjv0wvo"
+      "https://www.bbc.co.uk/news/articles/ckge3rzjv0wvo",
+      "https://www.bbc.co.uk/news/articles/ckj05e7gzq6go",
+      "https://www.bbc.co.uk/news/articles/c6wy9prq22jgo"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3488,11 +3482,16 @@
       "SoilHydraulics",
       "SDFReader",
       "RoomAcoustics",
-      "CellularPotts"
+      "CellularPotts",
+      "ParticleInCell",
+      "ImageNoise",
+      "BlochSim"
     ],
     "vision": [
       "BasicVSRRunner",
-      "HorizonRunner"
+      "HorizonRunner",
+      "DemucsRunner",
+      "Qwen3EmbeddingRunner"
     ]
   },
   "surprise_seen": 227
