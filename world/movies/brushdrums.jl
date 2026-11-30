@@ -7,7 +7,7 @@ const BDF_SPOT = (8.05f0, -15.35f0)
 
 function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, height = 540, fps = 24, seconds = 10.0,
                          hour = 14.0, keep_radius = 5, build = 0, close = false, fade = 0.3, gen = false, crank_at = 1.0,
-                         spark = false, sdrum = 3, wide = false)
+                         spark = false, sdrum = 3, wide = false, slow = 1.0, hold = 0.0)
     ENV["MANTLE_COMPILE_TASKS"] = "1"
     s = BDF_SPOT
     G = Ref(0f0)
@@ -25,6 +25,7 @@ function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, hei
             hypot(c.pos[1] - s[1], c.pos[2] - s[2]) < 3 && (c.pos = NG.ground(w.island, (s[1] + 12f0, s[2] - 10f0)); c.goal = NG.Goal())
         end
         isdefined(Main, :BRUSHDRUMS) && haskey(Main.BRUSHDRUMS, :t) && (Main.BRUSHDRUMS[:t] = 7.9)   # let go right as the film starts
+        isdefined(Main, :BRUSHDRUMS) && (Main.BRUSHDRUMS[:slow] = slow; Main.BRUSHDRUMS[:hold] = hold)   # s225: slowed, held still first
         isdefined(Main, :BRUSHDRUMS) && (Main.BRUSHDRUMS[:arm_build] = build)   # s218: drum 1's second coil as the player put it
         if gen && isdefined(Main, :BRUSHDRUMS)             # s220: drum 1 on the iron wire, at rest, crank let go at crank_at
             B = Main.BRUSHDRUMS
@@ -44,16 +45,16 @@ function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, hei
             return nothing
         end
         if spark && isdefined(Main, :BRUSHDRUMS)
-            B = Main.BRUSHDRUMS; p = B[:sparks][sdrum]
-            push!(LOG, (t = round(t, digits = 3), vis = p.visible[], E = round(get(B, :sparkE, [0.0, 0.0, 0.0])[sdrum] * 1e3, digits = 3),
-                        inscene = any(x -> x === p, B[:scene].plots), I = round(B[:state][sdrum][3], digits = 3),
+            B = Main.BRUSHDRUMS; ps = B[:sparks][sdrum]
+            push!(LOG, (t = round(t, digits = 3), vis = any(p -> p.visible[], ps), n = B[:sparkN][sdrum], E = round(get(B, :sparkE, [0.0, 0.0, 0.0])[sdrum] * 1e3, digits = 3),
+                        inscene = all(p -> any(x -> x === p, B[:scene].plots), ps), I = round(B[:state][sdrum][3], digits = 3),
                         w = round(B[:state][sdrum][2], digits = 2)))
         end
         if spark                                                # s223: drum 1's commutator end from the south:
             c = Main.BRUSHDRUMS[:centres][sdrum]                    # the arcs burn at the brush's trailing edge (+y)
             if wide                                             # s224: the whole drum, its ring and brushes, slow push in
-                rig.eye = c + Point3f(0.10f0 - 0.03f0u, -0.30f0 + 0.08f0u, 0.09f0 - 0.02f0u)
-                rig.target = c + Point3f(0.04f0, 0.0f0, 0.005f0)
+                rig.eye = c + Point3f(0.085f0 - 0.01f0u, -0.19f0 + 0.03f0u, 0.08f0 - 0.01f0u)   # s225: closer, the ring big
+                rig.target = c + Point3f(0.035f0, 0.0f0, 0.0f0)
                 return nothing
             end
             rig.eye = c + Point3f(0.03f0, -0.17f0 + 0.04f0u, 0.05f0 - 0.01f0u)   # south: the upper brush's trailing edge

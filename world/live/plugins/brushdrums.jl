@@ -7,7 +7,7 @@
 # carries current only while each brush sits on one copper half (Motor2D.commutated), the back-EMF is the same dλ/dθ
 # times ω, and the drum (J = m r^2/2 of iron) turns against 2 mNm of bearing friction. What happens: the first sticks
 # in its dead spot, the turned one creeps backwards and sticks, the two-coil drum wakes and runs up to ~700 rpm.
-using GeometryBasics, Makie, LinearAlgebra, Serialization
+using GeometryBasics, Makie, LinearAlgebra, Serialization, Random
 isdefined(Main, :BRUSHDRUMS) || Core.eval(Main, :(const BRUSHDRUMS = Dict{Symbol,Any}()))
 const NG = NeverendingGame
 const BD = Main.BRUSHDRUMS
@@ -178,7 +178,7 @@ end
 
 function bd_ensure!(game)
     # s219: BD outlives a game in the film worker; a new game's scene had no drums (s218 close film = only sand)
-    haskey(BD, :plots) && get(BD, :scene, nothing) === game.stage.scene && return
+    haskey(BD, :plots) && get(BD, :scene, nothing) === game.stage.scene && get(BD, :v, 0) == 225 && return
     bd_load!()
     BD[:brush1] = Any[]
     sc = game.stage.scene
@@ -209,7 +209,7 @@ function bd_ensure!(game)
             m = GeometryBasics.normal_mesh(Rect3f(Point3f(-0.006f0, -0.004f0, -0.004f0), Vec3f(0.012f0, 0.008f0, 0.016f0)))
             p = mesh!(sc, m; color = RGBf(carbon...), name = bd_name("brush"), material = bd_mat(carbon, 0.9f0))
             Makie.rotate!(p, Makie.qrotation(Vec3f(1, 0, 0), a + Float32(pi)))
-            Makie.translate!(p, Vec3f(c + Point3f(0.06f0, 0, 0) + 0.019f0 * dir))
+            Makie.translate!(p, Vec3f(c + Point3f(BD_RX, 0, 0) + (BD_RO + 0.004f0) * dir))   # s225: on the split ring
             push!(plots, p)
             k == 1 && push!(get!(BD, :brush1, Any[]), (p, s, c))
         end
@@ -239,16 +239,22 @@ function bd_ensure!(game)
     # s217: a blue arc at each drum's + brush, lit when a brush leaves a copper half with current flowing
     sparks = Any[]
     for k in 1:3
-        sp = GeometryBasics.normal_mesh(Sphere(Point3f(0), 0.008f0))
-        p = mesh!(sc, sp; color = RGBf(0.55, 0.7, 1.0), name = bd_name("spark"),
-                  material = NG.Hikari.Emission(color = (0.45, 0.62, 1.0), strength = 18.0))   # s224: 60 blew out white in the trace
-        p.visible[] = false
-        # s224: parked at its commutator from the start. Built at the origin, a film's keep_near! (bbox 17 m from
-        # the rail) deleted it before the first break moved it: why no clip of s223 ever showed a spark.
-        Makie.translate!(p, Vec3f(centres[k] + Point3f(0.072f0, 0, 0.021f0)))
-        push!(sparks, p); push!(plots, p)
+        arcs = Any[]
+        for j in 1:3                                    # s225: three jagged arc shapes; a frame shows one at random
+            m = bd_arcmesh(j)
+            p = game.dash === nothing ?
+                mesh!(sc, m; color = RGBf(0.6, 0.75, 1.0), name = bd_name("spark"),
+                      material = NG.Hikari.Emission(color = (0.2, 0.4, 1.0), strength = 8.0)) :
+                mesh!(sc, m; color = RGBf(0.6, 0.75, 1.0), name = bd_name("spark"), shading = Makie.NoShading)
+            p.visible[] = false
+            # parked at its commutator from the start (s224: built at the origin, a film's keep_near! deleted it)
+            Makie.translate!(p, Vec3f(centres[k] + Point3f(BD_RX, 0, 0)))
+            push!(arcs, p); push!(plots, p)
+        end
+        push!(sparks, arcs)
     end
     BD[:sparks] = sparks; BD[:lastc] = [0, 0, 0]; BD[:sparkt] = [0.0, 0.0, 0.0]
+    BD[:sparkE] = [0.0, 0.0, 0.0]; BD[:sparkN] = [0, 0, 0]; BD[:sparkL] = [0.0, 0.0, 0.0]; BD[:arcJ] = [0.0, 0.0, 0.0]
     # the parts that turn, built around the origin and moved every frame
     turning = Vector{Any}[]
     for k in 1:3
@@ -258,13 +264,18 @@ function bd_ensure!(game)
         sides = k == 3 ? (0f0, Float32(pi), Float32(pi / 2), Float32(3pi / 2)) : (0f0, Float32(pi))
         coilmeshes = [bd_coilside(a, BD_R + 0.0015f0) for a in sides]   # s220: round wire, not a slab
         stripe = merge(coilmeshes)
-        halfA = GeometryBasics.normal_mesh(Rect3f(Point3f(0.052f0, -0.013f0, 0.002f0), Vec3f(0.016f0, 0.026f0, 0.012f0)))
-        halfB = GeometryBasics.normal_mesh(Rect3f(Point3f(0.052f0, -0.013f0, -0.014f0), Vec3f(0.016f0, 0.026f0, 0.012f0)))
+        # s225: a real split ring of copper segments between the drum and the post (the old boxes hid in the post):
+        # two halves, gaps on the y axis; drum 3's two coils, four quarters
+        nseg = k == 3 ? 4 : 2
+        segs = [bd_ringseg(Float32(pi / 2) + Float32(2pi / nseg) * (j - 1), Float32(2pi / nseg)) for j in 1:nseg]
         ps = Any[mesh!(sc, drum; color = RGBf(iron...), name = bd_name("drum"), material = bd_mat(iron, 0.45f0)),
                  mesh!(sc, shaft; color = RGBf(iron...), name = bd_name("shaft"), material = bd_mat(iron, 0.3f0)),
                  mesh!(sc, stripe; color = RGBf(copper...), name = bd_name("coil"), material = NG.Hikari.Conductor(ior = (0.27f0, 0.68f0, 1.22f0), extinction = (3.6f0, 2.6f0, 2.3f0), roughness = 0.3f0)),
-                 mesh!(sc, halfA; color = RGBf(copper...), name = bd_name("ring"), material = bd_mat(copper, 0.25f0)),
-                 mesh!(sc, halfB; color = RGBf(copper...), name = bd_name("ring"), material = bd_mat(copper, 0.25f0))]
+                 mesh!(sc, merge(segs); color = RGBf(copper...), name = bd_name("ring"),
+                       material = NG.Hikari.Conductor(ior = (0.27f0, 0.68f0, 1.22f0), extinction = (3.6f0, 2.6f0, 2.3f0), roughness = 0.35f0))]
+        for p in ps                                       # s225: in place from the start (a film's keep_near! deletes parts at the origin)
+            Makie.rotate!(p, Makie.qrotation(Vec3f(1, 0, 0), Float32(BD_TH0))); Makie.translate!(p, Vec3f(centres[k]...))
+        end
         push!(turning, ps)
     end
     # s218: drum 1's loose second coil, drawn at the angle the player put it on (hidden while drum 1 has one coil). It lies
@@ -310,6 +321,7 @@ function bd_ensure!(game)
     BD[:wireT] = BD_T0; BD[:wire_ok] = true
     BD[:plots] = plots; BD[:turning] = turning; BD[:centres] = centres; BD[:scene] = game.stage.scene
     BD[:state] = [(BD_TH0, 0.0, 0.0) for _ in 1:3]; BD[:t] = 0.0
+    BD[:v] = 225                                          # s225: split ring + arc threads (set last: a failed build retries)
     return
 end
 
@@ -317,6 +329,13 @@ function NG.step!(::BrushDrums, game, dt)
     game.stage === nothing && return
     bd_load!()                                           # cheap after the first call
     bd_ensure!(game)
+    dt = dt / get(BD, :slow, 1.0)                         # s225: a film may slow the drums (high-speed camera)
+    if get(BD, :hold, 0.0) > 0                            # s225: a film holds them still at rest before letting go
+        BD[:hold] -= dt
+        BD[:state] = [(BD_TH0, 0.0, 0.0) for _ in 1:3]; BD[:t] = 0.0; BD[:lastc] = [bd_cstate(k, BD_TH0) for k in 1:3]
+        for k in 1:3, p in BD[:sparks][k]; p.visible[] && (p.visible[] = false); end
+        return
+    end
     t = BD[:t]::Float64 + Float64(dt)
     st = BD[:state]
     if t >= BD_PERIOD                                     # let all three go again from the same rest angle
@@ -327,12 +346,15 @@ function NG.step!(::BrushDrums, game, dt)
     nsub = 40; h = min(Float64(dt), 1 / 20) / nsub
     for k in 1:3
         θ, ω, I = st[k]
+        Ef = 0.0; nb = 0                                   # s225: every break in this frame's substeps, summed
         if k == 1 && get(BD, :gen, false)                  # s220: generator, cranked by hand into the iron wire
             T = BD[:wireT]::Float64; ok = BD[:wire_ok]::Bool
             crank = get(BD, :cranking, false)::Bool
             for _ in 1:nsub
                 τh = crank ? bd_hand(ω) : 0.0
+                I0 = I
                 θ, ω, I = bd_step(BD_BUILDS[k], θ, ω, h; V = 0.0, R = ok ? BD_RES + bd_wire_R(T) : Inf, τx = τh)
+                e = bd_break!(k, θ, I0); Ef += e; nb += e > 0
                 ok && (T = bd_wire_heat(T, I, h))
             end
             if ok && T >= 1811
@@ -346,11 +368,13 @@ function NG.step!(::BrushDrums, game, dt)
             BD[:peakT] = max(get(BD, :peakT, BD_T0), T)
         else
             for _ in 1:nsub
+                I0 = I
                 θ, ω, I = bd_step(BD_BUILDS[k], θ, ω, h)
+                e = bd_break!(k, θ, I0); Ef += e; nb += e > 0
             end
         end
         st[k] = (θ, ω, I)
-        bd_spark!(k, θ, ω, I, Float64(dt))
+        bd_spark!(k, Ef, nb, ω, I, Float64(dt))
         Makie.rotate!(BD[:needles][k], Makie.qrotation(Vec3f(0, 1, 0), Float32(clamp(-1.05 + 2.1 * I / 2.5, -1.2, 1.2))))
         q = Makie.qrotation(Vec3f(1, 0, 0), Float32(θ))
         c = BD[:centres][k]
@@ -510,36 +534,92 @@ end
 # the full 2 A start spark (1.2 mJ in a 30 fps frame) drawn at the old 8 mm. Running up to speed the back-EMF cuts the
 # current and the sparks shrink as I: they show how hard the drum is pulling. Arc length (gap + rim speed * L I / V)
 # is logged in BD[:sparkL] (under 2 mm here: the glow is bigger than the arc, as a camera's bloom is).
+const BD_RX = 0.045f0; const BD_RO = 0.016f0; const BD_RI = 0.008f0; const BD_RW = 0.011f0   # ring: x centre, radii, half-width
+
+"A commutator segment: a copper annulus sector from angle a0 (angles from -z, as the brushes) over span, less the gap."
+function bd_ringseg(a0, span; gap = 0.06f0, n = 16)
+    pts = Point3f[]; fs = GeometryBasics.TriangleFace{Int}[]
+    as = range(a0 + gap, a0 + span - gap; length = n)
+    P(x, r, a) = Point3f(x, r * sin(a), -r * cos(a))
+    for (i, a) in enumerate(as)                         # 4 points a station: out-front, out-back, in-back, in-front
+        push!(pts, P(BD_RX - BD_RW, BD_RO, a), P(BD_RX + BD_RW, BD_RO, a), P(BD_RX + BD_RW, BD_RI, a), P(BD_RX - BD_RW, BD_RI, a))   # on the shaft beside the drum
+    end
+    for i in 1:n-1, q in 0:3
+        a = 4(i - 1) + q + 1; b = 4(i - 1) + mod(q + 1, 4) + 1
+        push!(fs, GeometryBasics.TriangleFace(a, b, b + 4), GeometryBasics.TriangleFace(a, b + 4, a + 4))
+    end
+    m = 4(n - 1)
+    push!(fs, GeometryBasics.TriangleFace(1, 3, 2), GeometryBasics.TriangleFace(1, 4, 3),
+          GeometryBasics.TriangleFace(m + 1, m + 2, m + 3), GeometryBasics.TriangleFace(m + 1, m + 3, m + 4))
+    fs2 = [GeometryBasics.TriangleFace(f[1], f[3], f[2]) for f in fs]   # both windings: no face culled from any side
+    return GeometryBasics.normal_mesh(GeometryBasics.Mesh(pts, vcat(fs, fs2)))
+end
+
+"""
+An arc shape j: a jagged thread 0.5 mm thick on the copper, from the brush's edge (y = -4 mm) 7 mm along the surface
+the copper runs off to, with a bead where it leaves the carbon. Built in the ring's frame (z out to the brush).
+"""
+function bd_arcmesh(j)
+    rng = Random.Xoshiro(225 + j)
+    nn = 7; ps = Point3f[]
+    for i in 0:nn
+        y = -0.004f0 - 0.007f0 * i / nn
+        jit = i == 0 ? 0f0 : 0.0009f0
+        x = (rand(rng, Float32) - 0.5f0) * 2jit * 1.6f0
+        z = sqrt(BD_RO^2 - y^2) + 0.0012f0 + rand(rng, Float32) * jit   # s225: clear of the copper (0.4 mm sank into the ring)
+        push!(ps, Point3f(x, y, z))
+    end
+    parts = [GeometryBasics.normal_mesh(Cylinder(ps[i], ps[i+1], 0.0004f0 * (1.4f0 - 0.6f0 * i / nn))) for i in 1:nn]
+    push!(parts, GeometryBasics.normal_mesh(Cylinder(ps[1] - Point3f(0, 0.0006f0, 0), ps[1] + Point3f(0, 0.0006f0, 0), 0.0007f0)))   # the bead at the carbon
+    return merge(parts)
+end
+
 const BD_LC = 0.58e-3; const BD_VARC = 20.0; const BD_IMIN = 0.03; const BD_RING = 0.034
 const BD_P_REF = 1.2e-3 / 0.033      # W: the full 2 A start spark averaged over a 30 fps frame -> drawn at radius 8 mm
-"A brush breaking a current: the coil's 1/2 L I^2 burns in an arc at the + brush, seen as the frame's summed energy."
-function bd_spark!(k, θ, ω, I, dt)
-    haskey(BD, :sparks) || return
+"""
+s225: one substep's commutator break. When a brush leaves a copper segment with current I (the substep's current
+before it), the coil's field energy 1/2 L I^2 goes into the arc. Counted at every substep (40 a frame), not once a frame.
+The drum model's current is algebraic ((V - e)/R, no L in it), so the field energy is not a state it holds: the arc's
+joules are booked in BD[:arcJ] next to the coil's heat, the honest bill of what the sparks burn.
+"""
+function bd_break!(k, θ, I)
     c = bd_cstate(k, θ)
-    haskey(BD, :sparkE) || (BD[:sparkE] = [0.0, 0.0, 0.0]; BD[:sparkL] = [0.0, 0.0, 0.0])
-    E = 0.0
-    if c != BD[:lastc][k] && abs(I) > BD_IMIN
-        E = 0.5 * BD_LC * I^2                                    # J into the arc at this break
-        BD[:sparkE][k] = E
-        BD[:sparkL][k] = 1e-3 + abs(ω) * BD_RING * BD_LC * abs(I) / BD_VARC
+    lc = BD[:lastc][k]; BD[:lastc][k] = c
+    (c == lc || abs(I) <= BD_IMIN) && return 0.0
+    E = 0.5 * BD_LC * I^2
+    BD[:arcJ][k] += E
+    return E
+end
+
+"""
+The frame's arcs, drawn: a jagged blue thread from the + brush's trailing edge along the copper (one of three shapes,
+picked at random each frame, so it flickers as a real one does), its size from the frame's summed arc power E / dt
+(the eye and the camera add up a frame), hidden in frames without a break. Traced, it is an Emission mesh and lights
+the ring and brush around it.
+"""
+function bd_spark!(k, Ef, nb, ω, I, dt)
+    haskey(BD, :sparks) || return
+    BD[:sparkE][k] = Ef; BD[:sparkN][k] = nb
+    nb > 0 && (BD[:sparkL][k] = 1e-3 + abs(ω) * BD_RING * BD_LC * abs(I) / BD_VARC)
+    arcs = BD[:sparks][k]
+    pick = nb > 0 ? rand(1:length(arcs)) : 0
+    for (j, p) in enumerate(arcs)
+        on = j == pick
+        p.visible[] == on || (p.visible[] = on)
     end
-    BD[:lastc][k] = c
-    p = BD[:sparks][k]
-    on = E > 0
-    p.visible[] == on || (p.visible[] = on)
-    if on
-        s = Float32(clamp(0.5 * sqrt(E / max(dt, 1e-3) / BD_P_REF), 0.03, 0.8))   # full start spark: 4 mm glow
-        Makie.scale!(p, Vec3f(s))
-        β = Float32(k == 1 ? get(BD, :beta, 0.0) : BD_BRUSH[k])
-        cc = BD[:centres][k]
-        # s223: at the brush's trailing edge ON the ring's surface (0.02 m sat inside the copper: never seen)
-        # The loop opens at BOTH brushes at once; draw the arc at the upper one (its trailing edge faces the camera
-        # side the rail is filmed from). Where carbon meets copper (r = 0.02 m), at the trailing edge: the ring's
-        # surface moves along v = x × rad (times the sign of ω) and the arc trails the brush, 11 mm from its middle
-        # (the block is ~2 cm wide; 6 mm put the arc inside the carbon, media/s223-spark-pinned2.png).
-        rad = -Vec3f(0, sin(β), -cos(β)); v = Vec3f(0, -rad[3], rad[2]) * Float32(sign(ω) == 0 ? 1 : sign(ω))
-        Makie.translate!(p, Vec3f(cc + Point3f(0.072f0, 0, 0) + 0.021f0 * rad + 0.016f0 * v))
-    end
+    pick == 0 && return
+    p = arcs[pick]
+    # its length carries the frame's arc energy: a full 2 A break (1.16 mJ) draws the whole 7 mm thread, a 1.4 A one half
+    s = Float32(clamp(Ef / (0.5 * BD_LC * 4.0), 0.3, 2.0))
+    β = Float32(k == 1 ? get(BD, :beta, 0.0) : BD_BRUSH[k])
+    # the arc is built in the ring's frame: x along the shaft, y along the surface (trailing), z outwards; turn it so
+    # z points at the upper brush and y along the copper's motion
+    sg = Float32(ω < 0 ? -1 : 1)
+    q = Makie.qrotation(Vec3f(1, 0, 0), β + Float32(pi))
+    sq = sg > 0 ? Makie.Quaternionf(0, 0, 0, 1) : Makie.qrotation(Vec3f(0, 0, 1), Float32(pi))
+    Makie.rotate!(p, q * sq)
+    Makie.scale!(p, Vec3f(1, s, 1))                      # longer, never off the copper
+    Makie.translate!(p, Vec3f(BD[:centres][k] + Point3f(BD_RX, 0, 0)))
 end
 
 "Set the rocker drum's brush angle and move its carbon blocks with the holder."
@@ -548,7 +628,7 @@ function bd_set_beta!(β2)
     for (p, s, c) in get(BD, :brush1, Any[])
         a = Float32(β2) + s; dir = Vec3f(0, sin(a), -cos(a))
         Makie.rotate!(p, Makie.qrotation(Vec3f(1, 0, 0), a + Float32(pi)))
-        Makie.translate!(p, Vec3f(c + Point3f(0.06f0, 0, 0) + 0.019f0 * dir))
+        Makie.translate!(p, Vec3f(c + Point3f(BD_RX, 0, 0) + (BD_RO + 0.004f0) * dir))
     end
 end
 

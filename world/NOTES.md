@@ -2195,3 +2195,10 @@ own lines got switched off on its 2nd load (breathmeter s212 looked like "regist
 - (s223) Spark energy: 1/2 L I^2 per break; rail drum coil L = 0.58 mH (scaled by N^2 and length from motor.jl's
   solved 8 mH); carbon arcs above ~20 V / 0.03 A (Holm). 2 A start: 1.2 mJ; running: 0.02-0.3 mJ (sub-mm glow).
 - (s224) Films drop far plots BEFORE frame 1 (`keep_near!` in film!, by bounding box). A plot that is hidden until an event and built at the origin (spark spheres, flashes, popups moved on first use) is deleted from every clip: build it AT its place, even while hidden. And log what a film's plugin does per frame from the clip's `shot()` into the job result (`merge(res, (; log))`): it found in one run what three takes of guessing did not (the s223 sparks: drum 1 stalled on its dead spot, ω = 0 all film; drum 3 with two coils always starts).
+- (s225, second time) A film's keep_near! deletes every plot whose bbox is far from the subject: anything BUILT AT THE
+  ORIGIN and only moved in step! is gone before frame 1 if step! skips moving it (s224 the sparks, s225 the drums' turning
+  parts while a film `hold` returned early). Place every plot at its real spot in the build, never only in step!.
+- (s225) A plugin rebuild guard (`BD[:v] = N`) must be set at the END of the build: set first, a build that throws once
+  leaves the flag on and the system then runs half-built (KeyError every frame, switched off).
+- (s225) GeometryBasics `merge` needs one mesh type: Sphere and Cylinder normal_meshes differ (FaceView normals); build
+  every part of a merged mesh from the same primitive.

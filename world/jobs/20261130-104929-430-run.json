@@ -1,0 +1,29 @@
+{
+  "cause": "ArgumentError: Package NeverendingGame not found in current path, maybe you meant `import/using ..NeverendingGame`.\n- Otherwise, run `import Pkg; Pkg.add(\"NeverendingGame\")` to install the NeverendingGame package.",
+  "created": "2026-11-30T10:49:29.481",
+  "error": "LoadError: ArgumentError: Package NeverendingGame not found in current path, maybe you meant `import/using ..NeverendingGame`.\n- Otherwise, run `import Pkg; Pkg.add(\"NeverendingGame\")` to install the NeverendingGame package.\nStacktrace:\n  [1] macro expansion\n    @ ./loading.jl:2470 [inlined]\n  [2] macro expansion\n    @ ./lock.jl:376 [inlined]\n  [3] __require(into::Module, mod::Symbol)\n    @ Base ./loading.jl:2453\n  [4] require(into::Module, mod::Symbol)\n    @ Base ./loading.jl:2429\n  [5] include(mod::Module, _path::String)\n    @ Base ./Base.jl:306\n  [6] run_job(::Val{:run}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:228\n  [7] run_worker(; root::String, kinds::Vector{String}, skip::Vector{String})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:370\n  [8] top-level scope\n    @ none:1\n  [9] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [10] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [11] _start()\n    @ Base ./client.jl:550\nin expression starting at /sim/Programmieren/SimGame/world/movies/brushdrums.jl:3",
+  "error_file": "/sim/Programmieren/SimGame/world/jobs/20261130-104929-430-run.error.txt",
+  "finished": "2026-11-30T10:49:31.165",
+  "id": "20261130-104929-430-run",
+  "kind": "run",
+  "params": {
+    "call": "brushdrums_clip",
+    "kwargs": {
+      "fade": 0.0,
+      "hold": 0.15,
+      "hour": 19.3,
+      "keep_radius": 1,
+      "path": "media/s225-arc-raster.mp4",
+      "rasterize": true,
+      "sdrum": 3,
+      "seconds": 4.0,
+      "slow": 4.0,
+      "spark": true,
+      "wide": true
+    },
+    "script": "movies/brushdrums.jl"
+  },
+  "seconds": 0.1,
+  "started": "2026-11-30T10:49:31.108",
+  "status": "failed"
+}

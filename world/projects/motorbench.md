@@ -1,6 +1,6 @@
 # Put the cart's motor together and it turns
 Goal: at the workshop bench the player builds the cart's motor from loose parts (iron yoke, two wound field coils, armature, split copper commutator, carbon brushes), seats each by hand and wires it to the jars; built right it turns, a brush seated off sparks and runs weak, a reversed coil hums and stalls, too few turns spin with no torque. Fun because the motor is a puzzle the physics checks, and the best build is the one that climbs the dune.
-Next: (s224) the sparks reach films at last (keep_near! had deleted them; drum 1 stalls on its dead spot, film drum 3). Next: the spark as a real light on the copper ring (ring outside the orange holder), the player flicks the drum and sees the sparks shrink; then the cart's own 8 mH drum sparking harder in a rut.
+Next: (s225) the drums have a real split copper ring (4 segments on the two-coil drum) and the arc is a jagged blue thread on it, every break counted per substep (40 a frame), its length = the break's 1/2 L I^2, booked in BD[:arcJ]; films can slow the drums (slow) and hold them at rest (hold). Next: the player's wing presses the drum (load -> current -> bigger arcs), then the coil's L as a state so the arc's energy really leaves the circuit.
 
 ## s214: passed the idea critic round 3 (surprise 8, fun 8, real 8, toward 9)
 Critic's risk: commutator as angle table, 'any layout' only one yoke on a fixed grid, wings only standing in. First session must show a bad build really failing as well as a good one turning.

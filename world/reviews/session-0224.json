@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "A dark dusk shot of the right-hand drum with a small white dot hanging beside the brush in every frame. The code does compute \u00bd\u00b7L\u00b7I\u00b2 at each commutator change, but the film shows a steady white bead in mid-air. It doesn't look like a spark, isn't blue, and doesn't visibly change size, so a viewer can't see the 'weighs what it burns' part.",
+ "real_change": "Changed in the game: bd_spark! (brushdrums.jl:516) compares the drum's commutator state at the end of each frame with the previous frame. When it changed and |I| > 30 mA, it sets E = \u00bd\u00b70.58 mH\u00b7I\u00b2, logs E and an arc length in BD[:sparkE]/BD[:sparkL], and scales an emissive sphere by sqrt(E/dt). The s224 fix parks the sphere at its commutator from the start, so a film's keep_near! no longer deletes it (line 248), and the emission strength drops from 60 to 18. Only drawn: the spark itself is a glowing sphere that is shown and scaled. It doesn't heat, wear or damp anything; the arc's energy is never taken out of the drum's I or \u03c9; L is one constant scaled by hand from another bench (N\u00b2, length ratio). The drum's own solved step (back-EMF, current) was already there.",
+ "surprise": 3,
+ "surprise_why": "A glow dot on a drum the island has filmed for eight sessions is a refinement of an old prop, and in the film it reads as a lamp, not as a new effect.",
+ "fun": 2,
+ "fun_why": "Three seconds of a dim drum turning with a white bead beside it: nothing changes that you'd watch twice, and the size-follows-current idea never shows.",
+ "real": 4,
+ "real_why": "The \u00bdLI\u00b2 law is right, but it's one hard-coded L, it's sampled once per frame and not at each break (the 40 substeps can pass several breaks unseen), and the arc's energy never goes back into the circuit, so it's a correct formula driving a sprite.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The 'spark' is a steady white ball floating beside the brush, not an arc at the carbon/copper contact, and it never visibly grows or shrinks, so the film doesn't show the caption's point that the spark's size carries the burnt energy.",
+   "where": "sparks-that-weigh-what-they-burn: all 16 storyboard frames, and the -at-25, -at-50 and -at-75 frames",
+   "evidence": "The dot is lit in all 16 storyboard frames (0.2 s apart) at about the same pixel size. It sits in the air above and to the right of the brush block, clear of the ring. It renders pure white, though the code asks for blue (RGBf(0.55,0.7,1.0)). The caption says the drum starts from rest, when the current and so \u00bdLI\u00b2 should fall a lot as it spins up.",
+   "suggestion": "Put the glow where carbon meets copper and frame it close enough that the ring and brush fill the shot. Bring the emission down until it reads blue. Show the size falling: start at a real standstill and let the first big break flash, then the smaller ones, maybe with a slow-motion insert or a readout of E per break."
+  },
+  {
+   "severity": "medium",
+   "what": "Breaks are detected once per rendered frame, not per substep, and the arc's energy is never taken out of the circuit, so the sparks don't really count every break or weigh what they burn.",
+   "where": "plugins/brushdrums.jl:348-353 and 516-526",
+   "evidence": "The 40 bd_step substeps run first. bd_spark! then compares only the end-of-frame bd_cstate with lastc, so two breaks in one frame (or a full half turn back to the same state) count as one or none. E only scales a mesh; I and \u03c9 carry on as if no energy went into the arc.",
+   "suggestion": "Check the commutator state inside the substep loop and sum E over every break. At each break, take \u00bdLI\u00b2 out of the coil (I goes to 0, or the remaining current takes the new path), so the sparks really cost the drum something."
+  },
+  {
+   "severity": "low",
+   "what": "The film is very dark and the subject is small: the drum and brush take up a corner of a dusk frame that's mostly grey ground and an unrelated volt meter, and the first and last frames fade to near black.",
+   "where": "the storyboard's first and last frames, and the -at-50 frame",
+   "evidence": "The brush block is about 40 px tall in a 960 px frame. The fully lit agave and tree take up more of the picture than the commutator.",
+   "suggestion": "Move the camera in on the commutator and use a darker background so the arc's light is what stands out."
+  }
+ ],
+ "addressed": true,
+ "response": "s225: the spark is a jagged blue Emission thread on a real split copper ring (no longer a sphere in the air), its length is that frame's arc energy (1/2 L I^2 summed over the breaks), so it shrinks from 1.08 to 0.66 mJ as the drum wakes; breaks are counted at every substep (40 a frame) and their joules booked in BD[:arcJ]. Not yet: the arc taking its energy out of the circuit, because the drum's current has no inductance state (next step). The film is closer, holds the drum still first and runs 2.5x slowed, so flashes come and go between frames."
+}
