@@ -10801,12 +10801,12 @@
       "id": 772,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "s232: the boarding line no longer covers the view: the yacht's controls moved to the bottom hint bar (freecam.jl YACHT_HINT), bubble is just 'Rigging the sail...' (media/s232-yacht-hint.png). Published. Still open: 7 fps aboard and the waterline stall.\ns232 frame check aboard (sandbox, 6 s after boarding): frame median 11.3 ms, interval 33.3 ms (30 fps); top system leadfreeze 1.6 ms. The 7 fps seen right at boarding is a one-off (first compile + screenshot), not steady. Left: the waterline stall (W for 5 s must move 10 m) - test with FakeInteraction keys next.",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Land yacht in Jump in: one line covers the view, stuck at the waterline",
-      "updated": "2026-11-30T15:05:20.735"
+      "updated": "2026-11-30T17:17:15.418"
     },
     {
       "created": "2026-11-28T08:47:11.476",
@@ -11403,12 +11403,12 @@
       "id": 815,
       "kind": "feature",
       "priority": 1,
-      "result": "",
+      "result": "s232: NightShift.night(d).plates -> dawn_jars (physics/cartdrive.jl) -> Drive(; js); dawn run gale night 2 vs calm night 4 queued as :run job 20261130-165815-341-run (physics/dawnrun.jl -> physics/data/dawnrun.jls). Next: stakes at each stop + traced 2-shot film.",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "doing",
       "title": "The night's wind drives the morning cart: a windmill by the pots charges the jar overnight, the cart's dawn run shows how far (projects/windmill.md)",
-      "updated": "2026-11-28T22:11:07.007"
+      "updated": "2026-11-30T16:58:47.564"
     },
     {
       "created": "2026-11-28T22:29:14.543",
@@ -13159,6 +13159,76 @@
       "status": "dropped",
       "title": "system:weathervane.WeatherVane failed in step! and was switched off",
       "updated": "2026-11-30T16:36:02.003"
+    },
+    {
+      "created": "2026-11-30T16:58:47.881",
+      "detail": "s232 idea; plugins/weathervane.jl at (6.8,-11.4)",
+      "est_minutes": 15.0,
+      "id": 941,
+      "kind": "build",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Weathervane: a cloth pennant (PrintSim cloth) flapping in the island's gusts on the copper vane",
+      "updated": "2026-11-30T16:58:47.881"
+    },
+    {
+      "created": "2026-11-30T17:06:04.654",
+      "detail": "s232 idea (strongest of 3 rounds). Step 1: physics/grip.jl PrintSim slip test, pads as MovingMeshes, slip squeeze within 10% of m g/(2 mu) = 41 N dry.",
+      "est_minutes": 15.0,
+      "id": 942,
+      "kind": "build",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Load the cart by hand: friction grip pads on Lumi's wings carry the lead jars onto the cart (projects/handload.md)",
+      "updated": "2026-11-30T17:06:04.654"
+    },
+    {
+      "created": "2026-11-30T17:10:33.142",
+      "detail": "UndefVarError: `Hikari` not defined in `Main.Plugin_prism`\nSuggestion: check for spelling errors or missing imports.\nHint: Hikari is loaded but not imported in the active module Main.\nStacktrace:\n  [1] start!(::Main.Plugin_prism.Prism, game::Game)\n    @ Main.Plugin_prism /sim/Programmieren/SimGame/world/plugins/prism.jl:48\n  [2] (::NeverendingGame.var\"#step_systems!##0#step_systems!##1\"{Game, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:253\n  [3] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [4] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:253\n  [5] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n  [6] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n  [7] top-level scope\n    @ none:1\n  [8] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n  [9] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [10] _start()\n    @ Base ./client.jl:550",
+      "est_minutes": 15.0,
+      "id": 943,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-30T17:10:38.675: plugin prism loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:prism.Prism failed in start! and was switched off",
+      "updated": "2026-11-30T17:10:38.675"
+    },
+    {
+      "created": "2026-11-30T17:10:39.034",
+      "detail": "MethodError: no method matching step!(::Main.Plugin_prism.Prism, ::Game, ::Float64)\nThe function `step!` exists, but no method is defined for this combination of argument types.\n\nClosest candidates are:\n  step!(!Matched::Main.Plugin_leadfreeze.LeadFreeze, ::Any, ::Any)\n   @ Main.Plugin_leadfreeze /sim/Programmieren/SimGame/world/plugins/leadfreeze.jl:68\n  step!(!Matched::Main.Plugin_pitfire.PitFire, ::Any, ::Any)\n   @ Main.Plugin_pitfire /sim/Programmieren/SimGame/world/plugins/pitfire.jl:165\n  step!(!Matched::Main.Plugin_fireflysync.FireflySync, ::Any, ::Any)\n   @ Main.Plugin_fireflysync /sim/Programmieren/SimGame/world/live/plugins/fireflysync.jl:51\n  ...\n\nStacktrace:\n  [1] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [2] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [3] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [4] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [5] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [6] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n  [7] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n  [8] top-level scope\n    @ none:1\n  [9] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [10] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [11] _start()\n    @ Base ./client.jl:550",
+      "est_minutes": 15.0,
+      "id": 944,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-30T17:11:46.718: plugin prism loaded cleanly.\nHappened again at 2026-11-30T17:11:46.854.\nClosed at 2026-11-30T17:12:04.322: plugin prism loaded cleanly.\nHappened again at 2026-11-30T17:12:04.580.\nClosed at 2026-11-30T17:12:26.524: plugin prism loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:prism.Prism failed in step! and was switched off",
+      "updated": "2026-11-30T17:12:26.524"
+    },
+    {
+      "created": "2026-11-30T17:18:46.662",
+      "detail": "live_motion in the sandbox 17:2x s232: Hopscotch jumps 1.18 m in one frame at 0.1 s. Find which plugin sets its position (hop / flight / teleport), smooth it. media/motion/motion.png",
+      "est_minutes": 15.0,
+      "id": 945,
+      "kind": "fix",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Hopscotch snaps 1.18 m in one frame (35 m/s) in live_motion s232",
+      "updated": "2026-11-30T17:18:46.662"
     }
   ]
 }

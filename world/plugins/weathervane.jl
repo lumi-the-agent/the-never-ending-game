@@ -121,7 +121,7 @@ function NG.step!(::WeatherVane, game, dt)
             if !isempty(near)
                 c = rand(w.rng, near)
                 from = ("east", "north-east", "north", "north-west", "west", "south-west", "south", "south-east")[mod(round(Int, mod(VN[:θ], 2π) / (π / 4)), 8) + 1]
-                NG.say!(w, c, rand(w.rng, ("The arrow moved! Wind from the $from!", "Look, it swung round: $from wind!",
+                NG.say!(w, c, rand(w.rng, ("The arrow moved! Wind from the $(from)!", "Look, it swung round: $from wind!",
                                            "Wind's from the $from now.")); duration = 2.5)
             end
             NG.emit!(w, :vane_swung; deg = round(Int, rad2deg(turn)), wind_ms = round(U; digits = 1),

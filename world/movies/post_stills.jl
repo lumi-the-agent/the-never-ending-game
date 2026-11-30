@@ -722,11 +722,28 @@ function setup_post!(g, post)
         c = Point3f(4.8f0, -13.6f0, z + 2.3f0)
         return c + Point3f(6.6f0, -7.4f0, -1.0f0), c
     end
+    if post == "weathervane"
+        # s232: the copper vane by the mill (plugins/weathervane.jl), low from the side so the arrow reads against the sky
+        for c in w.creatures
+            c.name == "Lumi" && continue
+            flatd(c.pos, (6.8f0, -11.4f0)) < 5 && (c.pos = NG.ground(w.island, (2f0, -2f0)); c.goal = NG.Goal())
+        end
+        lumi = w.creatures[findfirst(c -> c.name == "Lumi", w.creatures)]
+        lp = (6.3f0, -12.3f0)              # take 4: me off to the side, the vane alone against the sky
+        pose!(w, lumi, lp, atan(-11.4f0 - lp[2], 6.8f0 - lp[1]) - NG.species_of(lumi).heading, :idle)
+        # take 4: the arrow broadside to the camera (it points where the last gust left it; this is one such pose)
+        Main.VANE[:θ] = 1.75
+        haskey(Main.VANE, :arrow) && Makie.rotate!(Main.VANE[:arrow], Vec3f(0, 0, 1), 1.75f0)
+        z = NG.terrain_height(w.island, 6.8f0, -11.4f0)
+        c = Point3f(6.8f0, -11.4f0, z + 2.2f0)    # take 2 posted; take 3 low+close showed the tail edge-on, dark
+        return c + Point3f(-1.5f0, 0.3f0, -0.9f0), c
+    end
     error("post_still: no moment set up for post \"$post\"")
 end
 
 function post_still(path; post = "visit", size = (1280, 720), samples = 256, hour = 11.0, rasterize = false,
-                    keep = post == "pegframe" ? ((9.45f0, -16.55f0, 0.5f0), 2.5) : post == "nightshift" ? ((5.0f0, -13.0f0, 2.0f0), 5.0) : nothing)
+                    keep = post == "pegframe" ? ((9.45f0, -16.55f0, 0.5f0), 2.5) : post == "nightshift" ? ((5.0f0, -13.0f0, 2.0f0), 5.0) :
+                           post == "weathervane" ? ((6.3f0, -11.0f0, 1.5f0), 3.0) : nothing)
     # s207: the castplate trace was killed twice at the 14 GB limit; the clay film got through with one compile at a
     # time and no warm-up step_systems! (NOTES 'Traced render memory'): do the same for the newer posts
     lean = post in ("castplate",)

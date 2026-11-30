@@ -543,7 +543,7 @@ function ly_sail!(game, dt)
     if playing && !aboard && e_now && !get(LY, :e_was, false) && hypot(lumi.pos[1] - st.P[1], lumi.pos[2] - st.P[2]) < 2.2
         LY[:aboard] = aboard = true
         isdefined(Main, :EXTRA_SOLIDS) && delete!(Main.EXTRA_SOLIDS, "landyacht")
-        NG.say!(w, lumi, "Rigging the sail... (W haul in, S let out, A/D steer, Space hop off; stuck in soft sand? Q calls a friend to push, R by a wheel digs)"; duration = 7.0)
+        NG.say!(w, lumi, "Rigging the sail..."; duration = 2.5)   # s232: controls go to the bottom hint bar (freecam.jl), not across the view
         NG.log_event!(game.log, w.t, :yacht_board)
     end
     LY[:e_was] = e_now

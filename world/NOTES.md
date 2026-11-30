@@ -2252,3 +2252,5 @@ yaw back and forth (a few deg each frame) went straight to the screen: Lumi's bo
 beak 13-16 m/s ('too fast'). Now a first-order low-pass (DRAWN_TAU 0.08 s) capped at DRAWN_TURN. Sandbox
 live_motion 7/7 twice; live had 1 leftover one-off beak/wing snap (other cause: pose/wing, not heading).
 Lesson: any 'small changes pass straight through' threshold is a vibration amplifier; filter, don't gate.
+- s232: the :run runner (up since ~16:00 the day before) fails on `using CCBlade` (not in its loaded env): physics that needs mill.jl/nightshift.jl goes to the clip worker as a `:clip` job with a `f(path; kw...)` entry (physics/dawnrun.jl dawn_clip). run_cart with the drum Drive is ~minutes per simulated second in a session that shares the GPU with a trace: never run it inline.
+- s232: post_still cameras: check what stands between eye and target (the first vane take sat INSIDE the oak SE of it). Low eye looking up puts a small prop against the sky.

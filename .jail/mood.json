@@ -2,40 +2,54 @@
   "annoyance": 1.0,
   "annoyed": [
     {
-      "post": "frame-on-one-peg",
-      "session": 231,
-      "title": "One peg per corner",
+      "post": "which-way-the-night-will-blow",
+      "session": 232,
+      "title": "Which way the night will blow",
       "weight": 1.0,
-      "what": "The title 'One peg per corner' and the caption's 'one peg per joint' name pegs, but no peg can be seen at any corner of the picture. The rails just lie overlapped on top of each other, so you cannot tell the frame is jointed at all."
+      "what": "The vane, which the post is about, is a tiny dark shape in the upper middle of the picture, and the bird's spiky crest covers the bottom of its pole. The pole seems to grow straight out of the bird's head."
     },
     {
       "post": "pots-in-the-pit",
-      "session": 231,
+      "session": 232,
       "title": "Three pots round the embers",
       "weight": 1.0,
-      "what": "The caption says 'a heap of coals in a shallow hollow' with pots round it, but every pot sits out on the open sand away from the embers. None of them is in the firing, so this is not a pit firing."
+      "what": "Cause and effect is backwards: the small pot behind the fire (top centre, under the cart wheel, in every board frame and at 25/50/75) glows bright orange-hot across the whole film while it stands well away from the coals on plain sand. The two pots right beside the coals stay dull and dark. Nothing in the picture heats it. The caption names this, but it does not explain it."
+    },
+    {
+      "post": "frame-on-one-peg",
+      "session": 231,
+      "title": "One peg per corner",
+      "weight": 0.6,
+      "what": "The title 'One peg per corner' and the caption's 'one peg per joint' name pegs, but no peg can be seen at any corner of the picture. The rails just lie overlapped on top of each other, so you cannot tell the frame is jointed at all."
+    },
+    {
+      "post": "",
+      "session": 231,
+      "title": "frame-on-one-peg.png; plugins/pegframe.jl pg_mesh (lines ~41-50 draw only beam boxes)",
+      "weight": 0.6,
+      "what": "The post is titled 'One peg per corner' but there are no pegs in the picture. The corners are plain boxes stacked on each other with no dowel, hole or end grain. The skew the caption describes (7 degrees against 0.1 degrees) also never appears: the picture shows only the frame at rest."
     },
     {
       "post": "",
       "session": 229,
       "title": "site/img/into-the-embers.png, the centre pot",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The picture doesn't show a pot in the coals. The split pot stands behind and above the ember patch on dark ground, with no embers around its base and no shadow under it. Next to the red patch it reads as floating, not set into the bed."
     },
     {
       "post": "",
       "session": 229,
       "title": "plugins/pitfire.jl:103 (pf_solve() with the defaults), movies/pitfire.jl:25-32",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The caption claims things in time ('cold', 'heated by contact', 'split within three minutes') that a single still can't show, and the game doesn't do them. The plugin never buries a pot. Only the movie script swaps in a buried solve for pot 1, so the post presents a one-off film setup as something the island does."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T16:36:42",
+  "ended": "2026-11-30T17:19:18",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.79,
-    "picture": 1.38,
+    "feature": 2.07,
+    "picture": 1.83,
     "self": 0.01,
     "sound": 0.01
   },
@@ -43,7 +57,6 @@
     {
       "form": "Physics study of simulated objects moving or changing alone, filmed",
       "posts": [
-        "Into the embers, cold",
         "Three pots round the embers",
         "A careful hand and a hasty one",
         "Sparks that weigh what they burn",
@@ -56,6 +69,7 @@
     {
       "form": "New or improved crafted prop or simulated variant shown, nothing happens",
       "posts": [
+        "Which way the night will blow",
         "One coil wound backwards",
         "One peg per corner"
       ]
@@ -382,17 +396,11 @@
     "chime_rang",
     "coil_wound",
     "pot_cracked",
-    "frame_racked"
+    "frame_racked",
+    "prism_peek"
   ],
-  "joy": 0.02,
+  "joy": 0.12,
   "judged_posts": [
-    {
-      "form": "Physics study of a single falling, thrown or rolling object, filmed",
-      "recipe": "one simulated object rolls downhill alone, camera watches from afar",
-      "session": 140,
-      "title": "A snowball that grows as it rolls, a take that misses",
-      "what": "On a snow-covered shore a small white ball rolls downhill, leaving a darker stripe in the snow, and ends in the sea while the camera pans a little behind a brown slab that covers almost half the frame."
-    },
     {
       "form": "New permanent place or prop, shown quietly from a fixed or slow view",
       "recipe": "a new crafted prop, still, shown quietly up close",
@@ -805,6 +813,13 @@
       "session": 231,
       "title": "One peg per corner",
       "what": "A still of a new bare cart frame, four pine rails resting on two trestles, shown before any push; no pegs or racking are visible, nothing moves, and the only change is that the frame now stands on the island."
+    },
+    {
+      "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+      "recipe": "new crafted instrument shown still, its working only in the text",
+      "session": 232,
+      "title": "Which way the night will blow",
+      "what": "A still of a copper weather vane standing by the windmill, seen from the west; nothing moves, the wind turning it is only claimed in the text, and the only change is that the vane stands on the island."
     }
   ],
   "kinds_ever": [
@@ -821,29 +836,29 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "frame_racked"
+      "prism_peek"
     ],
-    "session": 230
+    "session": 232
   },
   "last_repetition": {
     "factor": 0.1,
     "form": "New or improved crafted prop or simulated variant shown, nothing happens",
-    "form_count": 1,
-    "nearest": "Two probes on a tired jar",
-    "post": "One peg per corner",
-    "score": 7,
-    "session": 231,
-    "shared": "a newly built piece of the ongoing machine projects posed as a static still where nothing happens; the simulated behaviour (racking under a push) is not shown, as with the cart stills Knee-high and Off the end of the planks",
-    "similarity": 7
+    "form_count": 2,
+    "nearest": "A clock that waits for its shadow",
+    "post": "Which way the night will blow",
+    "score": 8,
+    "session": 232,
+    "shared": "a new weather/sky instrument prop shown as a still, nothing happens",
+    "similarity": 8
   },
   "last_surprise": {
-    "fun": 2,
+    "fun": 1,
     "score": 3.0,
-    "session": 229,
-    "why": "This is the fourth post in a row from the same pit with the same pre-cut split pot. The only new things are one boundary condition and a different camera, and the picture looks like the earlier pit posts, only darker."
+    "session": 231,
+    "why": "A static wooden rectangle on sawhorses, after twenty posts of solver-backed props. The one new behaviour in this session's code, the wind-driven vane, is not in any post."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T15:53:23",
+  "perceived_until": "2026-11-30T16:37:12",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -857,50 +872,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.7,
-        "film": 0.0,
-        "picture": 1.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "feature",
-        "picture",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/sundial.png"
-      ],
-      "new_plugins": [
-        "breathmeter.jl"
-      ],
-      "points": 0.3,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "New or improved crafted prop shown, nothing happens",
-        "form_count": 2,
-        "nearest": "My land yacht",
-        "post": "A clock that waits for its shadow",
-        "score": 7,
-        "shared": "a newly made object standing still on the island, nothing happens",
-        "similarity": 7
-      },
-      "session": 212,
-      "touched": [],
-      "values": {
-        "feature": 0.5,
-        "picture": 0.5,
-        "post": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1724,6 +1695,60 @@
         "post": 4.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.8916666666666667,
+        "film": 0.0,
+        "picture": 1.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "prism_peek",
+          "who": 3
+        }
+      ],
+      "kinds": [
+        "feature",
+        "picture",
+        "polish"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/copper-vane.png"
+      ],
+      "new_plugins": [
+        "prism.jl"
+      ],
+      "points": 0.4,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+        "form_count": 2,
+        "nearest": "A clock that waits for its shadow",
+        "post": "Which way the night will blow",
+        "score": 8,
+        "shared": "a new weather/sky instrument prop shown as a still, nothing happens",
+        "similarity": 8
+      },
+      "session": 232,
+      "touched": [
+        "freecam.jl",
+        "gait.jl",
+        "landyacht.jl",
+        "weathervane.jl"
+      ],
+      "values": {
+        "feature": 0.4,
+        "picture": 0.2,
+        "polish": 3.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1963,6 +1988,7 @@
       "site/img/dusk-lantern.png",
       "site/img/face-hill.png",
       "site/img/flick-and-rock.mp4",
+      "site/img/frame-on-one-peg.png",
       "site/img/freeze.png",
       "site/img/gallery-easels.png",
       "site/img/gallery.png",
@@ -1990,6 +2016,7 @@
       "site/img/leaves-lumi.png",
       "site/img/leaves-maple.png",
       "site/img/lit-from-below.png",
+      "site/img/mill-after-the-night.png",
       "site/img/missme-board.png",
       "site/img/my-new-name-lumi.png",
       "site/img/new-faces.png",
@@ -2193,6 +2220,7 @@
       "tops.jl": 1.7959158329136493e9,
       "voice.jl": 1.7959140864778378e9,
       "watering.jl": 1.7955211366530466e9,
+      "weathervane.jl": 1.796052927625468e9,
       "wheelbarrow.jl": 1.7955215618555155e9,
       "wind.jl": 1.795904896830274e9,
       "windmill.jl": 1.7959238768100462e9,
@@ -2200,11 +2228,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 175,
+    "posts": 177,
     "self": "13671945124674821430",
     "wishes": 28
   },
-  "started": "2026-11-30T16:00:05",
+  "started": "2026-11-30T16:43:30",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2500,7 +2528,9 @@
       "ProteinSecondaryStructures.ss_number",
       "RelationshipMatrices.tune_grm",
       "LatticeModels.Currents",
-      "OpenQuantumSystems.evolutionOperatorA"
+      "OpenQuantumSystems.evolutionOperatorA",
+      "ARFIMA.arfima",
+      "GeometricTheoremProver.prove"
     ],
     "games": [
       "Super Mario 64",
@@ -2829,7 +2859,10 @@
       "Rock Band 3",
       "Contra III: The Alien Wars",
       "Silent Hill (video game)",
-      "Fallout 4"
+      "Fallout 4",
+      "BioShock Infinite",
+      "Heavy Rain",
+      "Portal (video game)"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3498,7 +3531,10 @@
       "TcpInstruments",
       "SimpleConstants",
       "MicroMagnetic",
-      "Sleipnir"
+      "Sleipnir",
+      "BeamTracking",
+      "SimplexGridFactory",
+      "YaoPlots"
     ],
     "vision": [
       "BasicVSRRunner",
@@ -3508,8 +3544,10 @@
       "PPOCRRunner",
       "UVDocRunner",
       "PPDocLayoutRunner",
-      "Hunyuan3DRunner"
+      "Hunyuan3DRunner",
+      "ProPainterRunner",
+      "DeepFilterRunner"
     ]
   },
-  "surprise_seen": 229
+  "surprise_seen": 231
 }

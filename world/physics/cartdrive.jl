@@ -20,11 +20,12 @@ end
 
 The drum on `n` jars in series, each drained of `drain` of what it held first (0.5 A in 5 s steps).
 """
-function Drive(; n = 3, drain = 0.0, gear = 10.0, r_p = 0.015, r_a = 0.04, T0 = 40.0, on = true)
+function Drive(; n = 3, drain = 0.0, gear = 10.0, r_p = 0.015, r_a = 0.04, T0 = 40.0, on = true, js = nothing)
     b = Downhill.Motor.iron_drum_bench(; cells = 6)
     st = Downhill.Motor.State(b; θ0 = 0.3, on)
     belt = Downhill.CartCord.Belt(; r_p, r_a, gear, T0)
-    js = Downhill.jars(n)
+    # s232: `js` = jars from outside (nightshift: each morning's plates, deep-copied per jar)
+    js = js === nothing ? Downhill.jars(n) : js
     for (p, q) in js
         h0 = Downhill.Plante.held(p, q, Downhill.AREA)
         while Downhill.Plante.held(p, q, Downhill.AREA) > (1 - drain) * h0
@@ -66,4 +67,15 @@ function (d::Drive)(t, ms, cart, dt; h = 2e-4)
     τ = F * belt.r_a
     push!(d.log, (; t, I, V = d.V, F, ωa, ωm = st.ω, slip = belt.slipping, held = held_mAh(d), x = fr.p[1], v = fr.v[1]))
     Dict(rear[1] => τ / 2 * a, rear[2] => τ / 2 * a, cart.frame => -τ * a)
+end
+
+"""
+    dawn_jars(night, n = 3)
+
+s232: the cart's `n` jars as the mill left them at dawn (`NightShift.night(day)`; each jar charged like the mill's).
+nightshift.jl loads its own copy of plante.jl, so the plates are rebuilt field by field as Downhill's Plate.
+"""
+function dawn_jars(nt, n = 3)
+    re(p) = Downhill.Plante.Plate((deepcopy(getfield(p, f)) for f in fieldnames(typeof(p)))...)
+    [(re(nt.plates[1]), re(nt.plates[2])) for _ in 1:n]
 end

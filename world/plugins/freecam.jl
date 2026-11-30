@@ -34,6 +34,7 @@ const PICKED = Ref{Any}(nothing)
 const SYNCING = Ref(false)
 
 const HINT = "Free camera:  drag to look  ·  scroll to zoom  ·  W/S fly  ·  A/D turn  ·  R/F up/down"
+const YACHT_HINT = "Land yacht:  W haul in  ·  S let out  ·  A/D steer  ·  Space hop off  ·  stuck? Q friend pushes  ·  R digs"
 const JUMP_HINT = "Free camera:  drag to look round Lumi  ·  scroll to zoom  ·  WASD walks Lumi"
 
 # Jump in with orbit or free: the camera circles Lumi (yaw, pitch above the ground, distance)
@@ -172,8 +173,10 @@ function NG.step!(::FreeCam, game, dt)
     around = game.minigame isa NG.JumpIn ? NG.camera_pick(game) : :follow
     h = get(HUD, :hint, nothing)
     if h !== nothing
-        show = free || around === :free
-        text = around === :free ? JUMP_HINT : HINT
+        # s232 (review 0229): aboard the land yacht its controls sit here at the bottom, not in a bubble mid-view
+        yacht = isdefined(Main, :LANDYACHT) && get(Main.LANDYACHT, :aboard, false) && game.minigame isa NG.JumpIn
+        show = free || around === :free || yacht
+        text = yacht ? YACHT_HINT : around === :free ? JUMP_HINT : HINT
         h.text[] == text || (h.text[] = text)
         h.visible[] == show || (h.visible[] = show)
     end

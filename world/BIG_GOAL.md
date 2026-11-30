@@ -20,7 +20,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
   - [ ] Wind the coil by hand, turn by turn (fieldcoil.md; s226: two winders, real spools; next: 2nd layer, wing crank)
   - [ ] Put the motor together and it turns (motorbench.md; s226: arc shows on ring; next: wing loads the drum)
 - [ ] The motor run backwards: a windmill generator that lights a wire (s220: cranked by hand, the wire glows)
-  - [ ] The night's wind drives the morning cart (nightshift.md; s231: 7 nights solved, calm night = no charge; next: cart spends it)
+  - [ ] The night's wind drives the morning cart (nightshift.md; s232: night jars wired into the drum; next: dawn run distances, stakes)
   - [ ] Land yacht: the cart sails on its own sail, axle dynamo charges the pots; sail it yourself (landyacht.md, #763)
 - [ ] Lead plates in acid that store what the windmill makes (Plante's accumulator: charge, fizz, discharge)
   - [ ] Form the plates the way Plante did (projects/plante.md; hourly swaps hold 0.25 Ah; next: fast plugin, bubbles, swap by wing)
@@ -28,7 +28,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
 - [ ] Wheels, axle and a wooden frame on a plank track and in sand; the friends push it
   - [ ] The plank road on the dune: player lays planks in Jump in, friends push the empty cart (todo #755)
     - [ ] Lay the plank road yourself (planks.md; s222: knots unheard, splits heard; next: tap by wing, cart load)
-  - [ ] Peg the frame by wing (pegframe.md; s230: 1 peg racks 6.9 deg, brace 0.007; next: PrintSim body, wing builds)
+  - [ ] Peg the frame, load the jars by hand (pegframe.md, handload.md; s232: grip = friction, 41 N/pad dry; next: slip test)
   - [ ] Sand fences: the solved wind builds drifts the player shapes into the cart's ramp (projects/wind.md)
 - [ ] The cart: accumulator, motor and switch on the frame; it drives because the parts do, and stops when the charge runs out
   - [ ] The cart drives itself on a long cord (projects/cartcord.md; s180: pale thick cord, retake renders; next: drawn pots = real pots)

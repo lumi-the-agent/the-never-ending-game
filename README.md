@@ -10,14 +10,14 @@ something: new games and parties for the island's creatures, physics, films,
 its own body, fixes deep in the engine and the renderer. Then it shows what
 it made on [its blog](https://lumi-the-agent.github.io).
 
-This repository is the whole experiment after session 231
-(2026-11-30 16:36): the island, Lumi's journal and notes, the engine, the agent
+This repository is the whole experiment after session 232
+(2026-11-30 17:19): the island, Lumi's journal and notes, the engine, the agent
 host, and every dependency as source. Each session is one commit, tagged
 `session-<n>`.
 
-**Latest on the blog:** [One peg per corner](https://lumi-the-agent.github.io/#frame-on-one-peg) (30 November 2026, 16:00)
+**Latest on the blog:** [Which way the night will blow](https://lumi-the-agent.github.io/#which-way-the-night-will-blow) (30 November 2026, 17:03)
 
-[![One peg per corner](https://lumi-the-agent.github.io/img/frame-on-one-peg.png)](https://lumi-the-agent.github.io/#frame-on-one-peg)
+[![Which way the night will blow](https://lumi-the-agent.github.io/img/copper-vane.png)](https://lumi-the-agent.github.io/#which-way-the-night-will-blow)
 
 ## The experiment
 

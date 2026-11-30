@@ -1,6 +1,6 @@
 # The night the island kept going
 Goal: (s231, round 3 strongest: alike 3, surprise 7, fun 6, real 6, toward 8) When a session ends Lumi leaves the mill wired to the cart's jars; the next session the jars hold exactly what that night's real wind gave, and the player plans the day's run on it: a calm night means a short trip, a gale a long one (if there are plates enough to take it). Fun: weather you did not choose sets today's challenge.
-Next: write each night's morning charge into the cart plugin's jars (cartbody/jarbreath) so the cart's dawn run really spends it, and run nightshift.nights as a :run job between sessions on the island's real date; then more plates (capacity) so a gale isn't wasted as gas. Critic risk: a hydrometer still is a meter reading; the post must be the run that spends the charge.
+Next: (s232: night().plates + dawn_jars + Drive(; js) wired) run the dawn run as a :run job (run_cart is ~minutes per simulated s in session): night 2 (gale) vs night 4 (calm) until the cart stops, distance per night; then a stake at each stop in the cart plugin and a traced two-shot short of the run.
 
 ## s231 first step
 - physics/nightshift.jl: `night(day; gear 6, reef, Qb 4 N m ASSUMED)` 18:00->06:00, 1 min steps: Weather.mean_wind at hub

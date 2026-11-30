@@ -77,7 +77,8 @@ function night(day; gear = 6, reef = 1.0, from = 18.0, to = 30.0, dt = 60.0, Qb 
         push!(tr.h, h); push!(tr.U, U); push!(tr.rpm, Ω * 60 / 2π); push!(tr.I, I); push!(tr.gas, gas)
         push!(tr.held, Plante.held(pos, neg, AREA)); push!(tr.coil, Mill.hot_spot(dyn))
     end
-    (; tr, evening, morning = Plante.held(pos, neg, AREA), full = jar.full, Ah_in, gas_l, day, gear, reef)
+    (; tr, evening, morning = Plante.held(pos, neg, AREA), full = jar.full, Ah_in, gas_l, day, gear, reef,
+       plates = (pos, neg))   # s232: the morning jar itself, (positive, negative), for the cart's dawn run
 end
 
 """

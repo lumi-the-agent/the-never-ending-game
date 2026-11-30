@@ -1,0 +1,27 @@
+{
+  "created": "2026-11-30T16:45:40.253",
+  "finished": "2026-11-30T16:52:54.665",
+  "id": "20261130-164540-249-clip",
+  "kind": "clip",
+  "params": {
+    "call": "post_still",
+    "kwargs": {
+      "hour": 17.6,
+      "post": "weathervane",
+      "samples": 128,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "path": "site/img/copper-vane.png",
+    "script": "movies/post_stills.jl"
+  },
+  "result": {
+    "path": "site/img/copper-vane.png",
+    "post": "weathervane"
+  },
+  "seconds": 418.9,
+  "started": "2026-11-30T16:45:55.357",
+  "status": "done"
+}
