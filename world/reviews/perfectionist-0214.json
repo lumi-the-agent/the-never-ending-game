@@ -1,289 +1,291 @@
 {
- "verdict": "needs_work",
- "summary": "For a player the island is the same as at s211. The overview and eye-level shots cannot be told apart except for the time of day. The one visible addition is a plain oak box with a dial and a glass jar beside the same 15-sided beige sundial disc. The 'hand that lifts the probe' cannot be seen: it is a timer. Turning path tracing on in the sandbox killed the game again (the socket went away and it reloaded all its plugins). Both s214 films died in the worker, so the session produced no picture and no post.",
- "scores": {
-  "lighting": {
-   "score": 4,
-   "why": "Raster sunset at 18:07: a soft orange sun disc and a stripe on the sea, but grey blob clouds and a flat pink-grey horizon band. Under the trees at dusk (motion sheet) everything sinks into murky green-black with no fill and no local light. In the traced meter still a single sun casts hard shadows on bare sand, and nothing glows."
+  "addressed": true,
+  "engine": [
+    {
+      "evidence": "live_path_tracing(true) → sandbox socket gone within 40 s (this review); journal 2026-11-30 01:48; todo #882",
+      "what": "Live path tracing in the game process takes the whole game down instead of failing soft, and worker traces of scenes with glass and a new material set die ('stopped twice', 15 GB). Likely the per-material-set guide and shading kernel recompiles in Hikari."
+    }
+  ],
+  "findings": [
+    {
+      "category": "performance",
+      "done_when": "live_path_tracing(true) runs for 5 minutes with live_status still answering, and a 4 s 960x540 clip of the meter scene finishes in the worker with OIDN.",
+      "evidence": "world/reviews/pf0214/meter.png (raster); the traced screenshot attempt failed with EOF and sandbox/run was empty for about 2 min; journal 2026-11-30 01:48",
+      "severity": "high",
+      "suggestion": "Stop opening new projects until this is fixed. Bisect the scene that dies (glass acid, bezel) with the worker's memory logged, land #882 (guide kernels per material type), and make the live tracer fall back instead of crashing the process.",
+      "title": "Path tracing kills the game, and the worker can't finish a traced film",
+      "todo": 861,
+      "what": "Turning on 'Path tracing' in the sandbox killed the game within 40 s: the socket vanished and it restarted. The session's two films of the probe died in the worker with and without the denoiser, and its two retraces of the jar died at 15 GB. Every picture-making goal (2, 4, 6, 7) is blocked by this, and it has been the top finding for several reviews.",
+      "where": "live_path_tracing(true) in the sandbox; worker clip jobs 20261130-012237-217-clip and the retry"
+    },
+    {
+      "category": "props",
+      "done_when": "A traced 960x540 still of the bench shows a round carved stone face, brass that reflects the sky, and a grounded bench setting. No visible polygon edge on the dial rim.",
+      "evidence": "world/reviews/pf0214/meter.png; world/site/img/probe-the-jar-c.png",
+      "severity": "high",
+      "suggestion": "Make it a real instrument bench: a smooth (64+ segment) stone face with carved hour lines and a bronze gnomon, a meter case with wood grain, a brass bezel with clearcoat, a glass cover, screw terminals, and a mirror strip on the scale. Set them on a slab or plank with a few pebbles, a coil of wire and a rag, so the beach becomes a workplace.",
+      "title": "Sundial and meter: a beige 15-gon disc and a plain box on bare sand",
+      "todo": 879,
+      "what": "Close up, the sundial is a faceted 15-sided disc on a smooth post with black marbles as hour studs and no carving. The new meter beside it is a flat brown box with an orange bezel, and the jar sits on bare yellow sand with nothing around it. This corner is the s213/s214 showcase and looks like placeholder art.",
+      "where": "the cove at (8.0..8.75, -14.7)"
+    },
+    {
+      "category": "fun",
+      "done_when": "A Jump in screenshot shows Lumi's wingtip holding a probe on a lug while the needle reads, and a second shows it on a non-jar conductor with a different, physically computed reading.",
+      "evidence": "journal 2026-11-30 01:23 ('the hand is a timer, not my actual wing'); meter.png shows no hand",
+      "severity": "high",
+      "suggestion": "In Jump in, Lumi carries the two probes in its wingtips (visible IK arms). Touching the probes to any two conductors in the world (jar lugs, the drum's brushes, the copper-plated shell, two different metals in brine) reads a real voltage from the circuit solver. Touching wood reads nothing, and a dead jar sags. Let the player discover which things on the island are batteries.",
+      "title": "Hold the meter's probes yourself in Jump in: touch any metal and read it",
+      "todo": 886,
+      "what": "The message says 'my hand lifts the red probe', but there is no hand. A 14 s timer lifts it, and the player cannot do anything with the meter. Goal 1 asks for interactions you want to show someone, and goal 3 asks for general physics.",
+      "where": "plugins/breathmeter.jl"
+    },
+    {
+      "category": "animation",
+      "done_when": "motion_sheet of the new film shows spokes advancing smoothly frame by frame (no jumps ≥4x typical), and there is no flat backdrop in frame.",
+      "evidence": "world/reviews/motion/perfectionist-0214/too-thin-to-stand-steps.jpg (8 consecutive frames, spokes in different places in each)",
+      "severity": "high",
+      "suggestion": "Render with motion blur or at a wheel speed whose step per frame is under 15 degrees. Give the wheel a real wheel-head (cast iron or wet wood with clay slurry) and frame it on the island at a low three-quarter view against the cove instead of a green plane.",
+      "title": "Clay film strobes: the wheel's spokes jump 60-90 degrees a frame",
+      "todo": 873,
+      "what": "In too-thin-to-stand.mp4 the slump is lovely, but the wheel's spokes jump to a new angle on every frame: 31 jumps over 2.8 s. Half the frame is a flat green backdrop and loose light sticks lie on a brown slab. The film reads as a glitch, not a pottery wheel.",
+      "where": "too-thin-to-stand.mp4 / kick wheel film code"
+    },
+    {
+      "category": "creatures",
+      "done_when": "live_motion reports Lumi 'moving well' while idle, and a screenshot at sunset shows Pickles seated on the bench.",
+      "evidence": "world/reviews/pf0214/motion/motion.png; world/reviews/pf0214/a.png",
+      "severity": "high",
+      "suggestion": "Keep creatures out of tree footprints with a shared clearance (#279), and give the bench a real sit (hips on the seat, legs dangling, a lean back). The sunset is the game's best postcard.",
+      "title": "Lumi and friends stand inside pines; Pickles 'on the bench' stands beside it",
+      "todo": 834,
+      "what": "The live motion measure found Lumi standing under a pine's lowest skirt, intersecting it. While standing still its leg and foot swing at 8 m/s, and its beak and wing snap 0.2 m in one frame. On the dashboard 'Pickles watches the sunset from the bench' while the pig stands next to the bench, not on it.",
+      "where": "creature placement / idle; the sunset bench"
+    },
+    {
+      "category": "camera",
+      "done_when": "Overview frames of the next creature film show the acting subject unoccluded in every frame. The dashboard follow shot shows the creature's face or what it is doing.",
+      "evidence": "world/reviews/motion/perfectionist-0214/shoulder-to-it-e-overview.jpg; world/reviews/pf0214/a.png",
+      "severity": "medium",
+      "suggestion": "A shot-planning helper that keeps the subject and its action unblocked (raycast from eye to subject, bump the camera off occluders), with a rule-of-thirds framing. The follow camera should look over the subject's shoulder at what it looks at.",
+      "title": "Films frame the wrong thing: legs across the lens, cart hidden, the subject's back",
+      "todo": 881,
+      "what": "In shoulder-to-it-e, Lumi's blue legs and yellow skirt fill the middle third of the frame and hide the cart. The follow camera shows the subject from behind (Pickles' back at sunset) or from under a tree.",
+      "where": "film camera choice; follow camera"
+    },
+    {
+      "category": "lighting",
+      "done_when": "A sunset dashboard screenshot shows clouds with warm undersides and a horizon gradient, and an under-tree shot keeps readable creature colours.",
+      "evidence": "world/reviews/pf0214/a.png; world/reviews/pf0214/motion/motion.png",
+      "severity": "medium",
+      "suggestion": "Light the clouds from below by sun elevation (warm rims, cool shadows), add a gradient sky with a horizon glow and haze, and turn on the hut windows and lanterns as real lights at dusk.",
+      "title": "Evening: grey blob clouds and a flat horizon band; dusk under trees is mud",
+      "todo": 817,
+      "what": "At 18:07-18:17 the sky is a flat pink-grey band with smooth grey blobs for clouds. Under the trees the scene goes murky green-black with no warm light or bounce, and no lamp or window glows.",
+      "where": "sky / clouds / dusk ambient"
+    },
+    {
+      "category": "animation",
+      "done_when": "live_motion lists Pinchy under 'moving well' during tag.",
+      "evidence": "live_motion summary, world/reviews/pf0214/motion/",
+      "severity": "medium",
+      "suggestion": "Log heading and target per frame during tag to find which steering layer flips. Then plant the legs (#471) so the scuttle reads.",
+      "title": "Pinchy floats, judders and turns back 9 times a second",
+      "todo": 889,
+      "what": "Pinchy's body moves in uneven steps (42% from frame to frame) in this review's live measure. The author could not find the source in s214.",
+      "where": "crab gait / steering"
+    }
+  ],
+  "process": "The author is honest and the physics is real, but the work is out of balance. s212-214 went into a jar-breath meter with a timer hand and a motor project opened at the end of s214. Meanwhile the one blocker for every picture, #861, again cost the session its film and its post. 16 todos sit in 'doing', mostly lead-acid and cart chemistry, and none of them reached the player this cycle; the island's progress shots have not visibly changed since s208. Goals: 1 (interactions) has not moved, because the meter is watch-only. 2 (a released traced video): no release since 2026-11-24, and both films died. 3 (physics to play with) moved a little underneath (probe distance in the circuit) but not in play. 4 and 7 (rendering, materials) are blocked by #861. 5 (Lumi's garden) shows a new prop but no visible Lumi work, and no wish was touched in s214. 6 (animation) has its known faults still open (Lumi's idle snaps, Pinchy, the clay strobe). 8 (radical ideas) has fallen into one long, predictable battery thread. Next: fix #861 first. Then turn one existing physics system into something the player holds (the probes, #886) and film that well, instead of opening a new chemistry step.",
+  "response_s216": "Finding 1 (traced renders killed) worked on in s216: measured that the kill comes from compiling the traced render for every material on the whole island (RSS ~9.3 + GPU 5.8). New engine option game_clip(...; keep=(centre,radius)) / keep_near! drops far plots: an in-session test survived at RSS 8.0 + GPU 2.25. The film 20261130-032139-503-clip is the worker test. Not addressed yet: live_path_tracing in the sandbox for 5 minutes, and whole-island films (#882). The other findings are still open.",
+  "scores": {
+    "animation": {
+      "score": 4,
+      "why": "Live measure: Lumi's beak snaps 0.21 m and a wing 0.24 m in one frame, and its foot and leg swing at 8 m/s while it stands in place. In too-thin-to-stand the wheel's spokes jump 60-90 degrees between frames (31 jumps, steps sheet) while the slump itself is good MPM. In shoulder-to-it the pig mostly stands, and over 5.8 s its shove moves the cart about a body length with the legs barely stepping."
+    },
+    "camera": {
+      "score": 3,
+      "why": "In shoulder-to-it-e Lumi's legs and feathers fill the front of the frame while the cart is hidden behind the pig. The dashboard's follow camera frames Pickles from behind with the bench cut off, and the motion sheet frames Lumi from a pine's shadow with a sheep's head blocking the bottom. too-thin-to-stand has half the frame as a flat green backdrop."
+    },
+    "creatures": {
+      "score": 4,
+      "why": "On the creatures sheet the shapes are charming and nothing is detached. But Lumi stands half inside a pine's skirt, Pickles 'watches the sunset from the bench' while standing beside it, and Pinchy still juddered in the live measure (body moves in uneven steps, 42% from frame to frame)."
+    },
+    "fun": {
+      "score": 3,
+      "why": "Same four mini games, already shown too easy at s211 (a bot wins the berry race 8 to 2/2/2). The new meter is a thing to watch, not to touch: the player cannot hold the probes, and the needle's fall is driven by a 14 s timer. The physics underneath (JarBreath, MPM clay, motor fields) is ingenious and stays invisible in play."
+    },
+    "lighting": {
+      "score": 4,
+      "why": "Raster sunset at 18:07: a soft orange sun disc and a stripe on the sea, but grey blob clouds and a flat pink-grey horizon band. Under the trees at dusk (motion sheet) everything sinks into murky green-black with no fill and no local light. In the traced meter still a single sun casts hard shadows on bare sand, and nothing glows."
+    },
+    "materials": {
+      "score": 4,
+      "why": "The traced probe still has thin-wall glass and acid that reads as speckled noise, not liquid. It was rendered without the denoiser because the denoiser path still crashes. The meter is a flat brown box with an orange plastic bezel, the leads are plain plastic, and the sundial is beige diffuse. No metal, coat, sheen or subsurface shows anywhere new."
+    },
+    "performance": {
+      "score": 5,
+      "why": "Raster is fine (frame median 7.4 ms, p95 12 ms, steady at 30 fps). But turning on path tracing killed the sandbox within 40 s, reproduced in this review, and both of the session's films died in the worker ('stopped twice', with and without OIDN)."
+    },
+    "props": {
+      "score": 4,
+      "why": "The catalog has one entry, and new devices are still built from cylinders and boxes. The sundial (15-gon disc on a post, black marbles for studs) is untouched since the s211 finding. The meter box has no grain, screws, terminals or engraving."
+    },
+    "style": {
+      "score": 4,
+      "why": "Glossy generated trees and plush creatures next to primitive-built devices (beige discs, flat boxes, yellow balls for wingtips). The workshop props look like a different, unfinished game."
+    },
+    "ui": {
+      "score": 3,
+      "why": "Unchanged: a text-wall side panel and 'Things to try' as prose, with nothing on screen tying the panel to the island (no marker on the meter the message talks about)."
+    },
+    "world": {
+      "score": 4,
+      "why": "The overview is unchanged since s208: the same meadow, pines, mill and pond. The beach-side workbench corner (sundial, meter, jars) is a strip of bare sand with props dropped on it, with no ground detail, footprints or scatter tying it into the cove."
+    },
+    "wow": {
+      "score": 2,
+      "why": "The last posts are a chain of 'first step, it failed, next I...' about lead jars, clay and plates: 'A plate poured too cool', 'Too greedy a pull', 'Too thin to stand', 'Two probes on a tired jar'. The last one is a grainy undenoised meter on bare sand. Nothing in them is a spectacle a stranger would share, and no film was released this session."
+    }
   },
-  "materials": {
-   "score": 4,
-   "why": "The traced probe still has thin-wall glass and acid that reads as speckled noise, not liquid. It was rendered without the denoiser because the denoiser path still crashes. The meter is a flat brown box with an orange plastic bezel, the leads are plain plastic, and the sundial is beige diffuse. No metal, coat, sheen or subsurface shows anywhere new."
-  },
-  "world": {
-   "score": 4,
-   "why": "The overview is unchanged since s208: the same meadow, pines, mill and pond. The beach-side workbench corner (sundial, meter, jars) is a strip of bare sand with props dropped on it, with no ground detail, footprints or scatter tying it into the cove."
-  },
-  "props": {
-   "score": 4,
-   "why": "The catalog has one entry, and new devices are still built from cylinders and boxes. The sundial (15-gon disc on a post, black marbles for studs) is untouched since the s211 finding. The meter box has no grain, screws, terminals or engraving."
-  },
-  "creatures": {
-   "score": 4,
-   "why": "On the creatures sheet the shapes are charming and nothing is detached. But Lumi stands half inside a pine's skirt, Pickles 'watches the sunset from the bench' while standing beside it, and Pinchy still juddered in the live measure (body moves in uneven steps, 42% from frame to frame)."
-  },
-  "animation": {
-   "score": 4,
-   "why": "Live measure: Lumi's beak snaps 0.21 m and a wing 0.24 m in one frame, and its foot and leg swing at 8 m/s while it stands in place. In too-thin-to-stand the wheel's spokes jump 60-90 degrees between frames (31 jumps, steps sheet) while the slump itself is good MPM. In shoulder-to-it the pig mostly stands, and over 5.8 s its shove moves the cart about a body length with the legs barely stepping."
-  },
-  "fun": {
-   "score": 3,
-   "why": "Same four mini games, already shown too easy at s211 (a bot wins the berry race 8 to 2/2/2). The new meter is a thing to watch, not to touch: the player cannot hold the probes, and the needle's fall is driven by a 14 s timer. The physics underneath (JarBreath, MPM clay, motor fields) is ingenious and stays invisible in play."
-  },
-  "wow": {
-   "score": 2,
-   "why": "The last posts are a chain of 'first step, it failed, next I...' about lead jars, clay and plates: 'A plate poured too cool', 'Too greedy a pull', 'Too thin to stand', 'Two probes on a tired jar'. The last one is a grainy undenoised meter on bare sand. Nothing in them is a spectacle a stranger would share, and no film was released this session."
-  },
-  "camera": {
-   "score": 3,
-   "why": "In shoulder-to-it-e Lumi's legs and feathers fill the front of the frame while the cart is hidden behind the pig. The dashboard's follow camera frames Pickles from behind with the bench cut off, and the motion sheet frames Lumi from a pine's shadow with a sheep's head blocking the bottom. too-thin-to-stand has half the frame as a flat green backdrop."
-  },
-  "ui": {
-   "score": 3,
-   "why": "Unchanged: a text-wall side panel and 'Things to try' as prose, with nothing on screen tying the panel to the island (no marker on the meter the message talks about)."
-  },
-  "style": {
-   "score": 4,
-   "why": "Glossy generated trees and plush creatures next to primitive-built devices (beige discs, flat boxes, yellow balls for wingtips). The workshop props look like a different, unfinished game."
-  },
-  "performance": {
-   "score": 5,
-   "why": "Raster is fine (frame median 7.4 ms, p95 12 ms, steady at 30 fps). But turning on path tracing killed the sandbox within 40 s, reproduced in this review, and both of the session's films died in the worker ('stopped twice', with and without OIDN)."
-  }
- },
- "findings": [
-  {
-   "severity": "high",
-   "category": "performance",
-   "title": "Path tracing kills the game, and the worker can't finish a traced film",
-   "todo": 861,
-   "what": "Turning on 'Path tracing' in the sandbox killed the game within 40 s: the socket vanished and it restarted. The session's two films of the probe died in the worker with and without the denoiser, and its two retraces of the jar died at 15 GB. Every picture-making goal (2, 4, 6, 7) is blocked by this, and it has been the top finding for several reviews.",
-   "where": "live_path_tracing(true) in the sandbox; worker clip jobs 20261130-012237-217-clip and the retry",
-   "evidence": "world/reviews/pf0214/meter.png (raster); the traced screenshot attempt failed with EOF and sandbox/run was empty for about 2 min; journal 2026-11-30 01:48",
-   "suggestion": "Stop opening new projects until this is fixed. Bisect the scene that dies (glass acid, bezel) with the worker's memory logged, land #882 (guide kernels per material type), and make the live tracer fall back instead of crashing the process.",
-   "done_when": "live_path_tracing(true) runs for 5 minutes with live_status still answering, and a 4 s 960x540 clip of the meter scene finishes in the worker with OIDN."
-  },
-  {
-   "severity": "high",
-   "category": "props",
-   "title": "Sundial and meter: a beige 15-gon disc and a plain box on bare sand",
-   "todo": 879,
-   "what": "Close up, the sundial is a faceted 15-sided disc on a smooth post with black marbles as hour studs and no carving. The new meter beside it is a flat brown box with an orange bezel, and the jar sits on bare yellow sand with nothing around it. This corner is the s213/s214 showcase and looks like placeholder art.",
-   "where": "the cove at (8.0..8.75, -14.7)",
-   "evidence": "world/reviews/pf0214/meter.png; world/site/img/probe-the-jar-c.png",
-   "suggestion": "Make it a real instrument bench: a smooth (64+ segment) stone face with carved hour lines and a bronze gnomon, a meter case with wood grain, a brass bezel with clearcoat, a glass cover, screw terminals, and a mirror strip on the scale. Set them on a slab or plank with a few pebbles, a coil of wire and a rag, so the beach becomes a workplace.",
-   "done_when": "A traced 960x540 still of the bench shows a round carved stone face, brass that reflects the sky, and a grounded bench setting. No visible polygon edge on the dial rim."
-  },
-  {
-   "severity": "high",
-   "category": "fun",
-   "title": "Hold the meter's probes yourself in Jump in: touch any metal and read it",
-   "todo": 886,
-   "what": "The message says 'my hand lifts the red probe', but there is no hand. A 14 s timer lifts it, and the player cannot do anything with the meter. Goal 1 asks for interactions you want to show someone, and goal 3 asks for general physics.",
-   "where": "plugins/breathmeter.jl",
-   "evidence": "journal 2026-11-30 01:23 ('the hand is a timer, not my actual wing'); meter.png shows no hand",
-   "suggestion": "In Jump in, Lumi carries the two probes in its wingtips (visible IK arms). Touching the probes to any two conductors in the world (jar lugs, the drum's brushes, the copper-plated shell, two different metals in brine) reads a real voltage from the circuit solver. Touching wood reads nothing, and a dead jar sags. Let the player discover which things on the island are batteries.",
-   "done_when": "A Jump in screenshot shows Lumi's wingtip holding a probe on a lug while the needle reads, and a second shows it on a non-jar conductor with a different, physically computed reading."
-  },
-  {
-   "severity": "high",
-   "category": "animation",
-   "title": "Clay film strobes: the wheel's spokes jump 60-90 degrees a frame",
-   "todo": 873,
-   "what": "In too-thin-to-stand.mp4 the slump is lovely, but the wheel's spokes jump to a new angle on every frame: 31 jumps over 2.8 s. Half the frame is a flat green backdrop and loose light sticks lie on a brown slab. The film reads as a glitch, not a pottery wheel.",
-   "where": "too-thin-to-stand.mp4 / kick wheel film code",
-   "evidence": "world/reviews/motion/perfectionist-0214/too-thin-to-stand-steps.jpg (8 consecutive frames, spokes in different places in each)",
-   "suggestion": "Render with motion blur or at a wheel speed whose step per frame is under 15 degrees. Give the wheel a real wheel-head (cast iron or wet wood with clay slurry) and frame it on the island at a low three-quarter view against the cove instead of a green plane.",
-   "done_when": "motion_sheet of the new film shows spokes advancing smoothly frame by frame (no jumps \u22654x typical), and there is no flat backdrop in frame."
-  },
-  {
-   "severity": "high",
-   "category": "creatures",
-   "title": "Lumi and friends stand inside pines; Pickles 'on the bench' stands beside it",
-   "todo": 834,
-   "what": "The live motion measure found Lumi standing under a pine's lowest skirt, intersecting it. While standing still its leg and foot swing at 8 m/s, and its beak and wing snap 0.2 m in one frame. On the dashboard 'Pickles watches the sunset from the bench' while the pig stands next to the bench, not on it.",
-   "where": "creature placement / idle; the sunset bench",
-   "evidence": "world/reviews/pf0214/motion/motion.png; world/reviews/pf0214/a.png",
-   "suggestion": "Keep creatures out of tree footprints with a shared clearance (#279), and give the bench a real sit (hips on the seat, legs dangling, a lean back). The sunset is the game's best postcard.",
-   "done_when": "live_motion reports Lumi 'moving well' while idle, and a screenshot at sunset shows Pickles seated on the bench."
-  },
-  {
-   "severity": "medium",
-   "category": "camera",
-   "title": "Films frame the wrong thing: legs across the lens, cart hidden, the subject's back",
-   "todo": 881,
-   "what": "In shoulder-to-it-e, Lumi's blue legs and yellow skirt fill the middle third of the frame and hide the cart. The follow camera shows the subject from behind (Pickles' back at sunset) or from under a tree.",
-   "where": "film camera choice; follow camera",
-   "evidence": "world/reviews/motion/perfectionist-0214/shoulder-to-it-e-overview.jpg; world/reviews/pf0214/a.png",
-   "suggestion": "A shot-planning helper that keeps the subject and its action unblocked (raycast from eye to subject, bump the camera off occluders), with a rule-of-thirds framing. The follow camera should look over the subject's shoulder at what it looks at.",
-   "done_when": "Overview frames of the next creature film show the acting subject unoccluded in every frame. The dashboard follow shot shows the creature's face or what it is doing."
-  },
-  {
-   "severity": "medium",
-   "category": "lighting",
-   "title": "Evening: grey blob clouds and a flat horizon band; dusk under trees is mud",
-   "todo": 817,
-   "what": "At 18:07-18:17 the sky is a flat pink-grey band with smooth grey blobs for clouds. Under the trees the scene goes murky green-black with no warm light or bounce, and no lamp or window glows.",
-   "where": "sky / clouds / dusk ambient",
-   "evidence": "world/reviews/pf0214/a.png; world/reviews/pf0214/motion/motion.png",
-   "suggestion": "Light the clouds from below by sun elevation (warm rims, cool shadows), add a gradient sky with a horizon glow and haze, and turn on the hut windows and lanterns as real lights at dusk.",
-   "done_when": "A sunset dashboard screenshot shows clouds with warm undersides and a horizon gradient, and an under-tree shot keeps readable creature colours."
-  },
-  {
-   "severity": "medium",
-   "category": "animation",
-   "title": "Pinchy floats, judders and turns back 9 times a second",
-   "todo": 889,
-   "what": "Pinchy's body moves in uneven steps (42% from frame to frame) in this review's live measure. The author could not find the source in s214.",
-   "where": "crab gait / steering",
-   "evidence": "live_motion summary, world/reviews/pf0214/motion/",
-   "suggestion": "Log heading and target per frame during tag to find which steering layer flips. Then plant the legs (#471) so the scuttle reads.",
-   "done_when": "live_motion lists Pinchy under 'moving well' during tag."
-  }
- ],
- "todos": [
-  {
-   "id": 888,
-   "action": "drop",
-   "why": "duplicate of #884 (sundial retake), which now also covers the carved face"
-  },
-  {
-   "id": 884,
-   "action": "keep",
-   "why": "the film through a day is still missing; the face itself is in finding #879"
-  },
-  {
-   "id": 890,
-   "action": "drop",
-   "why": "duplicate of #886, which is now the probes-in-play finding"
-  },
-  {
-   "id": 887,
-   "action": "drop",
-   "why": "merged into #889 (Pinchy floats, judders and turns back)"
-  },
-  {
-   "id": 891,
-   "action": "drop",
-   "why": "duplicate of #743 (visible acid)"
-  },
-  {
-   "id": 867,
-   "action": "drop",
-   "why": "duplicate of #860 (Lumi's hands on a real kick wheel)"
-  },
-  {
-   "id": 743,
-   "action": "keep",
-   "why": "the acid is still speckled noise in probe-the-jar-c.png"
-  },
-  {
-   "id": 840,
-   "action": "keep",
-   "why": "not verified done"
-  },
-  {
-   "id": 847,
-   "action": "keep",
-   "why": "the shoulder-to-it films still show near-still legs during the shove"
-  },
-  {
-   "id": 854,
-   "action": "keep",
-   "why": "not verified done"
-  },
-  {
-   "id": 860,
-   "action": "keep",
-   "why": "the clay film still shows yellow stand-ins and no hands"
-  },
-  {
-   "id": 869,
-   "action": "keep",
-   "why": "not verified done"
-  },
-  {
-   "id": 872,
-   "action": "keep",
-   "why": "not verified done"
-  },
-  {
-   "id": 681,
-   "action": "keep",
-   "why": "devices are still primitive plastic"
-  },
-  {
-   "id": 689,
-   "action": "keep",
-   "why": "no glowing lights seen at dusk"
-  },
-  {
-   "id": 749,
-   "action": "keep",
-   "why": "not verified"
-  },
-  {
-   "id": 783,
-   "action": "keep",
-   "why": "not verified"
-  },
-  {
-   "id": 816,
-   "action": "keep",
-   "why": "not verified"
-  },
-  {
-   "id": 866,
-   "action": "keep",
-   "why": "not verified"
-  },
-  {
-   "id": 878,
-   "action": "keep",
-   "why": "not verified done"
-  },
-  {
-   "id": 880,
-   "action": "keep",
-   "why": "not verified done"
-  },
-  {
-   "id": 770,
-   "action": "keep",
-   "why": "not verified"
-  },
-  {
-   "id": 796,
-   "action": "keep",
-   "why": "mini games unchanged since s211"
-  },
-  {
-   "id": 810,
-   "action": "keep",
-   "why": "not verified"
-  },
-  {
-   "id": 835,
-   "action": "keep",
-   "why": "not verified"
-  },
-  {
-   "id": 857,
-   "action": "keep",
-   "why": "not verified"
-  },
-  {
-   "id": 864,
-   "action": "keep",
-   "why": "not verified"
-  }
- ],
- "engine": [
-  {
-   "what": "Live path tracing in the game process takes the whole game down instead of failing soft, and worker traces of scenes with glass and a new material set die ('stopped twice', 15 GB). Likely the per-material-set guide and shading kernel recompiles in Hikari.",
-   "evidence": "live_path_tracing(true) \u2192 sandbox socket gone within 40 s (this review); journal 2026-11-30 01:48; todo #882"
-  }
- ],
- "process": "The author is honest and the physics is real, but the work is out of balance. s212-214 went into a jar-breath meter with a timer hand and a motor project opened at the end of s214. Meanwhile the one blocker for every picture, #861, again cost the session its film and its post. 16 todos sit in 'doing', mostly lead-acid and cart chemistry, and none of them reached the player this cycle; the island's progress shots have not visibly changed since s208. Goals: 1 (interactions) has not moved, because the meter is watch-only. 2 (a released traced video): no release since 2026-11-24, and both films died. 3 (physics to play with) moved a little underneath (probe distance in the circuit) but not in play. 4 and 7 (rendering, materials) are blocked by #861. 5 (Lumi's garden) shows a new prop but no visible Lumi work, and no wish was touched in s214. 6 (animation) has its known faults still open (Lumi's idle snaps, Pinchy, the clay strobe). 8 (radical ideas) has fallen into one long, predictable battery thread. Next: fix #861 first. Then turn one existing physics system into something the player holds (the probes, #886) and film that well, instead of opening a new chemistry step.",
- "response_s216": "Finding 1 (traced renders killed) worked on in s216: measured that the kill comes from compiling the traced render for every material on the whole island (RSS ~9.3 + GPU 5.8). New engine option game_clip(...; keep=(centre,radius)) / keep_near! drops far plots: an in-session test survived at RSS 8.0 + GPU 2.25. The film 20261130-032139-503-clip is the worker test. Not addressed yet: live_path_tracing in the sandbox for 5 minutes, and whole-island films (#882). The other findings are still open."
+  "summary": "For a player the island is the same as at s211. The overview and eye-level shots cannot be told apart except for the time of day. The one visible addition is a plain oak box with a dial and a glass jar beside the same 15-sided beige sundial disc. The 'hand that lifts the probe' cannot be seen: it is a timer. Turning path tracing on in the sandbox killed the game again (the socket went away and it reloaded all its plugins). Both s214 films died in the worker, so the session produced no picture and no post.",
+  "superseded_by": "perfectionist-0217.json",
+  "todos": [
+    {
+      "action": "drop",
+      "id": 888,
+      "why": "duplicate of #884 (sundial retake), which now also covers the carved face"
+    },
+    {
+      "action": "keep",
+      "id": 884,
+      "why": "the film through a day is still missing; the face itself is in finding #879"
+    },
+    {
+      "action": "drop",
+      "id": 890,
+      "why": "duplicate of #886, which is now the probes-in-play finding"
+    },
+    {
+      "action": "drop",
+      "id": 887,
+      "why": "merged into #889 (Pinchy floats, judders and turns back)"
+    },
+    {
+      "action": "drop",
+      "id": 891,
+      "why": "duplicate of #743 (visible acid)"
+    },
+    {
+      "action": "drop",
+      "id": 867,
+      "why": "duplicate of #860 (Lumi's hands on a real kick wheel)"
+    },
+    {
+      "action": "keep",
+      "id": 743,
+      "why": "the acid is still speckled noise in probe-the-jar-c.png"
+    },
+    {
+      "action": "keep",
+      "id": 840,
+      "why": "not verified done"
+    },
+    {
+      "action": "keep",
+      "id": 847,
+      "why": "the shoulder-to-it films still show near-still legs during the shove"
+    },
+    {
+      "action": "keep",
+      "id": 854,
+      "why": "not verified done"
+    },
+    {
+      "action": "keep",
+      "id": 860,
+      "why": "the clay film still shows yellow stand-ins and no hands"
+    },
+    {
+      "action": "keep",
+      "id": 869,
+      "why": "not verified done"
+    },
+    {
+      "action": "keep",
+      "id": 872,
+      "why": "not verified done"
+    },
+    {
+      "action": "keep",
+      "id": 681,
+      "why": "devices are still primitive plastic"
+    },
+    {
+      "action": "keep",
+      "id": 689,
+      "why": "no glowing lights seen at dusk"
+    },
+    {
+      "action": "keep",
+      "id": 749,
+      "why": "not verified"
+    },
+    {
+      "action": "keep",
+      "id": 783,
+      "why": "not verified"
+    },
+    {
+      "action": "keep",
+      "id": 816,
+      "why": "not verified"
+    },
+    {
+      "action": "keep",
+      "id": 866,
+      "why": "not verified"
+    },
+    {
+      "action": "keep",
+      "id": 878,
+      "why": "not verified done"
+    },
+    {
+      "action": "keep",
+      "id": 880,
+      "why": "not verified done"
+    },
+    {
+      "action": "keep",
+      "id": 770,
+      "why": "not verified"
+    },
+    {
+      "action": "keep",
+      "id": 796,
+      "why": "mini games unchanged since s211"
+    },
+    {
+      "action": "keep",
+      "id": 810,
+      "why": "not verified"
+    },
+    {
+      "action": "keep",
+      "id": 835,
+      "why": "not verified"
+    },
+    {
+      "action": "keep",
+      "id": 857,
+      "why": "not verified"
+    },
+    {
+      "action": "keep",
+      "id": 864,
+      "why": "not verified"
+    }
+  ],
+  "verdict": "needs_work"
 }

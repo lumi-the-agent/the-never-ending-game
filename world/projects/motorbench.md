@@ -1,6 +1,6 @@
 # Put the cart's motor together and it turns
 Goal: at the workshop bench the player builds the cart's motor from loose parts (iron yoke, two wound field coils, armature, split copper commutator, carbon brushes), seats each by hand and wires it to the jars; built right it turns, a brush seated off sparks and runs weak, a reversed coil hums and stalls, too few turns spin with no torque. Fun because the motor is a puzzle the physics checks, and the best build is the one that climbs the dune.
-Next: the rocker key: brush angle beta as a live variable. Recover the coil's own torque kt(theta)=drive/commutated(theta,0) from brushes-s216.jls (fill the gap points from the 'turned 60' table), then drive_beta = kt*commutated(theta,beta), ks_beta = ks*|commutated|; key in Jump in turns beta of drum 1, needle and spin answer. (s217: rail moved to open sand (8.05,-15.35), ammeters + copper coils, published; daylight film movies/brushdrums.jl = retake of one-coil-backwards)
+Next: draw drum 1's second coil at its placed angle (copper turns, leads to its ring pair; backwards = crossed leads), HUD lists / , . C at the rail, then film a build started from rest (todo #906) and post it. Then the coil as a PrintSim body Lumi's wing carries, whose pose IS coil_at (in-between angles solved in a :run job). (s218: 5 builds solved + live on C, published)
 
 ## s214: passed the idea critic round 3 (surprise 8, fun 8, real 8, toward 9)
 Critic's risk: commutator as angle table, 'any layout' only one yoke on a fixed grid, wings only standing in. First session must show a bad build really failing as well as a good one turning.
@@ -39,3 +39,16 @@ gives the sign. All 0 = old ideal switch (asserted equal on 400 angles). Good bu
   Next: a bench plugin steps the drum live from these tables (same equations, per frame), brush rocker knob in Jump in,
   three drums from one rest angle filmed (with keep = (bench, 12)), a big current dial per drum so the fall is visible.
 - s216 PUBLISHED plugins/brushdrums.jl: the three builds live on the island (state BRUSHDRUMS[:state] = θ, ω, I). First seconds: right brushes stuck at 30 deg on 2.0 A; turned 60 creeps back to ~20 deg; two coils 162 rpm at 0.77 s, current 1.88 A and falling.
+
+## s218: armature built where you like (Motor2D coil_at / coil_seg / coil_wind)
+Geo gets per-coil placement: coil_at (angle on the drum), coil_seg (where its commutator gaps are soldered), coil_wind
+(+-1). Empty = the old even spacing. Sweep (field arch NIf 300, brushes w .12 gap .06, NI 80/coil, Newton, 12 angles x 5
+builds in 278 s), torque mNm at theta 0..165 step 15 -> physics/data/armature-builds-s218.jls:
+- one coil:                     0, 1.5, 3.6, 10.6, 16.5, 23.6, 39.8, 24.1, 16.1, 11.4, 5.0, 2.0  (dead at 0: flick)
+- two, 90 deg apart:            18.6..39.8 everywhere (starts from anywhere)
+- second crooked at 40 deg:     6.6, 13.3, 22.3, 41.5, 44.7, 40.8, 55.8, 32.1, 19.7, 11.4, 5.0, 5.1: NEVER below 5 > 2 mNm
+                                bearings: starts from anywhere, lumpy, higher peak than the neat build. Surprise.
+- second wound backwards:       -39.8 at 0, + from 45..105, 0 at 135, -24.3 at 165: stalls at ~120-135 (+ to - crossing).
+- second soldered to coil 1's rings: strong 0..120, 0 at 135, -12..-24 after: runs up and stops at ~135 deg every time.
+CAVEAT: this solve gives 39.8 mNm at 90 deg for one coil; the s216 table (brushes-s216.jls drive*80) gives 24.4. Same
+Geo args as I believe s216 used, so s216 had another NIf or solver: compare within ONE table only until found.

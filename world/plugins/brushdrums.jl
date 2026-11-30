@@ -29,7 +29,7 @@ function bd_table(t, θ)
 end
 
 function bd_load!()
-    haskey(BD, :tab) && haskey(BD, :kt) && return
+    haskey(BD, :tab) && haskey(BD, :kt) && haskey(BD, :arm) && return
     d = deserialize(joinpath(@__DIR__, "..", "physics", "data", "brushes-s216.jls"))
     BD[:tab] = (cog = Vector{Float64}(d.cog), drive = Dict(k => Vector{Float64}(v) for (k, v) in d.drive))
     BD[:ks] = Dict(k => Vector{Float64}(v) for (k, v) in d.ks)   # the armature's own pull on the drum, N m per (A-turn)^2
@@ -40,7 +40,24 @@ function bd_load!()
     kr = BD[:ks][BD_BUILDS[1]]; k6 = BD[:ks][BD_BUILDS[2]]
     BD[:kt] = [bd_comm(θ, 0.0) != 0 ? r[i] / bd_comm(θ, 0.0) : s6[i] / bd_comm(θ, BD_BRUSH[2]) for (i, θ) in enumerate(θs)]
     BD[:ks1] = [bd_comm(θ, 0.0) != 0 ? kr[i] : k6[i] for (i, θ) in enumerate(θs)]
+    # s218, 'build the armature where you like': drum 1's second coil placed by hand. Torque per build from the Newton
+    # field solve of Motor2D with Geo(coil_at, coil_seg, coil_wind), N m at NI 80 per coil, θ 0..165 every 15 degrees.
+    a = deserialize(joinpath(@__DIR__, "..", "physics", "data", "armature-builds-s218.jls"))
+    BD[:arm] = Dict(k => v ./ 1000 for (k, v) in a.mNm)
     return
+end
+
+const BD_ARM = ["one coil", "two, 90 deg apart", "second coil crooked at 40 deg", "second coil wound backwards",
+                "second coil soldered to the first's rings"]
+const BD_ARM_SAY = ["One coil, nothing else.", "Second coil a quarter turn round.", "Second coil on crooked, 40 degrees round.",
+                    "Second coil wound the wrong way.", "Second coil soldered to the first coil's rings."]
+const BD_COIL = Makie.Keyboard.c
+const BD_ARM_AT = [0.0, pi / 2, deg2rad(40), pi / 2, pi / 2]      # where each build's second coil sits on the drum
+
+"Interpolate a table of 12 values over half a turn (15-degree steps)."
+function bd_table15(t, θ)
+    x = mod(θ, pi) / deg2rad(15); i = floor(Int, x); f = x - i
+    (1 - f) * t[mod(i, 12) + 1] + f * t[mod(i + 1, 12) + 1]
 end
 
 "Motor2D.commutated for one coil: brushes (half-width 0.12 rad) at β, ring gaps (0.06) at θ: -1, 0 (open) or 1."
@@ -49,6 +66,12 @@ bd_comm(φ, β; w = 0.18) = (ψ = mod(φ - β, 2pi); d = min(ψ, abs(ψ - pi), 2
 "One drum's step: torque from the solved tables, current from the brushes and back-EMF, friction in the bearings."
 function bd_step(name, θ, ω, h)
     tab = BD[:tab]
+    b = get(BD, :arm_build, 0)::Int
+    if name == BD_BUILDS[1] && b > 0                       # s218: drum 1 with the player's second coil (brushes straight)
+        kd = bd_table15(BD[:arm][BD_ARM[b]], θ) / 80       # N m per ampere-turn: the solved torque at NI 80 per coil
+        I = (BD_V - BD_N * kd * ω) / BD_RES                # back-EMF from the same dλ/dθ (energy)
+        return bd_advance(θ, ω, kd * BD_N * I, h, I)
+    end
     if name == BD_BUILDS[1]                                # the rocker drum: brushes at the live angle BD[:beta]
         c = bd_comm(mod(θ, pi), BD[:beta])
         kd = bd_table(BD[:kt], θ) * c
@@ -171,6 +194,16 @@ function bd_ensure!(game)
                  mesh!(sc, halfB; color = RGBf(copper...), name = bd_name("ring"), material = bd_mat(copper, 0.25f0))]
         push!(turning, ps)
     end
+    # s218: drum 1's loose second coil, drawn at the angle the player put it on (hidden while drum 1 has one coil). It lies
+    # over the first coil's turns, 3 mm proud, like a second winding laid on a Siemens drum.
+    c2 = [let m = GeometryBasics.normal_mesh(Rect3f(Point3f(-BD_L / 2 - 0.006f0, -0.008f0, BD_R + 0.001f0), Vec3f(BD_L + 0.012f0, 0.016f0, 0.007f0)))
+              q = Makie.qrotation(Vec3f(1, 0, 0), a)
+              GeometryBasics.normal_mesh(GeometryBasics.Mesh([Point3f(q * Vec3f(v...)) for v in GeometryBasics.coordinates(m)], GeometryBasics.faces(m)))
+          end for a in (0f0, Float32(pi))]
+    p2 = mesh!(sc, merge(c2); color = RGBf(0.78, 0.42, 0.22), name = bd_name("coil2"),
+               material = NG.Hikari.Conductor(ior = (0.27f0, 0.68f0, 1.22f0), extinction = (3.6f0, 2.6f0, 2.3f0), roughness = 0.25f0))
+    p2.visible[] = get(BD, :arm_build, 0) > 1
+    push!(plots, p2); BD[:coil2] = p2
     BD[:plots] = plots; BD[:turning] = turning; BD[:centres] = centres
     BD[:state] = [(BD_TH0, 0.0, 0.0) for _ in 1:3]; BD[:t] = 0.0
     return
@@ -201,6 +234,13 @@ function NG.step!(::BrushDrums, game, dt)
         for p in BD[:turning][k]
             Makie.rotate!(p, q); Makie.translate!(p, Vec3f(c...))
         end
+        if k == 1 && haskey(BD, :coil2)                   # the second coil turns with the drum, at its own place on it
+            b = get(BD, :arm_build, 0)::Int
+            p2 = BD[:coil2]; p2.visible[] = b > 1
+            if b > 1
+                Makie.rotate!(p2, Makie.qrotation(Vec3f(1, 0, 0), Float32(θ + BD_ARM_AT[b]))); Makie.translate!(p2, Vec3f(c...))
+            end
+        end
     end
     BD[:t] = t
     return
@@ -217,7 +257,7 @@ function bd_rocker!(game, dt)
     free = game.minigame === nothing || game.minigame isa NG.JumpIn
     near = me.controlled && free && hypot(me.pos[1] - BD_SPOT[1], me.pos[2] - BD_SPOT[2]) < 1.5
     if near && !get(BD, :told, false)
-        NG.say!(game.world, me, "The left drum sticks. / flicks it, , and . rock its brushes: find where it runs fastest."; duration = 4.0)
+        NG.say!(game.world, me, "The left drum sticks. / flicks it, , and . rock its brushes, C puts a second coil on another way."; duration = 4.0)
         BD[:told] = true
     end
     tinkering = bd_tinker!(game, me)
@@ -230,6 +270,15 @@ function bd_rocker!(game, dt)
         NG.emit!(game.world, :drum_flick; beta = round(Int, rad2deg(β)))
     end
     BD[:flicked] = flick
+    coil = BD_COIL in game.keys_down
+    if coil && !get(BD, :coiled, false) && haskey(BD, :state)   # put the loose coil on another way, drum back to rest
+        b = mod(get(BD, :arm_build, 0) + 1, length(BD_ARM) + 1)
+        BD[:arm_build] = b
+        BD[:state][1] = (BD_TH0, 0.0, 0.0)
+        NG.say!(game.world, me, b == 0 ? "Coil off again: one coil, brushes on the rocker." : BD_ARM_SAY[b]; duration = 3.0)
+        NG.emit!(game.world, :coil_placed; build = b == 0 ? "rocker" : BD_ARM[b])
+    end
+    BD[:coiled] = coil
     d = (BD_MORE in game.keys_down) - (BD_LESS in game.keys_down)
     d == 0 && return
     β2 = clamp(β + d * deg2rad(20) * dt, -pi / 2, pi / 2)

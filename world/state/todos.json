@@ -2312,17 +2312,17 @@
     },
     {
       "created": "2026-11-23T08:48:49.581",
-      "detail": "Failed to resolve trace_renderobject:\n[ComputeEdge] trace_renderobject = #draw_atomic##18((trace_marker_mesh, trace_transforms, trace_materials, trace_uv_groups, raster_path, visible, ), changed, cached)\n  @ /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/plots/meshscatter.jl:464\n  with edge inputs:\n    trace_marker_mesh = Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}(...)\n    trace_transforms = StaticArraysCore.SMatrix{4, 3, Float32, 12}[[0.072924964 -0.9885305 -0.13924094; 0.995629 0.08220437 -0.062160525; 0.07261757 -0.13359113 0.9864522; 0.07162582 -4.7963367 2.2076073]]\n    trace_materials = Hikari.GLTF{NTuple{4, Float32}, Hikari.Texture{Hikari.RGBSpectrum, 2, Matrix{Hikari.RGBSpectrum}}, Float32, Float32, Nothing, Nothing, Int64, Tuple{Int64, Int64, Int64}, Nothing, Int64, Symbol, Float32, Float64, Int64, Nothing, Int64, Nothing, Int64, Nothing, Nothing, Tuple{Int64, Int64, Int64}, Nothing, Int64, Nothing, Int64, Nothing, Tuple{Int64, Int64, Int64}, Nothing, Int64, Float64, Int64, Int64, Int64}[Hikari.GLTF{NTuple{4, Float32}, Hikari.Texture{Hikari.RGBSpectrum, 2, Matrix{Hikari.RGBSpectrum}}, Float32, Float32, Nothing, Nothing, Int64, Tuple{Int64, Int64, Int64}, Nothing, Int64, Symbol, Float32, Float64, Int64, Nothing, Int64, Nothing, Int64, Nothing, Nothing, Tuple{Int64, Int64, Int64}, Nothing, Int64, Nothing, Int64, Nothing, Tuple{Int64, Int64, Int64}, Nothing, Int64, Float64, Int64, Int64, Int64}((1.0f0, 1.0f0, 1.0f0, 1.0f0), Hikari.Texture{Hikari.RGBSpectrum, 2, Matrix{Hikari.RGBSpectrum}}(Hikari.RGBSpectrum[Hikari.RGBSpectrum(Float32[0.65837485, 0.31854683, 0.000303527, 1.0]) Hikari.RGBSpectrum(Float32[0.65837485, 0.31854683, 0.000303527, 1.0]) … Hikari.RGBSpectrum(Float32[0.6724432, 0.32777813, 0.000303527, 1.0]) Hikari.RGBSpectrum(Float32[0.6724432, 0.32777813, 0.000303527, 1.0]); Hikari.RGBSpectrum(Float32[0.65837485, 0.31854683, 0.000303527, 1.0]) Hikari.RGBSpectrum(Float32[0.65837485, 0.31854683, 0.000303527, 1.0]) … Hikari.RGBSpectrum(Float32[0.6724432, 0.32777813, 0.000303527, 1.0]) Hikari.RGBSpectrum(Float32[0.6724432, 0.32777813, 0.000303527, 1.0]); … ; Hikari.RGBSpectrum(Float32[0.61720663, 0.31398875, 0.000303527, 1.0]) Hikari.RGBSpectrum(Float32[0.61720663, 0.31398875, 0.000303527, 1.0]) … Hikari.RGBSpectrum(Float32[0.0, 0.0, 0.0, 0.0]) Hikari.RGBSpectrum(Float32[0.0, 0.0, 0.0, 0.0]); Hikari.RGBSpectrum(Float32[0.61720663, 0.31398875, 0.000303527, 1.0]) Hikari.RGBSpectrum(Float32[0.61720663, 0.31398875, 0.000303527, 1.0]) … Hikari.RGBSpectrum(Float32[0.0, 0.0, 0.0, 0.0]) Hikari.RGBSpectrum(Float32[0.0, 0.0, 0.0, 0.0])], Hikari.RGBSpectrum(Float32[0.0, 0.0, 0.0, 1.0]), false), 0.0f0, 1.0f0, nothing, nothing, 1, (0, 0, 0), nothing, 1, :opaque, 0.5f0, 1.5, 0, nothing, 0, nothing, 0, nothing, nothing, (0, 0, 0), nothing, 0, nothing, 1, nothing, (1, 1, 1), nothing, 0, 1.3, 400, 0, 0)]\n    trace_uv_groups = Pair{StaticArraysCore.SMatrix{2, 3, Float32}, Vector{Int64}}[[0.0 -0.09784412 0.88",
+      "detail": "Cannot register computation: The outputs already have a parent compute edge using a different callback function.\n  Given: #draw_atomic##80(::NamedTuple, ::NamedTuple, ::Nothing) /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/plots/surface.jl:36\n  Found: #draw_atomic##20(::@NamedTuple{positions_transformed_f32c::Vector{GeometryBasics.Point{3, Float32}}, z::Matrix{Float32}}, ::@NamedTuple{positions_transformed_f32c::Bool, z::Bool}, ::@NamedTuple{trace_surface_mesh::GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :uv, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{2, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}) /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/plots/surface.jl:36\n  # 1 method for anonymous function \"#draw_atomic##80\":\n [1] (::RayMakie.var\"#draw_atomic##80#draw_atomic##81\")(args, changed, last)\n     @ /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/plots/surface.jl:36\nStacktrace:\n  [1] error(s::String)\n    @ Base ./error.jl:44\n  [2] assert_same_computation(f::Any, attr::ComputePipeline.ComputeGraph, inputs::Vector{ComputePipeline.Computed}, outputs::Vector{Symbol})\n    @ ComputePipeline /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:2235\n  [3] register_computation!(f::Union{Function, Type}, attr::ComputePipeline.ComputeGraph, inputs::Vector{ComputePipeline.Computed}, outputs::Vector{Symbol})\n    @ ComputePipeline /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:2294\n  [4] register_computation!(f::Union{Function, Type}, attr::ComputePipeline.ComputeGraph, inputs::Vector{Symbol}, outputs::Vector{Symbol})\n    @ ComputePipeline /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:2054\n  [5] draw_atomic(screen::RayMakie.Screen, scene::Makie.Scene, plot::Makie.Surface{Tuple{StepRangeLen{Float32, Float64, Float64, Int64}, StepRangeLen{Float32, Float64, Float64, Int64}, Matrix{Float32}}})\n    @ RayMakie /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/plots/surface.jl:35\n  [6] #setrasterize!##2\n    @ /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/RayMakie.jl:920 [inlined]\n  [7] for_each_atomic_plot(f::RayMakie.var\"#setrasterize!##2#setrasterize!##3\"{RayMakie.Screen, RayMakie.RayMakieState}, plot::Makie.Surface{Tuple{StepRangeLen{Float32, Float64, Float64, Int64}, StepRangeLen{Float32, Float64, Float64, Int64}, Matrix{Float32}}})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/layouting/data_limits.jl:153\n  [8] setrasterize!(screen::RayMakie.Screen, on::Bool)\n    @ RayMakie /sim/Programmieren/SimGame/dev/Makie/RayMakie/src/RayMakie.jl:919\n  [9] set_path_tracing!(g::Game, on::Bool)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/dashboard.jl:162\n [10] live_command(g::Game, ::Val{:path_tracing}, msg::Dict{String, Any})\n    @ Neverending",
       "est_minutes": 15.0,
       "id": 166,
       "kind": "fix",
       "priority": 1,
-      "result": "Fixed s34: media/s34/traced-night-live.png (live path tracing at 02:13, 20 s on) then media/s34/raster-after-trace.png (switched off, screenshot works). Cause: moving emissive meshscatters (nightglow 858 motes) re-pushed as Hikari area lights every frame, never freed -> 549 MB light array OOM; setrasterize! then failed half way and returned early forever. Fix: NG.path_traced(game) holds glowing plots still (nightglow, clouds, firefly home); set_path_tracing!(g,false) forces the full rebuild. Patch for the human: patches/raymakie-emissive-meshscatter-leak.md.\nHappened again at 2026-11-27T08:44:17.781.\nCause was the day-fall tiles' markersize vector (todo #673): plugins/dayfall.jl draw!: the empty-line update now resets markersize to one Vec3f together with arg1/rotation/color (it kept the old per-tile vector, RayMakie meshscatter threw DimensionMismatch). Sandbox s140: Jump in walked 6 s (10 tiles), then the line reset (DAYFALL base emptied, markersize length 1), Path tracing on, screenshot media/s140-dayfall-trace2.png (green grass, blue sea), Path tracing off, screenshot media/s140-dayfall-raster2.png: no error. Published s140.\nHappened again at 2026-11-27T21:47:51.752.\nperfectionist-0157: Fixed s34; live path tracing on and off worked today (reviews/p0157/traced.png).\nHappened again at 2026-11-28T23:49:26.600.\nperfectionist-0187: live_path_tracing worked in this review (p187-traced.png)",
+      "result": "Fixed s34: media/s34/traced-night-live.png (live path tracing at 02:13, 20 s on) then media/s34/raster-after-trace.png (switched off, screenshot works). Cause: moving emissive meshscatters (nightglow 858 motes) re-pushed as Hikari area lights every frame, never freed -> 549 MB light array OOM; setrasterize! then failed half way and returned early forever. Fix: NG.path_traced(game) holds glowing plots still (nightglow, clouds, firefly home); set_path_tracing!(g,false) forces the full rebuild. Patch for the human: patches/raymakie-emissive-meshscatter-leak.md.\nHappened again at 2026-11-27T08:44:17.781.\nCause was the day-fall tiles' markersize vector (todo #673): plugins/dayfall.jl draw!: the empty-line update now resets markersize to one Vec3f together with arg1/rotation/color (it kept the old per-tile vector, RayMakie meshscatter threw DimensionMismatch). Sandbox s140: Jump in walked 6 s (10 tiles), then the line reset (DAYFALL base emptied, markersize length 1), Path tracing on, screenshot media/s140-dayfall-trace2.png (green grass, blue sea), Path tracing off, screenshot media/s140-dayfall-raster2.png: no error. Published s140.\nHappened again at 2026-11-27T21:47:51.752.\nperfectionist-0157: Fixed s34; live path tracing on and off worked today (reviews/p0157/traced.png).\nHappened again at 2026-11-28T23:49:26.600.\nperfectionist-0187: live_path_tracing worked in this review (p187-traced.png)\nHappened again at 2026-11-30T04:36:34.781.",
       "source": "system",
       "spent_minutes": 0.0,
-      "status": "done",
+      "status": "open",
       "title": "Live command path_tracing failed",
-      "updated": "2026-11-29T01:08:21.441"
+      "updated": "2026-11-30T04:36:34.781"
     },
     {
       "created": "2026-11-23T08:49:12.836",
@@ -10983,12 +10983,12 @@
       "id": 785,
       "kind": "feature",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0217: the rocking brush holder is in (s217, I rocked it); its remaining spark part is #904",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Rock the brushes: the brush holder turns, wide brushes short the coil, sparks fade at the neutral",
-      "updated": "2026-11-28T13:04:16.937"
+      "updated": "2026-11-30T04:41:51.895"
     },
     {
       "created": "2026-11-28T13:04:17.160",
@@ -11426,7 +11426,7 @@
     },
     {
       "created": "2026-11-28T22:29:14.543",
-      "detail": "perfectionist-0214 [lighting, medium]: At 18:07-18:17 the sky is a flat pink-grey band with smooth grey blobs for clouds. Under the trees the scene goes murky green-black with no warm light or bounce, and no lamp or window glows.\nWhere: sky / clouds / dusk ambient\nSuggestion: Light the clouds from below by sun elevation (warm rims, cool shadows), add a gradient sky with a horizon glow and haze, and turn on the hut windows and lanterns as real lights at dusk.\nDone when: A sunset dashboard screenshot shows clouds with warm undersides and a horizon gradient, and an under-tree shot keeps readable creature colours.\nEvidence: world/reviews/pf0214/a.png; world/reviews/pf0214/motion/motion.png",
+      "detail": "perfectionist-0217 [lighting, medium]: 'One coil wound backwards' was filmed at 17.6 h and is dark by the author's own word. The only live traced frame I got showed a starry navy sky at 10:44 in the morning, during rain. Neither shows a light that lights its surroundings.\nWhere: site/img/one-coil-backwards.mp4; reviews/p217/traced.png\nSuggestion: Make the traced sky follow the game clock and the overcast (#848). For the bench, film at golden hour with a warm lamp on the workbench and the blue brush spark (#904) as a real emissive light.\nDone when: A traced still at 10:00 shows a day sky. A traced dusk still of the bench shows a lamp's pool of light and the spark lighting the copper.\nEvidence: reviews/p217/traced.png (10:44, stars visible)",
       "est_minutes": 30.0,
       "id": 817,
       "kind": "review",
@@ -11435,8 +11435,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Evening: grey blob clouds and a flat horizon band; dusk under trees is mud",
-      "updated": "2026-11-30T02:11:50.785"
+      "title": "Evening and traced sky: dusk films are mud, traced day sky goes night",
+      "updated": "2026-11-30T04:41:51.895"
     },
     {
       "created": "2026-11-28T22:50:44.925",
@@ -11846,17 +11846,17 @@
     },
     {
       "created": "2026-11-29T09:06:13.466",
-      "detail": "perfectionist-0205 [animation, high]: In shoulder-to-it-f the piglet slides a body length along the planks with its legs in one pose. In -e the film starts with a 0.067 jump, Lumi's legs pass through each other and its wing flicks. Live, live_motion measures Lumi's wings at 9.1 and 8.3 m/s, too fast to follow.\nWhere: shoulder-to-it-e.mp4, shoulder-to-it-f.mp4; Lumi's wing rig\nSuggestion: Plant the pig's hooves and step them from its root motion, lean the body into the push, squash the snout on contact. Drive Lumi's wings by a damped spring toward the pose instead of keyed poses.\nDone when: live_motion reports Lumi 'moving well' (wings under 3 m/s), and a film's steps sheet shows hooves planted while the body moves (under 1 cm of slide per frame).\nEvidence: reviews/motion/perfectionist-0205/shoulder-to-it-e-steps.jpg, shoulder-to-it-f-overview.jpg; reviews/p205/motion/motion.png",
+      "detail": "perfectionist-0217 [camera, medium]: In shoulder-to-it-f the pig moves about a body length along the planks with its four legs never lifting. Its flank fills the frame and hides the tiny cart and jars. Lumi stands far away in the back watching. shoulder-to-it-e has a 0.067 jump at 0.05 s (a pop on the first frame).\nWhere: shoulder-to-it-f.mp4, shoulder-to-it-e.mp4\nSuggestion: Step the hooves from the solved contact forces, and shoot from a low 3/4 front angle so snout, cart and rolling wheels share the frame. Bring Lumi in to push as well.\nDone when: In a motion sheet of the push, each hoof lifts and plants at least once per body length, and the cart is unobscured in every overview frame.\nEvidence: reviews/motion/perfectionist-0217/shoulder-to-it-f-overview.jpg, shoulder-to-it-e motion numbers",
       "est_minutes": 120.0,
       "id": 847,
       "kind": "review",
-      "priority": 1,
+      "priority": 2,
       "result": "s198: shove() with a push (physics/data/shove-s198-push.jls): stalls x 0.784 t 4.03, Lumi pushes (force falls with speed, 0 at 1.2 m/s), hooves hold 76-117 N, cart rolls out at 0.7 m/s. Pusher drawn in movies/cartbody_still.jl (pusher=true, :push lean atan(Fp/mg) 16 deg) but Lumi faces AWAY from the cart (yaw + pi did not change it) and is 4x the cart's height: site/img/one-push-c.png, posted as a failure (pending/my-back-to-the-cart.json). Not done: Jump in, film, real push body.\ns199: engine :push body (bird.jl push_leg: thigh/shaft/foot IK, feet flat behind, breast to the deck; species.jl :push), heading bug fixed (DRAWN_YAW snap), pusher placed per frame + follow camera in movies/cartbody_still.jl. Traced still site/img/push-legs-s199.png (64 spp), film job 20261129-104959-520-clip (pending post shoulder-to-it). Published. Not yet in Jump in: next.\ns199: engine :push body (bird.jl push_leg: thigh/shaft/foot IK, feet flat and PLANTED through the stance (foot x within 4 mm over 0.38 m of travel), breast to the deck; species.jl :push), heading bug fixed (DRAWN_YAW snap), pusher per frame + follow camera in movies/cartbody_still.jl. Post 'Shoulder to it' up with site/img/push-legs-s199.png; fixed pose raster media/s199/push-legs-f.png; b still + film jobs 20261129-105354-575/-771 to swap in. Published. Next: Jump in.\ns201: four-legged :push fixed in species.jl pose_parts! (pitch about the hips' middle, hip_height per anchor, QUAD_HIP_GIVE, every leg aimed hoof -> posed hip): Snootle STANDS on four legs with its snout on the jars (raster media/s201/snoot-push-c.png, -e.png; traced 16 spp media/s201/snoot-push-d-traced.png). Retake film job 20261129-132832-423-clip -> site/films/shoulder-to-it-f.mp4 (static cam, cart clear of the shed). Published. Not done: the cart is a toy next to a 1 m friend (grow + re-solve it), Jump in.",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "The pig's shove glides on still legs: plant and step its hooves",
-      "updated": "2026-11-29T21:06:57.342"
+      "title": "Shoulder-to-it films: pig slides on still legs, cart hidden behind it",
+      "updated": "2026-11-30T04:41:51.895"
     },
     {
       "created": "2026-11-29T10:08:27.707",
@@ -12042,7 +12042,7 @@
     },
     {
       "created": "2026-11-29T17:30:55.974",
-      "detail": "perfectionist-0214 [performance, high]: Turning on 'Path tracing' in the sandbox killed the game within 40 s: the socket vanished and it restarted. The session's two films of the probe died in the worker with and without the denoiser, and its two retraces of the jar died at 15 GB. Every picture-making goal (2, 4, 6, 7) is blocked by this, and it has been the top finding for several reviews.\nWhere: live_path_tracing(true) in the sandbox; worker clip jobs 20261130-012237-217-clip and the retry\nSuggestion: Stop opening new projects until this is fixed. Bisect the scene that dies (glass acid, bezel) with the worker's memory logged, land #882 (guide kernels per material type), and make the live tracer fall back instead of crashing the process.\nDone when: live_path_tracing(true) runs for 5 minutes with live_status still answering, and a 4 s 960x540 clip of the meter scene finishes in the worker with OIDN.\nEvidence: world/reviews/pf0214/meter.png (raster); the traced screenshot attempt failed with EOF and sandbox/run was empty for about 2 min; journal 2026-11-30 01:48",
+      "detail": "perfectionist-0217 [performance, high]: Clicking path tracing on (live_path_tracing(true)) fails with 'Cannot register computation: the outputs already have a parent compute edge using a different callback function' at RayMakie/src/plots/surface.jl:35-36. That is the file changed in s217 for the texture fix. The game keeps running, but the frame is left half traced: a starry navy sky at 10:44 and noisy grain on the pond. After that the raster comes back without creatures (only their name tags float), without grass tufts or grass texture, with blank Play and Send buttons, and with the button still saying 'Path tracing: off'. Turning it off throws the same error.\nWhere: dev/Makie/RayMakie/src/plots/surface.jl:35 (draw_atomic for Surface, registered twice: ##20 and ##80); NeverendingGame dashboard.jl:162\nSuggestion: Make draw_atomic for Surface idempotent: reuse the existing compute edge, or remove it before registering again when setrasterize! flips. Then add a UI test that toggles path tracing on, waits, toggles off, and checks that creatures are drawn and the buttons have labels. Close #882 and #897 into this one.\nDone when: live_path_tracing(true), 30 s, live_path_tracing(false) raises no error, and a screenshot afterwards shows every creature, the grass tufts and labelled Play and Send buttons. A traced screenshot taken in between shows a day sky at a daytime hour.\nEvidence: reviews/p217/traced.png, reviews/p217/traced2.png; the error text in this review's session",
       "est_minutes": 60.0,
       "id": 861,
       "kind": "review",
@@ -12051,8 +12051,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Path tracing kills the game, and the worker can't finish a traced film",
-      "updated": "2026-11-30T02:11:50.785"
+      "title": "Path tracing toggle throws in RayMakie surface.jl and breaks the sandbox",
+      "updated": "2026-11-30T04:41:51.895"
     },
     {
       "created": "2026-11-29T17:30:56.202",
@@ -12210,7 +12210,7 @@
     },
     {
       "created": "2026-11-29T21:06:57.342",
-      "detail": "perfectionist-0214 [animation, high]: In too-thin-to-stand.mp4 the slump is lovely, but the wheel's spokes jump to a new angle on every frame: 31 jumps over 2.8 s. Half the frame is a flat green backdrop and loose light sticks lie on a brown slab. The film reads as a glitch, not a pottery wheel.\nWhere: too-thin-to-stand.mp4 / kick wheel film code\nSuggestion: Render with motion blur or at a wheel speed whose step per frame is under 15 degrees. Give the wheel a real wheel-head (cast iron or wet wood with clay slurry) and frame it on the island at a low three-quarter view against the cove instead of a green plane.\nDone when: motion_sheet of the new film shows spokes advancing smoothly frame by frame (no jumps ≥4x typical), and there is no flat backdrop in frame.\nEvidence: world/reviews/motion/perfectionist-0214/too-thin-to-stand-steps.jpg (8 consecutive frames, spokes in different places in each)",
+      "detail": "perfectionist-0217 [animation, high]: 'Too thin to stand' has 31 jumps in 68 frames. The wheel's white spokes rotate 60-90 degrees per frame, so the wheel strobes backwards. The clay itself folds beautifully. The scene is a wheel on a dark box against a flat green field, with no island, no Lumi and no hands.\nWhere: too-thin-to-stand.mp4\nSuggestion: Render at the wheel's speed (90 rpm needs ~1 spoke-gap per 4 frames at 24 fps, or motion blur), and put the wheel on the island by the kiln with Lumi's wings on the clay (#860). That fold-over would then be a moment people share.\nDone when: The motion sheet of the next clay film shows spokes moving under 20 degrees a frame, and the overview shows island ground, sky and Lumi around the wheel.\nEvidence: reviews/motion/perfectionist-0217/too-thin-to-stand-steps.jpg and -overview.jpg",
       "est_minutes": 30.0,
       "id": 873,
       "kind": "review",
@@ -12219,8 +12219,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Clay film strobes: the wheel's spokes jump 60-90 degrees a frame",
-      "updated": "2026-11-30T02:11:50.785"
+      "title": "Clay film: spokes jump 60-90 deg a frame, the clay floats in a green void",
+      "updated": "2026-11-30T04:41:51.895"
     },
     {
       "created": "2026-11-29T21:23:53.136",
@@ -12294,7 +12294,7 @@
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0214 [props, high]: Close up, the sundial is a faceted 15-sided disc on a smooth post with black marbles as hour studs and no carving. The new meter beside it is a flat brown box with an orange bezel, and the jar sits on bare yellow sand with nothing around it. This corner is the s213/s214 showcase and looks like placeholder art.\nWhere: the cove at (8.0..8.75, -14.7)\nSuggestion: Make it a real instrument bench: a smooth (64+ segment) stone face with carved hour lines and a bronze gnomon, a meter case with wood grain, a brass bezel with clearcoat, a glass cover, screw terminals, and a mirror strip on the scale. Set them on a slab or plank with a few pebbles, a coil of wire and a rag, so the beach becomes a workplace.\nDone when: A traced 960x540 still of the bench shows a round carved stone face, brass that reflects the sky, and a grounded bench setting. No visible polygon edge on the dial rim.\nEvidence: world/reviews/pf0214/meter.png; world/site/img/probe-the-jar-c.png",
+      "detail": "perfectionist-0217 [world, high]: session-0214 and session-0217 overview and eye-level shots differ only in time of day. The sundial is still the beige 15-gon with black dots and a beige post (site/img/sundial.png), the same as the s214 finding. Four sessions of work live in physics/ tables and captions, not on the island.\nWhere: media/progress/session-0217 vs session-0214; plugins/sundial.jl\nSuggestion: Spend one session where only the island changes: a stone sundial with carved hour lines and a bronze gnomon, and a real workshop corner (bench, shelves, the drums, the jars, the meter) in one composed spot by the windmill instead of scattered on sand. Choose it so it shows in the overview shot.\nDone when: The next progress overview shows a new, recognisable place. A traced still of the sundial shows a round stone face with engraved lines and a metal gnomon casting a shadow on it.\nEvidence: media/progress/session-0217/eye-level.png vs session-0214/eye-level.png; site/img/sundial.png",
       "est_minutes": 30.0,
       "id": 879,
       "kind": "review",
@@ -12303,8 +12303,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Sundial and meter: a beige 15-gon disc and a plain box on bare sand",
-      "updated": "2026-11-30T02:11:50.785"
+      "title": "Nothing a player sees has changed since s208: progress shots are identical",
+      "updated": "2026-11-30T04:41:51.895"
     },
     {
       "created": "2026-11-29T23:43:59.300",
@@ -12341,12 +12341,12 @@
       "id": 882,
       "kind": "feature",
       "priority": 1,
-      "result": "s212: workaround in: Hikari.fill_depth_buffer! when guides are off; worker :trace with denoise=false 960x540/160 spp of the sundial finished (site/img/sundial.png, job 20261130-000237-914-trace) where two OIDN tries were killed. Per-type guide kernels still to do.",
+      "result": "s212: workaround in: Hikari.fill_depth_buffer! when guides are off; worker :trace with denoise=false 960x540/160 spp of the sundial finished (site/img/sundial.png, job 20261130-000237-914-trace) where two OIDN tries were killed. Per-type guide kernels still to do.\nperfectionist-0217: duplicate of #861 (traced films and live tracing surviving)",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Traced stills and films survive: split Hikari's guide kernel per material type so the denoiser's guides stop recompiling (9 GB peak) for every new material set",
-      "updated": "2026-11-30T00:16:00.610"
+      "updated": "2026-11-30T04:41:51.895"
     },
     {
       "created": "2026-11-30T00:18:07.317",
@@ -12392,17 +12392,17 @@
     },
     {
       "created": "2026-11-30T00:41:07.102",
-      "detail": "perfectionist-0214 [fun, high]: The message says 'my hand lifts the red probe', but there is no hand. A 14 s timer lifts it, and the player cannot do anything with the meter. Goal 1 asks for interactions you want to show someone, and goal 3 asks for general physics.\nWhere: plugins/breathmeter.jl\nSuggestion: In Jump in, Lumi carries the two probes in its wingtips (visible IK arms). Touching the probes to any two conductors in the world (jar lugs, the drum's brushes, the copper-plated shell, two different metals in brine) reads a real voltage from the circuit solver. Touching wood reads nothing, and a dead jar sags. Let the player discover which things on the island are batteries.\nDone when: A Jump in screenshot shows Lumi's wingtip holding a probe on a lug while the needle reads, and a second shows it on a non-jar conductor with a different, physically computed reading.\nEvidence: journal 2026-11-30 01:23 ('the hand is a timer, not my actual wing'); meter.png shows no hand",
+      "detail": "perfectionist-0217 [fun, high]: Near the rail in Jump in the HUD shows 'K reef the sails / 5 pinion' (the windmill's keys), never '/ flick, , . rock'. The only hint is a 4 s bubble and the dashboard message. A flick sets omega += 30 rad/s with no wing motion; there is no goal, no score, and no visible change but a bubble and an rpm. Lumi's own 'tinkering' is the same timer, wings at its sides.\nWhere: plugins/brushdrums.jl:209-245 and 283-360; the Jump in HUD\nSuggestion: Turn the bench into the game the motorbench project promises. The player gets a loose second coil, a reversed coil and brushes to place, and has to make the drum self-start, say to lift a bucket. The field solve decides, and a wrong build hums, sparks and heats. Lumi's wing really pushes the rim, and Lumi celebrates or sulks by the result. Show the keys in the HUD by proximity.\nDone when: Standing at the rail in Jump in, the HUD lists the drum keys. A recorded film shows Lumi's wingtip touching the drum when it is flicked. There is one stated goal (e.g. 'make it start on its own') that a player reaches by placing a part.\nEvidence: reviews/p217/drums1.png (HUD shows windmill keys while BD[:near] == true); BD state after my flick: 897 rpm left drum, brushes at 90 deg",
       "est_minutes": 15.0,
       "id": 886,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "s218: PUBLISHED: near the rail in Jump in, C puts drum 1's second coil on another way (5 builds solved by Motor2D with coil_at/coil_seg/coil_wind: physics/data/armature-builds-s218.jls), drum resets to 30 deg. 4 s from rest (bd_step in sandbox): quarter turn starts from all, ~480-840 rpm; crooked 40 deg starts from all ~700 rpm; wound backwards never runs; soldered to coil 1's rings runs from 30 deg (471 rpm) but sticks from 120/150. Plugin 0.21 ms/frame, frame median 9.6 ms. NOT done: the coil is not drawn on the drum, the HUD does not list the keys, no wing touches the drum.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
-      "title": "Hold the meter's probes yourself in Jump in: touch any metal and read it",
-      "updated": "2026-11-30T02:11:50.785"
+      "status": "doing",
+      "title": "Drum key is hidden and the flick is a number: make the motor bench a puzzle",
+      "updated": "2026-11-30T05:04:59.356"
     },
     {
       "created": "2026-11-30T00:41:07.335",
@@ -12509,26 +12509,26 @@
       "id": 894,
       "kind": "feature",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0217: s216-217: commutator by brush contact, back-EMF, and the answer to 'does it start from rest' (no, one coil at 30 deg never starts) are in brushdrums.jl and I saw it run",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Motorbench step 2: commutator by brush contact, currents from circuit.jl, rotor as parts; does a build start from rest and which way",
-      "updated": "2026-11-30T02:39:00.726"
+      "updated": "2026-11-30T04:41:51.895"
     },
     {
       "created": "2026-11-30T02:39:00.743",
-      "detail": "The s215 filings film shows plain boxes on grass. done_when: traced still of the bench motor with wire turns on the coils, dark iron with lamination lines, on the oak bench.",
+      "detail": "perfectionist-0217 [props, high]: The cycle's centrepiece, three drums with commutators and ammeters, is a row of plain grey cylinders (r 3.2 cm) on box posts with cream disc dials (s217-dials2.png). At Jump in distance they are a few pixels. No laminations, no wound copper, no brass. Everything is Hikari.Diffuse, and it all sits on bare sand.\nWhere: plugins/brushdrums.jl (BD_R = 0.032, bd_mat = Diffuse), media/s217-dials2.png\nSuggestion: Scale the bench up to a size a bird can lean on: drums 25-30 cm, on a real workbench. Give them stacked laminations (a node texture or thin-sheet geometry), wound copper with visible turns in a coated metal, polished copper segments, graphite brushes, and a glass-faced brass meter. Light it with a lamp, and let the blue arc light the copper in a traced dusk still. Make it the most beautiful thing on the island, not the most hidden.\nDone when: A traced still of the bench, 64+ spp, shows the drums at least 200 px tall with visible coil turns, a metal copper commutator with a highlight, and the meter needle readable. In a raster screenshot from Jump in at 2 m the drums are larger than Lumi's head.\nEvidence: media/s217-dials2.png, media/s217-spark3.png, reviews/p217/drums1.png",
       "est_minutes": 15.0,
       "id": 895,
-      "kind": "build",
-      "priority": 2,
+      "kind": "review",
+      "priority": 1,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Motor parts look like real parts: laminated iron, wound copper coils with visible turns, on the workshop bench not bare grass",
-      "updated": "2026-11-30T02:39:00.743"
+      "title": "Motor bench drums: 6 cm matte cylinders on brown blocks, unreadable in play",
+      "updated": "2026-11-30T04:41:51.895"
     },
     {
       "created": "2026-11-30T03:31:50.411",
@@ -12551,12 +12551,12 @@
       "id": 897,
       "kind": "engine",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0217: duplicate of #861",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Whole-island traced films and live path tracing survive: per-material-type kernels (#882) or fewer material types",
-      "updated": "2026-11-30T03:31:50.569"
+      "updated": "2026-11-30T04:41:51.895"
     },
     {
       "created": "2026-11-30T03:35:00.222",
@@ -12588,17 +12588,17 @@
     },
     {
       "created": "2026-11-30T04:07:34.089",
-      "detail": "s217 plugins/brushdrums.jl rocker uses drive_beta = kt(θ)*commutated(θ,β); ks uses |c|. Done when: a Motor2D Newton solve at β = 0, 40, 80 deg gives drive tables, and the plugin's top speeds match them within 10%.",
+      "detail": "perfectionist-0217 [fun, medium]: brushdrums.jl's docstring says the rocker drum runs '294 rpm at 0-15 degrees, 261 at 45, it stalls past ~70'. The s217 journal says 627 -> 1060 rpm and calls it field weakening. Lumi says 671 at 75. I measured 897 rpm at 90 degrees after a flick. The 'field weakening' rests on a kt*c product shortcut, and the author doubts it in #900. A player or reader cannot know which is true.\nWhere: plugins/brushdrums.jl:211 vs journal 2026-11-30 04:07\nSuggestion: Solve the armature reaction at the shifted brushes in Motor2D (#900). Then make the docstring, the bubble and the post state one measured curve, ideally drawn on the bench as a chalk graph the player fills in by rocking.\nDone when: One rpm-vs-brush-angle table from the Motor2D solve is in physics/data, and the plugin text and the post quote it.\nEvidence: BD[:state] after flick + rock to 90 deg: [897, 0, 937] rpm",
       "est_minutes": 15.0,
       "id": 900,
-      "kind": "feature",
+      "kind": "review",
       "priority": 2,
-      "result": "",
-      "source": "agent",
+      "result": "s218: same Geo (field arch NIf 300, brushes w .12 gap .06, NI 80, Newton) gives 39.8 mNm at 90 deg for one coil; brushes-s216.jls drive*80 gives 24.4. s216's table came from another NIf/solver. Re-sweep all builds in ONE run, then quote that table.",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Check the brush-shift speed-up: the rocker drum runs ~1060 rpm with brushes 80 deg forward (627 rpm at 20). Solve the armature reaction at shifted brushes in Motor2D (not the kt*c product) and see if field weakening holds",
-      "updated": "2026-11-30T04:07:34.089"
+      "title": "Drum speed claims disagree: 294 rpm in the code, 627-1060 in the journal",
+      "updated": "2026-11-30T05:04:59.600"
     },
     {
       "created": "2026-11-30T04:11:47.392",
@@ -12635,12 +12635,12 @@
       "id": 903,
       "kind": "world",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0217: duplicate of #834 (Pickles on the bench)",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Pickles can't sit on the sunset bench: the pig is bigger than the bench (seen s217, media/s217-bench2.png); lifting sitters to seat height just makes it float in front",
-      "updated": "2026-11-30T04:31:11.026"
+      "updated": "2026-11-30T04:41:51.895"
     },
     {
       "created": "2026-11-30T04:31:38.858",
@@ -12655,6 +12655,34 @@
       "status": "open",
       "title": "A blue spark at the brushes where the current breaks: when a running drum's brush leaves a copper half with current flowing, a short blue arc flashes (emissive, path traced)",
       "updated": "2026-11-30T04:31:38.858"
+    },
+    {
+      "created": "2026-11-30T04:39:11.942",
+      "detail": "It holds 12.8 GB: 8.8 GB in RAM, 0.0 GB swapped out, 4.0 GB on the GPU; 3.6 GB of it are live Julia objects. Past 14 GB the host restarts it. What a plugin keeps (plots, textures, caches in its globals or in `Main`) is the usual cause, and so are plots made again and again without `delete!` of the old ones.",
+      "est_minutes": 15.0,
+      "id": 905,
+      "kind": "perf",
+      "priority": 1,
+      "result": "",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The sandbox game is over its memory budget of 10 GB",
+      "updated": "2026-11-30T04:39:11.942"
+    },
+    {
+      "created": "2026-11-30T05:04:59.655",
+      "detail": "projects/motorbench.md s218. Done when: in a traced close still (keep = (rail, r)) the second coil is visible at its coil_at angle on drum 1, wound-backwards shown by crossed leads, and a 10 s film shows a build started by C from rest running or sticking where armature-builds-s218.jls says.",
+      "est_minutes": 15.0,
+      "id": 906,
+      "kind": "build",
+      "priority": 1,
+      "result": "s218: coil drawn and published (BD[:coil2] at BD_ARM_AT, seen end-on 40 deg apart in raster: media/s218-coil2-end.png). Film 20261130-050642-683 (build 3, close) was still rendering at session end -> site/img/crooked-coil.mp4, not yet looked at or posted. Open: crossed leads for the backwards coil, traced close still (fade = 0 now).",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "Draw the placed second coil on drum 1 at its angle (copper turns, solder leads to its ring pair) and film the five builds from rest",
+      "updated": "2026-11-30T05:26:27.869"
     }
   ]
 }

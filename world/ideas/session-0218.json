@@ -1,0 +1,17 @@
+{"ideas": [
+{"title": "Weigh the motor with a friction band",
+ "goal": "Before the motor goes on the cart, the player tests it the way engineers did in 1880: wrap a leather band round the running drum, tighten its screw a turn at a time, and read the pull on a spring balance and the rpm. Tighter brakes it harder; the player hunts for the turn where the motor gives most power, and learns if it can lift the cart up the dune before ever building the cart.",
+ "toward": "The cart climbs the dune only if its motor's torque times the gear ratio beats the slope's pull: this measures the real motor against that number, live, and tells which winding and gear the cart needs.",
+ "idea": "A Prony brake: the band's friction is the capstan law T1 = T2 e^(mu theta) with mu of leather on iron; the screw sets T2 through a real spring; the brake torque goes into the same drum ODE as the motor's commutated torque and back-EMF, so the drum slows, the ammeter rises and the band heats (friction power into its thermal mass, smoke past a temperature). The spring balance needle reads the real arm force. Points torque x speed fill a chart chalked on a slate on the bench by Lumi as the player reads them; the dune's required torque is a line chalked across it.",
+ "form": "New physical tool at the rail, played in Jump in (keys on the HUD); a traced film of the band tightening, the drum slowing, the needle and the chalk curve growing."},
+{"title": "Crank it: the drum pushes back and the jar fills",
+ "goal": "The player grabs a crank on the drum and turns it. With the circuit open it spins free; closed onto a lead jar, the crank goes heavy and the jar's needle creeps up. The player feels, in how fast Lumi can turn it, how much work a charge is, and how many turns of wind the cart will need.",
+ "toward": "The motor run backwards: the generator the windmill drives and the regenerative brake on the dune, tested by hand on the real drum and the real jar.",
+ "idea": "Lumi's wing applies a torque limited by its strength (not a speed); the drum's back-EMF from the Motor2D table drives current into the jar through the circuit solver (jar EMF and internal resistance), and that current's torque fights the wing in the same ODE, so cranking slows. A small carbon lamp across the brushes as the alternative load: filament as a thermal mass with R(T), its glow from its temperature as blackbody emission in Hikari. Turns counted; coulombs into the jar summed.",
+ "form": "Crank part + Lumi's wing on it in Jump in; traced film at dusk: crank, the lamp brightening, the crank slowing."},
+{"title": "Build the armature where you like: crooked coils work crooked",
+ "goal": "The armature is loose parts: an iron core, coils, commutator segments. The player puts them on freely, no slots: a coil 90 degrees round starts the drum, one at 40 degrees starts it weakly, one wound the wrong way fights the other. The fun is finding out why your build runs worse than the next one.",
+ "toward": "'Put the parts together right and it runs because the simulation makes it run': the cart's motor becomes parts, any arrangement answered by the field solve.",
+ "idea": "Each placed coil's angle and the segment it is soldered to are read from the PrintSim bodies; Motor2D solves the field for that geometry (iron included) and gives each coil's torque against angle; the drum runs on their sum. Reversed winding flips the sign by itself.",
+ "form": "Bench build in Jump in with Lumi's wing carrying parts; film of three builds side by side running."}
+]}

@@ -77,6 +77,21 @@ Base.@kwdef struct Geo
     brush::Float64 = 0.0
     brush_w::Float64 = 0.0
     gap::Float64 = 0.0
+    # s218 (motorbench: build the armature where you like): coils placed by hand. coil_at[k] = coil k's angle on the
+    # drum (rad, its first side's offset from θ), coil_seg[k] = where the two copper half rings it is soldered to have
+    # their gaps (rad, on the drum), coil_wind[k] = +1 or -1 (wound the other way). Empty = `coils` spread evenly over
+    # a half turn, each soldered to its own pair, all wound alike (what the solver did before).
+    coil_at::Vector{Float64} = Float64[]
+    coil_seg::Vector{Float64} = Float64[]
+    coil_wind::Vector{Int} = Int[]
+end
+
+"Number of rotor coils, and coil k's (angle offset, commutator gap offset, winding sign)."
+ncoils(g) = isempty(g.coil_at) ? g.coils : length(g.coil_at)
+function coilplace(g, k)
+    isempty(g.coil_at) && return ((k - 1) * pi / g.coils, (k - 1) * pi / g.coils, 1)
+    a = g.coil_at[k]
+    (a, isempty(g.coil_seg) ? a : g.coil_seg[k], isempty(g.coil_wind) ? 1 : g.coil_wind[k])
 end
 
 """
@@ -86,9 +101,10 @@ the same back. Returns [(position, sign)].
 """
 function sides(g, θ)
     out = Tuple{NTuple{2,Float64},Int}[]
-    for k in 1:g.coils
-        φ = θ + (k - 1) * pi / g.coils
-        sk = commutated(g, φ)
+    for k in 1:ncoils(g)
+        a, c, w = coilplace(g, k)
+        φ = θ + a
+        sk = w * commutated(g, θ + c)
         push!(out, ((g.rs * sin(φ), -g.rs * cos(φ)), sk), ((-g.rs * sin(φ), g.rs * cos(φ)), -sk))
     end
     out

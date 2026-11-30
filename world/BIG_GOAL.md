@@ -18,7 +18,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
 - [ ] The bench motor runs on four clay pots, turning the potter's wheel
 - [ ] An iron-cored wound stator (electromagnet): the motor gets strong enough for a wheel
   - [ ] Iron filings show the stator's field (projects/filings.md; s208: filings on the FEM field, leak below the poles; next: close the arch)
-  - [ ] Put the motor together and it turns (motorbench.md; s217: rocker key + ammeters live; next: PrintSim armature)
+  - [ ] Put the motor together and it turns (motorbench.md; s218: coils placed anywhere solved; next: place by wing live)
 - [ ] The motor run backwards: a windmill generator that lights a wire
   - [ ] The night's wind drives the morning cart (projects/windmill.md; s190: wheel, pinion, drum, jar drawn; next: a load draws the jar)
   - [ ] Land yacht: the cart sails on its own sail, axle dynamo charges the pots; sail it yourself (landyacht.md, #763)

@@ -6,7 +6,7 @@ const NG = NeverendingGame
 const BDF_SPOT = (8.05f0, -15.35f0)
 
 function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, height = 540, fps = 24, seconds = 10.0,
-                         hour = 14.0, keep_radius = 5)
+                         hour = 14.0, keep_radius = 5, build = 0, close = false, fade = 0.3)
     ENV["MANTLE_COMPILE_TASKS"] = "1"
     s = BDF_SPOT
     G = Ref(0f0)
@@ -21,20 +21,27 @@ function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, hei
             hypot(c.pos[1] - s[1], c.pos[2] - s[2]) < 3 && (c.pos = NG.ground(w.island, (s[1] + 12f0, s[2] - 10f0)); c.goal = NG.Goal())
         end
         isdefined(Main, :BRUSHDRUMS) && haskey(Main.BRUSHDRUMS, :t) && (Main.BRUSHDRUMS[:t] = 7.9)   # let go right as the film starts
+        isdefined(Main, :BRUSHDRUMS) && (Main.BRUSHDRUMS[:arm_build] = build)   # s218: drum 1's second coil as the player put it
     end
     shot = function (gm, rig, t)
         u = Float32(clamp(t / seconds, 0, 1)); u = u * u * (3 - 2u)
         gz = G[]
         rig.mode = :fixed
+        if close                                                # s218: drum 1 alone, its two coils big in frame
+            x = s[1] - 0.33f0
+            rig.eye = Point3f(x - 0.16f0 + 0.04f0u, s[2] - 0.30f0, gz + 0.30f0)
+            rig.target = Point3f(x + 0.01f0, s[2] + 0.02f0, gz + 0.19f0)
+            return nothing
+        end
         rig.eye = Point3f(s[1] + 0.10f0 - 0.06f0u, s[2] - 0.78f0 + 0.2f0u, gz + 0.40f0 - 0.06f0u)
         rig.target = Point3f(s[1], s[2] + 0.03f0, gz + 0.17f0)
         return nothing
     end
     keep = keep_radius === nothing ? nothing : ((s[1], s[2], 1f0), keep_radius)
     res = NG.game_clip(path; size = (width, height), seconds, fps, samples, hour, warmup = 0.3, rasterize,
-                       rig = NG.CameraRig(; mode = :fixed), setup, shot, fade = 0.3, keep)
+                       rig = NG.CameraRig(; mode = :fixed), setup, shot, fade, keep)
     return merge(res, (; path))
 end
 
 brushdrums_still(path; t = 2.0, samples = 64, width = 960, height = 540, kw...) =
-    brushdrums_clip(path; seconds = t, samples, width, height, fps = 1, kw...)
+    brushdrums_clip(path; seconds = t, samples, width, height, fps = 1, fade = 0, kw...)   # s218: a fade blacks every frame of a 2-frame still
