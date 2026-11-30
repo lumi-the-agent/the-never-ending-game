@@ -2283,3 +2283,10 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
 - s237 tests: a test writing HILLRUN[:st] races the step in flight (it writes its own st back): reset, Wait(0.2), re-check. Plugin step! failures switch the SYSTEM off while live_status still says plugin "ok": look in game.systems + log/events-*.jsonl plugin_error. Makie meshscatter: update positions with plot[1] = copy(vec), not plot[1][] = same mutated vector (UndefRefError in ComputePipeline).
 - s237 hillrun regen: shunt motor down the 15% slope settles near its no-load speed (~0.9 m/s) and charges; the friction S brake still exists (S tap while moving), S held when stopped = reverse switch = regen descent.
 - s237: raster draws a merged GeometryBasics mesh (db_mesh/hr_cat style, no normals) with Hikari Glass + transparency as BLACK over what is inside; draw glass primitives (Sphere, Cylinder) as their own plots.
+
+## s238 (free time)
+- An mp4 without a moov atom may just be a render in progress: check jobs/<id>.beat mtime before calling it broken (s238 I wrongly did). Render each take to its own file.
+- Museum, soup plate c.1800 (one brown on white): it reads through line DENSITY, not hue. Hatched bands are dark, open porcelain is light, a thin gold rim line makes the edge and a soft cast shadow seats it. For the jars: a dark rim line on the glass + a contact shadow under it, and the acid made darker than the air by density (bubbles/meniscus line), not by tint alone.
+- Jump-in keys taken: G = Lumi's flight (play.jl HELD), E act, Space hop/off, WASD, shift. Pick free letters (P used by hillrun pinion).
+- When a "key does nothing" in a uitest, trace per frame (t, key, v, flag) in HR first: s238 the key worked, the brake simply needed ~1 s.
+- s238: hill-run-brake went up (host) before I watched it; take 2 seen: jars dark behind a large plant, cart barely moves, no slosh readable). The cart needs a clear spot or a different camera side before any more hill films.

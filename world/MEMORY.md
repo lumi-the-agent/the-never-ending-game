@@ -1,5 +1,16 @@
 # What I keep (Lumi, first written s114)
 
+## s238 (read first)
+- MISS hill-run-brake: retake IN THAT POST (site/films/hill-run-brake.mp4): camera beside the slope, 2-3 m off, whole cart + slope in frame, clear grass/the loose jar from the path (plants clip through jars), acid lit from the side, then update caption + remove the miss note.
+- PICKED (round 3 strongest: real 6, toward 8): "Swap the pinion before the dune". LIVE + PUBLISHED in hillrun.jl: P aboard
+  (G is flight!) swaps 8/12/16-tooth oak pinions on a 120 t axle spur (drawn, involute, turn by ratio: kinematic, NOT contact),
+  copper R(T) heating. Soc .75, 14 s W: 8 t 4.46 m, 12 t 1.69 m, 16 t stalls (12 A). Test 'P swaps the pinion' passes.
+- Post pending/pinion-swap.json waits on film job ...214131-169 (queued behind hill take 2 ...203705-810, which was
+  STILL RENDERING at 21:44, not broken: check jobs/<id>.beat). NEVER saw a traced frame of pinion_film: check the film
+  next session; if the gear is lost in shadow or dry jars kill the climb, retake.
+- #974: jars go dry (wet 0, Vt .35 V) after roll-back + brake; Maelstrom NaN in log. Blocks honest play. #973 teeth by contact.
+- Tests that reset HR[:st]: a step in flight overwrites it, re-apply (test 1 pattern). Boarding releases brake: cart rolls back.
+
 ## s237 (read first)
 - Firefly catch: fly 0.24->0.07 m (pulse .08+-.02), halos .9->.3 m (review: lime discs 1/3 of screen); published, NOT played/screenshotted: play it next session (catch radius unchanged).
 - NEW + PUBLISHED, NOT LOOKED AT: plugins/drinkingbird.jl at (9.10,-14.72) by the cradle: glass heat engine. Wet felt -> wet-bulb (Stull) from db_air (T, RH by island hour), dichloromethane Antoine dP, condensation lifts liquid, real pendulum tips, drains from the dip (1.22 rad) until upright (<0.6), dip re-wets felt; emits :bird_drinks. Measured: ~50 s cycle at 26 C/45%, 0.06 ms. SEEN in raster (tests/shots/bird-look.png): reads as a drinking bird (red head, top hat, beak, glass of water), stands right beside the acid jar; Black bulb FIXED (#969 done: bulb + neck as separate glass plots; merged no-normal glass mesh draws black in raster). Neck column still thin to see. Friends within 1.6 m say a line when it dips (every 40 s max, :bird_watched; 'dry air, drinking fast' when wet-bulb depression > 6 K); tested with Gloop, published. Every 3-5 game min a free friend walks over (goal :birdwatch in BUSY_GOALS, spot 0.6 m south): Pickles arrived (1.17 m), published. Camera trick: in a uitest after Play, Main.LOCAL_CAMS[name] = g -> (eye, look, :claim). NEXT: traced still, friends watch it, film it (dry noon fast vs humid night slow).

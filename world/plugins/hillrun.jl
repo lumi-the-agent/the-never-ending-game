@@ -29,7 +29,66 @@ const HR_EMF = 2.05                 # V per lead-acid cell
 const HR_RJ = 0.04                  # ohm, one jar's internal resistance with its whole plate wet (0.03 m2 pair)
 const HR_KM = 0.08                  # V s/rad = N m/A, the drum motor's constant
 const HR_RA = 0.35                  # ohm, armature + brushes
-const HR_GEAR = 10.0
+# s238: the gear is a choice. Lumi carved three oak pinions for the motor shaft; they mesh a 120-tooth spur on the
+# rear axle, so the ratio is 120/N (kinematics of meshed teeth; the contact-solved mesh is still projects/gears.md).
+const HR_SPUR = 120
+const HR_PINIONS = (8, 12, 16)
+hr_gear() = HR_SPUR / get(HR, :pinion, 12)
+const HR_MOD = 0.0013                     # m, module: the spur 15.6 cm across, inside the 20 cm wheel
+const HR_GY = -0.255f0                    # gear plane, outboard of the camera-side rear wheel
+hr_gc(N) = Point3f(-0.24f0, HR_GY, Float32(HR_RW + HR_MOD * (HR_SPUR + N) / 2))   # pinion centre: motor slid on its slot
+# involute spur profile + extrusion (copied from physics/gears.jl, s211, so the plugin needs no PrintSim)
+module HRGears
+using GeometryBasics
+involute(a) = tan(a) - a
+
+"Closed CCW profile (2-D points) of an involute spur gear, `N` teeth, module `m`, tooth 1 centred on angle `phase`."
+function profile(N, m; alpha = deg2rad(20), phase = 0.0, nf = 6)
+    r = m * N / 2; rb = r * cos(alpha); ra = r + m; rf = r - 1.25m
+    psi = pi / (2N)                                            # half tooth thickness at the pitch circle, as an angle
+    half(ρ) = psi + involute(alpha) - involute(acos(min(1.0, rb / ρ)))
+    ρs = range(max(rb, rf + 1e-6), ra; length = nf)
+    pts = Point2d[]
+    for k in 0:N-1
+        φ = phase + 2pi * k / N
+        rb > rf && push!(pts, Point2d(rf * cos(φ - half(rb)), rf * sin(φ - half(rb))))
+        for ρ in ρs;          push!(pts, Point2d(ρ * cos(φ - half(ρ)), ρ * sin(φ - half(ρ)))); end
+        for ρ in reverse(ρs); push!(pts, Point2d(ρ * cos(φ + half(ρ)), ρ * sin(φ + half(ρ)))); end
+        rb > rf && push!(pts, Point2d(rf * cos(φ + half(rb)), rf * sin(φ + half(rb))))
+        push!(pts, Point2d(rf * cos(φ + pi / N), rf * sin(φ + pi / N)))   # root between teeth
+    end
+    pts
+end
+
+"The profile extruded along z (centre `c`, thickness `w`, `nz` layers so the flanks carry vertices across), caps fanned."
+function extrude(c, prof, w; nz = 4)
+    n = length(prof)
+    pts = Point3d[]
+    for j in 0:nz, p in prof
+        push!(pts, Point3d(c[1] + p[1], c[2] + p[2], c[3] - w / 2 + w * j / nz))
+    end
+    lo = length(pts) + 1; push!(pts, Point3d(c[1], c[2], c[3] - w / 2))
+    hi = length(pts) + 1; push!(pts, Point3d(c[1], c[2], c[3] + w / 2))
+    id(j, k) = j * n + k
+    fcs = GLTriangleFace[]
+    for j in 0:nz-1, k in 1:n
+        k2 = k % n + 1
+        push!(fcs, GLTriangleFace(id(j, k), id(j, k2), id(j + 1, k2)), GLTriangleFace(id(j, k), id(j + 1, k2), id(j + 1, k)))
+    end
+    for k in 1:n
+        k2 = k % n + 1
+        push!(fcs, GLTriangleFace(hi, id(nz, k), id(nz, k2)), GLTriangleFace(lo, id(0, k2), id(0, k)))
+    end
+    GeometryBasics.Mesh(pts, fcs)
+end
+end
+hr_gearmesh(N; phase = 0.0) = (m = HRGears.extrude((0.0, 0.0, 0.0), HRGears.profile(N, HR_MOD; phase), 0.012; nz = 1);
+    GeometryBasics.Mesh(Point3f.(GeometryBasics.coordinates(m)), GeometryBasics.faces(m)))
+# copper heats: R = R20 (1 + 0.00393 (T - 20)). Armature ~0.45 kg copper (c 385 J/kg K), field coil ~0.6 kg;
+# both shed heat to air at ~0.6 W/K (still air, a palm-sized wound surface). A stalled motor warms ~0.5 K/s.
+const HR_ALPHA = 0.00393; const HR_CA = 0.45 * 385; const HR_CF = 0.6 * 385; const HR_HA = 0.6
+hr_Ra() = HR_RA * (1 + HR_ALPHA * (get(HR, :Ta, 26.0) - 20))
+hr_Rf() = HR_RF * (1 + HR_ALPHA * (get(HR, :Tf, 26.0) - 20))
 const HR_BRAKE = 0.45               # oak block on the rims: mu 0.45 of the rear wheels' share of the weight
 const HR_NT = 48; const HR_NR = 10
 
@@ -152,6 +211,15 @@ function hr_place!(game, st)
     # the wheels turn about their axle (the cart's y) by the distance over the radius
     qw = Makie.qrotation(Vec3f(0, 1, 0), Float32(st.d / HR_RW)) * Makie.qrotation(Vec3f(1, 0, 0), Float32(pi / 2))
     for p in HR[:wheels]; Makie.update!(p; rotation = fill(qw, 4)); end
+    if haskey(HR, :spur)                       # the spur turns with the axle, the pinion the other way, 120/N as fast
+        Makie.update!(HR[:spur]; rotation = [qw])
+        N = get(HR, :pinion, 12); q0 = Makie.qrotation(Vec3f(1, 0, 0), Float32(pi / 2))
+        qp = Makie.qrotation(Vec3f(0, 1, 0), Float32(-st.d / HR_RW * HR_SPUR / N)) * q0
+        for (i, n) in enumerate(HR_PINIONS)
+            HR[:pins][i].visible[] = n == N; HR[:mots][i].visible[] = n == N
+            n == N && Makie.update!(HR[:pins][i]; rotation = [qp])
+        end
+    end
     return z, pitch
 end
 
@@ -206,7 +274,19 @@ function NG.start!(::HillRun, game)
     bp = meshscatter!(sc, [Point3f(0, 0, -10)]; markersize = Float32(HR_RB), color = RGBAf(0.95, 1.0, 0.97, 0.7),
                       transparency = true, material = NG.Hikari.Glass(; ior = 1.33), name = :hillrun_gas)
     HR[:bubp] = bp
-    HR[:plots] = Any[fp, gp, pp, ap, wp, tp, bp]; HR[:wheels] = [wp, tp]; HR[:acid] = ap; HR[:sim] = s
+    # s238 the drivetrain you can see: oak spur on the rear axle, the chosen pinion meshing on top, the iron motor behind it
+    spur = meshscatter!(sc, [Point3f(-0.24f0, HR_GY, HR_RW)]; marker = hr_gearmesh(HR_SPUR), markersize = 1f0, rotation = q0,
+                        color = RGBf(0.50, 0.36, 0.22), material = oak, name = :hillrun_spur)
+    pins = Any[]; mots = Any[]
+    for N in HR_PINIONS
+        push!(pins, meshscatter!(sc, [hr_gc(N)]; marker = hr_gearmesh(N; phase = -pi / 2 + pi / N), markersize = 1f0, rotation = q0,
+                                 color = RGBf(0.58, 0.42, 0.26), material = oak, name = Symbol("hillrun_pinion", N), visible = N == get(HR, :pinion, 12)))
+        push!(mots, meshscatter!(sc, [hr_gc(N)]; marker = GeometryBasics.mesh(Cylinder(Point3f(0, 0, 0.012), Point3f(0, 0, 0.09), 0.034f0)),
+                                 markersize = 1f0, rotation = q0, color = RGBf(0.30, 0.29, 0.28), name = Symbol("hillrun_motor", N),
+                                 material = NG.Hikari.Metallic(; base_color = (0.45, 0.44, 0.43), roughness = 0.5f0), visible = N == get(HR, :pinion, 12)))
+    end
+    HR[:spur] = spur; HR[:pins] = pins; HR[:mots] = mots
+    HR[:plots] = Any[fp, gp, pp, ap, wp, tp, bp, spur, pins..., mots...]; HR[:wheels] = [wp, tp]; HR[:acid] = ap; HR[:sim] = s
     HR[:st] = (P = Point2f(HR_AT...), yaw = HR_YAW0, v = 0.0, d = 0.0)
     isdefined(Main, :LOCAL_CAMS) || Core.eval(Main, :(const LOCAL_CAMS = Dict{String,Any}()))
     (Main.LOCAL_CAMS["hillrun"] = g -> haskey(HR, :view) ? (HR[:view][1], HR[:view][2], :claim) : nothing)
@@ -297,13 +377,13 @@ given k, k from V by fixed point (it changes a few % per pass). Ij = current out
 """
 function hr_motor(ωm, pol, soc, Rj)
     E = 3 * hr_ocv(soc)
-    V = E; k = HR_KM
+    V = E; k = HR_KM; Ra = hr_Ra(); Rf = hr_Rf()
     for _ in 1:6
-        k = HR_C * hr_gapB(HR_NF * V / HR_RF) * HR_AP
-        V = (E + Rj * pol * k * ωm / HR_RA) / (1 + Rj / HR_RA + Rj / HR_RF)
+        k = HR_C * hr_gapB(HR_NF * V / Rf) * HR_AP
+        V = (E + Rj * pol * k * ωm / Ra) / (1 + Rj / Ra + Rj / Rf)
     end
-    Ia = (pol * V - k * ωm) / HR_RA
-    return (Ia = Ia, Ij = pol * Ia + V / HR_RF, k = k, Vt = V)
+    Ia = (pol * V - k * ωm) / Ra
+    return (Ia = Ia, Ij = pol * Ia + V / Rf, k = k, Vt = V, Pa = Ia^2 * Ra, Pf = V^2 / Rf)
 end
 
 function NG.step!(::HillRun, game, dt)
@@ -316,10 +396,21 @@ function NG.step!(::HillRun, game, dt)
     e_now = K.e in k
     if playing && !aboard && e_now && !get(HR, :e_was, false) && hypot(lumi.pos[1] - st.P[1], lumi.pos[2] - st.P[2]) < 1.5
         HR[:aboard] = aboard = true
-        NG.say!(w, lumi, "W: switch on. S: brake. Gently, or the acid leaves the plates!"; duration = 4.0)
+        NG.say!(w, lumi, "W: switch on. S: brake. P: swap the pinion. Gently, or the acid leaves the plates!"; duration = 4.0)
         NG.log_event!(game.log, w.t, :hillrun_board)
     end
     HR[:e_was] = e_now
+    # P (G is flight in Jump in): Lumi wants the next pinion. The brake block goes on, and once the cart stands the pinion comes off the shaft
+    g_now = Makie.Keyboard.p in k
+    aboard && g_now && !get(HR, :g_was, false) && (HR[:swap] = true)
+    HR[:g_was] = g_now
+    if get(HR, :swap, false) && abs(st.v) < 0.02
+        i = findfirst(==(get(HR, :pinion, 12)), HR_PINIONS)
+        HR[:pinion] = HR_PINIONS[mod1(i + 1, length(HR_PINIONS))]; HR[:swap] = false
+        lumi === nothing || NG.say!(w, lumi, string(HR[:pinion], " teeth on the motor: 120/", HR[:pinion], " = ",
+            round(hr_gear(), digits = 1), " to 1"); duration = 3.0)
+        NG.log_event!(game.log, w.t, :pinion_swap; teeth = HR[:pinion])
+    end
     auto = get(HR, :auto, nothing)              # a test/film driver: HR[:auto] = Set([:w]) etc., no Lumi needed
     auto === nothing || (k = Set(getfield(K, x) for x in auto); aboard = true; playing = true)
     if aboard && auto === nothing && (!playing || K.space in k)
@@ -330,8 +421,8 @@ function NG.step!(::HillRun, game, dt)
         NG.log_event!(game.log, w.t, :hillrun_leave; d = round(st.d, digits = 1))
     end
     h = Float64(HR_DT)
-    on = aboard && K.w in k
-    brake = (aboard && K.s in k) || !aboard          # nobody aboard: the brake block stays on (parked)
+    on = aboard && K.w in k && !get(HR, :swap, false)
+    brake = (aboard && K.s in k) || !aboard || get(HR, :swap, false)   # nobody aboard: parked; a pinion swap: braked until it stands
     # S held on a stopped cart throws the switch the other way: the jars drive the motor backwards (reverse)
     if aboard && K.s in k && !(K.w in k)
         abs(st.v) < 0.01 && !haskey(HR, :s_from) && (HR[:s_from] = w.t)
@@ -348,7 +439,7 @@ function NG.step!(::HillRun, game, dt)
     # the jars: three in series, each R_wet / wet (a dry strip of plate carries nothing)
     wet = HR[:wet]
     Rj = sum(HR_RJ / max(x, 0.02) for x in wet)
-    ωm = v / HR_RW * HR_GEAR
+    ωm = v / HR_RW * hr_gear()
     soc = get!(HR, :soc, 0.75)
     m = on ? hr_motor(ωm, pol, soc, Rj) : (Ia = 0.0, Ij = 0.0, k = 0.0, Vt = 3 * hr_ocv(soc))
     I = m.Ia                                                      # armature current, + = torque forward (k Ia)
@@ -356,7 +447,10 @@ function NG.step!(::HillRun, game, dt)
     HR[:soc] = soc = clamp(soc - m.Ij * h / (HR_CAP * 3600), 0.0, 1.0)
     HR[:gas] = m.Ij < 0 ? -m.Ij * hr_gassing(soc) : 0.0           # A of the charge current that only makes gas
     HR[:Ij] = m.Ij; HR[:k] = m.k; HR[:Vt] = m.Vt
-    F = m.k * I * HR_GEAR / HR_RW                                 # the pull at the rims (negative when it brakes)
+    Tair = 26.0                                                   # copper warms by I^2 R, cools to the air
+    HR[:Ta] = get(HR, :Ta, Tair) + h * (get(m, :Pa, 0.0) - HR_HA * (get(HR, :Ta, Tair) - Tair)) / HR_CA
+    HR[:Tf] = get(HR, :Tf, Tair) + h * (get(m, :Pf, 0.0) - HR_HA * (get(HR, :Tf, Tair) - Tair)) / HR_CF
+    F = m.k * I * hr_gear() / HR_RW                                 # the pull at the rims (negative when it brakes)
     W = HR_M * HR_G * cos(pitch)
     Fg = -HR_M * HR_G * sin(pitch)
     Rroll = HR_CRR * W

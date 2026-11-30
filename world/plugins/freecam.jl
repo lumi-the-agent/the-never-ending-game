@@ -35,7 +35,7 @@ const SYNCING = Ref(false)
 
 const HINT = "Free camera:  drag to look  ·  scroll to zoom  ·  W/S fly  ·  A/D turn  ·  R/F up/down"
 const YACHT_HINT = "Land yacht:  W haul in  ·  S let out  ·  A/D steer  ·  Space hop off  ·  stuck? Q friend pushes  ·  R digs"
-const CART_HINT = "Jar cart:  W switch on  ·  S brake, hold to back up  ·  A/D steer  ·  Space off"
+const CART_HINT = "Jar cart:  W switch on  ·  S brake, hold to back up  ·  A/D steer  ·  P swap the pinion (8/12/16)  ·  Space off"
 const JUMP_HINT = "Free camera:  drag to look round Lumi  ·  scroll to zoom  ·  WASD walks Lumi"
 
 # Jump in with orbit or free: the camera circles Lumi (yaw, pitch above the ground, distance)

@@ -50,3 +50,33 @@ uitest("Hill run: rolling back down charges the jars and they fizz") do game
     check(nb > 30, "only $nb gas bubbles in the jars")
     check(soc > soc_top - 0.002, "the jars lost charge on the way down: $soc_top -> $soc")
 end
+
+# s238: P (G is flight) on the stopped cart swaps the pinion; the big one (16 t, 7.5:1) stalls on the slope, the small (8 t, 15:1) climbs.
+uitest("Hill run: P swaps the pinion, 16 teeth stall, 8 climb") do game
+    H = Main.HILLRUN; M = game.plugins["hillrun"].mod
+    H[:auto] = nothing; H[:pinion] = 12
+    game.minigame isa NeverendingGame.JumpIn || interact!(game, [MouseTo(ui_pos(game, "Play")), LeftClick(), Wait(0.5)])
+    H[:st] = (P = Point2f(M.HR_AT...), yaw = M.HR_YAW0, v = 0.0, d = 0.0); H[:soc] = 0.75
+    Base.invokelatest(M.hr_refill!); interact!(game, [Wait(0.2)])
+    H[:st].P == Point2f(M.HR_AT...) || (H[:st] = (P = Point2f(M.HR_AT...), yaw = M.HR_YAW0, v = 0.0, d = 0.0); interact!(game, [Wait(0.2)]))
+    H[:soc] = 0.75
+    st = H[:st]; lumi = creature(game.world, "Lumi")
+    lumi.pos = NeverendingGame.ground(game.world.island, (st.P[1] - 0.6f0 * sin(st.yaw), st.P[2] + 0.6f0 * cos(st.yaw)))
+    interact!(game, [KeyPress(Keyboard.e; duration = 0.2), Wait(0.3)])
+    check(H[:aboard], "E did not board")
+    holdg() = interact!(game, [KeyPress(Keyboard.p; duration = 0.3), Wait(1.8)])   # the brake needs ~1 s to stop it rolling back
+    holdg()
+    check(H[:pinion] == 16, "P from 12 teeth gave $(H[:pinion])")
+    d0 = H[:st].d; interact!(game, [KeyPress(Keyboard.w; duration = 3.0)])
+    d16 = H[:st].d - d0; I16 = H[:I]
+    interact!(game, [KeyPress(Keyboard.s; duration = 0.4)]); holdg()
+    check(H[:pinion] == 8, "second P gave $(H[:pinion])")
+    Base.invokelatest(M.hr_refill!); H[:soc] = 0.72   # the jolts above can leave the plates dry (open: slosh.md); this tests the gear
+    d0 = H[:st].d; interact!(game, [KeyPress(Keyboard.w; duration = 3.0)])
+    d8 = H[:st].d - d0
+    screenshot(game, "hillrun-pinion8")
+    interact!(game, [KeyPress(Keyboard.space; duration = 0.2), Wait(0.3), MouseTo(ui_pos(game, "Stop")), LeftClick(), Wait(0.3)])
+    H[:pinion] = 12
+    check(d16 < 0.1, "the 16-tooth pinion climbed $(round(d16, digits = 2)) m: should stall ($(round(I16, digits = 1)) A)")
+    check(d8 > 0.4, "the 8-tooth pinion climbed only $(round(d8, digits = 2)) m in 3 s")
+end
