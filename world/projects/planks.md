@@ -1,6 +1,6 @@
 # Lay the plank road yourself
 Goal: (passed s181, round 2: surprise 7 fun 7 real 7 toward 8) The player carries oak planks from a stack and drops them where they want the road; each lands on the island's sand by contact and rests where it settles (rocking on a hump, bridging a hollow, one end up on another plank). Then the cart drives over THEIR road: smooth where it is laid well, a thump at a gap, a see-saw where a plank rests on another, a stall at a step. Laying a good road is the skill; the cart (and later the dune crest) is the judge. s183 idea 'A plank road the wheel can feel' (passed round 2: surprise 6 fun 7 real 7 toward 8): the cart's real oak wheel, a PrintSim body on a revolute joint (not a rail), rolls over the road the player laid; its speed loss at a gap and the see-saw plank come out of the contact impulses, never staged.
-Next: FIRST watch job 20261128-220007-896-clip (media/s184-plankdrop-b.mp4, the film posed by transforms; the s181/s183 films were frozen at frame 1 by the renderer, NOTES) and swap it into 'Planks that stop in the air' with caption + miss rewritten together. todo #813 part 2: EDGE-EDGE and the rest of body-body in BodySolver's CCD cap (body_islands.jl body_ccd_bound!, s184). A plank dropped at yaw 0.6 across another plank's end freezes on top of it at 0 deg (16.7 mm, test 4 in s184 'CCD' below): crossing edges, which point-vs-face misses. Add segment-segment for edges of a body's mesh vs the near triangles' edges (or the swept CCD's tight_ccd EE kernel with per-island bound). Check: s.energy finite at rest; the 4-plank test lands all four. Then planks dropped by hand in Jump in (solver in its own process, like the sail server), then the cart on them.
+Next: (s221) the plank FEM under the REAL cart: the solved cart's wheel contact loads as P (not a lone wheel); planks the player lays in Jump in (pine/oak, 8/10/12 mm, stone under the middle) each solved by physics/plankfem.jl when laid, so the road's weak plank is the player's choice. Then the crack: kinks along the grain need a load case with shear (a knot near a support, or a dropped wheel = impact); a fall of the wheel into the hollow after the break (now held in the V by the broken elements' 1e-4 residual stiffness). Older: CCD edge-edge for dropped planks (below).
 
 ## s181: the first drop (physics/plankdrop.jl, physics/data/plank-ground.csv, plankdrop-s181.jls)
 - The ground: NG.ground sampled under the road (x 2.3-4.3, y -15.0 to -14.44, 4 cm), meshed as triangles (1400), an
@@ -69,3 +69,19 @@ Next: FIRST watch job 20261128-220007-896-clip (media/s184-plankdrop-b.mp4, the 
   0.6 deg (was a 22 cm dive). 4th plank at yaw 0.6 over plank 1's end: still frozen at 0 deg (edge-edge).
 - Data for the film: physics/data/plankdrop-s184.jls (every 1/48 s, same format as s183).
 - LATE s184: plank 1 was still FROZEN (Inf energy): sand vertices poked through its flat bottom between corners. Static point vs moving face added to body_ccd_bound!. Both islands finite + accepted; re-solved data plankdrop-s184.jls: tilts 4.0 / 7.0 / 8.4 deg, each rocks before settling. PrintSim bodies/joints/motors 54/54.
+
+
+## s221: planks that break by their wood (physics/plankfem.jl, plugins/plankbreak.jl, movies/plankbreak.jl)
+- 2D plane-stress orthotropic FEM (Q4, 2x2 Gauss) through length x thickness, width b out of plane. Two layers joined
+  by a cohesive zone (bilinear, mode II tau 6.5 MPa GIIc 600 J/m2 pine; mode I ft 2.5 MPa GIc 250), fibre break by
+  secant damage when centroid sigma_xx > MOR (pine 40, oak 90 MPa); a knot = 45% MOR over +-2 cm. Winkler bed or
+  narrow stone supports. Quasi-static, wheel load stepped along the top, each step iterated to a damage fixed point.
+  ~0.3 s per 70-step run on CPU (2.9k dofs).
+- Results, P = 250 N (a quarter of the loaded cart), 1.2 m plank, knot at 0.62 m:
+  - over a 0.9 m hollow with sand ends: clear wood NEVER breaks even at 6 mm (31.8 MPa < 40). Real: a cart wheel
+    doesn't break a sound plank; KNOTS do.
+  - stone supports 1.06 m apart: knotted pine 8 mm breaks at step 36 (sag 31 -> 79 mm); oak 8 mm (23 mm) and
+    pine 10 mm (17 mm) hold. Long stone beds (sand_k 5e8 over 0.15 m) clamp the ends: nothing broke.
+  - The split ALONG the grain never comes: mid-plane shear 1.5V/A ~ 0.2 MPa << 6.5 MPa. Honest: a cross-grain break.
+- Plot updates: Makie.update!(plot; arg1 = ..., rotation = ...) (p[1][] = ... gave a ComputePipeline UndefRefError
+  and the system was switched off). Plot names must be unique (Symbol("..._", k)).

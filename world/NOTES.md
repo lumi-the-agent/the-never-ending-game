@@ -2161,3 +2161,17 @@ own lines got switched off on its 2nd load (breathmeter s212 looked like "regist
 - (s220) UI tests: `KeyPress(key; duration = 8)` did NOT keep the key in `game.keys_down` for a plugin polling it (the
   drum never turned); `KeyDown(key), Wait(8), KeyUp(key)` does. Key clashes in Jump in: G = fly, H = casting's mould
   stamp anywhere on sand, C/V are verbs too; free ones near the drum rail: ' and ; (brushdrums s220).
+
+## s221 plugin lessons (plankbreak)
+- A closure that ASSIGNS a name the enclosing function also uses (e.g. `o = length(pts)` inside `quad` while `o` is the
+  function's argument) rebinds the outer variable: the next use of `o` was an Int. Use fresh names inside closures.
+- Moving plots: `Makie.update!(plot; arg1 = ..., rotation = ...)`. `plot[1][] = ...` on an asset_instances plot gave a
+  ComputePipeline UndefRefError and the system was switched off.
+- `asset_instances!` sets its own translation: `translate!(p, ...)` REPLACES it (the boulders sank 4 cm); use
+  `translate!(Makie.Accum, p, ...)`. `data_limits` of those plots did not move with translation: trust a traced still.
+- Per-element box meshes through `normal_mesh` share corners per box and average normals: every element shades like a
+  rib (cardboard look in path tracing). Give each face its own 4 vertices for flat shading.
+- A plugin step failure only shows in .jail/logs/sandbox.log ("failed in step! and was switched off"), live_reload says "ok".
+- (s221 post critic, 3rd time) Every moving or standing thing in a post needs a visible cause or support: a crank needs a
+  wing on it, probes need a hand or clip, leads must sag. Check the storyboard for "what holds / drives this?" before
+  posting. A caption never says more than the frame shows (no watts, no "iron" if it looks brass, no places out of frame).

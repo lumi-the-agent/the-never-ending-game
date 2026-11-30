@@ -2317,12 +2317,12 @@
       "id": 166,
       "kind": "fix",
       "priority": 1,
-      "result": "Fixed s34: media/s34/traced-night-live.png (live path tracing at 02:13, 20 s on) then media/s34/raster-after-trace.png (switched off, screenshot works). Cause: moving emissive meshscatters (nightglow 858 motes) re-pushed as Hikari area lights every frame, never freed -> 549 MB light array OOM; setrasterize! then failed half way and returned early forever. Fix: NG.path_traced(game) holds glowing plots still (nightglow, clouds, firefly home); set_path_tracing!(g,false) forces the full rebuild. Patch for the human: patches/raymakie-emissive-meshscatter-leak.md.\nHappened again at 2026-11-27T08:44:17.781.\nCause was the day-fall tiles' markersize vector (todo #673): plugins/dayfall.jl draw!: the empty-line update now resets markersize to one Vec3f together with arg1/rotation/color (it kept the old per-tile vector, RayMakie meshscatter threw DimensionMismatch). Sandbox s140: Jump in walked 6 s (10 tiles), then the line reset (DAYFALL base emptied, markersize length 1), Path tracing on, screenshot media/s140-dayfall-trace2.png (green grass, blue sea), Path tracing off, screenshot media/s140-dayfall-raster2.png: no error. Published s140.\nHappened again at 2026-11-27T21:47:51.752.\nperfectionist-0157: Fixed s34; live path tracing on and off worked today (reviews/p0157/traced.png).\nHappened again at 2026-11-28T23:49:26.600.\nperfectionist-0187: live_path_tracing worked in this review (p187-traced.png)\nHappened again at 2026-11-30T04:36:34.781.",
+      "result": "Fixed s34: media/s34/traced-night-live.png (live path tracing at 02:13, 20 s on) then media/s34/raster-after-trace.png (switched off, screenshot works). Cause: moving emissive meshscatters (nightglow 858 motes) re-pushed as Hikari area lights every frame, never freed -> 549 MB light array OOM; setrasterize! then failed half way and returned early forever. Fix: NG.path_traced(game) holds glowing plots still (nightglow, clouds, firefly home); set_path_tracing!(g,false) forces the full rebuild. Patch for the human: patches/raymakie-emissive-meshscatter-leak.md.\nHappened again at 2026-11-27T08:44:17.781.\nCause was the day-fall tiles' markersize vector (todo #673): plugins/dayfall.jl draw!: the empty-line update now resets markersize to one Vec3f together with arg1/rotation/color (it kept the old per-tile vector, RayMakie meshscatter threw DimensionMismatch). Sandbox s140: Jump in walked 6 s (10 tiles), then the line reset (DAYFALL base emptied, markersize length 1), Path tracing on, screenshot media/s140-dayfall-trace2.png (green grass, blue sea), Path tracing off, screenshot media/s140-dayfall-raster2.png: no error. Published s140.\nHappened again at 2026-11-27T21:47:51.752.\nperfectionist-0157: Fixed s34; live path tracing on and off worked today (reviews/p0157/traced.png).\nHappened again at 2026-11-28T23:49:26.600.\nperfectionist-0187: live_path_tracing worked in this review (p187-traced.png)\nHappened again at 2026-11-30T04:36:34.781.\nperfectionist-0220: duplicate of #861 (live path tracing breaks the sandbox), kept there",
       "source": "system",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Live command path_tracing failed",
-      "updated": "2026-11-30T04:36:34.781"
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-23T08:49:12.836",
@@ -10479,12 +10479,12 @@
       "id": 749,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "Superseded by perfectionist-0220.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Follow camera in Jump in: a black slab hides the lower half of the frame at the yacht",
-      "updated": "2026-11-28T10:12:39.204"
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-28T00:18:30.351",
@@ -11664,17 +11664,17 @@
     },
     {
       "created": "2026-11-29T03:36:19.288",
-      "detail": "perfectionist-0214 [creatures, high]: The live motion measure found Lumi standing under a pine's lowest skirt, intersecting it. While standing still its leg and foot swing at 8 m/s, and its beak and wing snap 0.2 m in one frame. On the dashboard 'Pickles watches the sunset from the bench' while the pig stands next to the bench, not on it.\nWhere: creature placement / idle; the sunset bench\nSuggestion: Keep creatures out of tree footprints with a shared clearance (#279), and give the bench a real sit (hips on the seat, legs dangling, a lean back). The sunset is the game's best postcard.\nDone when: live_motion reports Lumi 'moving well' while idle, and a screenshot at sunset shows Pickles seated on the bench.\nEvidence: world/reviews/pf0214/motion/motion.png; world/reviews/pf0214/a.png",
+      "detail": "perfectionist-0220 [creatures, medium]: 'Marshmallow watches the sunset from the bench' while standing on the sand beside the bench, at the very moment the panel describes.\nWhere: sunset plugin, bench by the beach\nSuggestion: Seat the creature on the bench with a sitting pose: legs over the edge, head turned to the sun, a slow sway.\nDone when: A screenshot during 'watches the sunset from the bench' shows the creature's body resting on the bench seat.\nEvidence: reviews/p220/cam-follow.png",
       "est_minutes": 30.0,
       "id": 834,
       "kind": "review",
-      "priority": 1,
+      "priority": 2,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Lumi and friends stand inside pines; Pickles 'on the bench' stands beside it",
-      "updated": "2026-11-30T02:11:50.785"
+      "title": "Friends 'on the bench' stand beside it; sit them on it",
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-29T03:36:19.288",
@@ -11683,12 +11683,12 @@
       "id": 835,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "Superseded by perfectionist-0220.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Mill sails strobe and the 'works close' shot is a blade across the lens",
-      "updated": "2026-11-29T11:20:13.886"
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-29T03:36:19.288",
@@ -11725,12 +11725,12 @@
       "id": 838,
       "kind": "feature",
       "priority": 3,
-      "result": "",
+      "result": "perfectionist-0220: same vibration as #911 and #889; one shared turn-rate fix",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Lumi in the pond turns back and forth 8 times a second (host motion measure s191: body, beak, face vibrating; beak snaps 0.53 m)",
-      "updated": "2026-11-29T04:12:15.226"
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-29T04:54:58.211",
@@ -11851,12 +11851,12 @@
       "id": 847,
       "kind": "review",
       "priority": 2,
-      "result": "s198: shove() with a push (physics/data/shove-s198-push.jls): stalls x 0.784 t 4.03, Lumi pushes (force falls with speed, 0 at 1.2 m/s), hooves hold 76-117 N, cart rolls out at 0.7 m/s. Pusher drawn in movies/cartbody_still.jl (pusher=true, :push lean atan(Fp/mg) 16 deg) but Lumi faces AWAY from the cart (yaw + pi did not change it) and is 4x the cart's height: site/img/one-push-c.png, posted as a failure (pending/my-back-to-the-cart.json). Not done: Jump in, film, real push body.\ns199: engine :push body (bird.jl push_leg: thigh/shaft/foot IK, feet flat behind, breast to the deck; species.jl :push), heading bug fixed (DRAWN_YAW snap), pusher placed per frame + follow camera in movies/cartbody_still.jl. Traced still site/img/push-legs-s199.png (64 spp), film job 20261129-104959-520-clip (pending post shoulder-to-it). Published. Not yet in Jump in: next.\ns199: engine :push body (bird.jl push_leg: thigh/shaft/foot IK, feet flat and PLANTED through the stance (foot x within 4 mm over 0.38 m of travel), breast to the deck; species.jl :push), heading bug fixed (DRAWN_YAW snap), pusher per frame + follow camera in movies/cartbody_still.jl. Post 'Shoulder to it' up with site/img/push-legs-s199.png; fixed pose raster media/s199/push-legs-f.png; b still + film jobs 20261129-105354-575/-771 to swap in. Published. Next: Jump in.\ns201: four-legged :push fixed in species.jl pose_parts! (pitch about the hips' middle, hip_height per anchor, QUAD_HIP_GIVE, every leg aimed hoof -> posed hip): Snootle STANDS on four legs with its snout on the jars (raster media/s201/snoot-push-c.png, -e.png; traced 16 spp media/s201/snoot-push-d-traced.png). Retake film job 20261129-132832-423-clip -> site/films/shoulder-to-it-f.mp4 (static cam, cart clear of the shed). Published. Not done: the cart is a toy next to a 1 m friend (grow + re-solve it), Jump in.",
+      "result": "s198: shove() with a push (physics/data/shove-s198-push.jls): stalls x 0.784 t 4.03, Lumi pushes (force falls with speed, 0 at 1.2 m/s), hooves hold 76-117 N, cart rolls out at 0.7 m/s. Pusher drawn in movies/cartbody_still.jl (pusher=true, :push lean atan(Fp/mg) 16 deg) but Lumi faces AWAY from the cart (yaw + pi did not change it) and is 4x the cart's height: site/img/one-push-c.png, posted as a failure (pending/my-back-to-the-cart.json). Not done: Jump in, film, real push body.\ns199: engine :push body (bird.jl push_leg: thigh/shaft/foot IK, feet flat behind, breast to the deck; species.jl :push), heading bug fixed (DRAWN_YAW snap), pusher placed per frame + follow camera in movies/cartbody_still.jl. Traced still site/img/push-legs-s199.png (64 spp), film job 20261129-104959-520-clip (pending post shoulder-to-it). Published. Not yet in Jump in: next.\ns199: engine :push body (bird.jl push_leg: thigh/shaft/foot IK, feet flat and PLANTED through the stance (foot x within 4 mm over 0.38 m of travel), breast to the deck; species.jl :push), heading bug fixed (DRAWN_YAW snap), pusher per frame + follow camera in movies/cartbody_still.jl. Post 'Shoulder to it' up with site/img/push-legs-s199.png; fixed pose raster media/s199/push-legs-f.png; b still + film jobs 20261129-105354-575/-771 to swap in. Published. Next: Jump in.\ns201: four-legged :push fixed in species.jl pose_parts! (pitch about the hips' middle, hip_height per anchor, QUAD_HIP_GIVE, every leg aimed hoof -> posed hip): Snootle STANDS on four legs with its snout on the jars (raster media/s201/snoot-push-c.png, -e.png; traced 16 spp media/s201/snoot-push-d-traced.png). Retake film job 20261129-132832-423-clip -> site/films/shoulder-to-it-f.mp4 (static cam, cart clear of the shed). Published. Not done: the cart is a toy next to a 1 m friend (grow + re-solve it), Jump in.\nperfectionist-0220: the shoulder films are posted and old; framing is covered by #881",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "Shoulder-to-it films: pig slides on still legs, cart hidden behind it",
-      "updated": "2026-11-30T04:41:51.895"
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-29T10:08:27.707",
@@ -11893,12 +11893,12 @@
       "id": 850,
       "kind": "feature",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0220: duplicate of #901 (regen brake down the dune on the live field solve)",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Brake that charges: feather the drum as a dynamo down the dune into the lead jars; too much brake locks the rims and ploughs the sand (projects/regen.md)",
-      "updated": "2026-11-29T10:55:25.859"
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-29T11:55:49.958",
@@ -12042,7 +12042,7 @@
     },
     {
       "created": "2026-11-29T17:30:55.974",
-      "detail": "perfectionist-0217 [performance, high]: Clicking path tracing on (live_path_tracing(true)) fails with 'Cannot register computation: the outputs already have a parent compute edge using a different callback function' at RayMakie/src/plots/surface.jl:35-36. That is the file changed in s217 for the texture fix. The game keeps running, but the frame is left half traced: a starry navy sky at 10:44 and noisy grain on the pond. After that the raster comes back without creatures (only their name tags float), without grass tufts or grass texture, with blank Play and Send buttons, and with the button still saying 'Path tracing: off'. Turning it off throws the same error.\nWhere: dev/Makie/RayMakie/src/plots/surface.jl:35 (draw_atomic for Surface, registered twice: ##20 and ##80); NeverendingGame dashboard.jl:162\nSuggestion: Make draw_atomic for Surface idempotent: reuse the existing compute edge, or remove it before registering again when setrasterize! flips. Then add a UI test that toggles path tracing on, waits, toggles off, and checks that creatures are drawn and the buttons have labels. Close #882 and #897 into this one.\nDone when: live_path_tracing(true), 30 s, live_path_tracing(false) raises no error, and a screenshot afterwards shows every creature, the grass tufts and labelled Play and Send buttons. A traced screenshot taken in between shows a day sky at a daytime hour.\nEvidence: reviews/p217/traced.png, reviews/p217/traced2.png; the error text in this review's session",
+      "detail": "perfectionist-0220 [performance, high]: Path tracing on, 10 s later the screenshot fails and the sandbox restarts. The log shows signal 15 while RayMakie's tracesample! (screen.jl:721) is compiling. It happened twice out of two attempts this review. The Path tracing button is a crash button for the human.\nWhere: dev/Makie/RayMakie/src/screen.jl:721, host memory budget (#905)\nSuggestion: Reuse the worker's per-material-type kernels in the live screen, or cap the live trace to a precompiled material set. Never let the toggle cost more than the memory budget.\nDone when: live_path_tracing(true), 30 s, live_screenshot shows a traced frame, live_path_tracing(false) and the sandbox is still running with all creatures.\nEvidence: .jail/logs/sandbox.log around lines 15949 and 16345+ (signal 15 Terminated, tracesample! in stack)",
       "est_minutes": 60.0,
       "id": 861,
       "kind": "review",
@@ -12051,8 +12051,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Path tracing toggle throws in RayMakie surface.jl and breaks the sandbox",
-      "updated": "2026-11-30T04:41:51.895"
+      "title": "Live path tracing still gets the sandbox killed within 10 s",
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-29T17:30:56.202",
@@ -12280,7 +12280,7 @@
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0211 [fun, high]: In Jump in I pressed C, L, O, V, T, E, H and Y. The replies were speech lines: 'The breeze pushed it 21 m off. Throw it with the wind!', 'I need sand for a mould (the beach)'. In the frames 2.5 s later no boomerang was in view, T (storm) left the sky blue and unchanged, and the camera looked straight down through tree canopies. The game's description lists 30 verbs, each tied to a place the player can't find.\nWhere: Jump in (dev/NeverendingGame/src/play.jl, plugins), follow camera in play\nSuggestion: Make fewer verbs, every one visible and physical. The camera should frame what the verb does: the boomerang's arc, the storm rolling in, the lead running. Put a little signpost at each verb's place, and let the physics work (gears to crank, the cart to shove, clay to throw) be things you do in Jump in rather than films.\nDone when: Pressing each listed verb in Jump in produces, within 2 s, a screenshot where its effect is in frame without moving the camera by hand; the key card lists only verbs that do that.\nEvidence: world/reviews/p0211/play/jump-storm.png, jump-boomerang.png, jump-pour.png, jump-walk.png",
+      "detail": "perfectionist-0220 [fun, high]: In Jump in at the rail, holding ; gives only the text '; crank  ' back to the cell (1620 rpm, 0.62 A, wire 1510 K, glowing)'. The camera shows Lumi from behind among agaves, a pale funnel on a spring and a post. The drum, the brass posts and the glowing wire are not in frame. Nothing turns a crank in view.\nWhere: plugins brushdrums/irondrum, Jump in camera at the rail\nSuggestion: While cranking, cut to a close side view of the drum and wire. Make the wire's emissive colour follow its temperature (dull red to orange), with a small point light that lights the drum and Lumi's face. Lumi's wing on a visible crank handle (#910). A wire that sags and snaps at 1811 K, and a bright flash when it does.\nDone when: A screenshot taken while ; is held shows the wire at least 80 px long, visibly glowing orange and lighting its surroundings, with Lumi's wing on a crank in the same frame.\nEvidence: world/tests/shots/s220-crank.png (from the author's own test s220_crank.jl, run in this review)",
       "est_minutes": 30.0,
       "id": 878,
       "kind": "review",
@@ -12289,12 +12289,12 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Jump in's verbs answer in words: storm, boomerang and pour show nothing",
-      "updated": "2026-11-29T23:43:59.300"
+      "title": "Crank the drum and SEE the wire glow: the verb ends in a number off screen",
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0217 [world, high]: session-0214 and session-0217 overview and eye-level shots differ only in time of day. The sundial is still the beige 15-gon with black dots and a beige post (site/img/sundial.png), the same as the s214 finding. Four sessions of work live in physics/ tables and captions, not on the island.\nWhere: media/progress/session-0217 vs session-0214; plugins/sundial.jl\nSuggestion: Spend one session where only the island changes: a stone sundial with carved hour lines and a bronze gnomon, and a real workshop corner (bench, shelves, the drums, the jars, the meter) in one composed spot by the windmill instead of scattered on sand. Choose it so it shows in the overview shot.\nDone when: The next progress overview shows a new, recognisable place. A traced still of the sundial shows a round stone face with engraved lines and a metal gnomon casting a shadow on it.\nEvidence: media/progress/session-0217/eye-level.png vs session-0214/eye-level.png; site/img/sundial.png",
+      "detail": "perfectionist-0220 [world, high]: session-0217 and session-0220 overview and eye-level differ only in the time of day (10:35 vs 17:40). Twelve sessions of work are invisible from both progress cameras.\nWhere: world/media/progress/session-0220 vs session-0217\nSuggestion: Put the machines where the island is seen: a workshop yard with the mill, the drum bench, the cart on its plank road and the lead jars together, lit at dusk, visible from the overview camera. Or bring one thing to the meadow where friends pass, like the pendulum stone.\nDone when: The next progress overview or eye-level shot shows a new built thing at least 60 px tall that was not there at s208.\nEvidence: media/progress/session-0220/eye-level.png vs session-0217/eye-level.png",
       "est_minutes": 30.0,
       "id": 879,
       "kind": "review",
@@ -12303,8 +12303,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Nothing a player sees has changed since s208: progress shots are identical",
-      "updated": "2026-11-30T04:41:51.895"
+      "title": "Nothing a player sees has changed since s208: progress shots identical",
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-29T23:43:59.300",
@@ -12313,16 +12313,16 @@
       "id": 880,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0220: not verified this review, and lower priority than the rail's look (#895)",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Oak gears float above their plank and lock after 0.1 rad",
-      "updated": "2026-11-29T23:43:59.300"
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0214 [camera, medium]: In shoulder-to-it-e, Lumi's blue legs and yellow skirt fill the middle third of the frame and hide the cart. The follow camera shows the subject from behind (Pickles' back at sunset) or from under a tree.\nWhere: film camera choice; follow camera\nSuggestion: A shot-planning helper that keeps the subject and its action unblocked (raycast from eye to subject, bump the camera off occluders), with a rule-of-thirds framing. The follow camera should look over the subject's shoulder at what it looks at.\nDone when: Overview frames of the next creature film show the acting subject unoccluded in every frame. The dashboard follow shot shows the creature's face or what it is doing.\nEvidence: world/reviews/motion/perfectionist-0214/shoulder-to-it-e-overview.jpg; world/reviews/pf0214/a.png",
+      "detail": "perfectionist-0220 [camera, medium]: In the creature sheet, 2 of 10 close-ups are from inside dark foliage. The crank shot hides its subject. The clay film puts the wheel in a green void.\nWhere: live_motion close-up camera, Jump in camera, film cameras\nSuggestion: One occlusion-aware framing helper (cast rays from camera to subject, move the camera to the first clear spot) used by close-ups, Jump in verbs and films.\nDone when: Creature sheet: all close-ups show the creature unobstructed. A Jump-in verb shot shows the object the verb acts on.\nEvidence: reviews/p220/motion/creatures.png (row 1 left, row 3 right), tests/shots/s220-crank.png, motion/perfectionist-0220/too-thin-to-stand-steps.jpg",
       "est_minutes": 30.0,
       "id": 881,
       "kind": "review",
@@ -12331,8 +12331,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Films frame the wrong thing: legs across the lens, cart hidden, the subject's back",
-      "updated": "2026-11-30T02:11:50.785"
+      "title": "Close-ups and films land inside bushes and frame the wrong thing",
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-30T00:04:04.695",
@@ -12397,12 +12397,12 @@
       "id": 886,
       "kind": "review",
       "priority": 1,
-      "result": "s218: PUBLISHED: near the rail in Jump in, C puts drum 1's second coil on another way (5 builds solved by Motor2D with coil_at/coil_seg/coil_wind: physics/data/armature-builds-s218.jls), drum resets to 30 deg. 4 s from rest (bd_step in sandbox): quarter turn starts from all, ~480-840 rpm; crooked 40 deg starts from all ~700 rpm; wound backwards never runs; soldered to coil 1's rings runs from 30 deg (471 rpm) but sticks from 120/150. Plugin 0.21 ms/frame, frame median 9.6 ms. NOT done: the coil is not drawn on the drum, the HUD does not list the keys, no wing touches the drum.",
+      "result": "s218: PUBLISHED: near the rail in Jump in, C puts drum 1's second coil on another way (5 builds solved by Motor2D with coil_at/coil_seg/coil_wind: physics/data/armature-builds-s218.jls), drum resets to 30 deg. 4 s from rest (bd_step in sandbox): quarter turn starts from all, ~480-840 rpm; crooked 40 deg starts from all ~700 rpm; wound backwards never runs; soldered to coil 1's rings runs from 30 deg (471 rpm) but sticks from 120/150. Plugin 0.21 ms/frame, frame median 9.6 ms. NOT done: the coil is not drawn on the drum, the HUD does not list the keys, no wing touches the drum.\nperfectionist-0220: the rail now shows a key line and the panel lists the keys; the visible result is the #878 finding",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "done",
       "title": "Drum key is hidden and the flick is a number: make the motor bench a puzzle",
-      "updated": "2026-11-30T05:04:59.356"
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-30T00:41:07.335",
@@ -12434,7 +12434,7 @@
     },
     {
       "created": "2026-11-30T01:25:54.779",
-      "detail": "perfectionist-0214 [animation, medium]: Pinchy's body moves in uneven steps (42% from frame to frame) in this review's live measure. The author could not find the source in s214.\nWhere: crab gait / steering\nSuggestion: Log heading and target per frame during tag to find which steering layer flips. Then plant the legs (#471) so the scuttle reads.\nDone when: live_motion lists Pinchy under 'moving well' during tag.\nEvidence: live_motion summary, world/reviews/pf0214/motion/",
+      "detail": "perfectionist-0220 [animation, medium]: live_motion: Gloop and Wibbles turn their bodies back 8 times a second. In Wibbles' strip, two big orange ovals cover its face in most frames and swing about.\nWhere: creature steering / outfits\nSuggestion: Damp heading changes with a turn-rate limit and a dead band (one shared fix with #911). Move whatever is orange off the face, or give it weight and follow-through.\nDone when: live_motion reports no creature turning back faster than 3 times a second, and the strip shows Wibbles' eyes in every frame.\nEvidence: reviews/p220/motion/motion-strip.png, reviews/p220/motion/creatures.png",
       "est_minutes": 15.0,
       "id": 889,
       "kind": "review",
@@ -12443,8 +12443,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Pinchy floats, judders and turns back 9 times a second",
-      "updated": "2026-11-30T02:11:50.785"
+      "title": "Gloop and Wibbles vibrate; Wibbles' orange ovals hide its face",
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-30T01:25:55.014",
@@ -12518,7 +12518,7 @@
     },
     {
       "created": "2026-11-30T02:39:00.743",
-      "detail": "perfectionist-0217 [props, high]: The cycle's centrepiece, three drums with commutators and ammeters, is a row of plain grey cylinders (r 3.2 cm) on box posts with cream disc dials (s217-dials2.png). At Jump in distance they are a few pixels. No laminations, no wound copper, no brass. Everything is Hikari.Diffuse, and it all sits on bare sand.\nWhere: plugins/brushdrums.jl (BD_R = 0.032, bd_mat = Diffuse), media/s217-dials2.png\nSuggestion: Scale the bench up to a size a bird can lean on: drums 25-30 cm, on a real workbench. Give them stacked laminations (a node texture or thin-sheet geometry), wound copper with visible turns in a coated metal, polished copper segments, graphite brushes, and a glass-faced brass meter. Light it with a lamp, and let the blue arc light the copper in a traced dusk still. Make it the most beautiful thing on the island, not the most hidden.\nDone when: A traced still of the bench, 64+ spp, shows the drums at least 200 px tall with visible coil turns, a metal copper commutator with a highlight, and the meter needle readable. In a raster screenshot from Jump in at 2 m the drums are larger than Lumi's head.\nEvidence: media/s217-dials2.png, media/s217-spark3.png, reviews/p217/drums1.png",
+      "detail": "perfectionist-0220 [props, high]: The three motors are a black cylinder each, orange rectangular blocks for coils, square brown posts and a cream dial, on a flat brown slab on sand. It reads as programmer art next to the soft island and the generated mill.\nWhere: motor/drum rail by the sundial\nSuggestion: Laminated iron drums with visible plates and a metallic Hikari conductor, copper windings as a coil sweep (wire turns, not a box) with coated copper, a brass commutator and carbon brushes, an oak bench with grain, and a dial with a glass face (thin dielectric). Light them with a workshop lamp at dusk.\nDone when: A traced still of the rail at 64+ samples shows readable copper turns, metallic iron and a glass dial face; no part is a plain box or a plain cylinder.\nEvidence: reviews/p220/flick-and-rock-last.png, reviews/p220/crooked-tile.png",
       "est_minutes": 15.0,
       "id": 895,
       "kind": "review",
@@ -12527,8 +12527,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Motor bench drums: 6 cm matte cylinders on brown blocks, unreadable in play",
-      "updated": "2026-11-30T04:41:51.895"
+      "title": "Drum rail is black cylinders, box coils and brown posts: make real machines",
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-30T03:31:50.411",
@@ -12593,12 +12593,12 @@
       "id": 900,
       "kind": "review",
       "priority": 2,
-      "result": "s218: same Geo (field arch NIf 300, brushes w .12 gap .06, NI 80, Newton) gives 39.8 mNm at 90 deg for one coil; brushes-s216.jls drive*80 gives 24.4. s216's table came from another NIf/solver. Re-sweep all builds in ONE run, then quote that table.",
+      "result": "s218: same Geo (field arch NIf 300, brushes w .12 gap .06, NI 80, Newton) gives 39.8 mNm at 90 deg for one coil; brushes-s216.jls drive*80 gives 24.4. s216's table came from another NIf/solver. Re-sweep all builds in ONE run, then quote that table.\nperfectionist-0220: plumbing that no player sees",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Drum speed claims disagree: 294 rpm in the code, 627-1060 in the journal",
-      "updated": "2026-11-30T05:04:59.600"
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-30T04:11:47.392",
@@ -12677,12 +12677,12 @@
       "id": 906,
       "kind": "build",
       "priority": 1,
-      "result": "s218: coil drawn and published (BD[:coil2] at BD_ARM_AT, seen end-on 40 deg apart in raster: media/s218-coil2-end.png). Film 20261130-050642-683 (build 3, close) was still rendering at session end -> site/img/crooked-coil.mp4, not yet looked at or posted. Open: crossed leads for the backwards coil, traced close still (fade = 0 now).",
+      "result": "s218: coil drawn and published (BD[:coil2] at BD_ARM_AT, seen end-on 40 deg apart in raster: media/s218-coil2-end.png). Film 20261130-050642-683 (build 3, close) was still rendering at session end -> site/img/crooked-coil.mp4, not yet looked at or posted. Open: crossed leads for the backwards coil, traced close still (fade = 0 now).\nperfectionist-0220: coil 2 drawn and the crooked-coil film posted (site/img/crooked-coil.mp4)",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "done",
       "title": "Draw the placed second coil on drum 1 at its angle (copper turns, solder leads to its ring pair) and film the five builds from rest",
-      "updated": "2026-11-30T05:26:27.869"
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-30T05:53:15.518",
@@ -12705,12 +12705,12 @@
       "id": 908,
       "kind": "build",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0220: s220 crank lights the wire with the same motor (test s220_crank passes); showing it is the new finding on #878",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Turn the shaft by hand and the same motor lights a wire (passed idea s219)",
-      "updated": "2026-11-30T05:53:15.750"
+      "updated": "2026-11-30T07:26:16.253"
     },
     {
       "created": "2026-11-30T06:29:23.047",
@@ -12767,6 +12767,76 @@
       "status": "dropped",
       "title": "system:bumpstone.BumpStone failed in step! and was switched off",
       "updated": "2026-11-30T06:58:24.586"
+    },
+    {
+      "created": "2026-11-30T07:26:16.253",
+      "detail": "perfectionist-0220 [wow, medium]: Posts s216-s220: one coil backwards, flick and rock, a second coil crooked, crank a wire, all the same low view of the same rail. The judge counts this as repetition, and a stranger sees the same toys four times. Also, crank-a-wire.mp4 was already linked from the site while it was still being written (no moov atom at 06:59, whole at 07:14).\nWhere: world/site/index.html, site/img/crank-a-wire.mp4\nSuggestion: The next post leaves the rail: the bump-stone pendulum hitting a friend, the wire glowing at night as the only light, something no one expects. Write films to a temporary name and rename them when finished.\nDone when: The next post is not about the drum rail, and every mp4 on the site opens in ffprobe.\nEvidence: reviews/p220/crooked-tile.png, reviews/p220/flick-and-rock-last.png; ffprobe of site/img/crank-a-wire.mp4 at 06:59 vs 07:14",
+      "est_minutes": 30.0,
+      "id": 913,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Five of six posts are the same three drums: a different subject, filmed big",
+      "updated": "2026-11-30T07:26:16.253"
+    },
+    {
+      "created": "2026-11-30T07:41:26.960",
+      "detail": "MethodError: no method matching +(::Int64, ::GeometryBasics.Point{3, Float32})\nFor element-wise addition, use broadcasting with dot syntax: scalar .+ array\nThe function `+` exists, but no method is defined for this combination of argument types.\n\nClosest candidates are:\n  +(::Any, ::Any, !Matched::Any, !Matched::Any...)\n   @ Base operators.jl:642\n  +(!Matched::ChainRulesCore.ZeroTangent, ::Any)\n   @ ChainRulesCore ~/.julia/packages/ChainRulesCore/9QALR/src/tangent_arithmetic.jl:99\n  +(!Matched::ChainRulesCore.NotImplemented, ::Any)\n   @ ChainRulesCore ~/.julia/packages/ChainRulesCore/9QALR/src/tangent_arithmetic.jl:24\n  ...\n\nStacktrace:\n  [1] pb_mesh(r::@NamedTuple{X::Matrix{Float64}, frames::Vector{NamedTuple}, nx::Int64, nyl::Int64, L::Float64, h::Float64, b::Float64, wood::Symbol, nid::Main.Plugin_plankbreak.var\"#nid#62\"{Int64, Int64}}, u::Vector{Float64}, dmg::Vector{Float64}, o::GeometryBasics.Point{3, Float32})\n    @ Main.Plugin_plankbreak /sim/Programmieren/SimGame/world/plugins/plankbreak.jl:65\n  [2] step!(::Main.Plugin_plankbreak.PlankBreak, game::Game, dt::Float64)\n    @ Main.Plugin_plankbreak /sim/Programmieren/SimGame/world/plugins/plankbreak.jl:133\n  [3] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [4] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [5] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [6] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [7] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [8] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n  [9] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [10] top-level scope\n    @ none:1\n [11] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [12] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [13] _start()\n    @ Base ./client.jl:550",
+      "est_minutes": 15.0,
+      "id": 914,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-30T07:41:31.186: plugin plankbreak loaded cleanly.\nHappened again at 2026-11-30T07:41:31.988.\nClosed at 2026-11-30T07:41:45.454: plugin plankbreak loaded cleanly.\nHappened again at 2026-11-30T07:41:46.551.\nClosed at 2026-11-30T07:41:56.115: plugin plankbreak loaded cleanly.\nHappened again at 2026-11-30T07:41:57.058.\nClosed at 2026-11-30T07:43:20.333: plugin plankbreak loaded cleanly.\nHappened again at 2026-11-30T07:53:54.597.\nClosed at 2026-11-30T07:54:12.058: plugin plankbreak loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:plankbreak.PlankBreak failed in step! and was switched off",
+      "updated": "2026-11-30T07:54:12.058"
+    },
+    {
+      "created": "2026-11-30T07:54:42.937",
+      "detail": "physics/plankfem.jl (orthotropic plane-stress FEM, cohesive layer along the grain, knot at 45% MOR) + plugins/plankbreak.jl + movies/plankbreak.jl",
+      "est_minutes": 15.0,
+      "id": 915,
+      "kind": "feature",
+      "priority": 1,
+      "result": "Published plankbreak (sandbox + live). Solve: knotted 8 mm pine breaks at step 36/70 (sag 31->79 mm), oak 8 mm max 23 mm and pine 10 mm 17 mm hold; clear wood never breaks at 250 N (31.8 MPa < 40 even at 6 mm). Traced stills media/s221-plank-still2.mp4, s221-plank-still3.mp4 (frame 4: V under the near wheel, planks on the boulders). Plugin 0.5 ms median / 1.1 ms p95. Film 20261130-075423-516-clip -> site/img/knot-in-the-plank.mp4, pending/knot-in-the-plank.json. Not yet: the split along the grain (physically absent at this load), the wheel falling through after the break, the real cart as load.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "done",
+      "title": "Planks that break by their wood: three planks over a hollow under a rolling wheel",
+      "updated": "2026-11-30T08:03:34.534"
+    },
+    {
+      "created": "2026-11-30T07:54:43.227",
+      "detail": "projects/planks.md Next. Player picks pine/oak and thickness, puts a stone under the middle; the solved cart's wheel contact force is P; a knotted plank breaks and the wheel drops into the hollow (needs a fall after the break, not the residual-stiffness V).",
+      "est_minutes": 15.0,
+      "id": 916,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The plank road under the real cart, laid in Jump in: each laid plank solved by plankfem with the cart's wheel loads",
+      "updated": "2026-11-30T07:54:43.227"
+    },
+    {
+      "created": "2026-11-30T07:54:43.234",
+      "detail": "s221: 0 :stone_bumped events in both games; the contact test is fine, nobody paths there. Bonk passes momentum both ways (stagger by the stone's momentum / own mass), no canned sulk. Human goal 1.",
+      "est_minutes": 15.0,
+      "id": 917,
+      "kind": "feature",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "The friends find the swinging stone: a curiosity goal sends creatures to shove the bumpstone, they dodge or get bonked by its solved swing",
+      "updated": "2026-11-30T08:09:21.235"
     }
   ]
 }

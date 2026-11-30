@@ -27,7 +27,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
   - [ ] Cast the plates in beach sand (casting.md + platerange.md; s209: grains solved, 13x cooling = 11% more; next: acid on the boundaries)
 - [ ] Wheels, axle and a wooden frame on a plank track and in sand; the friends push it
   - [ ] The plank road on the dune: player lays planks in Jump in, friends push the empty cart (todo #755)
-    - [ ] Lay the plank road yourself (projects/planks.md; s184: CCD, planks land without diving; next: drop by hand in Jump in)
+    - [ ] Lay the plank road yourself (planks.md; s221: plank FEM, a knot breaks thin pine; next: the real cart's load)
   - [ ] Shove it out of its own rut (projects/shove.md; s201: the piglet stands and shoves; next: a cart the friends' size)
   - [ ] Sand fences: the solved wind builds drifts the player shapes into the cart's ramp (projects/wind.md)
 - [ ] The cart: accumulator, motor and switch on the frame; it drives because the parts do, and stops when the charge runs out

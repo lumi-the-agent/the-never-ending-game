@@ -39,10 +39,45 @@ function bs_ensure!(game)
     return
 end
 
+# s221: in two games nobody ever walked into the stone (0 :stone_bumped): it stood off every path. Now, every 40 s or
+# so, the nearest awake friend within 20 m who is only wandering or idling gets curious and trots THROUGH the spot the
+# stone hangs (its target is 0.8 m past it, on the line from where it stands), so the shove is the walk's own speed.
+function bs_curious!(w)
+    # keep the trip on course: another wish may take the walker over; ask again at most every 2 s, 3 times, 30 s
+    cu = get(BS, :cur, nothing)
+    if cu !== nothing
+        c = findfirst(x -> x.id == cu.id, w.creatures)
+        if c === nothing || w.t > cu.t0 + 30 || cu.n >= 3 || w.creatures[c].goal.arrived
+            delete!(BS, :cur)
+        elseif w.creatures[c].goal.kind != :play && w.t > cu.last + 2
+            w.creatures[c].goal = BS_NG.Goal(:play, cu.target, :idle, 2.0, 0.0, false, 0, false)
+            BS[:cur] = (; cu..., n = cu.n + 1, last = w.t)
+        end
+    end
+    w.t < get(BS, :next_curious, 0.0) && return
+    BS[:next_curious] = w.t + 40.0
+    s = Point2f(BS[:p][1], BS[:p][2])
+    best = nothing; bd = 20f0
+    for c in w.creatures
+        (c.controlled || c.species == :Lumi || c.action in (:sleep, :lie_down)) && continue
+        c.goal.kind in (:wander, :idle) || continue
+        d = hypot(c.pos[1] - s[1], c.pos[2] - s[2])
+        d > 1.5f0 && d < bd && (best = c; bd = d)
+    end
+    best === nothing && return
+    dir = (s - Point2f(best.pos[1], best.pos[2])) / bd
+    t2 = s + 0.8f0 * dir
+    tg = BS_NG.ground(w.island, (t2[1], t2[2]))
+    best.goal = BS_NG.Goal(:play, tg, :idle, 2.0, 0.0, false, 0, false)
+    BS[:cur] = (id = best.id, target = tg, t0 = w.t, last = w.t, n = 0)
+    BS_NG.emit!(w, :stone_curious; by = best.name)
+end
+
 function BS_NG.step!(::BumpStone, game, dt)
     game.stage === nothing && return
     bs_ensure!(game)
     w = game.world; h = min(Float64(dt), 1 / 20) / 8
+    bs_curious!(w)
     p = BS[:p]::Vec3{Float64}; po = BS[:pold]::Vec3{Float64}; pv = BS[:pivot]::Vec3{Float64}
     # bumps: a creature whose body reaches the stone shoves it with its own walking speed (momentum shared by mass)
     for c in w.creatures

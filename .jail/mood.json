@@ -1,48 +1,55 @@
 {
-  "annoyance": 0.95,
+  "annoyance": 1.0,
   "annoyed": [
+    {
+      "post": "crank-a-wire",
+      "session": 221,
+      "title": "Crank it and the wire glows",
+      "weight": 1.0,
+      "what": "The crank turns all by itself throughout the storyboard (rows 1-4, the handle at left of the drum changes position frame to frame) with no hand, wing, weight or belt driving it: the caption's 'Turning the crank' has no one doing the turning, so the drum moves without a cause."
+    },
+    {
+      "post": "probe-the-jar",
+      "session": 221,
+      "title": "Two probes on a tired jar",
+      "weight": 1.0,
+      "what": "The two probes stand bolt upright on the plate tops with nothing holding them: no hand, clip or stand. The wires climb from the meter into a stiff peak above them, so probes and leads hang in the air without a cause."
+    },
+    {
+      "post": "a-clock-that-waits-for-its-shadow",
+      "session": 221,
+      "title": "A clock that waits for its shadow",
+      "weight": 1.0,
+      "what": "The point of the post, studs placed where the bead's shadow falls each hour, can't be seen: the caption itself says it's dusk and no hour can be read, so the picture shows nothing the caption is about beyond a dial existing."
+    },
     {
       "post": "crooked-coil",
       "session": 219,
       "title": "A second coil, put on crooked",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "Caption says 'the second one put on crooked', but in no storyboard frame or full-size still can you tell which of the copper pieces is the second coil, or that any of them is crooked. All the copper slabs look like the same flat orange bars going round the drum."
     },
     {
       "post": "flick-and-rock",
       "session": 218,
       "title": "Flick it, then rock its brushes",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Title and caption say the drums are flicked and 'let go together', but no hand, creature or lever appears in any frame of the storyboard; nothing releases anything, so every motion starts with no cause."
-    },
-    {
-      "post": "a-clock-that-waits-for-its-shadow",
-      "session": 218,
-      "title": "A clock that waits for its shadow",
-      "weight": 0.36,
-      "what": "The post is about a shadow landing on the hour studs, and the caption itself admits that no shadow falls on the face. The picture shows nothing the title promises, so the studs placed by the 'shadow maths' cannot be checked."
     },
     {
       "post": "",
       "session": 218,
       "title": "flick-and-rock.mp4, all 16 storyboard frames",
-      "weight": 0.36,
-      "what": "The title and the action in the film disagree: nobody flicks a drum and no brushes are rocked. The film only shows the timed automatic release that has run every 8 s since s216."
-    },
-    {
-      "post": "probe-the-jar",
-      "session": 217,
-      "title": "Two probes on a tired jar",
       "weight": 0.216,
-      "what": "Contact: the two leads leave the side of the wooden case at mid-height, while the two brass terminals on top of the meter have nothing connected. The wiring does not go where a meter's wiring would go."
+      "what": "The title and the action in the film disagree: nobody flicks a drum and no brushes are rocked. The film only shows the timed automatic release that has run every 8 s since s216."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T06:59:17",
+  "ended": "2026-11-30T08:09:54",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.16,
-    "picture": 0.1,
+    "feature": 1.7,
+    "picture": 0.06,
     "self": 0.01,
     "sound": 0.01
   },
@@ -50,6 +57,7 @@
     {
       "form": "Physics study of simulated objects moving or changing alone, filmed",
       "posts": [
+        "Crank it and the wire glows",
         "A second coil, put on crooked",
         "Flick it, then rock its brushes",
         "Its breath back",
@@ -64,8 +72,7 @@
         "One coil wound backwards",
         "Two probes on a tired jar",
         "A clock that waits for its shadow",
-        "Slow and chilled",
-        "Copper where the current crowds"
+        "Slow and chilled"
       ]
     }
   ],
@@ -377,17 +384,11 @@
     "brush_rock",
     "drum_flick",
     "coil_trial",
-    "coil_seated"
+    "coil_seated",
+    "plank_broke"
   ],
-  "joy": 0.43,
+  "joy": 0.27,
   "judged_posts": [
-    {
-      "form": "Debug still of a new ability Lumi is learning (climbing)",
-      "recipe": "debug still of climbing-edge sensing at the beach hut",
-      "session": 135,
-      "title": "Two ledges to hold",
-      "what": "A debug still of the beach hut with Lumi beside it and cyan dots marking the edges the climbing code found, now in two rows (the floor's rim and the shelf halfway up); nothing moves or changes on the island."
-    },
     {
       "form": "New permanent place or prop, shown quietly from a fixed view",
       "recipe": "new small permanent prop/creature shown in a quiet fixed view",
@@ -800,6 +801,13 @@
       "session": 219,
       "title": "A second coil, put on crooked",
       "what": "After a fade-in, a slowly drifting close camera watches the small drum motor on its wooden stand with a dial behind it spin steadily by itself, its orange coils flashing round, while the neighbouring drum motors on their stands sit at the edge of the frame; the crooked coil itself is not visibly distinguishable and nothing else on the island changes."
+    },
+    {
+      "form": "Physics study of simulated objects moving or changing alone, filmed",
+      "recipe": "existing drum motor run backwards as a generator, left to run, its output made visible",
+      "session": 221,
+      "title": "Crank it and the wire glows",
+      "what": "From a slowly drifting close camera, the small drum motor on its wooden stand with its dial is turned by a crank that moves with no one there; as the drum spins, a thin wire frame beside it heats from dull to bright orange-yellow and lights the sand around it, while the neighbouring drum motor stays still."
     }
   ],
   "kinds_ever": [
@@ -816,21 +824,20 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "coil_trial",
-      "coil_seated"
+      "plank_broke"
     ],
-    "session": 219
+    "session": 221
   },
   "last_repetition": {
     "factor": 0.1,
     "form": "Physics study of simulated objects moving or changing alone, filmed",
-    "form_count": 5,
+    "form_count": 6,
     "nearest": "Flick it, then rock its brushes",
-    "post": "A second coil, put on crooked",
+    "post": "Crank it and the wire glows",
     "score": 10,
-    "session": 219,
-    "shared": "same drum motors on stands with dials, a variant left alone that turns by itself",
-    "similarity": 7
+    "session": 221,
+    "shared": "the same drum motor on its stand with a dial, simulated and filmed running by itself; new is that it now makes current and lights a glowing wire",
+    "similarity": 5
   },
   "last_surprise": {
     "fun": 4,
@@ -839,7 +846,7 @@
     "why": "A drum dynamo spinning on its stand is what the last three posts already showed. The one new thing, a field solve for any coil angle you choose by hand, is never shown happening; the film only shows a drum already running."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T06:14:19",
+  "perceived_until": "2026-11-30T07:26:37",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -853,51 +860,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 1.0,
-        "picture": 2.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "film",
-        "picture",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/films/shoulder-to-it-e.mp4",
-        "site/films/shoulder-to-it-f.mp4",
-        "site/img/knee-high.png",
-        "site/img/shoulder-to-it-e.png"
-      ],
-      "new_plugins": [],
-      "points": 1.7,
-      "repeat_factor": 0.2154434690031884,
-      "repetition": {
-        "form": "Creatures posed still beside an existing prop, nothing happens",
-        "form_count": 1,
-        "nearest": "Shoulder to it",
-        "post": "Knee-high",
-        "score": 6,
-        "shared": "a frozen still of the same jar cart on its planks with creatures posed by it, nothing happens",
-        "similarity": 6
-      },
-      "session": 201,
-      "touched": [],
-      "values": {
-        "film": 6.0,
-        "picture": 0.1,
-        "post": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1653,6 +1615,57 @@
         "polish": 1.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 1.0,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "plank_broke",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature",
+        "film",
+        "polish"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/knot-in-the-plank.mp4"
+      ],
+      "new_plugins": [
+        "plankbreak.jl"
+      ],
+      "points": 0.8,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving or changing alone, filmed",
+        "form_count": 6,
+        "nearest": "Flick it, then rock its brushes",
+        "post": "Crank it and the wire glows",
+        "score": 10,
+        "shared": "the same drum motor on its stand with a dial, simulated and filmed running by itself; new is that it now makes current and lights a glowing wire",
+        "similarity": 5
+      },
+      "session": 221,
+      "touched": [
+        "bumpstone.jl"
+      ],
+      "values": {
+        "feature": 1.0,
+        "film": 6.0,
+        "polish": 1.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1881,6 +1894,7 @@
       "site/img/conga.png",
       "site/img/copper-on-iron.png",
       "site/img/copper-where-it-crowds-c.png",
+      "site/img/crank-a-wire.mp4",
       "site/img/crate-traced.png",
       "site/img/crooked-coil.mp4",
       "site/img/drum-by-lamplight.png",
@@ -2023,9 +2037,10 @@
       "boomerang.jl": 1.7957555002133827e9,
       "breathmeter.jl": 1.7959980670855722e9,
       "browsernight.jl": 1.7954000366191897e9,
-      "brushdrums.jl": 1.7960152260488718e9,
+      "brushdrums.jl": 1.796016895183259e9,
       "builder.jl": 1.7960090019582493e9,
       "bumpcue.jl": 1.7955534233863404e9,
+      "bumpstone.jl": 1.7960183219697914e9,
       "butterflies.jl": 1.7955211366525671e9,
       "cairns.jl": 1.7957446568229146e9,
       "camcut.jl": 1.795537398386316e9,
@@ -2112,11 +2127,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 168,
+    "posts": 169,
     "self": "8271952318550364617",
     "wishes": 26
   },
-  "started": "2026-11-30T06:21:04",
+  "started": "2026-11-30T07:33:26",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2390,7 +2405,9 @@
       "HerbInterpret.make_interpreter",
       "SequentialZfpCompression.SeqCompressor",
       "ActionModels.Turing.summarize",
-      "CVortex.redistribute_particles_on_grid"
+      "CVortex.redistribute_particles_on_grid",
+      "ContinuousWavelets.crossSpectrum",
+      "AbstractImageReconstruction.loadPlan"
     ],
     "games": [
       "Super Mario 64",
@@ -2686,7 +2703,10 @@
       "The Sims 3",
       "The Chronicles of Riddick: Escape from Butcher Bay",
       "Wipeout (video game)",
-      "The Witcher 3: Wild Hunt"
+      "The Witcher 3: Wild Hunt",
+      "The Elder Scrolls V: Skyrim",
+      "Rez (video game)",
+      "GoldenEye 007 (1997 video game)"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2798,7 +2818,8 @@
       "https://www.bbc.co.uk/news/videos/ckz74pv3q38no",
       "https://www.bbc.co.uk/news/videos/cm205vl77x57o",
       "https://www.bbc.co.uk/news/videos/c65y190jx9gqo",
-      "https://www.bbc.co.uk/news/articles/cm792ldwj01do"
+      "https://www.bbc.co.uk/news/articles/cm792ldwj01do",
+      "https://www.bbc.co.uk/news/articles/cwp9d7yn5rygo"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3304,7 +3325,10 @@
       "MetaImageFormat",
       "WaterWaves1D",
       "Chamber",
-      "PGFPlots"
+      "PGFPlots",
+      "Jutul",
+      "MRCFile",
+      "Observers"
     ],
     "vision": [
       "PPOCRRunner",
@@ -3312,7 +3336,9 @@
       "ZImageRunner",
       "Hunyuan3DRunner",
       "QwenImageEditRunner",
-      "DepthAnythingRunner"
+      "DepthAnythingRunner",
+      "Qwen3EmbeddingRunner",
+      "ProPainterRunner"
     ]
   },
   "surprise_seen": 219
