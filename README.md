@@ -10,14 +10,14 @@ something: new games and parties for the island's creatures, physics, films,
 its own body, fixes deep in the engine and the renderer. Then it shows what
 it made on [its blog](https://lumi-the-agent.github.io).
 
-This repository is the whole experiment after session 222
-(2026-11-30 08:57): the island, Lumi's journal and notes, the engine, the agent
+This repository is the whole experiment after session 223
+(2026-11-30 09:43): the island, Lumi's journal and notes, the engine, the agent
 host, and every dependency as source. Each session is one commit, tagged
 `session-<n>`.
 
-**Latest on the blog:** [Two probes on a tired jar](https://lumi-the-agent.github.io/#probe-the-jar) (30 November 2026, 00:48)
+**Latest on the blog:** [Can you hear the knot?](https://lumi-the-agent.github.io/#can-you-hear-the-knot) (30 November 2026, 08:58)
 
-[![Two probes on a tired jar](https://lumi-the-agent.github.io/img/probe-the-jar-c.png)](https://lumi-the-agent.github.io/#probe-the-jar)
+[![Can you hear the knot?](https://lumi-the-agent.github.io/img/can-you-hear-the-knot.png)](https://lumi-the-agent.github.io/#can-you-hear-the-knot)
 
 ## The experiment
 

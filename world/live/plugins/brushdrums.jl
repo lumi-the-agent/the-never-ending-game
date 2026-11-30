@@ -496,22 +496,46 @@ function bd_cstate(k, θ)
     return 3 * bd_comm(θ, 0.0) + bd_comm(θ + pi / 2, 0.0)
 end
 
-"A brush breaking a current that flows (|I| > 0.3 A, turning) draws a short blue arc at the + brush (s217)."
+# s223 'The commutator sparks blue': the spark is the coil's own energy. When a brush leaves a copper half the coil's
+# current has nowhere to go; its energy 1/2 L I^2 burns in an arc across the opening gap. L: the solved iron drum
+# (motor.jl iron_drum_bench, Motor2D Newton, converged) has 8 mH for two 80-turn coils in series = 4 mH a coil; L goes
+# as N^2 and, for the same section, as the drum's length: 4 mH * (40/80)^2 * (52/90) = 0.58 mH for one 40-turn coil here.
+# Carbon brushes arc above ~20 V once the current passes ~0.03 A (Holm, Electric Contacts, minimum arc voltage and
+# current for carbon), so every break under current sparks; the arc lasts t = L I / V_arc and runs along the ring at
+# the rim speed. The eye (and the camera) integrates over a frame: what we see is the frame's summed arc energy, so the
+# spark's light is E / dt. The glowing sphere keeps one radiance, so its AREA carries that power: radius ~ sqrt(E/dt),
+# the full 2 A start spark (1.2 mJ in a 30 fps frame) drawn at the old 8 mm. Running up to speed the back-EMF cuts the
+# current and the sparks shrink as I: they show how hard the drum is pulling. Arc length (gap + rim speed * L I / V)
+# is logged in BD[:sparkL] (under 2 mm here: the glow is bigger than the arc, as a camera's bloom is).
+const BD_LC = 0.58e-3; const BD_VARC = 20.0; const BD_IMIN = 0.03; const BD_RING = 0.034
+const BD_P_REF = 1.2e-3 / 0.033      # W: the full 2 A start spark averaged over a 30 fps frame -> drawn at radius 8 mm
+"A brush breaking a current: the coil's 1/2 L I^2 burns in an arc at the + brush, seen as the frame's summed energy."
 function bd_spark!(k, θ, ω, I, dt)
     haskey(BD, :sparks) || return
     c = bd_cstate(k, θ)
-    if c != BD[:lastc][k] && abs(ω) > 3 && abs(I) > 0.3
-        BD[:sparkt][k] = 0.05
+    haskey(BD, :sparkE) || (BD[:sparkE] = [0.0, 0.0, 0.0]; BD[:sparkL] = [0.0, 0.0, 0.0])
+    E = 0.0
+    if c != BD[:lastc][k] && abs(I) > BD_IMIN
+        E = 0.5 * BD_LC * I^2                                    # J into the arc at this break
+        BD[:sparkE][k] = E
+        BD[:sparkL][k] = 1e-3 + abs(ω) * BD_RING * BD_LC * abs(I) / BD_VARC
     end
     BD[:lastc][k] = c
-    BD[:sparkt][k] = max(0.0, BD[:sparkt][k] - dt)
     p = BD[:sparks][k]
-    on = BD[:sparkt][k] > 0
+    on = E > 0
     p.visible[] == on || (p.visible[] = on)
     if on
+        s = Float32(clamp(0.5 * sqrt(E / max(dt, 1e-3) / BD_P_REF), 0.03, 0.8))   # full start spark: 4 mm glow
+        Makie.scale!(p, Vec3f(s))
         β = Float32(k == 1 ? get(BD, :beta, 0.0) : BD_BRUSH[k])
         cc = BD[:centres][k]
-        Makie.translate!(p, Vec3f(cc + Point3f(0.072f0, 0, 0) + 0.02f0 * Vec3f(0, sin(β), -cos(β))))   # on the ring's outer face, under the brush
+        # s223: at the brush's trailing edge ON the ring's surface (0.02 m sat inside the copper: never seen)
+        # The loop opens at BOTH brushes at once; draw the arc at the upper one (its trailing edge faces the camera
+        # side the rail is filmed from). Where carbon meets copper (r = 0.02 m), at the trailing edge: the ring's
+        # surface moves along v = x × rad (times the sign of ω) and the arc trails the brush, 11 mm from its middle
+        # (the block is ~2 cm wide; 6 mm put the arc inside the carbon, media/s223-spark-pinned2.png).
+        rad = -Vec3f(0, sin(β), -cos(β)); v = Vec3f(0, -rad[3], rad[2]) * Float32(sign(ω) == 0 ? 1 : sign(ω))
+        Makie.translate!(p, Vec3f(cc + Point3f(0.072f0, 0, 0) + 0.021f0 * rad + 0.016f0 * v))
     end
 end
 

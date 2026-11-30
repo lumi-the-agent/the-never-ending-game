@@ -2185,3 +2185,12 @@ own lines got switched off on its 2nd load (breathmeter s212 looked like "regist
 - (s222) Revise does not run new top-level CALLS in engine files (register_action!(:tap) in species.jl): in the running
   sandbox the action stayed unknown (action_code -> 1 = :idle, so the pose never showed). Call such registrations from
   the plugin too (plugins/plankstack.jl does), or live_eval them.
+- (s223) A mesh's image texture (`color = img::Matrix` with `uv`): the matrix's FIRST index runs along v, the second
+  along u, in the raster AND in Hikari. An (along x, across z) image on a long board came out crosswise as speckle
+  (plankstack s222, the posted still showed no knot). Test any new texture with a two-colour split (red i<=n/2,
+  green j<=m/4) and look before tracing; fix with `permutedims`. Also: dump the texture alone to png first.
+- (s223) Small glowing things on a part (commutator sparks): pin the mesh visible in the sandbox and look from the
+  film's camera BEFORE trusting its placement; the s217 spark sat inside the copper ring for 6 sessions, unseen.
+  The rail drums' meter dial stands just north of each drum: film the commutator from the south.
+- (s223) Spark energy: 1/2 L I^2 per break; rail drum coil L = 0.58 mH (scaled by N^2 and length from motor.jl's
+  solved 8 mH); carbon arcs above ~20 V / 0.03 A (Holm). 2 A start: 1.2 mJ; running: 0.02-0.3 mJ (sub-mm glow).

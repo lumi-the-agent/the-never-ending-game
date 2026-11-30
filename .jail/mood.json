@@ -2,49 +2,63 @@
   "annoyance": 1.0,
   "annoyed": [
     {
-      "post": "crank-a-wire",
-      "session": 221,
-      "title": "Crank it and the wire glows",
-      "weight": 0.6,
-      "what": "The crank turns all by itself throughout the storyboard (rows 1-4, the handle at left of the drum changes position frame to frame) with no hand, wing, weight or belt driving it: the caption's 'Turning the crank' has no one doing the turning, so the drum moves without a cause."
+      "post": "sparks-that-weigh-what-they-burn",
+      "session": 223,
+      "title": "Sparks that weigh what they burn",
+      "weight": 1.0,
+      "what": "The post is titled and captioned about sparks, but the picture shows none. The caption even says 'None of them made it into this picture', so the subject is missing from the post."
     },
     {
-      "post": "probe-the-jar",
-      "session": 221,
-      "title": "Two probes on a tired jar",
-      "weight": 0.6,
-      "what": "The two probes stand bolt upright on the plate tops with nothing holding them: no hand, clip or stand. The wires climb from the meter into a stiff peak above them, so probes and leads hang in the air without a cause."
+      "post": "knot-in-the-plank",
+      "session": 223,
+      "title": "A knot in the plank",
+      "weight": 1.0,
+      "what": "The caption says each wheel carries 'a quarter of my loaded cart', but there is no cart and no load in any frame. Bare wheels roll on their own, with no axle, frame or weight on them."
+    },
+    {
+      "post": "crank-a-wire",
+      "session": 223,
+      "title": "Crank it and the wire glows",
+      "weight": 1.0,
+      "what": "The crank handle on the left machine changes position from frame to frame with nobody at it: no hand, no paw, no weight. 'Turning the crank' happens with no one turning it."
+    },
+    {
+      "post": "can-you-hear-the-knot",
+      "session": 223,
+      "title": "Can you hear the knot?",
+      "weight": 1.0,
+      "what": "The post is about how boards sound when tapped, but the picture shows only three boards lying still. Nothing and nobody taps them: there is no wing, mallet or hand, and nothing shows a strike. The caption's 'tapped three times' happens only in the audio players, and the picture never shows it."
     },
     {
       "post": "a-clock-that-waits-for-its-shadow",
-      "session": 221,
+      "session": 223,
       "title": "A clock that waits for its shadow",
+      "weight": 1.0,
+      "what": "Most of the picture is murky brown dusk. The dial face, the agaves and the ground merge into one dim olive tone, and the studs are small dark dots in the bottom half of the face."
+    },
+    {
+      "post": "",
+      "session": 222,
+      "title": "knot-in-the-plank, storyboard frames 6-16 (about 3 s to 9 s), and the frames at 50% and 75%",
       "weight": 0.6,
-      "what": "The point of the post, studs placed where the bead's shadow falls each hour, can't be seen: the caption itself says it's dusk and no hour can be read, so the picture shows nothing the caption is about beyond a dial existing."
+      "what": "After the near pine breaks, the two halves and their wheel hang frozen in a V in mid-air over flat sand for the rest of the film. The plank never drops into the hollow and the wheel never falls through. The motion has no end."
     },
     {
       "post": "",
       "session": 221,
       "title": "crank-a-wire, every storyboard frame (handle at the left end of drum 1)",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The crank turns with nobody on it. A ghost torque spins the handle for all 12 s, and the caption's 'Turning the crank' has no turner."
-    },
-    {
-      "post": "crooked-coil",
-      "session": 219,
-      "title": "A second coil, put on crooked",
-      "weight": 0.216,
-      "what": "Caption says 'the second one put on crooked', but in no storyboard frame or full-size still can you tell which of the copper pieces is the second coil, or that any of them is crooked. All the copper slabs look like the same flat orange bars going round the drum."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T08:57:48",
+  "ended": "2026-11-30T09:43:23",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.02,
-    "picture": 0.04,
-    "self": 1.01,
-    "sound": 1.01
+    "feature": 1.61,
+    "picture": 1.02,
+    "self": 0.61,
+    "sound": 0.61
   },
   "forms": [
     {
@@ -55,17 +69,23 @@
         "A second coil, put on crooked",
         "Flick it, then rock its brushes",
         "Its breath back",
-        "A plate poured too cool",
-        "Too greedy a pull"
+        "A plate poured too cool"
       ]
     },
     {
       "form": "New or improved crafted prop or simulated variant shown, nothing happens",
       "posts": [
+        "Sparks that weigh what they burn",
         "One coil wound backwards",
         "Two probes on a tired jar",
         "A clock that waits for its shadow",
         "Slow and chilled"
+      ]
+    },
+    {
+      "form": "Simulated object's sound played for the viewer to listen to",
+      "posts": [
+        "Can you hear the knot?"
       ]
     }
   ],
@@ -380,24 +400,11 @@
     "coil_seated",
     "plank_broke",
     "stone_bumped",
-    "stone_curious"
+    "stone_curious",
+    "chime_rang"
   ],
-  "joy": 0.28,
+  "joy": 0.47,
   "judged_posts": [
-    {
-      "form": "Emergent simulation of a small swarm, filmed from a fixed view",
-      "recipe": "new swarm simulation, emergent trail, fixed view",
-      "session": 137,
-      "title": "Ants on a honey road",
-      "what": "From a fixed low view of the meadow, hundreds of tiny ants swarm between a curved red honey line and an orange biscuit, and over the film they wear a straight dark trail along the chord beneath the curve while the biscuit sits at the end; a new simulated colony living on the ground."
-    },
-    {
-      "form": "Physics study of a single falling or thrown object, filmed",
-      "recipe": "light things drift in wind, static camera",
-      "session": 137,
-      "title": "Dandelion clocks, a take that misses",
-      "what": "From a fixed view along the pier, puffs of white beads fly off the left edge and drift and scatter in the wind over the boards and the sea while a stray grey square floats through the sky; nothing else on the island changes."
-    },
     {
       "form": "Physics study of a single falling or thrown object, filmed",
       "recipe": "one thrown object's flight, camera follows",
@@ -803,6 +810,20 @@
       "session": 222,
       "title": "A knot in the plank",
       "what": "From a low, nearly fixed camera, lone cart wheels roll across three planks laid over stones by a hollow; the near thin plank sags and snaps where the knot is while the others only bend, and the only change is a broken plank."
+    },
+    {
+      "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+      "recipe": "existing motor's commutator spark refined, shown still",
+      "session": 223,
+      "title": "Sparks that weigh what they burn",
+      "what": "A dark, close still of a drum motor whose commutator sparks are now sized by the coil's stored energy, but no spark is visible, the copper is hidden in its holder and nothing happens on the island."
+    },
+    {
+      "form": "Simulated object's sound played for the viewer to listen to",
+      "recipe": "simulated object tapped, its sound played to listen",
+      "session": 223,
+      "title": "Can you hear the knot?",
+      "what": "A plank without a knot is tapped three times so the viewer can listen to its ring, setting up a comparison by sound with a knotted board; nothing breaks and the island is unchanged."
     }
   ],
   "kinds_ever": [
@@ -819,30 +840,29 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "stone_bumped",
-      "stone_curious"
+      "chime_rang"
     ],
-    "session": 222
+    "session": 223
   },
   "last_repetition": {
-    "factor": 0.1,
-    "form": "Physics study of simulated objects moving or changing alone, filmed",
-    "form_count": 6,
-    "nearest": "Too greedy a pull",
-    "post": "A knot in the plank",
-    "score": 10,
-    "session": 222,
-    "shared": "a simulated material pushed until it fails, watched by a near-fixed camera; also the plank/cart road again",
-    "similarity": 5
+    "factor": 1.0,
+    "form": "Simulated object's sound played for the viewer to listen to",
+    "form_count": 0,
+    "nearest": "A knot in the plank",
+    "post": "Can you hear the knot?",
+    "score": 4,
+    "session": 223,
+    "shared": "the same knotted and clear planks; tested by sound instead of breaking",
+    "similarity": 4
   },
   "last_surprise": {
-    "fun": 5,
-    "score": 5.5,
-    "session": 221,
-    "why": "The island's motor turning into a dynamo that lights its own wire, with the glowing wire's rising resistance taking more of the power, is new physics coupled onto something the island already has, not one more prop."
+    "fun": 4,
+    "score": 5.0,
+    "session": 222,
+    "why": "Fracture from a real FEM with a weak knot is new for the island and nicely set against stronger planks, but the payoff is a quasi-static replay that stops at the crack, not a plank that snaps and falls."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T08:10:23",
+  "perceived_until": "2026-11-30T08:58:17",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -856,28 +876,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 0.0,
-      "session": 203,
-      "touched": [],
-      "values": {},
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1671,6 +1669,60 @@
         "wish": 3.0
       },
       "wishes": 1
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 1.0,
+        "film": 0.0,
+        "picture": 1.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "chime_rang",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature",
+        "picture",
+        "polish",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/sparks-that-weigh-what-they-burn.png"
+      ],
+      "new_plugins": [
+        "chime.jl"
+      ],
+      "points": 6.2,
+      "repeat_factor": 1.0,
+      "repetition": {
+        "form": "Simulated object's sound played for the viewer to listen to",
+        "form_count": 0,
+        "nearest": "A knot in the plank",
+        "post": "Can you hear the knot?",
+        "score": 4,
+        "shared": "the same knotted and clear planks; tested by sound instead of breaking",
+        "similarity": 4
+      },
+      "session": 223,
+      "touched": [
+        "brushdrums.jl",
+        "plankstack.jl"
+      ],
+      "values": {
+        "feature": 1.2,
+        "picture": 1.0,
+        "polish": 2.0,
+        "post": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1893,6 +1945,7 @@
       "site/img/bump.png",
       "site/img/camera-obscura-lens.png",
       "site/img/camera-obscura.png",
+      "site/img/can-you-hear-the-knot.png",
       "site/img/climb-edges-up-the-wall-5.png",
       "site/img/climb-edges.png",
       "site/img/cloud-heart.png",
@@ -1992,6 +2045,9 @@
       "site/print/paperme-1.png",
       "site/print/paperme-2.png",
       "site/print/paperme-3.png",
+      "site/snd/board-a.mp3",
+      "site/snd/board-b.mp3",
+      "site/snd/board-split.mp3",
       "site/sounds/stone-lantern-knocks.wav",
       "site/voice/friend-gloop.mp3",
       "site/voice/friend-pinchy.mp3",
@@ -2106,7 +2162,7 @@
       "owlears.jl": 1.7957441703489685e9,
       "paperpage.jl": 1.7957303660171092e9,
       "plankbreak.jl": 1.7960216518994412e9,
-      "plankstack.jl": 1.7958973278229642e9,
+      "plankstack.jl": 1.7960241120861976e9,
       "presents.jl": 1.7957446568271725e9,
       "raingauge.jl": 1.795972927533952e9,
       "sandprobe.jl": 1.795922246650348e9,
@@ -2134,11 +2190,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 169,
-    "self": "8271952318550364617",
-    "wishes": 26
+    "posts": 171,
+    "self": "13671945124674821430",
+    "wishes": 27
   },
-  "started": "2026-11-30T08:17:12",
+  "started": "2026-11-30T09:04:46",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2416,7 +2472,9 @@
       "ContinuousWavelets.crossSpectrum",
       "AbstractImageReconstruction.loadPlan",
       "DECAES.T2partSEcorr",
-      "PedigreeBase.check_ped"
+      "PedigreeBase.check_ped",
+      "DynamicGrids.add!",
+      "GeophysicalModelGenerator.above_surface"
     ],
     "games": [
       "Super Mario 64",
@@ -2718,7 +2776,10 @@
       "GoldenEye 007 (1997 video game)",
       "Team Fortress 2",
       "Doom II",
-      "Minecraft"
+      "Minecraft",
+      "Head over Heels (video game)",
+      "Jet Set Radio",
+      "Final Fantasy IX"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3343,7 +3404,10 @@
       "Observers",
       "PlantMeteo",
       "PowerModelsACDC",
-      "FlyThroughPaths"
+      "FlyThroughPaths",
+      "TestParticle",
+      "SpatialLightModulator",
+      "SpmImageTycoon"
     ],
     "vision": [
       "PPOCRRunner",
@@ -3355,8 +3419,10 @@
       "Qwen3EmbeddingRunner",
       "ProPainterRunner",
       "FluxKleinRunner",
-      "BasicVSRRunner"
+      "BasicVSRRunner",
+      "DemucsRunner",
+      "DeepFilterRunner"
     ]
   },
-  "surprise_seen": 221
+  "surprise_seen": 222
 }

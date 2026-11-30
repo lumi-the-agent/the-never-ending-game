@@ -1,0 +1,50 @@
+Could not set class option crf to 18: Option not found
+Stacktrace:
+  [1] error(s::String)
+    @ Base ./error.jl:44
+  [2] set_class_option(ptr::VideoIO.NestedCStruct{VideoIO.libffmpeg.AVCodecContext}, key::Symbol, val::Int64, search::Int64)
+    @ VideoIO /sim/Programmieren/SimGame/dev/VideoIO/src/avptr.jl:190
+  [3] set_class_option
+    @ /sim/Programmieren/SimGame/dev/VideoIO/src/avptr.jl:189 [inlined]
+  [4] set_class_options(::VideoIO.NestedCStruct{VideoIO.libffmpeg.AVCodecContext}, ::@NamedTuple{crf::Int64, preset::String})
+    @ VideoIO /sim/Programmieren/SimGame/dev/VideoIO/src/avptr.jl:195
+  [5] VideoIO.VideoWriter(filename::String, ::Type{ColorTypes.RGB{FixedPointNumbers.N0f8}}, sz::Tuple{Int64, Int64}; codec_name::Nothing, framerate::Int64, scanline_major::Bool, container_options::@NamedTuple{}, container_private_options::@NamedTuple{}, encoder_options::@NamedTuple{crf::Int64, preset::String}, encoder_private_options::@NamedTuple{}, swscale_options::@NamedTuple{}, target_pix_fmt::Int32, pix_fmt_loss_flags::Int64, input_colorspace_details::Nothing, allow_vio_gray_transform::Bool, sws_color_options::@NamedTuple{}, thread_count::Nothing, hwaccel::Nothing)
+    @ VideoIO /sim/Programmieren/SimGame/dev/VideoIO/src/encoding.jl:461
+  [6] open_video_out(::String, ::Type, ::Vararg{Any}; kwargs::@Kwargs{framerate::Int64, target_pix_fmt::Int32, encoder_options::@NamedTuple{crf::Int64, preset::String}})
+    @ VideoIO /sim/Programmieren/SimGame/dev/VideoIO/src/encoding.jl:661
+  [7] (::NeverendingGame.var"#415#416"{Int64, Int64, NeverendingGame.CameraRig, Main.ClipScript.var"#9#10"{Float64, Bool, Bool, Float64, Bool, Base.RefValue{Float32}, Tuple{Float32, Float32}}, Int64, Game, String, Vector{Float32}, Vector{Float64}, NeverendingGame.var"#advance!#414"{NeverendingGame.CameraRig, Game, Makie.Scene, NeverendingGame.World}, Makie.Scene, NeverendingGame.World})(screen::RayMakie.Screen)
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:531
+  [8] with_screen(f::NeverendingGame.var"#415#416"{Int64, Int64, NeverendingGame.CameraRig, Main.ClipScript.var"#9#10"{Float64, Bool, Bool, Float64, Bool, Base.RefValue{Float32}, Tuple{Float32, Float32}}, Int64, Game, String, Vector{Float32}, Vector{Float64}, NeverendingGame.var"#advance!#414"{NeverendingGame.CameraRig, Game, Makie.Scene, NeverendingGame.World}, Makie.Scene, NeverendingGame.World}, screen::RayMakie.Screen, oidn::NeverendingGame.GPUOIDN)
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:378
+  [9] film!(g::Game, root_scene::Makie.Scene, path::String; size::Tuple{Int64, Int64}, seconds::Float64, fps::Int64, samples::Int64, max_depth::Int64, hour::Float64, warmup::Float64, rig::NeverendingGame.CameraRig, rasterize::Bool, setup::Main.ClipScript.var"#5#6"{Int64, Bool, Base.RefValue{Float32}, Tuple{Float32, Float32}}, shot::Main.ClipScript.var"#9#10"{Float64, Bool, Bool, Float64, Bool, Base.RefValue{Float32}, Tuple{Float32, Float32}}, fade::Int64, denoise::Bool, keep::Tuple{Tuple{Float32, Float32, Float32}, Float64})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:507
+ [10] film!
+    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:477 [inlined]
+ [11] #409
+    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:437 [inlined]
+ [12] with_scratch_game(f::NeverendingGame.var"#409#410"{Tuple{Int64, Int64}, Float64, Int64, Int64, Int64, Float64, Float64, NeverendingGame.CameraRig, Bool, Main.ClipScript.var"#5#6"{Int64, Bool, Base.RefValue{Float32}, Tuple{Float32, Float32}}, Main.ClipScript.var"#9#10"{Float64, Bool, Bool, Float64, Bool, Base.RefValue{Float32}, Tuple{Float32, Float32}}, Int64, Bool, Tuple{Tuple{Float32, Float32, Float32}, Float64}, String}, root::String, size::Tuple{Int64, Int64})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:353
+ [13] #game_clip#407
+    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:436 [inlined]
+ [14] game_clip
+    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:432 [inlined]
+ [15] brushdrums_clip(path::String; rasterize::Bool, samples::Int64, width::Int64, height::Int64, fps::Int64, seconds::Float64, hour::Float64, keep_radius::Float64, build::Int64, close::Bool, fade::Int64, gen::Bool, crank_at::Float64, spark::Bool)
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/brushdrums.jl:62
+ [16] brushdrums_clip
+    @ /sim/Programmieren/SimGame/world/movies/brushdrums.jl:8 [inlined]
+ [17] #brushdrums_still#11
+    @ /sim/Programmieren/SimGame/world/movies/brushdrums.jl:67 [inlined]
+ [18] invokelatest
+    @ ./Base_compiler.jl:250 [inlined]
+ [19] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:214
+ [20] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:373
+ [21] top-level scope
+    @ none:1
+ [22] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [23] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:283
+ [24] _start()
+    @ Base ./client.jl:550

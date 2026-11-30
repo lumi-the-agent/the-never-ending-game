@@ -6,7 +6,8 @@ const NG = NeverendingGame
 const BDF_SPOT = (8.05f0, -15.35f0)
 
 function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, height = 540, fps = 24, seconds = 10.0,
-                         hour = 14.0, keep_radius = 5, build = 0, close = false, fade = 0.3, gen = false, crank_at = 1.0)
+                         hour = 14.0, keep_radius = 5, build = 0, close = false, fade = 0.3, gen = false, crank_at = 1.0,
+                         spark = false)
     ENV["MANTLE_COMPILE_TASKS"] = "1"
     s = BDF_SPOT
     G = Ref(0f0)
@@ -39,6 +40,12 @@ function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, hei
             x = s[1] - 0.33f0
             rig.eye = Point3f(x - 0.14f0 + 0.03f0u, s[2] - 0.36f0 + 0.04f0u, gz + 0.26f0)
             rig.target = Point3f(x + 0.025f0, s[2] - 0.04f0, gz + 0.15f0)
+            return nothing
+        end
+        if spark                                                # s223: drum 1's commutator end from the south:
+            c = Main.BRUSHDRUMS[:centres][1]                    # the arcs burn at the brush's trailing edge (+y)
+            rig.eye = c + Point3f(0.03f0, -0.17f0 + 0.04f0u, 0.05f0 - 0.01f0u)   # south: the upper brush's trailing edge
+            rig.target = c + Point3f(0.065f0, 0.0f0, 0.01f0)
             return nothing
         end
         if close                                                # s218: drum 1 alone, its two coils big in frame

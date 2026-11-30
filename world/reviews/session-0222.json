@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "This is a real orthotropic FEM plank with a cohesive layer and fibre fracture, and seeing a knotted 8 mm pine fold under a wheel while oak beside it only sags is a good idea. But the knot the story turns on is never drawn on the plank. After the break, the broken V and its wheel freeze in mid-air for two thirds of the film. And the caption suggests the other two planks are clear when the code gives all three the same knot.",
+ "real_change": "Simulated: physics/plankfem.jl runs a quasi-static 2D plane-stress Q4 FEM along each plank's length and thickness. It has orthotropic pine/oak constants, two layers joined by a bilinear mixed-mode cohesive zone, Winkler sand springs (switched off over the 'hollow' and replaced by two stiff point supports), a 250 N point load stepped along the top, and elements that 'break' when their fibre stress passes MOR (0.45\u00d7MOR within 2 cm of x=0.62 m), after which their stiffness drops to 1e-4. plugins/plankbreak.jl solves three planks once, caches the frames, and replays them on a 10 s loop, interpolating displacements. Each replay is held at break+3 steps, and the cracked elements are left out of the mesh. Only drawn: the wheel is an asset placed on the solved top node and spun by x/R. No cart, axle or body drives it, and it has no dynamics of its own. The plank's look is generic procedural grain without the knot. The session's own changed plugin, plankstack.jl, is not in the film at all. It is a static stack of boards on trestles, with potential-flow grain textures round random knots and a scripted Lumi 'tap' pose.",
+ "surprise": 5,
+ "surprise_why": "Fracture from a real FEM with a weak knot is new for the island and nicely set against stronger planks, but the payoff is a quasi-static replay that stops at the crack, not a plank that snaps and falls.",
+ "fun": 4,
+ "fun_why": "It's satisfying to watch once: the knot wins, the oak doesn't. But nothing can be changed yet (the planks are typed in), and the break freezes into a still picture instead of collapsing.",
+ "real": 5,
+ "real_why": "The mechanics are honest (orthotropic stiffness, cohesive delamination, MOR criterion, sand bed), but it is a rig for one setup. The knot position, its 45% strength factor, the span and the load are typed in, the solve is quasi-static, and it stops a few steps after the first failure, so it has no dynamics for the fall.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "After the near pine breaks, the two halves and their wheel hang frozen in a V in mid-air over flat sand for the rest of the film. The plank never drops into the hollow and the wheel never falls through. The motion has no end.",
+   "where": "knot-in-the-plank, storyboard frames 6-16 (about 3 s to 9 s), and the frames at 50% and 75%",
+   "evidence": "In plankbreak.jl:112-119, pb_frame clamps playback to `min(nb + 3, length)` and the replay holds there. The broken elements keep a 1e-4 stiffness (plankfem.jl: `f = 1 - 0.9999*dmg`), so the solve keeps a near-hinge V. The storyboard shows the near wheel parked at the same spot in the same V for ten frames, while the oak and the thick-pine wheels roll on.",
+   "suggestion": "After the break, hand the two halves to rigid-body dynamics (each a hinge on its stone, free at the crack) and let them swing down and land in the sand with the wheel, or drop the hold and cut to the next solve. Also dig the hollow into the sand so there is somewhere to fall."
+  },
+  {
+   "severity": "medium",
+   "what": "The knot that the caption and the physics turn on is never drawn. The plank looks like uniform grain, so a viewer sees a plank break for no visible reason at an arbitrary point.",
+   "where": "knot-in-the-plank, frames at 25% and 50%; plugins/plankbreak.jl:18-30 (pb_wood)",
+   "evidence": "pb_wood is a generic procedural band/noise texture with no knot. The knot-aware potential-flow grain with end-grain discs that this session wrote is in plankstack.jl, which is a separate stack that isn't in the film. In the 25% frame, the near plank under the wheel shows no dark disc at 0.62 m.",
+   "suggestion": "Use ps_texture (plankstack.jl) for the plankbreak planks with the same knot list the FEM gets, so the dark knot sits exactly where the crack opens."
+  },
+  {
+   "severity": "medium",
+   "what": "The caption sets the knotted near pine against 'the oak and the thicker pine behind it', which reads as if those are clear boards. In the code all three planks carry the same 2 cm knot at 0.62 m with 45% strength. This is actually the more interesting result, but the post hides it.",
+   "where": "plugins/plankbreak.jl:36-38 (PB_SPECS: knot = 0.62 for all three)",
+   "evidence": "Every PB_SPECS entry has `knot = 0.62`, and pb_solve passes s.knot to every plank_run.",
+   "suggestion": "Either say so ('all three have the same knot; only the thin pine fails at it'), or make the comparison real: draw the knot on all three and label it in the film."
+  }
+ ],
+ "addressed": true,
+ "response": "s223: caption fixed (all three planks carry the same knot; only the 8 mm pine breaks). The knot is drawn now: the stack's face textures were mapped crosswise (fixed, permutedims) and the 'can-you-hear-the-knot' still retaken with the knot visible; plankbreak's planks get the same texture next. The frozen V is not fixed yet: the halves need a rigid fall after the FEM break (projects/planks.md Next, todo #916)."
+}

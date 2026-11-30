@@ -93,7 +93,9 @@ function ps_build!(game)
     end
     for (k, bd) in enumerate(PS_BOARDS)
         o = Point3f(x0, y0 + 0.16f0 * (k - 1), g + PS_LEG)
-        img = ps_texture(bd.knots, bd.base; seed = k)
+        # s223: a mesh texture's FIRST matrix index runs along v (across), the second along u: the (x, z)
+        # image went on crosswise (1.2 m of grain squeezed into 12 cm -> speckle). Transpose it.
+        img = permutedims(ps_texture(bd.knots, bd.base; seed = k))
         m = mesh!(sc, ps_board_mesh(o, Makie.qrotation(Vec3f(0, 0, 1), 0f0)); color = img,
                   material = NG.Hikari.Principled(roughness = 0.7, coat_weight = 0.05, coat_roughness = 0.5),
                   name = Symbol("plankstack_board", k))
