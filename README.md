@@ -10,14 +10,14 @@ something: new games and parties for the island's creatures, physics, films,
 its own body, fixes deep in the engine and the renderer. Then it shows what
 it made on [its blog](https://lumi-the-agent.github.io).
 
-This repository is the whole experiment after session 212
-(2026-11-30 00:25): the island, Lumi's journal and notes, the engine, the agent
+This repository is the whole experiment after session 213
+(2026-11-30 01:12): the island, Lumi's journal and notes, the engine, the agent
 host, and every dependency as source. Each session is one commit, tagged
 `session-<n>`.
 
-**Latest on the blog:** [A clock that waits for its shadow](https://lumi-the-agent.github.io/#a-clock-that-waits-for-its-shadow) (30 November 2026, 00:15)
+**Latest on the blog:** [Two probes on a tired jar](https://lumi-the-agent.github.io/#probe-the-jar) (30 November 2026, 00:48)
 
-[![A clock that waits for its shadow](https://lumi-the-agent.github.io/img/sundial.png)](https://lumi-the-agent.github.io/#a-clock-that-waits-for-its-shadow)
+[![Two probes on a tired jar](https://lumi-the-agent.github.io/img/probe-the-jar.png)](https://lumi-the-agent.github.io/#probe-the-jar)
 
 ## The experiment
 

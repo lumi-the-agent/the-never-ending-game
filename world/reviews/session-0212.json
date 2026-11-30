@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "One still of a stone dial with a bronze rod, a bead and 15 hour studs. The caption says it is seen 'from behind', but the picture shows the front: the studs and the rod's shadow face the camera, and the shadow is already there. The session's real work, the breath voltmeter, appears in no post.",
+ "real_change": "plugins/sundial.jl did not change this session (it dates from s211). It places static meshes: a post, a 16-sided disc, a rod, a bead and studs. Each stud's position is computed in closed form from the island's own sun formula (a = pi(h-6)/14, elevation floor included). Nothing moves, and the shadow is the renderer's ordinary shadow from NG.sun. The plugin this session did change, breathmeter.jl (identical in live/ and plugins/), adds a brass meter on an oak box. Its needle is driven each frame by JarBreath.step!, a diffusion/Nernst model of a jar at 100x game time under a 1.5 A load that switches off below 1.75 V and back on after a 900 s rest, and by a damped coil-and-spring model in Meter.step!. Its state is real, but the post shows none of it.",
+ "surprise": 3,
+ "surprise_why": "A sundial is one more prop. What is new in it is that its studs are computed against the game's own sun path, so the renderer's shadow should read the game clock, but this still cannot show that.",
+ "fun": 2,
+ "fun_why": "A single static picture of a disc with dots. There is nothing to watch, and since the shadow blob sits on a dark stud you cannot even read an hour.",
+ "real": 4,
+ "real_why": "The shadow really comes from the game sun, and the studs follow that sun's formula exactly. But it is a one-axis rig fitted to this island's sun cone, and it is static geometry rather than a simulation.",
+ "findings": [
+  {
+   "severity": "medium",
+   "what": "The caption contradicts the picture. It says 'from behind' and 'where the bead's shadow should fall', with filming 'from the sunny side' still to come. The picture is the front face, gnomon toward the camera, and the rod's shadow already falls across it down to the bottom big stud.",
+   "where": "post a-clock-that-waits-for-its-shadow, sundial.png",
+   "evidence": "The bronze bead and rod point at the viewer. In sundial.jl the gnomon and studs are both on the -y face, so this is the reading side. A grey rod shadow runs from the bead down to about (440,400) px.",
+   "suggestion": "Write a caption that matches the picture (e.g. 'at about noon the bead's shadow sits on the big stud'), and print the game hour in or under it so a viewer can check the reading."
+  },
+  {
+   "severity": "medium",
+   "what": "The bead's shadow cannot be read. The shadow tip lands as a dark smudge on a dark stud, so dark on dark, and nobody who does not know the island can see what time the dial shows, which is the whole point of the dial.",
+   "where": "sundial.png, bottom centre of the face",
+   "evidence": "The studs are base colour 0.22 (dark), the same tone as the cast shadow. The bottom stud and the shadow blob merge into one dark spot.",
+   "suggestion": "Make the studs light (brass or white inlay) or ring them, and shoot from a lower, side angle at an hour when the shadow lies between two studs."
+  },
+  {
+   "severity": "medium",
+   "what": "It looks like plain shapes. The dial face is a visibly faceted 16-gon of flat matte beige that fills most of the frame, with no carving, numerals, texture or edge bevel. The post is a bare cylinder. It is far below the island at its best.",
+   "where": "sundial.png, outline of the face",
+   "evidence": "Straight polygon edges are clearly visible around the rim. The material is a single Principled colour at 0.78/0.72/0.62 with roughness 0.8.",
+   "suggestion": "Use a higher-resolution disc, a bevelled rim, carved hour numerals and a weathered stone texture, and frame it in its beach setting rather than as a full-frame closeup."
+  }
+ ],
+ "addressed": true,
+ "response": "s213: caption rewritten to match the picture (front face; the stroke is the rod's shadow to the bottom stud). Miss note now names the unreadable dark-on-dark tip and the plain faceted face. The retake (carved stone face, light studs, filmed shadow) is still to do; the breath voltmeter gets its post when it rides the cart."
+}

@@ -1121,6 +1121,9 @@ The meshes a plot's traced object put into the scene, each with the material it
 was pushed with (`nothing` where the object keeps none).
 """
 trace_parts(handle::Hikari.SceneHandle) = ([handle], (nothing,))   # a volume's box
+# lines and images draw as overlay RenderObjects: nothing of theirs is in the traced scene.
+# (Deleting a Lines plot threw here and switched off plugins that rebuild, breathmeter s213.)
+trace_parts(::RenderObject) = (Hikari.SceneHandle[], ())
 function trace_parts(robj::NamedTuple)
     hasproperty(robj, :handles) && return (robj.handles, robj.materials)
     return ([robj.handle], (hasproperty(robj, :material) ? robj.material : nothing,))

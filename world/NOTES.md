@@ -2122,3 +2122,9 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
 - Workaround (s212): `Hikari.fill_depth_buffer!` (no materials, 0.3 s) when guides are off: `denoise=false`
   (trace job param `denoise`), more samples instead. Real fix = per-material-type guide kernels (todo #882).
 - `rss_GB` in Lava's "compiled from scratch" log is Sys.maxrss (PEAK), not current.
+
+## Deleting a Lines/image plot under RayMakie threw (fixed s213)
+`delete!(scene, lines_plot)` -> `delete_trace_robj!` -> `trace_parts(::RenderObject)`: no method. Overlay plots (lines, images)
+keep a raster RenderObject as :trace_renderobject, with nothing in the traced scene. Any plugin whose start!/rebuild deletes its
+own lines got switched off on its 2nd load (breathmeter s212 looked like "register! dropped"). Fix: `trace_parts(::RenderObject)
+= (SceneHandle[], ())` in RayMakie plots/mesh.jl. When a system "vanishes", grep sandbox/log/events-*.jsonl for "switched off" first.
