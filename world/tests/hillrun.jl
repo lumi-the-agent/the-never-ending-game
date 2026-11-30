@@ -106,3 +106,16 @@ uitest("Hill run: a player's first W climbs a metre") do game
     check(H[:st].d - d2 > 0.3, "W after S went $(round(H[:st].d - d2, digits = 2)) m")
     interact!(game, [KeyPress(Keyboard.space; duration = 0.2), Wait(0.3), MouseTo(ui_pos(game, "Stop")), LeftClick(), Wait(0.3)])
 end
+
+# s240 (perfectionist 238, low): aboard, the bench/mill key card must not stack above the cart's own key bar.
+uitest("Hill run: aboard, only the cart's keys show") do game
+    H = Main.HILLRUN; M = game.plugins["hillrun"].mod
+    H[:auto] = nothing; H[:aboard] = false
+    interact!(game, [MouseTo(ui_pos(game, "Play")), LeftClick(), Wait(0.5)])
+    st = H[:st]; lumi = creature(game.world, "Lumi")
+    lumi.pos = NeverendingGame.ground(game.world.island, (st.P[1] - 0.6f0 * sin(st.yaw), st.P[2] + 0.6f0 * cos(st.yaw)))
+    interact!(game, [KeyPress(Keyboard.e; duration = 0.2), Wait(2.0)])
+    check(H[:aboard], "E did not board")
+    GPg = Main.GREETING_PLOTS
+    check(!GPg[:hint].visible[], "the key card shows while aboard: $(repr(GPg[:hint].text[]))")
+end

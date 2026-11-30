@@ -1,33 +1,12 @@
 {
   "results": [
     {
-      "error": "check failed: W for 2.5 s uphill: cart only at 0.08 m/s",
-      "file": "hillrun.jl",
-      "name": "Hill run: board with E, W drives, S stops",
-      "passed": false,
-      "seconds": 8.4
-    },
-    {
-      "error": "check failed: climbed only -0.75 m in 6.5 s",
-      "file": "hillrun.jl",
-      "name": "Hill run: rolling back down charges the jars and they fizz",
-      "passed": false,
-      "seconds": 11.4
-    },
-    {
-      "error": "check failed: the 8-tooth pinion climbed only 0.0 m in 3 s (park = false, swap = false, aboard = true, v = 0.0, I = 0.9622082929937945, wet = [0.0, 0.0, 0.0])",
-      "file": "hillrun.jl",
-      "name": "Hill run: P swaps the pinion, 16 teeth stall, 8 climb",
-      "passed": false,
-      "seconds": 21.3
-    },
-    {
       "error": "",
       "file": "hillrun.jl",
-      "name": "Hill run: a player's first W climbs a metre",
+      "name": "Hill run: aboard, only the cart's keys show",
       "passed": true,
-      "seconds": 29.2
+      "seconds": 11.2
     }
   ],
-  "time": "2026-11-30T22:36:20.413"
+  "time": "2026-11-30T23:34:16.682"
 }

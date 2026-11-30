@@ -413,8 +413,11 @@ function NG.step!(s::Greetings, game, dt)
         s.hint_t += dt
         # once the player walks off, the full card makes way at once (tester s59: it covered the strut for 4 s)
         jumped_in && 1.5 < s.hint_t < HINT_FULL && me.action in (:walk, :run) && (s.hint_t = HINT_FULL)
-        here = jumped_in ? filter(!isnothing, [Base.invokelatest(f, game) for f in values(Main.LOCAL_KEYS)]) : String[]
-        show = jumped_in && (s.hint_t < HINT_END || !isempty(here))
+        # s240 (perfectionist-0238): aboard the jar cart or the yacht their own bar (freecam.jl) is the only key line
+        riding = (isdefined(Main, :HILLRUN) && get(Main.HILLRUN, :aboard, false)) ||
+                 (isdefined(Main, :LANDYACHT) && get(Main.LANDYACHT, :aboard, false))
+        here = jumped_in && !riding ? filter(!isnothing, [Base.invokelatest(f, game) for f in values(Main.LOCAL_KEYS)]) : String[]
+        show = jumped_in && !riding && (s.hint_t < HINT_END || !isempty(here))
         GP[:hint].visible[] == show || (GP[:hint].visible[] = show)
         txt, fs = !isempty(here) && s.hint_t >= 1.5 ? (join(here, "\n"), 16) : s.hint_t < HINT_FULL ? (HINT, 19) : (HINT_SHORT, 16)
         if show && GP[:hint].text[] != txt

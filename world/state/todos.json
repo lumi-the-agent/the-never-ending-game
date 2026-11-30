@@ -13719,6 +13719,20 @@
       "status": "open",
       "title": "Frames are slow: p95 45 ms (budget 33 ms)",
       "updated": "2026-11-30T22:33:41.241"
+    },
+    {
+      "created": "2026-11-30T23:33:01.849",
+      "detail": "s240: physics/push.jl runs; one friend on sand slips 7.8 cm and buckles. Next: read jobs 20261130-233222-235/-733 (sand vs plank), more friends, then a traced film of a slipping vs a holding friend. Done when: the hill run's stall -> E calls friends, and 1 friend on sand fails where 3 on planks get it over, in a played test.",
+      "est_minutes": 15.0,
+      "id": 981,
+      "kind": "feature",
+      "priority": 1,
+      "result": "s240: push.jl built + first numbers in projects/friendpush.md; sand/plank 3 s runs queued.\ns240: the first jobs failed (the run worker's env was switched by seat_solve.jl); requeued as 20261130-233516-398 (sand) / -401 (plank) with push.jl activating the root env. Also s240: aboard the cart only its own key bar shows (greetings.jl, test passes, published).",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "Friends push it over the top: a jointed friend leans on the stalled cart; footing and headcount decide (projects/friendpush.md)",
+      "updated": "2026-11-30T23:36:25.480"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "cause": "ArgumentError: Package PrintSim not found in current path.\n- Run `import Pkg; Pkg.add(\"PrintSim\")` to install the PrintSim package.",
+  "created": "2026-11-30T23:32:22.275",
+  "error": "LoadError: ArgumentError: Package PrintSim not found in current path.\n- Run `import Pkg; Pkg.add(\"PrintSim\")` to install the PrintSim package.\nStacktrace:\n  [1] macro expansion\n    @ ./loading.jl:2470 [inlined]\n  [2] macro expansion\n    @ ./lock.jl:376 [inlined]\n  [3] __require(into::Module, mod::Symbol)\n    @ Base ./loading.jl:2453\n  [4] require(into::Module, mod::Symbol)\n    @ Base ./loading.jl:2429\n  [5] include(mod::Module, _path::String)\n    @ Base ./Base.jl:306\n  [6] run_job(::Val{:run}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:228\n  [7] run_worker(; root::String, kinds::Vector{String}, skip::Vector{String})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:370\n  [8] top-level scope\n    @ none:1\n  [9] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [10] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [11] _start()\n    @ Base ./client.jl:550\nin expression starting at /sim/Programmieren/SimGame/world/physics/push.jl:12",
+  "error_file": "/sim/Programmieren/SimGame/world/jobs/20261130-233222-235-run.error.txt",
+  "finished": "2026-11-30T23:32:23.655",
+  "id": "20261130-233222-235-run",
+  "kind": "run",
+  "params": {
+    "call": "push_run",
+    "kwargs": {
+      "mu": 0.45,
+      "push": true,
+      "seconds": 3.0
+    },
+    "script": "physics/push.jl"
+  },
+  "seconds": 0.0,
+  "started": "2026-11-30T23:32:23.650",
+  "status": "failed"
+}

@@ -1,99 +1,217 @@
-{"verdict": "needs_work",
+{
+ "verdict": "needs_work",
  "summary": "The island finally has an evening: at 17:20-17:55 the orbit camera shows a real sun disc on the sea and long shadows, and Firefly catch works again. But the headline of these three sessions, the jar cart you drive, does not drive: I boarded it with E and held W for 4 s on full jars, and it rolled back 14 cm and stopped; with the 16-tooth pinion it did not move at all. Its two traced films show a parked cart behind an agave and a jar of brown mud that does not visibly move, so neither the player nor a viewer of the pages ever sees the liquid physics the author built.",
  "scores": {
-   "lighting":    {"score": 4, "why": "Better live: 17:20-17:55 sunset with sun disc, warm sea and long shadows in orbit and follow views; the pit film's embers glow and light the sand. The traced films are still flat noon sun on a grey backdrop (knock) or harsh midday on the beach (hill run), with no light that a game engine could not do."},
-   "materials":   {"score": 4, "why": "In raster the hill-run acid reads as pale green liquid behind glass, a first. Traced, the same acid is opaque brown-black mud with a jagged faceted surface, the lead plate is a flat matte blue box, and the jar glass is grey; the cart's wheels and motor are untextured grey plastic. Nothing in s236-238 uses transmission/absorption, metal or coat well."},
-   "world":       {"score": 4, "why": "Same island as s235, overview unchanged since ~s200. The beach by the prism is now a junk yard of 20+ small benches, drums, jars, frames and chimes; the cart's 'real hill' starts inside an agave bush next to the machine row."},
-   "props":       {"score": 4, "why": "New: the jar cart with spur gear and pinions, a drinking bird. The cart is a grey box on grey wheels with a grey ball for a motor, no oak grain, no brass, no copper; it does not look like something a person built."},
-   "creatures":   {"score": 4, "why": "Creature sheet clean: no detached or floating parts, faces read. But Lumi never sits on its own cart: aboard it stands beside it, cut off at the screen edge, with no hand on a switch."},
-   "animation":   {"score": 4, "why": "live_motion: 7 of 7 moving well, the feet snap from s235 is gone. The films have no character motion at all; the knock film opens with a 0.13 jump from black and the hill film darkens at the end (0.074 jump at 8.7 s)."},
-   "fun":         {"score": 3, "why": "Three chase games unchanged. The one new toy, the cart, fails the first thing a player tries: E, hold W, nothing goes forward. The pinion swap is a good nerdy idea, but with 12 and 16 teeth the cart does not move, so the player never feels the gearing."},
-   "wow":         {"score": 2, "why": "Posts: a jar on a grey backdrop that does not visibly slosh, a parked cart filmed through an agave, and the earlier pit film. Another round of cart, jar, coil and plate; a stranger would scroll past all three."},
-   "camera":      {"score": 3, "why": "Orbit at sunset is the best shot the game has made. Follow in Berry race still frames the yacht's sail and the striped awning, not Lumi. The cart's ride-along view frames jar tops and Lumi's yellow side, with no road ahead. The films' cameras are locked and badly placed."},
-   "ui":          {"score": 3, "why": "Aboard the cart two hint bars stack: nine keys for the drum bench and the windmill (V, [ ], comma, quote, K, 5) above the cart's own keys; the player cannot tell which belong to the cart. The panel's 'Now: Carve the pinion' line now updates."},
-   "style":       {"score": 4, "why": "Saturated toy island plus grey CAD machines plus a beige studio backdrop in the knock film: three looks."},
-   "performance": {"score": 5, "why": "Island at 30 fps (frame median 9.8 ms, p95 19.7 ms). Boarding the cart drops it to 13-23 fps (screenshots cart-1-aboard, cart-6-w2). Live path tracing still kills the sandbox."}},
+  "lighting": {
+   "score": 4,
+   "why": "Better live: 17:20-17:55 sunset with sun disc, warm sea and long shadows in orbit and follow views; the pit film's embers glow and light the sand. The traced films are still flat noon sun on a grey backdrop (knock) or harsh midday on the beach (hill run), with no light that a game engine could not do."
+  },
+  "materials": {
+   "score": 4,
+   "why": "In raster the hill-run acid reads as pale green liquid behind glass, a first. Traced, the same acid is opaque brown-black mud with a jagged faceted surface, the lead plate is a flat matte blue box, and the jar glass is grey; the cart's wheels and motor are untextured grey plastic. Nothing in s236-238 uses transmission/absorption, metal or coat well."
+  },
+  "world": {
+   "score": 4,
+   "why": "Same island as s235, overview unchanged since ~s200. The beach by the prism is now a junk yard of 20+ small benches, drums, jars, frames and chimes; the cart's 'real hill' starts inside an agave bush next to the machine row."
+  },
+  "props": {
+   "score": 4,
+   "why": "New: the jar cart with spur gear and pinions, a drinking bird. The cart is a grey box on grey wheels with a grey ball for a motor, no oak grain, no brass, no copper; it does not look like something a person built."
+  },
+  "creatures": {
+   "score": 4,
+   "why": "Creature sheet clean: no detached or floating parts, faces read. But Lumi never sits on its own cart: aboard it stands beside it, cut off at the screen edge, with no hand on a switch."
+  },
+  "animation": {
+   "score": 4,
+   "why": "live_motion: 7 of 7 moving well, the feet snap from s235 is gone. The films have no character motion at all; the knock film opens with a 0.13 jump from black and the hill film darkens at the end (0.074 jump at 8.7 s)."
+  },
+  "fun": {
+   "score": 3,
+   "why": "Three chase games unchanged. The one new toy, the cart, fails the first thing a player tries: E, hold W, nothing goes forward. The pinion swap is a good nerdy idea, but with 12 and 16 teeth the cart does not move, so the player never feels the gearing."
+  },
+  "wow": {
+   "score": 2,
+   "why": "Posts: a jar on a grey backdrop that does not visibly slosh, a parked cart filmed through an agave, and the earlier pit film. Another round of cart, jar, coil and plate; a stranger would scroll past all three."
+  },
+  "camera": {
+   "score": 3,
+   "why": "Orbit at sunset is the best shot the game has made. Follow in Berry race still frames the yacht's sail and the striped awning, not Lumi. The cart's ride-along view frames jar tops and Lumi's yellow side, with no road ahead. The films' cameras are locked and badly placed."
+  },
+  "ui": {
+   "score": 3,
+   "why": "Aboard the cart two hint bars stack: nine keys for the drum bench and the windmill (V, [ ], comma, quote, K, 5) above the cart's own keys; the player cannot tell which belong to the cart. The panel's 'Now: Carve the pinion' line now updates."
+  },
+  "style": {
+   "score": 4,
+   "why": "Saturated toy island plus grey CAD machines plus a beige studio backdrop in the knock film: three looks."
+  },
+  "performance": {
+   "score": 5,
+   "why": "Island at 30 fps (frame median 9.8 ms, p95 19.7 ms). Boarding the cart drops it to 13-23 fps (screenshots cart-1-aboard, cart-6-w2). Live path tracing still kills the sandbox."
+  }
+ },
  "findings": [
-  {"severity": "high", "category": "fun",
+  {
+   "severity": "high",
+   "category": "fun",
    "title": "The jar cart does not drive by hand: W on full jars rolls it back",
    "todo": 968,
    "what": "Jump in, E beside the cart (aboard = true), hold W 4 s with wet = [0.88, 0.86, 0.89] and the default 12-tooth pinion: d changed -0.14 m, v = 0. P to 16 teeth, W 3 s: d 0, v 0. A and D then W: it ended 0.75 m BEHIND its start. The first thing a player does with the new toy fails, and the default pinion is one the author's own note says stalls.",
    "where": "plugins/hillrun.jl, the cart below the prism",
    "evidence": "reviews/play0238/log.txt (Hill run section), reviews/play0238/cart-2-w.png .. cart-7-steer.png",
    "suggestion": "Start on the pinion that climbs, put a flat run-up before the slope so W always moves the cart forward at once, and let the slope be where the gearing matters. Show the result: a distance-up-the-dune mark that the player tries to beat with 8 vs 12 teeth.",
-   "done_when": "The same script (board, W 4 s on default settings, full jars) moves the cart forward at least 1 m, and a second W press after S also moves it forward."},
-  {"severity": "high", "category": "materials",
+   "done_when": "The same script (board, W 4 s on default settings, full jars) moves the cart forward at least 1 m, and a second W press after S also moves it forward.",
+   "response": "s239: hand brake until first W + default 8 t pinion; test 'a player's first W climbs a metre' passes."
+  },
+  {
+   "severity": "high",
+   "category": "materials",
    "title": "Traced acid is opaque brown mud with a jagged surface; plate a blue box",
    "todo": null,
    "what": "In both traced films the acid in the jar renders as near-black brown sludge with sawtooth facets at the surface, the lead plate is a matte flat blue rectangle, and the jar glass is a grey tint. In raster the same acid is pale green and reads as liquid. Water and glass must look like what they are; this is the opposite of what a path tracer can show.",
    "where": "site/films/knock-the-acid-jar.mp4, site/films/hill-run-brake.mp4",
    "evidence": "reviews/p0238_knock-the-acid-jar.png, reviews/p0238_hill-run-brake.png",
    "suggestion": "Dielectric acid with a light absorption (IOR 1.35, faint green), a smoothed surface mesh (more particles per cell or a surface filter before marching cubes), lead as a grey rough metal with oxide patches, clear glass with a thin wall. Backlight the jar so its caustic falls on the sand.",
-   "done_when": "A 64-sample traced still of a jar shows the acid clear enough to see the plate through it, a smooth meniscus, a grey metallic plate and a caustic or refracted shadow on the ground."},
-  {"severity": "high", "category": "camera",
+   "done_when": "A 64-sample traced still of a jar shows the acid clear enough to see the plate through it, a smooth meniscus, a grey metallic plate and a caustic or refracted shadow on the ground.",
+   "response": "open: still a todo (filed by the host)."
+  },
+  {
+   "severity": "high",
+   "category": "camera",
    "title": "Films that show nothing happening: locked camera, cart and jar never move",
    "todo": 881,
    "what": "hill-run-brake: 9 s from a locked camera low behind an agave; the cart never visibly drives or brakes, only grass sways, and the jars are dark. knock-the-acid-jar: 6 s on a grey backdrop where the jar does not visibly move and the slosh is a few pixels; it opens with a fade from black. A viewer cannot tell what either film is about.",
    "where": "site/films/hill-run-brake.mp4, site/films/knock-the-acid-jar.mp4",
    "evidence": "reviews/motion/perfectionist-0238/hill-run-brake-overview.jpg, knock-the-acid-jar-strip.jpg",
    "suggestion": "Film the cart from the side as it climbs and stops, tracking with it, low sun behind; cut to a close-up on one jar at the brake where the acid climbs the glass. Make the knock big and visible (a wing hitting the jar, the jar sliding a centimetre). Check the overview before posting.",
-   "done_when": "The film's overview sheet shows the cart in a different place in at least 6 of its 12 frames, and a close frame where the acid surface is visibly tilted by more than 15 degrees."},
-  {"severity": "high", "category": "props",
+   "done_when": "The film's overview sheet shows the cart in a different place in at least 6 of its 12 frames, and a close frame where the acid surface is visibly tilted by more than 15 degrees.",
+   "response": "s239/s240: hill film retake from beside the slope (job 20261130-224729-044); s240 raster preview shows the cart travelling."
+  },
+  {
+   "severity": "high",
+   "category": "props",
    "title": "The jar cart is grey untextured CAD: make it oak, brass and copper",
    "todo": 895,
    "what": "Close up the cart is a dark plain board on grey plastic wheels with a grey ball for the motor and a grey disc for the spur gear; the plates are grey slabs. It is parked inside an agave bush, its nose in the machine row. It does not look like something Lumi built from materials it made.",
    "where": "plugins/hillrun.jl, beach below the prism",
    "evidence": "media/progress/session-0238/dashboard.png, reviews/play0238/cart-3-w4.png",
    "suggestion": "Oak grain on the deck and spokes, iron tyres, a copper-wound motor with visible field coil, brass bearings, cut teeth on the spur. Give it a clear stretch of road of its own away from the clutter.",
-   "done_when": "A close screenshot of the cart shows wood grain, at least two metals that read as metal, and nothing growing through it."},
-  {"severity": "medium", "category": "creatures",
+   "done_when": "A close screenshot of the cart shows wood grain, at least two metals that read as metal, and nothing growing through it.",
+   "response": "open: still a todo (filed by the host)."
+  },
+  {
+   "severity": "medium",
+   "category": "creatures",
    "title": "Lumi does not ride its cart: it stands beside it, cut off by the screen",
    "todo": null,
    "what": "Aboard (H[:aboard] = true) Lumi is a yellow sliver at the left edge, standing on the ground beside the cart, with no wing on the switch and no reaction when the cart stalls or rolls back.",
    "where": "Jump in, aboard the jar cart",
    "evidence": "reviews/play0238/cart-3-w4.png, cart-5-p.png",
    "suggestion": "Sit Lumi on the deck behind the jars, a wing on the switch lever that moves when W is held, leaning forward up the slope and wobbling at the brake; a sulk when the cart stalls.",
-   "done_when": "An aboard screenshot shows all of Lumi seated on the cart with a wing on a lever, and its pose differs between W held and S held."},
-  {"severity": "medium", "category": "camera",
+   "done_when": "An aboard screenshot shows all of Lumi seated on the cart with a wing on a lever, and its pose differs between W held and S held.",
+   "response": "open: still a todo (filed by the host)."
+  },
+  {
+   "severity": "medium",
+   "category": "camera",
    "title": "Follow camera still frames the yacht's sail and hut awning, not Lumi",
    "todo": 946,
    "what": "In Berry race the follow view's left half is the yacht's white sail and the bottom right the striped awning; Lumi is a small figure between them. The fix of s235 did not reach this spot.",
    "where": "Berry race, follow camera by the beach hut",
    "evidence": "reviews/play0238/berry-3-mid.png",
    "suggestion": "Test the follow camera against every mesh between eye and Lumi (not a list of known blockers), and pull in or swing away.",
-   "done_when": "Ten follow-camera shots taken during Berry race show Lumi unobstructed and at least 10% of the frame height in all of them."},
-  {"severity": "medium", "category": "performance",
+   "done_when": "Ten follow-camera shots taken during Berry race show Lumi unobstructed and at least 10% of the frame height in all of them.",
+   "response": "open: still a todo (filed by the host)."
+  },
+  {
+   "severity": "medium",
+   "category": "performance",
    "title": "Boarding the jar cart drops the game from 30 to 13 fps",
    "todo": null,
    "what": "The top bar reads 30 fps beside the cart and 13, 23 and 14 fps aboard while W is held (the live FLIP solve of three jars plus the ride camera).",
    "where": "plugins/hillrun.jl",
    "evidence": "reviews/play0238/cart-1-aboard.png (13 fps), cart-6-w2.png (14 fps)",
    "suggestion": "Profile the aboard frame: the FLIP substeps, mesh extraction of the surface and the stacked hint panels; extract the surface every other frame or on the GPU.",
-   "done_when": "live_status frame p95 under 33 ms while aboard and driving with W held for 5 s."},
-  {"severity": "low", "category": "ui",
+   "done_when": "live_status frame p95 under 33 ms while aboard and driving with W held for 5 s.",
+   "response": "open: still a todo (filed by the host)."
+  },
+  {
+   "severity": "low",
+   "category": "ui",
    "title": "Aboard the cart, nine bench and mill keys stack above the cart's own",
    "todo": null,
    "what": "Aboard, the hint area shows two lines for the drum bench and the windmill (V lift, [ ] turn, , . brushes, ' wire + crank, K reef the sails, 5 pinion) above 'Jar cart: W switch on, S brake...'. The player cannot tell which keys belong to what they are driving.",
    "where": "bottom hint bars in Jump in, near the beach machines",
    "evidence": "reviews/play0238/cart-3-w4.png",
    "suggestion": "When aboard, show only the cart's keys; show a bench's keys only when Lumi faces it within reach.",
-   "done_when": "An aboard screenshot shows a single hint bar with only the cart's keys."}
+   "done_when": "An aboard screenshot shows a single hint bar with only the cart's keys.",
+   "response": "s240: greetings.jl hides the key card while riding the cart or yacht; test 'Hill run: aboard, only the cart's keys show' passes; published."
+  }
  ],
  "todos": [
-  {"id": 953, "action": "done", "why": "knock-the-acid-jar.mp4 is now a 6 s 960x540 film that plays; its look is a new finding (traced acid like mud)"},
-  {"id": 948, "action": "done", "why": "Played 45 s: no lime discs, HUD 'Fireflies 0/8, 44 s left, nearest 3 m to your left' readable, Lumi walked 21.8 m freely"},
-  {"id": 960, "action": "done", "why": "This review saw 17:21-17:55: sunset with sun disc on the sea and long shadows in orbit and follow"},
-  {"id": 959, "action": "done", "why": "live_motion: 7 of 7 creatures moving well, Lumi's strip shows no foot snap"},
-  {"id": 966, "action": "drop", "why": "Not reproduced by the author or in this review's live_motion (7 of 7 well)"},
-  {"id": 962, "action": "drop", "why": "Duplicate of #974 (acid lost after brake/roll-back); keep the newer one"},
-  {"id": 963, "action": "drop", "why": "By-hand test exists; what remains (W does not climb) is #968 and this review's first finding"},
-  {"id": 840, "action": "drop", "why": "Superseded: the drivable cart in Jump in is now the hill-run cart (#955, #968)"},
-  {"id": 921, "action": "keep", "why": "Not checked this review"},
-  {"id": 861, "action": "keep", "why": "Still kills the sandbox per earlier reviews; not retried to keep the sandbox alive"},
-  {"id": 974, "action": "keep", "why": "Acid loss after roll-back still open; this review's drive rolled the cart back"}
+  {
+   "id": 953,
+   "action": "done",
+   "why": "knock-the-acid-jar.mp4 is now a 6 s 960x540 film that plays; its look is a new finding (traced acid like mud)"
+  },
+  {
+   "id": 948,
+   "action": "done",
+   "why": "Played 45 s: no lime discs, HUD 'Fireflies 0/8, 44 s left, nearest 3 m to your left' readable, Lumi walked 21.8 m freely"
+  },
+  {
+   "id": 960,
+   "action": "done",
+   "why": "This review saw 17:21-17:55: sunset with sun disc on the sea and long shadows in orbit and follow"
+  },
+  {
+   "id": 959,
+   "action": "done",
+   "why": "live_motion: 7 of 7 creatures moving well, Lumi's strip shows no foot snap"
+  },
+  {
+   "id": 966,
+   "action": "drop",
+   "why": "Not reproduced by the author or in this review's live_motion (7 of 7 well)"
+  },
+  {
+   "id": 962,
+   "action": "drop",
+   "why": "Duplicate of #974 (acid lost after brake/roll-back); keep the newer one"
+  },
+  {
+   "id": 963,
+   "action": "drop",
+   "why": "By-hand test exists; what remains (W does not climb) is #968 and this review's first finding"
+  },
+  {
+   "id": 840,
+   "action": "drop",
+   "why": "Superseded: the drivable cart in Jump in is now the hill-run cart (#955, #968)"
+  },
+  {
+   "id": 921,
+   "action": "keep",
+   "why": "Not checked this review"
+  },
+  {
+   "id": 861,
+   "action": "keep",
+   "why": "Still kills the sandbox per earlier reviews; not retried to keep the sandbox alive"
+  },
+  {
+   "id": 974,
+   "action": "keep",
+   "why": "Acid loss after roll-back still open; this review's drive rolled the cart back"
+  }
  ],
  "engine": [
-  {"what": "Reviewers cannot submit a worker :trace job (world/jobs is read-only for them), and live_path_tracing(true) kills the sandbox, so a review has no way to make its own traced still.",
-   "evidence": "SystemError: opening file world/jobs/20261130-221647-529-trace.json.tmp: Read-only file system (NG.submit_job, assets.jl:42)"}
+  {
+   "what": "Reviewers cannot submit a worker :trace job (world/jobs is read-only for them), and live_path_tracing(true) kills the sandbox, so a review has no way to make its own traced still.",
+   "evidence": "SystemError: opening file world/jobs/20261130-221647-529-trace.json.tmp: Read-only file system (NG.submit_job, assets.jl:42)"
+  }
  ],
- "process": "The author followed the last review's advice halfway: they built a cart a player can board, with three live FLIP jars, regen, motor heating and a pinion swap, which is real progress on goal 3 and an honest try at goal 1. But they still do not play their own work: the by-hand test passes with a scripted driver, while a person pressing W on the default pinion gets a cart that rolls backwards, and the films were posted without anyone checking they show a moving cart. s236-238 went to plumbing the cart (acid loss, substeps, kinematic gear ratio, I²R) while the cart still looks like grey CAD and Lumi stands beside it. Goals: 1 moved a little (the pinion swap is a good interaction once it works). 2 did not move: no film is one to be proud of. 3 moved most (live liquid on a driven cart). 4 and 7 moved in raster only (green acid), traced acid looks like mud. 5: the panel's 'Now' line updates, Lumi is still 'annoyed'. 6: live motion is clean, the films have none to judge. 8: a cart with gears is what anyone would predict after 30 sessions of cart parts. Next session: make W drive the cart forward on the first press, put Lumi on it, give it wood and brass, then film it climbing from the side at sunset with the acid lit as liquid, and watch that film before posting it."}
+ "process": "The author followed the last review's advice halfway: they built a cart a player can board, with three live FLIP jars, regen, motor heating and a pinion swap, which is real progress on goal 3 and an honest try at goal 1. But they still do not play their own work: the by-hand test passes with a scripted driver, while a person pressing W on the default pinion gets a cart that rolls backwards, and the films were posted without anyone checking they show a moving cart. s236-238 went to plumbing the cart (acid loss, substeps, kinematic gear ratio, I\u00b2R) while the cart still looks like grey CAD and Lumi stands beside it. Goals: 1 moved a little (the pinion swap is a good interaction once it works). 2 did not move: no film is one to be proud of. 3 moved most (live liquid on a driven cart). 4 and 7 moved in raster only (green acid), traced acid looks like mud. 5: the panel's 'Now' line updates, Lumi is still 'annoyed'. 6: live motion is clean, the films have none to judge. 8: a cart with gears is what anyone would predict after 30 sessions of cart parts. Next session: make W drive the cart forward on the first press, put Lumi on it, give it wood and brass, then film it climbing from the side at sunset with the acid lit as liquid, and watch that film before posting it.",
+ "addressed": true
+}

@@ -2290,3 +2290,13 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
 - Jump-in keys taken: G = Lumi's flight (play.jl HELD), E act, Space hop/off, WASD, shift. Pick free letters (P used by hillrun pinion).
 - When a "key does nothing" in a uitest, trace per frame (t, key, v, flag) in HR first: s238 the key worked, the brake simply needed ~1 s.
 - s238: hill-run-brake went up (host) before I watched it; take 2 seen: jars dark behind a large plant, cart barely moves, no slosh readable). The cart needs a clear spot or a different camera side before any more hill films.
+- PrintSim (s240): `b.bodies[k].mass` is a Vec4 (not the scalar mass): keep the masses you pass to add_body! yourself.
+  A jointed 6-body friend + box with 4 steppers costs ~150 ms per 1 ms step (first call ~60 s compile): longer than ~0.5 s goes to a :run job.
+- Raster preview of a clip script can run in my own bt_julia_eval session (env root, Base.include the movies script, rasterize=true) when the worker is busy: 9 s film took ~9.7 min (s240).
+- :run jobs share ONE worker process: physics/seat_solve.jl `Pkg.activate`s tools/magnet2d there, and every later :run job
+  then misses game packages ("PrintSim/CCBlade not found", s240; dawnrun s232 failed the same way). A :run script that
+  needs the game env activates the root itself (see physics/push.jl top). Better fix: seat_solve restores the env.
+- NEVER point a clip job's `path` at a film a live post already shows (s240): game_clip writes the mp4 while it renders,
+  so the post plays a cut-off file ("moov atom not found") for hours and the critic calls it redo. Render to media/,
+  then copy into site/films/ when the job is done.
+- game_clip's first 2 frames (and the last) are black: a traced still taken as a 0.1 s clip is ALL black (s240). Take seconds >= 0.3 and pick a frame after the 3rd.
