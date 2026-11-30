@@ -1,0 +1,35 @@
+{
+  "created": "2026-11-30T08:29:29.616",
+  "finished": "2026-11-30T08:30:29.569",
+  "id": "20261130-082929-616-run",
+  "kind": "run",
+  "params": {
+    "call": "seat_solve",
+    "kwargs": {
+      "deg": 175.0,
+      "out": "/sim/Programmieren/SimGame/world/plugins/../physics/data/seat-175.0.jls"
+    },
+    "script": "/sim/Programmieren/SimGame/world/plugins/../physics/seat_solve.jl"
+  },
+  "result": {
+    "mNm": [
+      0.0004311532237460795,
+      1.2760054677524424,
+      5.523397729807939,
+      15.539852344354205,
+      30.825264201285197,
+      42.911284858679984,
+      69.74684289199602,
+      56.583150636315395,
+      32.05464473406433,
+      24.28108506891176,
+      11.238419696717202,
+      4.484365578134348
+    ],
+    "out": "/sim/Programmieren/SimGame/world/plugins/../physics/data/seat-175.0.jls",
+    "seconds": 58.799824953079224
+  },
+  "seconds": 59.8,
+  "started": "2026-11-30T08:29:29.805",
+  "status": "done"
+}

@@ -24,7 +24,8 @@
     "scared",
     "angry",
     "fly",
-    "push"
+    "push",
+    "tap"
   ],
   "actors": [
     {
@@ -160,36 +161,36 @@
   ],
   "creatures": [
     {
-      "action": "sleep",
+      "action": "talk",
       "extra": 1.0,
       "id": 1,
       "memory": [
-        "[658955] ate berries",
-        "[659354] had a nap",
-        "[659681] had a nap",
-        "[659727] ate berries",
-        "[660047] had a nap",
-        "[660397] had a nap",
-        "[660443] ate berries",
-        "[660803] built the plankbreak",
-        "[661115] built the plankbreak",
-        "[661413] built the plankbreak",
-        "[661437] ate berries",
-        "[661832] had a nap"
+        "[663856] chatted with Marshmallow",
+        "[663865] got a flower from Pinchy",
+        "[663997] had a dance-off with Wibbles",
+        "[664280] had a nap",
+        "[664298] splashed in the pond",
+        "[664307] got booped by Sir Sniffsalot",
+        "[664316] had a dance-off with Sir Sniffsalot",
+        "[664414] gave Marshmallow seashells",
+        "[664549] got booped by Pinchy",
+        "[664661] got booped by Sir Sniffsalot",
+        "[664805] had a nap",
+        "[664858] had a dance-off with Pinchy"
       ],
-      "mood": -0.36376885,
+      "mood": -0.13506465,
       "name": "Lumi",
       "needs": [
-        0.07590943,
-        1.0,
-        0.0,
-        0.0
+        0.8998125,
+        0.8748774,
+        0.857824,
+        0.16212125
       ],
-      "phase": 2.2604395e6,
+      "phase": 2.2711105e6,
       "pos": [
-        0.6448953,
-        -2.283132,
-        2.4261668
+        -3.0515876,
+        5.7722783,
+        1.9836355
       ],
       "seed": 0.19280809,
       "species": "Lumi",
@@ -199,39 +200,39 @@
         0.6988267,
         0.6282647
       ],
-      "yaw": 1.6658717
+      "yaw": -1.5442383
     },
     {
-      "action": "sleep",
-      "extra": 1.0,
+      "action": "walk",
+      "extra": 0.0,
       "id": 2,
       "memory": [
-        "[659951] had a nap",
-        "[659959] ate berries",
-        "[660273] had a nap",
-        "[660565] had a nap",
-        "[660573] ate berries",
-        "[660862] had a nap",
-        "[660949] chatted with Sir Sniffsalot",
-        "[661207] had a nap",
-        "[661593] had a nap",
-        "[661609] ate berries",
-        "[661653] danced in a ring by the lantern",
-        "[661997] had a nap"
+        "[664114] gave Pickles a flower",
+        "[664222] played in the rain",
+        "[664330] caught a fish at the pier",
+        "[664372] put a stone on the cairn",
+        "[664404] ate berries",
+        "[664421] chatted with Truffle",
+        "[664550] had a dance-off with Pickles",
+        "[664581] caught a fish at the pier",
+        "[664677] put a stone on the cairn",
+        "[664731] caught a fish at the pier",
+        "[664821] caught a fish at the pier",
+        "[664881] sunbathed on the beach"
       ],
-      "mood": -0.15606304,
+      "mood": 0.08964545,
       "name": "Gloop",
       "needs": [
-        0.62021226,
-        1.0,
-        0.0,
+        0.6104348,
+        0.67751926,
+        0.77462256,
         0.0
       ],
-      "phase": 578360.75,
+      "phase": 584205.06,
       "pos": [
-        2.7821226,
-        3.0521722,
-        2.1377897
+        4.8160453,
+        4.079853,
+        2.07639
       ],
       "seed": 0.001350224,
       "species": "Blorbo",
@@ -241,39 +242,39 @@
         0.5710874,
         0.45280856
       ],
-      "yaw": -1.9518044
+      "yaw": 2.0490716
     },
     {
-      "action": "sleep",
-      "extra": 1.0,
+      "action": "dance",
+      "extra": 0.0,
       "id": 3,
       "memory": [
-        "[659906] had a nap",
-        "[659942] ate berries",
-        "[660193] had a nap",
-        "[660239] danced in a ring by the lantern",
-        "[660309] ate berries",
-        "[660695] had a nap",
-        "[660719] got booped by Hopscotch",
-        "[661001] had a nap",
-        "[661028] had a dance-off with Pinchy",
-        "[661305] had a nap",
-        "[661428] danced in a ring by the lantern",
-        "[661787] had a nap"
+        "[664364] chatted with Cumulus",
+        "[664497] had a nap",
+        "[664555] chatted with Cumulus",
+        "[664582] put a stone on the cairn",
+        "[664622] danced in a ring by the lantern",
+        "[664655] ate berries",
+        "[664686] put a stone on the cairn",
+        "[664691] put a stone on the cairn",
+        "[664706] chatted with Marshmallow",
+        "[664780] danced in a ring by the lantern",
+        "[664853] put a stone on the cairn",
+        "[664862] put a stone on the cairn"
       ],
-      "mood": -0.55638444,
+      "mood": 0.124189116,
       "name": "Wibbles",
       "needs": [
-        0.0,
+        0.7604031,
+        0.5053051,
         1.0,
-        0.0,
-        0.0
+        0.11193715
       ],
-      "phase": 596931.1,
+      "phase": 604646.3,
       "pos": [
-        9.700942,
-        5.3587246,
-        2.4909046
+        -6.538504,
+        -4.4794416,
+        2.3164217
       ],
       "seed": 0.6232151,
       "species": "Blorbo",
@@ -283,39 +284,39 @@
         0.31199235,
         0.11479914
       ],
-      "yaw": -2.4406855
+      "yaw": -3.00394
     },
     {
-      "action": "sleep",
-      "extra": 1.0,
+      "action": "sit",
+      "extra": 0.0,
       "id": 4,
       "memory": [
-        "[660397] ate berries",
-        "[660653] had a nap",
-        "[660660] ate berries",
-        "[661013] had a nap",
-        "[661028] had a dance-off with Wibbles",
-        "[661046] ate berries",
-        "[661373] had a nap",
-        "[661428] danced in a ring by the lantern",
-        "[661790] had a nap",
-        "[661866] danced in a ring by the lantern",
-        "[661891] chatted with Cumulus",
-        "[661898] ate berries"
+        "[663936] gave Gloop a flower",
+        "[663951] chatted with Gloop",
+        "[664055] danced in a ring by the lantern",
+        "[664226] sunbathed on the beach",
+        "[664350] danced in a ring by the lantern",
+        "[664362] ate berries",
+        "[664510] had a nap",
+        "[664549] booped Lumi",
+        "[664668] ate berries",
+        "[664705] chatted with Hopscotch",
+        "[664858] had a dance-off with Lumi",
+        "[664873] put a stone on the cairn"
       ],
-      "mood": -0.036441024,
+      "mood": 0.109943286,
       "name": "Pinchy",
       "needs": [
-        0.562543,
-        1.0,
-        0.3470192,
+        0.8189331,
+        0.6530281,
+        0.7741316,
         0.0
       ],
-      "phase": 598632.7,
+      "phase": 606932.3,
       "pos": [
-        -3.0327687,
-        -3.881383,
-        2.2471888
+        1.29074,
+        21.30746,
+        0.65500003
       ],
       "seed": 0.7305508,
       "species": "Crabbit",
@@ -325,39 +326,39 @@
         0.37215954,
         0.86869425
       ],
-      "yaw": -1.1608368
+      "yaw": 0.5471848
     },
     {
-      "action": "sleep",
-      "extra": 1.0,
+      "action": "dance",
+      "extra": 0.0,
       "id": 5,
       "memory": [
-        "[660107] had a nap",
-        "[660414] had a nap",
-        "[660422] ate berries",
-        "[660439] had a dance-off with Cumulus",
-        "[660709] had a nap",
-        "[660719] booped Wibbles",
-        "[660974] had a nap",
-        "[660981] ate berries",
-        "[661296] had a nap",
-        "[661313] ate berries",
-        "[661654] had a nap",
-        "[662004] had a nap"
+        "[663815] caught a fish at the pier",
+        "[663849] caught a fish at the pier",
+        "[663946] had a nap",
+        "[663962] found treasures on the beach",
+        "[663994] chatted with Gloop",
+        "[664075] sunbathed on the beach",
+        "[664126] found treasures on the beach",
+        "[664304] had a dance-off with Cumulus",
+        "[664421] saw Marshmallow's present from Lumi",
+        "[664705] chatted with Pinchy",
+        "[664786] gave Marshmallow a flower",
+        "[664883] had a nap"
       ],
-      "mood": -0.545782,
+      "mood": 0.026054282,
       "name": "Hopscotch",
       "needs": [
-        0.0,
-        1.0,
-        0.0,
+        0.80159795,
+        0.91682136,
+        0.7648863,
         0.0
       ],
-      "phase": 596486.06,
+      "phase": 603328.56,
       "pos": [
-        -2.6991718,
-        -2.2895696,
-        2.4878676
+        8.815586,
+        -4.943858,
+        1.7617941
       ],
       "seed": 0.43805802,
       "species": "Crabbit",
@@ -367,39 +368,39 @@
         0.34751338,
         0.7781487
       ],
-      "yaw": -1.5688713
+      "yaw": -2.727241
     },
     {
-      "action": "sleep",
-      "extra": 1.0,
+      "action": "dance",
+      "extra": 0.0,
       "id": 6,
       "memory": [
-        "[660321] had a nap",
-        "[660439] had a dance-off with Hopscotch",
-        "[660533] ate berries",
-        "[660808] had a nap",
-        "[661101] had a nap",
-        "[661126] ate berries",
-        "[661455] had a nap",
-        "[661803] had a nap",
-        "[661812] ate berries",
-        "[661866] danced in a ring by the lantern",
-        "[661876] had a dance-off with Truffle",
-        "[661891] chatted with Pinchy"
+        "[664091] gave Pickles a flower",
+        "[664105] chatted with Pickles",
+        "[664304] had a dance-off with Hopscotch",
+        "[664350] danced in a ring by the lantern",
+        "[664364] chatted with Wibbles",
+        "[664480] danced in a ring by the lantern",
+        "[664555] chatted with Wibbles",
+        "[664606] played in the rain",
+        "[664723] had a nap",
+        "[664801] caught a fish at the pier",
+        "[664834] had a dance-off with Pickles",
+        "[664854] ate berries"
       ],
-      "mood": 0.0612738,
+      "mood": 0.42036453,
       "name": "Cumulus",
       "needs": [
-        0.36095774,
+        0.9900942,
+        0.85227036,
         1.0,
-        0.5362796,
-        0.15387444
+        0.11221537
       ],
-      "phase": 499857.53,
+      "phase": 504633.28,
       "pos": [
-        1.5759686,
-        -1.0835161,
-        2.1339703
+        -7.939317,
+        -4.6734943,
+        2.0277867
       ],
       "seed": 0.9687723,
       "species": "Fluffkin",
@@ -409,39 +410,39 @@
         0.43716514,
         0.11403692
       ],
-      "yaw": -2.23082
+      "yaw": 0.13765264
     },
     {
-      "action": "sleep",
-      "extra": 1.0,
+      "action": "sit",
+      "extra": 0.0,
       "id": 7,
       "memory": [
-        "[659838] had a nap",
-        "[660141] had a nap",
-        "[660155] ate berries",
-        "[660239] danced in a ring by the lantern",
-        "[660508] had a nap",
-        "[660517] ate berries",
-        "[660791] had a nap",
-        "[661100] had a nap",
-        "[661457] had a nap",
-        "[661605] chatted with Sir Sniffsalot",
-        "[661653] danced in a ring by the lantern",
-        "[661742] ate berries"
+        "[664055] danced in a ring by the lantern",
+        "[664122] had a dance-off with Wibbles",
+        "[664160] put a stone on the cairn",
+        "[664181] had a dance-off with Sir Sniffsalot",
+        "[664222] played in the rain",
+        "[664247] chatted with Truffle",
+        "[664301] put a stone on the cairn",
+        "[664414] got seashells from Lumi",
+        "[664572] had a nap",
+        "[664622] danced in a ring by the lantern",
+        "[664706] chatted with Wibbles",
+        "[664786] got a flower from Hopscotch"
       ],
-      "mood": -0.33869553,
+      "mood": -0.020000532,
       "name": "Marshmallow",
       "needs": [
-        0.26042324,
-        1.0,
-        0.0,
-        0.0
+        0.49973577,
+        0.67236716,
+        0.39972246,
+        0.23893102
       ],
-      "phase": 503030.0,
+      "phase": 508174.0,
       "pos": [
-        -11.639389,
-        8.222734,
-        1.8025656
+        -3.0156224,
+        4.4183846,
+        2.1796062
       ],
       "seed": 0.7753243,
       "species": "Fluffkin",
@@ -451,39 +452,39 @@
         0.5516538,
         0.1397909
       ],
-      "yaw": -0.7075215
+      "yaw": 1.5973542
     },
     {
       "action": "sleep",
       "extra": 1.0,
       "id": 8,
       "memory": [
-        "[659976] ate berries",
-        "[660025] danced in a ring by the lantern",
-        "[660039] chatted with Cumulus",
-        "[660400] had a nap",
-        "[660760] had a nap",
-        "[661040] had a nap",
-        "[661047] ate berries",
-        "[661471] had a nap",
-        "[661829] had a nap",
-        "[661866] danced in a ring by the lantern",
-        "[661876] had a dance-off with Cumulus",
-        "[661886] ate berries"
+        "[664350] put a stone on the cairn",
+        "[664360] ate berries",
+        "[664421] chatted with Gloop",
+        "[664441] put a stone on the cairn",
+        "[664480] danced in a ring by the lantern",
+        "[664622] danced in a ring by the lantern",
+        "[664658] chatted with Sir Sniffsalot",
+        "[664679] chatted with Sir Sniffsalot",
+        "[664735] caught a fish at the pier",
+        "[664744] danced",
+        "[664827] splashed in the pond",
+        "[664877] ate berries"
       ],
-      "mood": 0.12176486,
+      "mood": 0.58403045,
       "name": "Truffle",
       "needs": [
-        0.46649277,
-        1.0,
-        0.5362796,
-        0.0
+        0.93513596,
+        0.85536873,
+        0.7879585,
+        0.5519729
       ],
-      "phase": 647467.75,
+      "phase": 654241.25,
       "pos": [
-        -4.6760683,
-        -4.713401,
-        2.149279
+        10.297671,
+        4.8721247,
+        2.2078247
       ],
       "seed": 0.40419817,
       "species": "Snootle",
@@ -493,39 +494,39 @@
         0.7798429,
         0.6361173
       ],
-      "yaw": 0.42844036
+      "yaw": 0.8801884
     },
     {
-      "action": "sleep",
-      "extra": 1.0,
+      "action": "dance",
+      "extra": 0.0,
       "id": 9,
       "memory": [
-        "[659641] ate berries",
-        "[659657] chatted with Cumulus",
-        "[659979] had a nap",
-        "[660025] danced in a ring by the lantern",
-        "[660355] had a nap",
-        "[660687] had a nap",
-        "[660701] ate berries",
-        "[661031] had a nap",
-        "[661374] had a nap",
-        "[661389] ate berries",
-        "[661428] danced in a ring by the lantern",
-        "[661715] had a nap"
+        "[664200] caught a fish at the pier",
+        "[664213] danced in a ring by the lantern",
+        "[664301] had a dance-off with Sir Sniffsalot",
+        "[664373] caught a fish at the pier",
+        "[664438] ate berries",
+        "[664479] caught a fish at the pier",
+        "[664550] had a dance-off with Gloop",
+        "[664606] played in the rain",
+        "[664754] had a nap",
+        "[664780] danced in a ring by the lantern",
+        "[664790] ate berries",
+        "[664834] had a dance-off with Cumulus"
       ],
-      "mood": -0.56438315,
+      "mood": 0.26246417,
       "name": "Pickles",
       "needs": [
-        0.0,
+        0.8111704,
+        0.80029017,
         1.0,
-        0.0,
         0.0
       ],
-      "phase": 611363.25,
+      "phase": 618965.94,
       "pos": [
-        2.5455317,
-        0.26450557,
-        2.113692
+        8.49455,
+        -7.8707914,
+        1.90891
       ],
       "seed": 0.7968313,
       "species": "Snootle",
@@ -535,39 +536,39 @@
         0.28658164,
         0.91891617
       ],
-      "yaw": 4.0714283
+      "yaw": 0.9379511
     },
     {
-      "action": "sleep",
-      "extra": 1.0,
+      "action": "dance",
+      "extra": 0.0,
       "id": 10,
       "memory": [
-        "[659981] had a nap",
-        "[660012] ate berries",
-        "[660239] danced in a ring by the lantern",
-        "[660606] had a nap",
-        "[660912] had a nap",
-        "[660949] chatted with Gloop",
-        "[661238] had a nap",
-        "[661559] had a nap",
-        "[661584] ate berries",
-        "[661605] chatted with Marshmallow",
-        "[661653] danced in a ring by the lantern",
-        "[661988] had a nap"
+        "[664258] ate berries",
+        "[664282] put a stone on the cairn",
+        "[664301] had a dance-off with Pickles",
+        "[664307] booped Lumi",
+        "[664316] had a dance-off with Lumi",
+        "[664342] sunbathed on the beach",
+        "[664427] ate berries",
+        "[664606] played in the rain",
+        "[664658] chatted with Truffle",
+        "[664661] booped Lumi",
+        "[664679] chatted with Truffle",
+        "[664831] ate berries"
       ],
-      "mood": 0.050015938,
+      "mood": 0.6846223,
       "name": "Sir Sniffsalot",
       "needs": [
-        0.7021133,
+        0.9296592,
+        0.54566747,
         1.0,
-        0.042743236,
-        0.0
+        0.55682236
       ],
-      "phase": 672725.7,
+      "phase": 679139.94,
       "pos": [
-        4.7094646,
-        2.0207539,
-        1.9370437
+        11.189865,
+        -6.6853504,
+        1.6068889
       ],
       "seed": 0.48208588,
       "species": "Snootle",
@@ -577,7 +578,7 @@
         0.98260796,
         0.79842675
       ],
-      "yaw": -2.3276048
+      "yaw": 3.0323458
     }
   ],
   "day_length": 18000.0,
@@ -4077,5 +4078,5 @@
     }
   ],
   "seed": 1,
-  "t": 662084.1665657915
+  "t": 664922.4332317973
 }

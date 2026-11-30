@@ -109,6 +109,9 @@ register_action!(:fly)
 # feet by tan = F / (m g). Braced, so no sway; a bird also crouches and bends its legs (bird.jl `push_leg`).
 register_action!(:push)
 body_pose(::Val{:push}, c::PoseCtx) = BodyPose(-0.02f0, 0.03f0, Vec3f(0, c.extra, 0))
+# s222: tapping a board with a wing tip (projects/planks.md): leaning over it a little, the tapping wing (bird.jl) does the work.
+register_action!(:tap)
+body_pose(::Val{:tap}, c::PoseCtx) = BodyPose(0.0f0, 0.02f0, Vec3f(0, 0.22f0, 0))
 "How much of the push lean a four-legged body pitches (head down); the rest is the legs slanting back (s200)."
 const QUAD_PUSH_PITCH = Ref(0.6f0)
 "How far (fraction of a leg) the pitch may raise or lower the end hips; a stubby piglet then barely pitches (s201)."

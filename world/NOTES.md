@@ -2175,3 +2175,13 @@ own lines got switched off on its 2nd load (breathmeter s212 looked like "regist
 - (s221 post critic, 3rd time) Every moving or standing thing in a post needs a visible cause or support: a crank needs a
   wing on it, probes need a hand or clip, leads must sag. Check the storyboard for "what holds / drives this?" before
   posting. A caption never says more than the frame shows (no watts, no "iron" if it looks brass, no places out of frame).
+- (s222) Before pitching a mechanic on a physical cue, compute the cue's size first: 'hear the knot' died on its own numbers
+  (40 mm knot halves MOR but moves the tap 4%). Ten minutes of plank_modes would have shown it before three idea rounds.
+  Sound from FEM: physics/planktone.jl (dense eigen, ~0.1 s for 1200 dofs); WAV.jl in env; mp3 via `ffmpeg` in PATH.
+- (s222) Hikari: a plot's `color` (also an image Matrix on a mesh with uv) is merged into the material's colour field
+  (merge-color.jl color_field: Principled -> base_color): give Principled no base_color and pass the texture as `color`.
+- (s222) A duplicate queued job can be withdrawn by setting its jobs/<id>.json status to "failed" with an "error" note
+  (the worker takes the first "queued"); repoint any pending/*.json that listed it.
+- (s222) Revise does not run new top-level CALLS in engine files (register_action!(:tap) in species.jl): in the running
+  sandbox the action stayed unknown (action_code -> 1 = :idle, so the pose never showed). Call such registrations from
+  the plugin too (plugins/plankstack.jl does), or live_eval them.

@@ -1,6 +1,6 @@
 # Lay the plank road yourself
 Goal: (passed s181, round 2: surprise 7 fun 7 real 7 toward 8) The player carries oak planks from a stack and drops them where they want the road; each lands on the island's sand by contact and rests where it settles (rocking on a hump, bridging a hollow, one end up on another plank). Then the cart drives over THEIR road: smooth where it is laid well, a thump at a gap, a see-saw where a plank rests on another, a stall at a step. Laying a good road is the skill; the cart (and later the dune crest) is the judge. s183 idea 'A plank road the wheel can feel' (passed round 2: surprise 6 fun 7 real 7 toward 8): the cart's real oak wheel, a PrintSim body on a revolute joint (not a rail), rolls over the road the player laid; its speed loss at a gap and the see-saw plank come out of the contact impulses, never staged.
-Next: (s221) the plank FEM under the REAL cart: the solved cart's wheel contact loads as P (not a lone wheel); planks the player lays in Jump in (pine/oak, 8/10/12 mm, stone under the middle) each solved by physics/plankfem.jl when laid, so the road's weak plank is the player's choice. Then the crack: kinks along the grain need a load case with shear (a knot near a support, or a dropped wheel = impact); a fall of the wheel into the hollow after the break (now held in the V by the broken elements' 1e-4 residual stiffness). Older: CCD edge-edge for dropped planks (below).
+Next: (s222) the ear finds SPLITS, not knots: give board_tone a shake (the two-layer cohesive interface of plankfem.jl, pre-opened over 10-30 cm) and check the tap under it (local point stiffness of the loose top half should drop ~4x -> long contact -> dull tock; if it does, that is the tap game). Knots get the eye: the plankstack texture already draws them from the same field. Then feed slice_factors (grain-field E and MOR per slice) into plank_run instead of knot_f, lay stack boards in the road, the real cart's wheel loads. Lumi's wing tap pose (bird.jl wing up/fwd, an :tap action).
 
 ## s181: the first drop (physics/plankdrop.jl, physics/data/plank-ground.csv, plankdrop-s181.jls)
 - The ground: NG.ground sampled under the road (x 2.3-4.3, y -15.0 to -14.44, 4 cm), meshed as triangles (1400), an
@@ -85,3 +85,15 @@ Next: (s221) the plank FEM under the REAL cart: the solved cart's wheel contact 
   - The split ALONG the grain never comes: mid-plane shear 1.5V/A ~ 0.2 MPa << 6.5 MPa. Honest: a cross-grain break.
 - Plot updates: Makie.update!(plot; arg1 = ..., rotation = ...) (p[1][] = ... gave a ComputePipeline UndefRefError
   and the system was switched off). Plot names must be unique (Symbol("..._", k)).
+
+## s222: tap tones and the grain field (physics/planktone.jl, plugins/plankstack.jl)
+- Free-free modes of the orthotropic Q4 plank (consistent mass, dense eigen): 8 mm pine 26/72/141/233 Hz (beam theory 24 Hz: Q4
+  is ~8% stiff at ny=3). Oak rings SHORTER than pine (eta 0.012 vs 0.008); pitch is almost the same (E/rho alike).
+- Knots: flow-grain analogy (potential flow round a cylinder in the board's face), Hankinson for E and MOR, eta(theta) =
+  etaL(cos^2 + 2.5 sin^2), width-averaged per x slice. A 40 mm knot at mid-span: min slice MOR 0.51, E 0.54, but f1 26.1->25.1
+  Hz (4%), tap brightness 72->70 Hz, k_mid 3466->3085 N/m. Tap position on two bearers dominates (k 57000 over a batten vs
+  3500 mid-span). => You cannot hear a knot that halves the strength. Real graders use the eye for knots (visual grading),
+  the ear/machine for stiffness, coin-tap for delaminations.
+- Sounds: site/snd/board-a.mp3 (clear), board-b.mp3 (40 mm knot), 3 taps each at 0.35/0.6/0.85 m. WAV.jl added to env.
+- plankstack.jl: 3 boards on 2 battens at (5.4..6.6, -16.75..-16.43), face texture = streamlines of the knots' flow field.
+  Raster shows them dark/untextured at night (not checked by day); the traced still is job 20261130-082644-463-clip.

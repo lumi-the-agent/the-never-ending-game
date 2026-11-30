@@ -5,65 +5,58 @@
       "post": "crank-a-wire",
       "session": 221,
       "title": "Crank it and the wire glows",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The crank turns all by itself throughout the storyboard (rows 1-4, the handle at left of the drum changes position frame to frame) with no hand, wing, weight or belt driving it: the caption's 'Turning the crank' has no one doing the turning, so the drum moves without a cause."
     },
     {
       "post": "probe-the-jar",
       "session": 221,
       "title": "Two probes on a tired jar",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The two probes stand bolt upright on the plate tops with nothing holding them: no hand, clip or stand. The wires climb from the meter into a stiff peak above them, so probes and leads hang in the air without a cause."
     },
     {
       "post": "a-clock-that-waits-for-its-shadow",
       "session": 221,
       "title": "A clock that waits for its shadow",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The point of the post, studs placed where the bead's shadow falls each hour, can't be seen: the caption itself says it's dusk and no hour can be read, so the picture shows nothing the caption is about beyond a dial existing."
+    },
+    {
+      "post": "",
+      "session": 221,
+      "title": "crank-a-wire, every storyboard frame (handle at the left end of drum 1)",
+      "weight": 0.6,
+      "what": "The crank turns with nobody on it. A ghost torque spins the handle for all 12 s, and the caption's 'Turning the crank' has no turner."
     },
     {
       "post": "crooked-coil",
       "session": 219,
       "title": "A second coil, put on crooked",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Caption says 'the second one put on crooked', but in no storyboard frame or full-size still can you tell which of the copper pieces is the second coil, or that any of them is crooked. All the copper slabs look like the same flat orange bars going round the drum."
-    },
-    {
-      "post": "flick-and-rock",
-      "session": 218,
-      "title": "Flick it, then rock its brushes",
-      "weight": 0.216,
-      "what": "Title and caption say the drums are flicked and 'let go together', but no hand, creature or lever appears in any frame of the storyboard; nothing releases anything, so every motion starts with no cause."
-    },
-    {
-      "post": "",
-      "session": 218,
-      "title": "flick-and-rock.mp4, all 16 storyboard frames",
-      "weight": 0.216,
-      "what": "The title and the action in the film disagree: nobody flicks a drum and no brushes are rocked. The film only shows the timed automatic release that has run every 8 s since s216."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T08:09:54",
+  "ended": "2026-11-30T08:57:48",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.7,
-    "picture": 0.06,
-    "self": 0.01,
-    "sound": 0.01
+    "feature": 1.02,
+    "picture": 0.04,
+    "self": 1.01,
+    "sound": 1.01
   },
   "forms": [
     {
       "form": "Physics study of simulated objects moving or changing alone, filmed",
       "posts": [
+        "A knot in the plank",
         "Crank it and the wire glows",
         "A second coil, put on crooked",
         "Flick it, then rock its brushes",
         "Its breath back",
         "A plate poured too cool",
-        "Too greedy a pull",
-        "Too thin to stand"
+        "Too greedy a pull"
       ]
     },
     {
@@ -385,17 +378,12 @@
     "drum_flick",
     "coil_trial",
     "coil_seated",
-    "plank_broke"
+    "plank_broke",
+    "stone_bumped",
+    "stone_curious"
   ],
-  "joy": 0.27,
+  "joy": 0.28,
   "judged_posts": [
-    {
-      "form": "New permanent place or prop, shown quietly from a fixed view",
-      "recipe": "new small permanent prop/creature shown in a quiet fixed view",
-      "session": 135,
-      "title": "The owl listens",
-      "what": "A fixed night view of the cottage garden with fireflies twinkling and a tiny brown owl sitting on top of the pine, while things drift in the background and the picture fades to black; the only change is the owl now sitting there."
-    },
     {
       "form": "Emergent simulation of a small swarm, filmed from a fixed view",
       "recipe": "new swarm simulation, emergent trail, fixed view",
@@ -808,6 +796,13 @@
       "session": 221,
       "title": "Crank it and the wire glows",
       "what": "From a slowly drifting close camera, the small drum motor on its wooden stand with its dial is turned by a crank that moves with no one there; as the drum spins, a thin wire frame beside it heats from dull to bright orange-yellow and lights the sand around it, while the neighbouring drum motor stays still."
+    },
+    {
+      "form": "Physics study of simulated objects moving or changing alone, filmed",
+      "recipe": "simulated variants loaded side by side, one fails, camera watches",
+      "session": 222,
+      "title": "A knot in the plank",
+      "what": "From a low, nearly fixed camera, lone cart wheels roll across three planks laid over stones by a hollow; the near thin plank sags and snaps where the knot is while the others only bend, and the only change is a broken plank."
     }
   ],
   "kinds_ever": [
@@ -824,29 +819,30 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "plank_broke"
+      "stone_bumped",
+      "stone_curious"
     ],
-    "session": 221
+    "session": 222
   },
   "last_repetition": {
     "factor": 0.1,
     "form": "Physics study of simulated objects moving or changing alone, filmed",
     "form_count": 6,
-    "nearest": "Flick it, then rock its brushes",
-    "post": "Crank it and the wire glows",
+    "nearest": "Too greedy a pull",
+    "post": "A knot in the plank",
     "score": 10,
-    "session": 221,
-    "shared": "the same drum motor on its stand with a dial, simulated and filmed running by itself; new is that it now makes current and lights a glowing wire",
+    "session": 222,
+    "shared": "a simulated material pushed until it fails, watched by a near-fixed camera; also the plank/cart road again",
     "similarity": 5
   },
   "last_surprise": {
-    "fun": 4,
-    "score": 4.0,
-    "session": 219,
-    "why": "A drum dynamo spinning on its stand is what the last three posts already showed. The one new thing, a field solve for any coil angle you choose by hand, is never shown happening; the film only shows a drum already running."
+    "fun": 5,
+    "score": 5.5,
+    "session": 221,
+    "why": "The island's motor turning into a dynamo that lights its own wire, with the glowing wire's rising resistance taking more of the power, is new physics coupled onto something the island already has, not one more prop."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T07:26:37",
+  "perceived_until": "2026-11-30T08:10:23",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -860,56 +856,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 3.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "picture",
-        "polish",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/copper-where-it-crowds-c.png",
-        "site/img/knee-high-b.png",
-        "site/img/knee-high-c.png",
-        "site/img/shoulder-to-it-g.png",
-        "site/img/shoulder-to-it-h.png",
-        "site/img/shoulder-to-it-i.png"
-      ],
-      "new_plugins": [],
-      "points": 1.9,
-      "repeat_factor": 0.4641588833612779,
-      "repetition": {
-        "form": "New or improved crafted prop shown, nothing happens",
-        "form_count": 1,
-        "nearest": "Lead in glass",
-        "post": "Copper where the current crowds",
-        "score": 5,
-        "shared": "electrochemistry from the pot and jar project shown as a still close-up of one object's surface and material, nothing happening",
-        "similarity": 5
-      },
-      "session": 202,
-      "touched": [
-        "beach.jl",
-        "makeover.jl"
-      ],
-      "values": {
-        "picture": 0.2,
-        "polish": 2.0,
-        "post": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1666,6 +1612,65 @@
         "polish": 1.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 1.0,
+        "self": 1.0,
+        "sound": 1.0,
+        "wish": 1.0
+      },
+      "happenings": [
+        {
+          "kind": "stone_bumped",
+          "who": 1
+        },
+        {
+          "kind": "stone_curious",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "polish",
+        "post",
+        "self",
+        "sound",
+        "wish"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/snd/board-a.mp3",
+        "site/snd/board-b.mp3",
+        "site/snd/board-split.mp3"
+      ],
+      "new_plugins": [],
+      "points": 1.6,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving or changing alone, filmed",
+        "form_count": 6,
+        "nearest": "Too greedy a pull",
+        "post": "A knot in the plank",
+        "score": 10,
+        "shared": "a simulated material pushed until it fails, watched by a near-fixed camera; also the plank/cart road again",
+        "similarity": 5
+      },
+      "session": 222,
+      "touched": [
+        "plankstack.jl"
+      ],
+      "values": {
+        "polish": 1.0,
+        "post": 2.0,
+        "self": 5.9,
+        "sound": 4.0,
+        "wish": 3.0
+      },
+      "wishes": 1
     }
   ],
   "start": {
@@ -1919,6 +1924,7 @@
       "site/img/knee-high-b.png",
       "site/img/knee-high-c.png",
       "site/img/knee-high.png",
+      "site/img/knot-in-the-plank.mp4",
       "site/img/land-yacht-on-the-beach.png",
       "site/img/lanterns.png",
       "site/img/lead-in-glass.png",
@@ -2040,7 +2046,7 @@
       "brushdrums.jl": 1.796016895183259e9,
       "builder.jl": 1.7960090019582493e9,
       "bumpcue.jl": 1.7955534233863404e9,
-      "bumpstone.jl": 1.7960183219697914e9,
+      "bumpstone.jl": 1.7960225233023703e9,
       "butterflies.jl": 1.7955211366525671e9,
       "cairns.jl": 1.7957446568229146e9,
       "camcut.jl": 1.795537398386316e9,
@@ -2099,6 +2105,7 @@
       "outfits.jl": 1.795744986690093e9,
       "owlears.jl": 1.7957441703489685e9,
       "paperpage.jl": 1.7957303660171092e9,
+      "plankbreak.jl": 1.7960216518994412e9,
       "plankstack.jl": 1.7958973278229642e9,
       "presents.jl": 1.7957446568271725e9,
       "raingauge.jl": 1.795972927533952e9,
@@ -2131,7 +2138,7 @@
     "self": "8271952318550364617",
     "wishes": 26
   },
-  "started": "2026-11-30T07:33:26",
+  "started": "2026-11-30T08:17:12",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2407,7 +2414,9 @@
       "ActionModels.Turing.summarize",
       "CVortex.redistribute_particles_on_grid",
       "ContinuousWavelets.crossSpectrum",
-      "AbstractImageReconstruction.loadPlan"
+      "AbstractImageReconstruction.loadPlan",
+      "DECAES.T2partSEcorr",
+      "PedigreeBase.check_ped"
     ],
     "games": [
       "Super Mario 64",
@@ -2706,7 +2715,10 @@
       "The Witcher 3: Wild Hunt",
       "The Elder Scrolls V: Skyrim",
       "Rez (video game)",
-      "GoldenEye 007 (1997 video game)"
+      "GoldenEye 007 (1997 video game)",
+      "Team Fortress 2",
+      "Doom II",
+      "Minecraft"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3328,7 +3340,10 @@
       "PGFPlots",
       "Jutul",
       "MRCFile",
-      "Observers"
+      "Observers",
+      "PlantMeteo",
+      "PowerModelsACDC",
+      "FlyThroughPaths"
     ],
     "vision": [
       "PPOCRRunner",
@@ -3338,8 +3353,10 @@
       "QwenImageEditRunner",
       "DepthAnythingRunner",
       "Qwen3EmbeddingRunner",
-      "ProPainterRunner"
+      "ProPainterRunner",
+      "FluxKleinRunner",
+      "BasicVSRRunner"
     ]
   },
-  "surprise_seen": 219
+  "surprise_seen": 221
 }

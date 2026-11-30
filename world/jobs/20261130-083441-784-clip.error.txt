@@ -1,0 +1,21 @@
+UndefVarError: `TAP_PERIOD` not defined in `NeverendingGame`
+Suggestion: check for spelling errors or missing imports.
+Stacktrace:
+ [1] getproperty
+   @ ./Base_compiler.jl:47 [inlined]
+ [2] planktap_clip(path::String; samples::Int64, width::Int64, height::Int64, fps::Int64, seconds::Float64, hour::Float64, keep_radius::Int64, board::Int64, tap_x::Float64, split::Nothing, rasterize::Bool)
+   @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/planktap.jl:39
+ [3] invokelatest
+   @ ./Base_compiler.jl:250 [inlined]
+ [4] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:214
+ [5] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:373
+ [6] top-level scope
+   @ none:1
+ [7] eval(m::Module, e::Any)
+   @ Core ./boot.jl:489
+ [8] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:283
+ [9] _start()
+   @ Base ./client.jl:550

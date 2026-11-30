@@ -256,6 +256,15 @@ function animate(m::Wing, c::PoseCtx)
     fwd = 0f0                                     # s199: swung forward (tips ahead of the shoulder)
     if a === :push                                # braced on the load in front
         up = PUSH_POSE[].wing_out; fwd = PUSH_POSE[].wing_fwd
+    elseif a === :tap                             # s222: the right wing reaches forward and taps, every TAP_PERIOD s
+        if m.side < 0
+            u = mod(c.t, TAP_PERIOD[]) / TAP_PERIOD[]
+            # raised slowly, brought down fast: a strike in the last 12% of the cycle, the tip resting on the board after
+            lift = u < 0.12f0 ? 1f0 - u / 0.12f0 : (u < 0.45f0 ? 0f0 : min(1f0, (u - 0.45f0) / 0.4f0))
+            fwd = TAP_POSE[].fwd + TAP_POSE[].lift * lift; up = TAP_POSE[].out
+        else
+            up = 0.05f0
+        end
     end
     c.mood < -0.1f0 && a !== :proud && (up -= 0.06f0)     # low: hugged to the body
     q = qrotation(Vec3f(0, 1, 0), -fwd) * qrotation(Vec3f(1, 0, 0), m.side * max(up, -0.06f0))
@@ -433,6 +442,11 @@ still on the ground), the swinging foot lifted `step` m;
 """
 const PUSH_POSE = Ref((pitch = 0.55f0, crouch = 0.12f0, heave = 0.05f0, rate = 3.0f0, back = 0.18f0, stagger = 0.196f0,
                        step = 0.07f0, bend = 1f0, wing_out = 0.55f0, wing_fwd = 0.9f0))
+
+"The tapping wing (s222): swung forward `fwd` rad at the strike (tip on the board), `lift` rad higher when raised, `out` rad from the side."
+const TAP_POSE = Ref((fwd = 0.6f0, lift = 0.5f0, out = 0.12f0))
+"Seconds between two taps."
+const TAP_PERIOD = Ref(0.8f0)
 
 "Angle of an (x, z) direction from straight up, + towards +x (a rotation about y by θ adds θ)."
 up_angle(v) = atan(v[1], v[2])

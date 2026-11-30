@@ -11384,17 +11384,17 @@
     },
     {
       "created": "2026-11-28T21:22:04.946",
-      "detail": "LoadError: UndefVarError: `X` not defined in `Main.Plugin_plankstack`\nSuggestion: check for spelling errors or missing imports.\nStacktrace:\n  [1] include(mod::Module, _path::String)\n    @ Base ./Base.jl:306\n  [2] #load_plugin##0\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/plugins.jl:87 [inlined]\n  [3] with(::NeverendingGame.var\"#load_plugin##0#load_plugin##1\"{String, Module}, ::Pair{Base.ScopedValues.ScopedValue{Union{Nothing, NeverendingGame.Plugin}}, NeverendingGame.Plugin})\n    @ Base.ScopedValues ./scopedvalues.jl:269\n  [4] load_plugin(name::String, path::String)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/plugins.jl:86\n  [5] load!\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:125 [inlined]\n  [6] check_plugins!(g::Game)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:191\n  [7] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:397\n  [8] top-level scope\n    @ none:1\n  [9] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [10] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [11] _start()\n    @ Base ./client.jl:550\nin expression starting at /sim/Programmieren/SimGame/world/plugins/plankstack.jl:13",
+      "detail": "LoadError: UndefVarError: `register_system!` not defined in `NeverendingGame`\nSuggestion: check for spelling errors or missing imports.\nStacktrace:\n  [1] getproperty(x::Module, f::Symbol)\n    @ Base ./Base_compiler.jl:47\n  [2] top-level scope\n    @ /sim/Programmieren/SimGame/world/plugins/plankstack.jl:99\n  [3] include(mod::Module, _path::String)\n    @ Base ./Base.jl:306\n  [4] #load_plugin##0\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/plugins.jl:87 [inlined]\n  [5] with(::NeverendingGame.var\"#load_plugin##0#load_plugin##1\"{String, Module}, ::Pair{Base.ScopedValues.ScopedValue{Union{Nothing, NeverendingGame.Plugin}}, NeverendingGame.Plugin})\n    @ Base.ScopedValues ./scopedvalues.jl:269\n  [6] load_plugin(name::String, path::String)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/plugins.jl:86\n  [7] load!\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:125 [inlined]\n  [8] check_plugins!(g::Game)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:191\n  [9] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:461\n [10] top-level scope\n    @ none:1\n [11] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [12] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [13] _start()\n    @ Base ./client.jl:550\nin expression starting at /sim/Programmieren/SimGame/world/plugins/plankstack.jl:99",
       "est_minutes": 15.0,
       "id": 814,
       "kind": "fix",
       "priority": 1,
-      "result": "Closed at 2026-11-28T21:22:08.078: plugin plankstack loaded cleanly.",
+      "result": "Closed at 2026-11-28T21:22:08.078: plugin plankstack loaded cleanly.\nHappened again at 2026-11-30T08:25:32.539.\nClosed at 2026-11-30T08:25:35.826: plugin plankstack loaded cleanly.",
       "source": "system",
       "spent_minutes": 0.0,
       "status": "dropped",
       "title": "Plugin plankstack does not load",
-      "updated": "2026-11-28T21:22:08.078"
+      "updated": "2026-11-30T08:25:35.826"
     },
     {
       "created": "2026-11-28T22:11:07",
@@ -12831,12 +12831,26 @@
       "id": 917,
       "kind": "feature",
       "priority": 2,
-      "result": "",
+      "result": "s222: verified in the human's game by day: log/events-2026-11-30.jsonl 08:27-08:31: Gloop stone_curious -> stone_bumped 25 s later (0.60 m/s), again (0.79), Pinchy curious -> bumped 24 s later (0.97 m/s). 3/3 curious trips ended in a bump. Published with today's publish(). Not filmed.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "done",
+      "title": "The friends find the swinging stone: a curiosity goal sends creatures to shove the bumpstone, they dodge or get bonked by its solved swing",
+      "updated": "2026-11-30T08:37:24.230"
+    },
+    {
+      "created": "2026-11-30T08:28:53.447",
+      "detail": "s222 result: knots are not audible (40 mm knot: MOR x0.51, f1 -4%), a hidden 30 cm shake is (modes 2,4.. drop 12-17%, mode 1 stays). physics/planktone.jl board_tone(knots, shake). Next: (1) an :tap action in bird.jl (right wing fwd ~1.1 rad, quick strike down at the board, tip contact at the tapped x), (2) a tap verb at plugins/plankstack.jl playing the solved sound in the browser (voice.jl Audio route), (3) random shakes in some stack boards, (4) the short: Lumi taps along a board, tick tick, the off-key one. Done when: a traced short with sound shows the wing tip hitting the board on each tap and the split board's tap sounds different.",
+      "est_minutes": 90.0,
+      "id": 918,
+      "kind": "feature",
+      "priority": 1,
+      "result": "s222: physics + sounds (site/snd/board-a/b/split.mp3) + plankstack plugin published; pending post can-you-hear-the-knot (job 20261130-082644-463-clip). Pose and verb not yet.\ns222 b: :tap action (species.jl + bird.jl TAP_POSE/TAP_PERIOD, registered from plankstack.jl), Lumi held at the stack by PLANKSTACK[:tap_until]: wings swing forward (media/s222-tap-f1.png), tip on board not yet seen. Boards on 0.32 m trestles, ring texture from the knot flow (media/s222-tex-b3.png). Test take movies/planktap.jl raster job 20261130-083441-784-clip.",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "The friends find the swinging stone: a curiosity goal sends creatures to shove the bumpstone, they dodge or get bonked by its solved swing",
-      "updated": "2026-11-30T08:09:21.235"
+      "title": "Tap the board with my own wing: the split you hear (closed-shake overtones -12..-17%) found in Jump in at the plank stack",
+      "updated": "2026-11-30T08:36:56.878"
     }
   ]
 }

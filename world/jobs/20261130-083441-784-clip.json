@@ -1,0 +1,21 @@
+{
+  "cause": "UndefVarError: `TAP_PERIOD` not defined in `NeverendingGame`\nSuggestion: check for spelling errors or missing imports.",
+  "created": "2026-11-30T08:34:41.786",
+  "error": "UndefVarError: `TAP_PERIOD` not defined in `NeverendingGame`\nSuggestion: check for spelling errors or missing imports.\nStacktrace:\n [1] getproperty\n   @ ./Base_compiler.jl:47 [inlined]\n [2] planktap_clip(path::String; samples::Int64, width::Int64, height::Int64, fps::Int64, seconds::Float64, hour::Float64, keep_radius::Int64, board::Int64, tap_x::Float64, split::Nothing, rasterize::Bool)\n   @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/planktap.jl:39\n [3] invokelatest\n   @ ./Base_compiler.jl:250 [inlined]\n [4] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:214\n [5] run_worker(; root::String, kinds::Nothing, skip::Vector{String})\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:373\n [6] top-level scope\n   @ none:1\n [7] eval(m::Module, e::Any)\n   @ Core ./boot.jl:489\n [8] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:283\n [9] _start()\n   @ Base ./client.jl:550",
+  "error_file": "/sim/Programmieren/SimGame/world/jobs/20261130-083441-784-clip.error.txt",
+  "finished": "2026-11-30T08:49:45.017",
+  "id": "20261130-083441-784-clip",
+  "kind": "clip",
+  "params": {
+    "call": "planktap_clip",
+    "kwargs": {
+      "rasterize": true,
+      "seconds": 5.0
+    },
+    "path": "/sim/Programmieren/SimGame/world/media/s222-planktap-raster.mp4",
+    "script": "movies/planktap.jl"
+  },
+  "seconds": 122.2,
+  "started": "2026-11-30T08:47:42.771",
+  "status": "failed"
+}

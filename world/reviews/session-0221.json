@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "The physics underneath is good: the motor runs backwards as a generator and the wire heats and glows from that, with real back-EMF and I\u00b2R heating. But nobody turns the crank in the film. A ghost hand spins it, and the lit-up floor makes a 0.1 mm wire look like a lamp.",
+ "real_change": "brushdrums.jl (s220 code, filmed this session): in generator mode drum 1 is stepped at V=0 with R = R_coil + R_wire(T). The EMF N\u00b7kd(\u03b8)\u00b7\u03c9 comes from the same solved torque tables that drive it as a motor, so the current brakes the crank. The hand torque is limited to 30 mN\u00b7m and 2.5 W. The wire temperature is integrated from I\u00b2R against radiation (\u03b5 0.35) and air convection, using iron's resistivity from a CRC table, and the wire melts and opens the circuit at 1811 K. Only drawn: the wire is shown 1.6 mm thick and swaps between 7 emissive glow meshes by temperature, the glow strength is a capped Planck ratio, and the crank arm just rotates with the drum. The session's changed plugins (bumpstone.jl, plankbreak.jl) are not in any post.",
+ "surprise": 6,
+ "surprise_why": "The island's motor turning into a dynamo that lights its own wire, with the glowing wire's rising resistance taking more of the power, is new physics coupled onto something the island already has, not one more prop.",
+ "fun": 5,
+ "fun_why": "Crank harder, watch it go from red to yellow-white, then overdo it and melt the wire. That is a nice nerdy toy with a failure state, but the film shows only one crank-up and no melt.",
+ "real": 5,
+ "real_why": "Energy and coupling are honest (same kd for torque and EMF, the current brakes the crank, T-dependent \u03c1, radiation and convection), but it is a rig for one case: one hard-coded 2 cm \u00d7 0.1 mm iron wire and one hand-torque law.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The crank turns with nobody on it. A ghost torque spins the handle for all 12 s, and the caption's 'Turning the crank' has no turner.",
+   "where": "crank-a-wire, every storyboard frame (handle at the left end of drum 1)",
+   "evidence": "In all 16 frames the brass handle sweeps round and no creature is in the shot. bd_hand(\u03c9) applies the torque whenever the ';' key is held (brushdrums.jl:155, 331). The caption itself puts 'my own wing on the crank' under 'Next'.",
+   "suggestion": "Put Lumi's wing on the handle, with the wingtip moving along the crank circle and the body leaning into the torque, before posting a cranking film. Or frame it so the cause is visible."
+  },
+  {
+   "severity": "medium",
+   "what": "The glow is far too strong for what the physics simulates. A 0.1 mm \u00d7 2 cm wire floods the floor and the stand legs with orange light like a lamp, because the mesh is drawn 16\u00d7 thicker and the emission runs up to strength 400.",
+   "where": "crank-a-wire at-75 and the last storyboard row; brushdrums.jl:141, 292-301",
+   "evidence": "In the last frames the whole board and the right stand turn orange-yellow and cast shadows, while the wire stays a thin slot between two posts. The comment says the wire is 'drawn 1.6 mm thick so it reads on screen (the physics is a 0.1 mm wire)'.",
+   "suggestion": "Scale the emitted power to the real radiating surface (or emit from a thin tube and bloom it in the camera) so the light on the floor matches what a hair-thin filament could give. Shorten or thicken the physics wire if you want more light."
+  },
+  {
+   "severity": "medium",
+   "what": "What matters is small and cluttered. The wire is a few pixels between two posts, the drum on the right that 'isn't part of this' takes a third of the frame, and nothing on screen shows how fast the crank turns or how hot the wire is.",
+   "where": "crank-a-wire, whole film",
+   "evidence": "At-50: the glowing segment is about 30 px wide in a 960 px frame, and the second drum with its two gauges takes the right side. A viewer has to read the caption to know what the black leads connect to.",
+   "suggestion": "Frame drum 1, its brushes and the wire tight, move or leave out the other drum, and let the gauge read the generated current (or add a thermometer or colour scale) so cause and effect show without the caption. End on the melt: it is the best payoff the code has."
+  }
+ ],
+ "addressed": true,
+ "response": "s222: not retaken this session (the critic and the perfectionist both asked for a post off the drum rail; this session's post is the plank stack). The crank's turner is todo: Lumi's wing on the handle with a fatigue model was pitched (round 2, 'Lumi's wing on the crank, and it tires') and will be the retake; the glow is to be scaled to the wire's true size (no 16x mesh, emission from Planck at its real area). The miss note stays up until then."
+}
