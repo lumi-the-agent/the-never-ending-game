@@ -12560,17 +12560,17 @@
     },
     {
       "created": "2026-11-30T03:35:00.222",
-      "detail": "KeyError: key :kt not found\nStacktrace:\n  [1] getindex(h::Dict{Symbol, Any}, key::Symbol)\n    @ Base ./dict.jl:477\n  [2] bd_step(name::String, θ::Float64, ω::Float64, h::Float64)\n    @ Main.Plugin_brushdrums /sim/Programmieren/SimGame/world/plugins/brushdrums.jl:54\n  [3] step!(::Main.Plugin_brushdrums.BrushDrums, game::Game, dt::Float64)\n    @ Main.Plugin_brushdrums /sim/Programmieren/SimGame/world/plugins/brushdrums.jl:180\n  [4] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [5] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [6] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [7] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [8] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [9] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n [10] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [11] top-level scope\n    @ none:1\n [12] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [13] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [14] _start()\n    @ Base ./client.jl:550",
+      "detail": "EOFError: read end of file\nStacktrace:\n  [1] read(s::IOStream, ::Type{UInt8})\n    @ Base ./iostream.jl:424\n  [2] deserialize\n    @ ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:851 [inlined]\n  [3] deserialize(s::IOStream)\n    @ Serialization ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:838\n  [4] open(f::typeof(Serialization.deserialize), args::String; kwargs::@Kwargs{})\n    @ Base ./io.jl:412\n  [5] open\n    @ ./io.jl:409 [inlined]\n  [6] deserialize\n    @ ~/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/share/julia/stdlib/v1.12/Serialization/src/Serialization.jl:848 [inlined]\n  [7] bd_seat_table()\n    @ Main.Plugin_brushdrums /sim/Programmieren/SimGame/world/plugins/brushdrums.jl:345\n  [8] bd_step(name::String, θ::Float64, ω::Float64, h::Float64)\n    @ Main.Plugin_brushdrums /sim/Programmieren/SimGame/world/plugins/brushdrums.jl:71\n  [9] step!(::Main.Plugin_brushdrums.BrushDrums, game::Game, dt::Float64)\n    @ Main.Plugin_brushdrums /sim/Programmieren/SimGame/world/plugins/brushdrums.jl:235\n [10] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [11] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n [12] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n [13] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n [14] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [15] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n [16] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [17] top-level scope\n    @ none:1\n [18] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [19] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [20] _start()\n    @ Base ./client.jl:550",
       "est_minutes": 15.0,
       "id": 898,
       "kind": "fix",
       "priority": 1,
-      "result": "Closed at 2026-11-30T03:35:16.228: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:35:16.408.\nClosed at 2026-11-30T03:35:50.315: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:35:50.558.\nClosed at 2026-11-30T03:36:16.134: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:36:16.404.\nClosed at 2026-11-30T03:36:40.022: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:01:24.844.\nClosed at 2026-11-30T04:01:29.298: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:04:11.938.\nClosed at 2026-11-30T04:04:23.854: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:04:24.210.\nClosed at 2026-11-30T04:04:28.026: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:04:28.388.\nClosed at 2026-11-30T04:05:27.482: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:05:27.879.\nClosed at 2026-11-30T04:05:32.694: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:05:33.049.\nClosed at 2026-11-30T04:05:59.309: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:05:59.709.\nClosed at 2026-11-30T04:06:23.752: plugin brushdrums loaded cleanly.",
+      "result": "Closed at 2026-11-30T03:35:16.228: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:35:16.408.\nClosed at 2026-11-30T03:35:50.315: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:35:50.558.\nClosed at 2026-11-30T03:36:16.134: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:36:16.404.\nClosed at 2026-11-30T03:36:40.022: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:01:24.844.\nClosed at 2026-11-30T04:01:29.298: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:04:11.938.\nClosed at 2026-11-30T04:04:23.854: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:04:24.210.\nClosed at 2026-11-30T04:04:28.026: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:04:28.388.\nClosed at 2026-11-30T04:05:27.482: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:05:27.879.\nClosed at 2026-11-30T04:05:32.694: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:05:33.049.\nClosed at 2026-11-30T04:05:59.309: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T04:05:59.709.\nClosed at 2026-11-30T04:06:23.752: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T05:49:24.865.\nClosed at 2026-11-30T05:51:10.669: plugin brushdrums loaded cleanly.",
       "source": "system",
       "spent_minutes": 0.0,
       "status": "dropped",
       "title": "system:brushdrums.BrushDrums failed in step! and was switched off",
-      "updated": "2026-11-30T04:06:23.752"
+      "updated": "2026-11-30T05:51:10.669"
     },
     {
       "created": "2026-11-30T03:35:36.871",
@@ -12683,6 +12683,34 @@
       "status": "doing",
       "title": "Draw the placed second coil on drum 1 at its angle (copper turns, solder leads to its ring pair) and film the five builds from rest",
       "updated": "2026-11-30T05:26:27.869"
+    },
+    {
+      "created": "2026-11-30T05:53:15.518",
+      "detail": "s219: V/[ ]/V seat + solve-on-seat live and published (physics/seat_solve.jl, plugin build 6). Still the coil floats 3 cm off the drum while held and Lumi's wing does not move. Done when: a traced film shows Lumi's wingtip touching the coil while it turns it, the coil seats, the pawl drops, the drum wakes or sits dead; HUD lists V [ ].",
+      "est_minutes": 15.0,
+      "id": 907,
+      "kind": "build",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The seated coil is a real body in Lumi's wing: carried, pressed into the slots, can slip or drop; its rest pose is the angle the field solve gets",
+      "updated": "2026-11-30T05:53:15.518"
+    },
+    {
+      "created": "2026-11-30T05:53:15.750",
+      "detail": "Pickles cranks drum 1; Motor2D transient with driven rotor, EMF = -dpsi/dt via commutator into an iron wire heating by I^2R, glow from blackbody temperature (Hikari emissive), reaction torque into the crank joint. Done when: a traced dusk film where the wire's glow is the main light and the crank visibly slows as it glows.",
+      "est_minutes": 15.0,
+      "id": 908,
+      "kind": "build",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Turn the shaft by hand and the same motor lights a wire (passed idea s219)",
+      "updated": "2026-11-30T05:53:15.750"
     }
   ]
 }

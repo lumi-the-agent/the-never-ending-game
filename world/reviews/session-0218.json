@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "The post is called 'Flick it, then rock its brushes', but the film shows no flick and no rocking. No hand, wing or Lumi appears. It is the automatic 8-second release of three small drums filmed from a few metres away, where the one thing the caption promises, the two-coil drum spinning up while its needle falls, is hard to make out.",
+ "real_change": "Simulated: each drum's angle and speed are integrated in 40 substeps a frame. The torque comes from serialized Newton field-solve tables (Motor2D, brushes-s216.jls and armature-builds-s218.jls) times the ampere-turns. The current is (V - back-EMF)/R, and the commutator decides when it flows. There is a cogging term, a self-pull term, and 2 mNm of Coulomb bearing friction with a stick condition. The ammeter needles are driven by the simulated current. New for players: '/' adds 30 rad/s to drum 1, ',' and '.' rock its brush angle, and 'C' cycles five prebaked second-coil builds. Lumi also tinkers on a timer (flick, then a 6 s brush sweep to 75 degrees). Only drawn: the coil stripes, the coil2 mesh rotation, the sparks and the camera. Every build is a table computed in advance for one drum, one voltage and one fixed set of coil positions, so the 'build it where you like' choice is a pick from five, not something you can place freely.",
+ "surprise": 3,
+ "surprise_why": "This is the fourth post in a row about the same drum-motor bench, and what it shows (one-coil drums stall, two-coil drum runs) is the same result as the s216/s217 setup with a different camera. The new interactive flick, rocker and coil cycling never appear on screen.",
+ "fun": 3,
+ "fun_why": "In the code, a player can flick the drum, rock its brushes and swap coils to change how it runs, and that has real depth. The post shows none of it, only three drums of which one turns in a way you can barely see.",
+ "real": 5,
+ "real_why": "The torque comes from a proper field solve, with commutation, back-EMF and stiction stepped honestly, but it is a 2D lookup baked for one drum geometry, one voltage and five hand-picked coil placements, which is a rig for one case.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The title and the action in the film disagree: nobody flicks a drum and no brushes are rocked. The film only shows the timed automatic release that has run every 8 s since s216.",
+   "where": "flick-and-rock.mp4, all 16 storyboard frames",
+   "evidence": "In every storyboard frame the three drums sit on their posts with no character near them. The brush holders on the left drum stay at the same angle from frame 1 to frame 16. The flick (BD_FLICK, bd_tinker! 'Flick!') and the brush sweep (bd_set_beta!) are in brushdrums.jl:263-290 and 371-397, but they are not filmed.",
+   "suggestion": "Film Lumi's bd_tinker! run (or a player using '/', then ','/'.') with its wing on the drum, and keep the left drum's brush holder visibly turning in frame. Otherwise retitle the post to what it shows."
+  },
+  {
+   "severity": "medium",
+   "what": "The one thing the caption promises, the two-coil drum spinning up and its needle falling, is barely readable. The drums are about 60 px tall, a black drum at ~700 rpm aliases into a still or jittering cylinder, and the needles are thin red lines on 40 px dials.",
+   "where": "flick-and-rock-at-50.jpg and flick-and-rock-at-75.jpg, right drum",
+   "evidence": "Between the 50% and 75% frames the right drum's coil stripes simply sit at another angle, with no motion blur or other sign that it is turning. The needle change on the right dial is a few pixels. A viewer cannot tell which drum is the 'two-coil' one.",
+   "suggestion": "Move the camera much closer to the right drum, or put the three drums side by side with labels. Give the drum a painted mark or motion blur, and enlarge the dials, so that spin-up and the needle falling under back-EMF can be read."
+  },
+  {
+   "severity": "low",
+   "what": "The framing is cluttered and plain: a pink creature and a white fluffy one are cut off at the right edge, a big empty brown slab fills the lower third, and the second ammeter box on the right is not explained.",
+   "where": "flick-and-rock-board.jpg, every frame, lower right",
+   "evidence": "A pink shape and a white shape are cropped at the right frame edge throughout. The drums stand on bare sand next to a featureless brown wedge.",
+   "suggestion": "Frame the shot so the drums fill it, keep the creatures either fully in or fully out of frame, and give the bench some material detail (copper rings, carbon brushes) at a readable size."
+  }
+ ],
+ "addressed": true,
+ "response": "s219: not fixed in this post yet. The flick-and-rock post keeps its miss note. The retake needs the close camera on drum 1 (movies/brushdrums.jl close=true, camera height fixed s219) and a real wing flick, which is todo #886 (wing touch still open). The s218 close film filmed only sand and was not posted."
+}

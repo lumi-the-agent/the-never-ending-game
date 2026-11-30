@@ -67,6 +67,13 @@ bd_comm(φ, β; w = 0.18) = (ψ = mod(φ - β, 2pi); d = min(ψ, abs(ψ - pi), 2
 function bd_step(name, θ, ω, h)
     tab = BD[:tab]
     b = get(BD, :arm_build, 0)::Int
+    if name == BD_BUILDS[1] && b == BD_SEAT_BUILD          # s219: the coil the player seated; the pawl holds until solved
+        tab = bd_seat_table()
+        tab === nothing && return (θ, 0.0, 0.0)
+        kd = bd_table15(tab, θ) / 80
+        I = (BD_V - BD_N * kd * ω) / BD_RES
+        return bd_advance(θ, ω, kd * BD_N * I, h, I)
+    end
     if name == BD_BUILDS[1] && b > 0                       # s218: drum 1 with the player's second coil (brushes straight)
         kd = bd_table15(BD[:arm][BD_ARM[b]], θ) / 80       # N m per ampere-turn: the solved torque at NI 80 per coil
         I = (BD_V - BD_N * kd * ω) / BD_RES                # back-EMF from the same dλ/dθ (energy)
@@ -105,7 +112,8 @@ function bd_name(base)
 end
 
 function bd_ensure!(game)
-    haskey(BD, :plots) && return
+    # s219: BD outlives a game in the film worker; a new game's scene had no drums (s218 close film = only sand)
+    haskey(BD, :plots) && get(BD, :scene, nothing) === game.stage.scene && return
     bd_load!()
     BD[:brush1] = Any[]
     sc = game.stage.scene
@@ -204,7 +212,7 @@ function bd_ensure!(game)
                material = NG.Hikari.Conductor(ior = (0.27f0, 0.68f0, 1.22f0), extinction = (3.6f0, 2.6f0, 2.3f0), roughness = 0.25f0))
     p2.visible[] = get(BD, :arm_build, 0) > 1
     push!(plots, p2); BD[:coil2] = p2
-    BD[:plots] = plots; BD[:turning] = turning; BD[:centres] = centres
+    BD[:plots] = plots; BD[:turning] = turning; BD[:centres] = centres; BD[:scene] = game.stage.scene
     BD[:state] = [(BD_TH0, 0.0, 0.0) for _ in 1:3]; BD[:t] = 0.0
     return
 end
@@ -238,7 +246,9 @@ function NG.step!(::BrushDrums, game, dt)
             b = get(BD, :arm_build, 0)::Int
             p2 = BD[:coil2]; p2.visible[] = b > 1
             if b > 1
-                Makie.rotate!(p2, Makie.qrotation(Vec3f(1, 0, 0), Float32(θ + BD_ARM_AT[b]))); Makie.translate!(p2, Vec3f(c...))
+                at = b == BD_SEAT_BUILD ? get(BD, :seat_a, 0.0) : BD_ARM_AT[b]
+                lift = b == BD_SEAT_BUILD && get(BD, :holding, false) ? Vec3f(0, -0.03f0, 0.02f0) : Vec3f(0)   # held off the drum
+                Makie.rotate!(p2, Makie.qrotation(Vec3f(1, 0, 0), Float32(θ + at))); Makie.translate!(p2, Vec3f(c...) + lift)
             end
         end
     end
@@ -257,9 +267,11 @@ function bd_rocker!(game, dt)
     free = game.minigame === nothing || game.minigame isa NG.JumpIn
     near = me.controlled && free && hypot(me.pos[1] - BD_SPOT[1], me.pos[2] - BD_SPOT[2]) < 1.5
     if near && !get(BD, :told, false)
-        NG.say!(game.world, me, "The left drum sticks. / flicks it, , and . rock its brushes, C puts a second coil on another way."; duration = 4.0)
+        NG.say!(game.world, me, "The left drum sticks. / flicks it, , and . rock its brushes, C puts a second coil on another way, V lifts it into my wing."; duration = 4.0)
         BD[:told] = true
     end
+    BD[:hud] = near
+    isdefined(Main, :LOCAL_KEYS) && (Main.LOCAL_KEYS["brushdrums"] = bd_keys_line)   # s219 (perfectionist-0217): the keys on the card
     tinkering = bd_tinker!(game, me)
     BD[:near] = near || tinkering
     near || return
@@ -279,6 +291,7 @@ function bd_rocker!(game, dt)
         NG.emit!(game.world, :coil_placed; build = b == 0 ? "rocker" : BD_ARM[b])
     end
     BD[:coiled] = coil
+    bd_seat_keys!(game, me, Float64(dt))
     d = (BD_MORE in game.keys_down) - (BD_LESS in game.keys_down)
     d == 0 && return
     β2 = clamp(β + d * deg2rad(20) * dt, -pi / 2, pi / 2)
@@ -288,6 +301,63 @@ function bd_rocker!(game, dt)
         NG.emit!(game.world, :brush_rock; degrees = round(Int, rad2deg(β2)))
     end
     return
+end
+
+# s219 'Seat the coil with your wing': V lifts drum 1's loose second coil, [ and ] turn it round the drum (30 deg/s), V
+# again presses it on where it is. That exact angle goes to the field solver (physics/seat_solve.jl, Motor2D Newton over
+# half a turn, ~60 s in a :run job of its own); a pawl holds the drum until the solve lands, then it runs on that torque.
+const BD_SEAT = Makie.Keyboard.v; const BD_TURNL = Makie.Keyboard.left_bracket; const BD_TURNR = Makie.Keyboard.right_bracket
+const BD_SEAT_BUILD = length(BD_ARM) + 1
+bd_seat_file(deg) = joinpath(@__DIR__, "..", "physics", "data", "seat-$(round(deg; digits = 1)).jls")
+
+function bd_seat_keys!(game, me, dt)
+    v = BD_SEAT in game.keys_down
+    if v && !get(BD, :seated_key, false) && haskey(BD, :state)
+        if get(BD, :holding, false)                       # press it on here
+            deg = round(mod(rad2deg(get(BD, :seat_a, 0.0)), 180.0); digits = 1)
+            BD[:holding] = false; BD[:seat_deg] = deg; BD[:arm_build] = BD_SEAT_BUILD
+            delete!(BD, :arm_seat)
+            f = bd_seat_file(deg)
+            if !isfile(f)
+                NG.submit_job(:run; script = joinpath(@__DIR__, "..", "physics", "seat_solve.jl"), call = "seat_solve",
+                              kwargs = Dict(:deg => deg, :out => f))
+            end
+            NG.say!(game.world, me, "On it goes, $(round(Int, deg)) degrees round. Let me work out if that wakes it."; duration = 4.0)
+            NG.emit!(game.world, :coil_seated; degrees = deg)
+        else                                              # lift it off
+            BD[:holding] = true; BD[:arm_build] = BD_SEAT_BUILD
+            get!(BD, :seat_a, deg2rad(40))
+            NG.say!(game.world, me, "Coil in my wing. [ and ] turn it round, V presses it on."; duration = 4.0)
+        end
+    end
+    BD[:seated_key] = v
+    if get(BD, :holding, false)
+        d = (BD_TURNR in game.keys_down) - (BD_TURNL in game.keys_down)
+        BD[:seat_a] = get(BD, :seat_a, 0.0) + d * deg2rad(30) * dt
+    end
+    return
+end
+
+"Jump in's key card at the rail: what the drum keys do, and what drum 1 is doing now."
+function bd_keys_line(game)
+    get(BD, :hud, false) || return nothing
+    θ, ω, I = BD[:state][1]
+    b = get(BD, :arm_build, 0)
+    now = get(BD, :holding, false) ? "coil in your wing at $(round(Int, mod(rad2deg(get(BD, :seat_a, 0.0)), 180))) deg" :
+          b == BD_SEAT_BUILD && !haskey(BD, :arm_seat) ? "solving the field for $(round(Int, get(BD, :seat_deg, 0))) deg..." :
+          "$(round(Int, abs(ω) * 30 / pi)) rpm, $(round(I; digits = 2)) A"
+    "V lift / press on the 2nd coil   [ ] turn it   / flick   , . rock brushes   ($now)"
+end
+
+"The seated build's solved torque (N m at NI 80 a coil, 12 angles over half a turn), or nothing while it is still solving."
+function bd_seat_table()
+    haskey(BD, :arm_seat) && return BD[:arm_seat]
+    (get(BD, :holding, false) || !haskey(BD, :seat_deg)) && return nothing
+    f = bd_seat_file(BD[:seat_deg])
+    isfile(f) || return nothing                           # seat_solve renames a finished file into place: never partial
+    BD[:arm_seat] = deserialize(f).mNm ./ 1000
+    BD[:state][1] = (BD_TH0, 0.0, 0.0)                   # the pawl drops: let go from rest
+    return BD[:arm_seat]
 end
 
 "The commutator's state of drum k now (one coil: -1/0/1; two coils: both coils' signs as one number)."
@@ -380,31 +450,49 @@ function bd_tinker!(game, me)
                     ((4.2f0, -11.6f0), (7.0f0, -14.1f0))
             BD[:tink_wps] = far ? [NG.ground(w.island, p) for p in route] : Point3f[]
             me.goal = NG.Goal(:tinker, spot, :interact, 12.0, 0.0, false, 0, false)
-            NG.say!(w, me, "The stuck drum again. What if I turn its brushes?"; duration = 3.0)
+            NG.say!(w, me, "Where shall I put the second coil today?"; duration = 3.0)
         end
         return false
     end
     g.arrived || return false
+    # s219: Lumi's own experiment. It seats the second coil at an angle it has not tried yet, waits while the field is
+    # solved for exactly that angle (physics/seat_solve.jl, ~1 min), then watches whether the drum wakes from rest.
     t0 = get!(BD, :tink_t0, w.t)
     u = w.t - t0
     if u > 0.6 && !get(BD, :tink_flicked, false)
         BD[:tink_flicked] = true
-        θ, ω, I = BD[:state][1]; BD[:state][1] = (θ, ω + 30.0, I)
-        NG.say!(w, me, "Flick!"; duration = 1.5)
-        NG.emit!(w, :drum_flick; beta = 0, by = "Lumi")
-    end
-    if u > 1.5
-        bd_set_beta!(deg2rad(min(75.0, (u - 1.5) / 6.0 * 75.0)))
-    end
-    if u > 8.0 && !get(BD, :tink_said, false)
-        BD[:tink_said] = true
-        rpm = round(Int, BD[:state][1][2] * 60 / 2pi)
-        NG.say!(w, me, rpm > 50 ? "Brushes turned 75 degrees and it runs at $rpm rpm!" : "Turned the brushes all the way and it still sticks."; duration = 3.5)
-        NG.emit!(w, :brush_rock; degrees = 75, rpm, by = "Lumi")
-    end
-    if u > 10.0
-        delete!(BD, :tink_t0); BD[:tink_flicked] = false; BD[:tink_said] = false; BD[:tink_until] = -1.0
+        tried = get!(BD, :tink_tried, Set{Float64}())
+        left = [d for d in 5.0:5.0:175.0 if !(d in tried)]
+        isempty(left) && (empty!(tried); left = collect(5.0:5.0:175.0))
+        deg = rand(left); push!(tried, deg)
         bd_set_beta!(0.0)
+        BD[:holding] = false; BD[:seat_a] = deg2rad(deg); BD[:seat_deg] = deg; BD[:arm_build] = BD_SEAT_BUILD
+        delete!(BD, :arm_seat); BD[:state][1] = (BD_TH0, 0.0, 0.0)
+        f = bd_seat_file(deg)
+        isfile(f) || NG.submit_job(:run; script = joinpath(@__DIR__, "..", "physics", "seat_solve.jl"), call = "seat_solve",
+                                   kwargs = Dict(:deg => deg, :out => f))
+        NG.say!(w, me, "Second coil on at $(round(Int, deg)) degrees. Will it wake?"; duration = 3.0)
+        NG.emit!(w, :coil_seated; degrees = deg, by = "Lumi")
+        BD[:trial_reported] = false
+    end
+    solved = haskey(BD, :arm_seat)
+    if !solved
+        BD[:tink_solved_t] = w.t
+        if u > 150.0                                           # the solver never answered: give up, say so
+            NG.say!(w, me, "The sums didn't come back. Another day."; duration = 2.5)
+            BD[:tink_said] = true; BD[:tink_solved_t] = w.t - 100.0
+        end
+    end
+    s = w.t - get(BD, :tink_solved_t, w.t)
+    if solved && s > 6.0 && !get(BD, :tink_said, false) && !get(BD, :trial_reported, true)
+        BD[:tink_said] = true; BD[:trial_reported] = true   # once per seating, even if another errand interrupted
+        rpm = round(Int, abs(BD[:state][1][2]) * 30 / pi); deg = round(Int, BD[:seat_deg])
+        woke = rpm > 30
+        NG.say!(w, me, woke ? "At $deg degrees it woke up by itself: $rpm rpm!" : "At $deg degrees it just sits there. Dead spot."; duration = 3.5)
+        NG.emit!(w, :coil_trial; degrees = deg, woke, rpm, by = "Lumi")
+    end
+    if (get(BD, :tink_said, false) && s > 10.0) || (get(BD, :trial_reported, false) && get(BD, :tink_flicked, false) && s > 10.0)
+        delete!(BD, :tink_t0); BD[:tink_flicked] = false; BD[:tink_said] = false; BD[:tink_until] = -1.0
         me.goal = NG.Goal()
         return false
     end
@@ -412,6 +500,7 @@ function bd_tinker!(game, me)
 end
 
 function NG.stop!(::BrushDrums, game)
+    isdefined(Main, :LOCAL_KEYS) && delete!(Main.LOCAL_KEYS, "brushdrums")
     game.stage === nothing && return
     for p in copy(game.stage.scene.plots)
         haskey(p.attributes, :name) && startswith(string(p.attributes[:name][]), "brushdrums_") && delete!(game.stage.scene, p)

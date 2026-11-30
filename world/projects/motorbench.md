@@ -1,6 +1,6 @@
 # Put the cart's motor together and it turns
 Goal: at the workshop bench the player builds the cart's motor from loose parts (iron yoke, two wound field coils, armature, split copper commutator, carbon brushes), seats each by hand and wires it to the jars; built right it turns, a brush seated off sparks and runs weak, a reversed coil hums and stalls, too few turns spin with no torque. Fun because the motor is a puzzle the physics checks, and the best build is the one that climbs the dune.
-Next: draw drum 1's second coil at its placed angle (copper turns, leads to its ring pair; backwards = crossed leads), HUD lists / , . C at the rail, then film a build started from rest (todo #906) and post it. Then the coil as a PrintSim body Lumi's wing carries, whose pose IS coil_at (in-between angles solved in a :run job). (s218: 5 builds solved + live on C, published)
+Next: s219 seat-by-wing LIVE in sandbox (V lift, [ ] turn, V seat -> physics/seat_solve.jl :run job ~60 s for that exact angle, pawl holds till physics/data/seat-<deg>.jls lands; verified 40 deg = s218 row exactly, wakes to 71 rad/s). Next: the coil as a PrintSim body the wing really carries (contact, can slip/drop; its rest pose = the angle), Lumi taps its foot while it solves, HUD lists the keys, then a traced close film: wing seats coil, pawl drops, drum wakes or sits dead.
 
 ## s214: passed the idea critic round 3 (surprise 8, fun 8, real 8, toward 9)
 Critic's risk: commutator as angle table, 'any layout' only one yoke on a fixed grid, wings only standing in. First session must show a bad build really failing as well as a good one turning.
@@ -52,3 +52,7 @@ builds in 278 s), torque mNm at theta 0..165 step 15 -> physics/data/armature-bu
 - second soldered to coil 1's rings: strong 0..120, 0 at 135, -12..-24 after: runs up and stops at ~135 deg every time.
 CAVEAT: this solve gives 39.8 mNm at 90 deg for one coil; the s216 table (brushes-s216.jls drive*80) gives 24.4. Same
 Geo args as I believe s216 used, so s216 had another NIf or solver: compare within ONE table only until found.
+
+
+## s219: seat the coil with your wing (idea passed round 2: real 7, toward 8)
+physics/seat_solve.jl seat_solve(; deg, wind, out): Geo(field=true, arch=true, NIf=300, brush_w=.12, gap=.06, coil_at=[0,a]), Newton torque at 12 angles, 59 s. Without field=true you get twice the torque and a sign change (wrong Geo). Plugin: build 6 = BD_SEAT_BUILD, BD[:seat_a], BD[:seat_deg], BD[:arm_seat].

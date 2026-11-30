@@ -16,7 +16,9 @@ function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, hei
         end
         isdefined(Main, :SHOWERS) && (Main.SHOWERS[:off] = true)
         w = gm.world
-        G[] = NG.ground(w.island, s)[3]
+        # s219: the same height as the plugin's plank (highest sand under it), not the sand at the centre:
+        # the s218 close film sat below the drums and filmed only sand (media/rejected/crooked-coil-s218-sheet.png)
+        G[] = maximum(NG.ground(w.island, (s[1] + Float32(x), s[2] + Float32(y)))[3] for x in -0.5:0.1:0.5, y in -0.18:0.09:0.18)
         for c in w.creatures
             hypot(c.pos[1] - s[1], c.pos[2] - s[2]) < 3 && (c.pos = NG.ground(w.island, (s[1] + 12f0, s[2] - 10f0)); c.goal = NG.Goal())
         end

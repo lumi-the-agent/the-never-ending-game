@@ -2,47 +2,61 @@
   "annoyance": 1.0,
   "annoyed": [
     {
+      "post": "crooked-coil",
+      "session": 219,
+      "title": "A second coil, put on crooked",
+      "weight": 1.0,
+      "what": "Caption says 'the second one put on crooked', but in no storyboard frame or full-size still can you tell which of the copper pieces is the second coil, or that any of them is crooked. All the copper slabs look like the same flat orange bars going round the drum."
+    },
+    {
       "post": "flick-and-rock",
       "session": 218,
       "title": "Flick it, then rock its brushes",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "Title and caption say the drums are flicked and 'let go together', but no hand, creature or lever appears in any frame of the storyboard; nothing releases anything, so every motion starts with no cause."
     },
     {
       "post": "a-clock-that-waits-for-its-shadow",
       "session": 218,
       "title": "A clock that waits for its shadow",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The post is about a shadow landing on the hour studs, and the caption itself admits that no shadow falls on the face. The picture shows nothing the title promises, so the studs placed by the 'shadow maths' cannot be checked."
+    },
+    {
+      "post": "",
+      "session": 218,
+      "title": "flick-and-rock.mp4, all 16 storyboard frames",
+      "weight": 0.6,
+      "what": "The title and the action in the film disagree: nobody flicks a drum and no brushes are rocked. The film only shows the timed automatic release that has run every 8 s since s216."
     },
     {
       "post": "probe-the-jar",
       "session": 217,
       "title": "Two probes on a tired jar",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "Contact: the two leads leave the side of the wooden case at mid-height, while the two brass terminals on top of the meter have nothing connected. The wiring does not go where a meter's wiring would go."
     },
     {
       "post": "one-coil-backwards",
       "session": 216,
       "title": "One coil wound backwards",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Nothing happens in 7 s: every storyboard frame shows the same two boxes from the same camera; no hand taps the cards, no drum turns, so the film is a still with flickering filings."
     },
     {
       "post": "",
       "session": 216,
       "title": "one-coil-backwards, whole storyboard; at-50 and at-75 frames",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The caption's point (left pushes with 24 mNm, right with none) is not shown: both drums sit still, no number or motion appears, and the two filing patterns look almost the same to a viewer."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T05:27:58",
+  "ended": "2026-11-30T06:13:48",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.45,
-    "picture": 0.27,
+    "feature": 0.27,
+    "picture": 0.16,
     "self": 0.01,
     "sound": 0.01
   },
@@ -50,6 +64,7 @@
     {
       "form": "Physics study of simulated objects moving or changing alone, filmed",
       "posts": [
+        "A second coil, put on crooked",
         "Flick it, then rock its brushes",
         "Its breath back",
         "A plate poured too cool",
@@ -65,12 +80,6 @@
         "A clock that waits for its shadow",
         "Slow and chilled",
         "Copper where the current crowds"
-      ]
-    },
-    {
-      "form": "Creatures posed still beside an existing prop, nothing happens",
-      "posts": [
-        "Knee-high"
       ]
     }
   ],
@@ -380,17 +389,12 @@
     "jar_out_of_breath",
     "brushdrums_release",
     "brush_rock",
-    "drum_flick"
+    "drum_flick",
+    "coil_trial",
+    "coil_seated"
   ],
-  "joy": 0.2,
+  "joy": 0.21,
   "judged_posts": [
-    {
-      "form": "New world rule acted out on the island, filmed",
-      "recipe": "friends step onto frozen sea, ice cracks under them",
-      "session": 134,
-      "title": "Thin ice, a take that misses",
-      "what": "Friends roped to pigs on the grass walk out onto the dark, white-flecked frozen sea, white crack lines spread and a dark patch opens under them, but nobody falls through."
-    },
     {
       "form": "Debug still of a new ability Lumi is learning (climbing)",
       "recipe": "debug still of climbing-edge sensing at the beach hut",
@@ -803,6 +807,13 @@
       "session": 218,
       "title": "Flick it, then rock its brushes",
       "what": "In daylight, a slowly drifting camera looks at three small drum motors on wooden stands next to each other, each with a dial. They are all let go together, and only the right-hand one turns a little while its needle moves. The other two stay still. The motion is hard to see."
+    },
+    {
+      "form": "Physics study of simulated objects moving or changing alone, filmed",
+      "recipe": "simulated motor variant left alone, runs, camera watches",
+      "session": 219,
+      "title": "A second coil, put on crooked",
+      "what": "After a fade-in, a slowly drifting close camera watches the small drum motor on its wooden stand with a dial behind it spin steadily by itself, its orange coils flashing round, while the neighbouring drum motors on their stands sit at the edge of the frame; the crooked coil itself is not visibly distinguishable and nothing else on the island changes."
     }
   ],
   "kinds_ever": [
@@ -819,30 +830,30 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "brush_rock",
-      "drum_flick"
+      "coil_trial",
+      "coil_seated"
     ],
-    "session": 217
+    "session": 219
   },
   "last_repetition": {
     "factor": 0.1,
     "form": "Physics study of simulated objects moving or changing alone, filmed",
-    "form_count": 4,
-    "nearest": "One coil wound backwards",
-    "post": "Flick it, then rock its brushes",
+    "form_count": 5,
+    "nearest": "Flick it, then rock its brushes",
+    "post": "A second coil, put on crooked",
     "score": 10,
-    "session": 218,
-    "shared": "drum motor variants side by side, comparing how each coil build behaves",
-    "similarity": 6
+    "session": 219,
+    "shared": "same drum motors on stands with dials, a variant left alone that turns by itself",
+    "similarity": 7
   },
   "last_surprise": {
     "fun": 3,
-    "score": 4.5,
-    "session": 216,
-    "why": "Filings on a card over this motor were already posted in s208; this is the same rig with one coil flipped, and the visible change is a subtly different speckle pattern."
+    "score": 4.0,
+    "session": 218,
+    "why": "This is the fourth post in a row about the same drum-motor bench, and what it shows (one-coil drums stall, two-coil drum runs) is the same result as the s216/s217 setup with a different camera. The new interactive flick, rocker and coil cycling never appear on screen."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T04:42:13",
+  "perceived_until": "2026-11-30T05:28:29",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -856,52 +867,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 1.0,
-        "picture": 2.0,
-        "post": 1.0,
-        "self": 1.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "film",
-        "picture",
-        "post",
-        "self"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/push-legs-s199.mp4",
-        "site/img/push-legs-s199.png",
-        "site/img/shoulder-to-it-b.png"
-      ],
-      "new_plugins": [],
-      "points": 14.0,
-      "repeat_factor": 1.0,
-      "repetition": {
-        "form": "Creature's own body/animation reworked, shown in a still pose",
-        "form_count": 0,
-        "nearest": "Off the end of the planks",
-        "post": "Shoulder to it",
-        "score": 3,
-        "shared": "the same plank jar cart shown still; but now it is the creature's pose and legs that change",
-        "similarity": 3
-      },
-      "session": 199,
-      "touched": [],
-      "values": {
-        "film": 6.0,
-        "picture": 0.1,
-        "post": 2.0,
-        "self": 5.9
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1649,6 +1614,55 @@
         "wish": 3.0
       },
       "wishes": 1
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "coil_trial",
+          "who": 1
+        },
+        {
+          "kind": "coil_seated",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "polish",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [],
+      "new_plugins": [],
+      "points": 0.3,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving or changing alone, filmed",
+        "form_count": 5,
+        "nearest": "Flick it, then rock its brushes",
+        "post": "A second coil, put on crooked",
+        "score": 10,
+        "shared": "same drum motors on stands with dials, a variant left alone that turns by itself",
+        "similarity": 7
+      },
+      "session": 219,
+      "touched": [
+        "brushdrums.jl"
+      ],
+      "values": {
+        "polish": 1.0,
+        "post": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1878,9 +1892,11 @@
       "site/img/copper-on-iron.png",
       "site/img/copper-where-it-crowds-c.png",
       "site/img/crate-traced.png",
+      "site/img/crooked-coil.mp4",
       "site/img/drum-by-lamplight.png",
       "site/img/dusk-lantern.png",
       "site/img/face-hill.png",
+      "site/img/flick-and-rock.mp4",
       "site/img/freeze.png",
       "site/img/gallery-easels.png",
       "site/img/gallery.png",
@@ -2017,7 +2033,7 @@
       "boomerang.jl": 1.7957555002133827e9,
       "breathmeter.jl": 1.7959980670855722e9,
       "browsernight.jl": 1.7954000366191897e9,
-      "brushdrums.jl": 1.7960095825508845e9,
+      "brushdrums.jl": 1.7960115373859289e9,
       "builder.jl": 1.7960090019582493e9,
       "bumpcue.jl": 1.7955534233863404e9,
       "butterflies.jl": 1.7955211366525671e9,
@@ -2106,11 +2122,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 166,
+    "posts": 167,
     "self": "8271952318550364617",
-    "wishes": 25
+    "wishes": 26
   },
-  "started": "2026-11-30T04:48:42",
+  "started": "2026-11-30T05:34:41",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2380,7 +2396,9 @@
       "LowLevelFEM.reductionMatrices",
       "RigidBodySim.RealtimeRateLimiter",
       "ThreadPinningCore.with_pinthreads",
-      "TrixiData.mesh_tandem_spheres_hex_p2"
+      "TrixiData.mesh_tandem_spheres_hex_p2",
+      "HerbInterpret.make_interpreter",
+      "SequentialZfpCompression.SeqCompressor"
     ],
     "games": [
       "Super Mario 64",
@@ -2670,7 +2688,10 @@
       "Divinity: Original Sin II",
       "Ghosts 'n Goblins (video game)",
       "Dishonored",
-      "Iceborne"
+      "Iceborne",
+      "Devil May Cry 3: Dante's Awakening",
+      "Sensible World of Soccer",
+      "The Sims 3"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3282,12 +3303,17 @@
       "SnakeGames",
       "AdvancedPS",
       "AutoSysimages",
-      "ValkyrieRobot"
+      "ValkyrieRobot",
+      "FLOWVPM",
+      "BMesh",
+      "MetaImageFormat"
     ],
     "vision": [
       "PPOCRRunner",
-      "SAM2Runner"
+      "SAM2Runner",
+      "ZImageRunner",
+      "Hunyuan3DRunner"
     ]
   },
-  "surprise_seen": 216
+  "surprise_seen": 218
 }

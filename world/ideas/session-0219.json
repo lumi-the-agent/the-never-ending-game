@@ -1,0 +1,12 @@
+{"ideas": [
+{"title": "Seat the coil with your wing, and the field is solved for exactly where you put it",
+ "goal": "At the bench the player picks up the loose second coil (a PrintSim rigid body with mass), carries it in Lumi's wing, turns it round the drum and presses it into the slots; the drum then starts by itself or sits dead, and the reason is the magnetic field of that exact build. Finding the angle that wakes a dead drum is a small puzzle with a real answer you can't look up.",
+ "toward": "the cart's motor built from loose parts by hand (road: put the motor together and it turns): the first part a player seats, with nothing pre-baked",
+ "idea": "No preset table: when the coil comes to rest in the slots, its pose becomes Motor2D geometry (coil_at at the angle the body actually rests at), and the nonlinear FEM solves torque over a full turn in a :run job (36 Newton solves, ~3 min); until it lands the drum stays held by its pawl and Lumi taps its foot. Then the pawl drops and the drum moves on that solved torque curve. Wing contact is the PrintSim contact between the wing's collider and the coil: no snap, the coil can be dropped, slip off or be put in crooked by a few degrees, and that changes the solve.",
+ "form": "plugin (held body + solve-on-seat) + path traced close film: wing carries the coil, presses it in, the pawl drops, the drum wakes or doesn't"},
+{"title": "Turn the shaft by hand and the same motor lights a wire",
+ "goal": "Pickles grips the drum's crank and turns it; the faster it turns, the brighter a thin iron wire across the brushes glows, and the crank gets heavier as the wire draws current. The player learns by feel that the motor is a generator, the step the windmill needs.",
+ "toward": "the motor run backwards: the windmill generator that charges the plates",
+ "idea": "A generator solve, not a table: Motor2D runs transient with the rotor driven at the crank's angle, the flux linkage of each coil from the FEM, EMF = -dpsi/dt through the commutator into the wire's resistance, which heats by I^2 R (wire temperature integrated, resistance rising with it, glow from its blackbody temperature as a Hikari emissive). The current's torque goes back into the crank's PrintSim joint, so the creature's arm (IK on the crank handle) slows when the wire draws more.",
+ "form": "plugin + creature behaviour + traced film where the only light at dusk is the glowing wire, brighter as Pickles cranks faster"}
+]}
