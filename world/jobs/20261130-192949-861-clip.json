@@ -1,0 +1,23 @@
+{
+  "cause": "MethodError: no method matching jar_film(::String; samples::Int64, path::String, seconds::Float64)\nThe function `jar_film` exists, but no method is defined for this combination of argument types.\n\nClosest candidates are:\n  jar_film(; path, seconds, samples, size, rasterize)\n   @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/jarfilm.jl:6\n",
+  "created": "2026-11-30T19:29:49.898",
+  "error": "MethodError: no method matching jar_film(::String; samples::Int64, path::String, seconds::Float64)\nThe function `jar_film` exists, but no method is defined for this combination of argument types.\n\nClosest candidates are:\n  jar_film(; path, seconds, samples, size, rasterize)\n   @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/jarfilm.jl:6\n\nStacktrace:\n [1] invokelatest\n   @ ./Base_compiler.jl:250 [inlined]\n [2] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:214\n [3] run_worker(; root::String, kinds::Nothing, skip::Vector{String})\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:373\n [4] top-level scope\n   @ none:1\n [5] eval(m::Module, e::Any)\n   @ Core ./boot.jl:489\n [6] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:283\n [7] _start()\n   @ Base ./client.jl:550",
+  "error_file": "/sim/Programmieren/SimGame/world/jobs/20261130-192949-861-clip.error.txt",
+  "finished": "2026-11-30T19:29:51.260",
+  "id": "20261130-192949-861-clip",
+  "kind": "clip",
+  "params": {
+    "call": "jar_film",
+    "kwargs": {
+      "path": "/sim/Programmieren/SimGame/world/site/films/knock-the-acid-jar.mp4",
+      "samples": 20,
+      "seconds": 6.0
+    },
+    "max_minutes": 40,
+    "path": "/sim/Programmieren/SimGame/world/site/films/knock-the-acid-jar.mp4",
+    "script": "movies/jarfilm.jl"
+  },
+  "seconds": 0.7,
+  "started": "2026-11-30T19:29:50.239",
+  "status": "failed"
+}

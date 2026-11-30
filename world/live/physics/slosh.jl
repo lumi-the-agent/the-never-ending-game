@@ -31,17 +31,29 @@ function slosh(; radius = 0.09, depth = 0.16, dx = 0.006, a = 0.3 * 9.81, θ = 0
 end
 
 "Fraction of the plate (|x| < 6 cm at y = 0, from the floor up to the rest surface) under the acid, from φ < 0."
-function plate_wet(s; depth, half = 0.06)
-    φ = Array(s.φ); g = s.grid
+function plate_wet(s; depth, half = 0.06, φ = Array(s.φ), centre = 0.0)
+    g = s.grid
     nx, ny, nz = size(φ)
     j = clamp(round(Int, (0 - g.lo[2]) / g.dx + 0.5), 1, ny)
     wetc = 0; tot = 0
     for i in 1:nx, k in 1:nz
         x = g.lo[1] + (i - 0.5) * g.dx; z = g.lo[3] + (k - 0.5) * g.dx
-        (abs(x) < half && z > g.floor && z < g.floor + depth) || continue
+        (abs(x - centre) < half && z > g.floor && z < g.floor + depth) || continue
         tot += 1; φ[i, j, k] < 0 && (wetc += 1)
     end
     return tot == 0 ? NaN : wetc / tot
+end
+
+"s235: each of a shared grid's jars' plate wetness (one copy of φ): jars sit at (k - (n + 1) / 2) * pitch along x."
+plates_wet(s; depth, half = 0.06) = (φ = Array(s.φ); n = Int(s.grid.jars);
+    [plate_wet(s; depth, half, φ, centre = (k - (n + 1) / 2) * s.grid.pitch) for k in 1:n])
+
+"s235: three jars in ONE Maelstrom grid (the cart's row), all shaken by the same cart frame."
+function cart_jars(; jars = 3, pitch = 0.21, radius = 0.09, depth = 0.16, dx = 0.006, stir = JarShake(0f0, 0f0, 0f0))
+    b = Basin(; radius = Float32(radius), depth = Float32(depth), spacing = Float32(dx / 2), Γ = 0f0, core = 0.01f0,
+              drain = 0f0, band = 0f0, headroom = Float32(depth), rimwall = Float32(depth), shortest = 1f0, sound = 5f0)
+    s = FlipBasin(b, Mantle.Device(); dx = Float32(dx), stir, capacity = 4_000_000, jars, pitch = Float32(pitch))
+    return initialize!(s)
 end
 
 "s234: a bump: the cart is jolted at `a` along x for `dur` seconds from `t0` (after the 1.5 s settle), then coasts."
@@ -80,3 +92,9 @@ function bump_run(; dx = 0.003, a = 9.81, dur = 0.15, t0 = 1.5, seconds = 3.5, f
     end
     return (; t = ts, still = ws, bump = wb, surf, a, dur)
 end
+
+"s235: the jar's own horizontal acceleration this step (m/s2, world x/y); the acid feels minus it (isbits stir)."
+struct JarAccel
+    ax::Float32; ay::Float32
+end
+@inline (j::JarAccel)(p, vel, ρ0, _, t) = Vec3f(-j.ax, -j.ay, 0)

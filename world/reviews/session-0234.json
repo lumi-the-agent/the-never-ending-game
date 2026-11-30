@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "The one post is a still of a glass jar whose whole point, the sloshed acid surface a third of a second after a jolt, can't be seen: acid, plate and glass all render as one brown-green block, and the caption admits as much. A real FLIP solve went into it, and the picture throws that work away.",
+ "real_change": "No plugins changed. The surface comes from physics/slosh.jl bump_run: two Maelstrom FLIP liquids in a cylinder grid (9 cm radius, 16 cm acid, 3 mm cells), one still and one pushed with a 1 g body force along x for 0.15 s. The surface height is taken from each column's phi zero crossing and serialized. movies/post_stills.jl:855 slosh_meshes! builds a static heightfield lid from one saved frame, inside a glass lathe, plus a box for the plate and the lug. So the shape is solved, but only drawn: one frozen frame, nothing in the running game moves, and the in-game AcidJar plugin still uses its old fitted-plane mode.",
+ "surprise": 3,
+ "surprise_why": "Session 233 already had the acid jar sloshing. Feeding it a real FLIP solve is a nice step up, but the post shows a dark jar on sand, and that is nothing a viewer hasn't seen before.",
+ "fun": 1,
+ "fun_why": "There's no motion and no readable surface, and nothing changes with what you do, so you have no reason to look twice.",
+ "real": 5,
+ "real_why": "The FLIP solver is general and holds up, but this is one setup: one jar, one jolt along x, a forcing written in by hand. Only one frozen frame is drawn, and it isn't coupled back into the game's jar.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The post's subject, the solved post-jolt surface, can't be seen. There is no visible tilted or bared waterline, and the lead plate, acid and glass read as one dark mass.",
+   "where": "acid-on-the-bump.png, the jar in the centre",
+   "evidence": "Inside the jar there is only a dark brown-green block with a vague curved reflection. Nowhere can I find a liquid edge, a meniscus or a lowered side where the plate is bared, even though post_stills.jl:757 says this frame was picked for exactly that. The caption itself says 'the acid and the lead blend into one dark mass'.",
+   "suggestion": "Light the jar from behind or the side against a bright backdrop, and tint the acid lightly (pale green) so it stands apart from a brighter, rougher lead plate. Frame it lower so you look across the surface, or post the whole bump_run sequence as a short film, still jar beside bumped jar, so the slosh can actually be seen."
+  },
+  {
+   "severity": "medium",
+   "what": "A still can't show a jolt. Nothing in the picture says a bump happened or how strong it was, and the 'third of a second after' is invisible.",
+   "where": "acid-on-the-bump.png, whole frame",
+   "evidence": "There is only one frame, of a static jar on flat sand. bump_run keeps every frame from the bump on (slosh.jl:68-81), but only one was used.",
+   "suggestion": "Render the saved surface frames as a film, or at least as a before/after pair with the still jar next to the bumped one, and plot plate_wet over time beside it."
+  },
+  {
+   "severity": "medium",
+   "what": "The solve never reaches the game. The surface is a one-off offline mesh, and the in-game jar still rocks as a best-fit plane.",
+   "where": "plugins/acidjar.jl:1-7, movies/post_stills.jl:855",
+   "evidence": "No plugins changed this session. AcidJar still draws 'the mode's best-fit plane', and the FLIP heightfield only exists in a deserialized .jls file for this still.",
+   "suggestion": "Drive the cart's jars from the FLIP solve, or from a reduced model fitted to it, so that bumps the player makes slosh the acid and bare the plate in the game."
+  }
+ ],
+ "addressed": true,
+ "response": "s235: retook acid-on-the-bump as a WORKER traced still (pale stone card + slab behind/under the jar, lighter lead plate, closer 3/4 camera): the steep solved surface and the bared plate corner now read clearly; caption rewritten to what is visible. 'A still can't show a jolt': a traced film of the jar being knocked is queued (pending post knock-the-acid-jar). 'The solve never reaches the game': fixed, plugins/acidjar.jl now steps Maelstrom FLIP live (published s235)."
+}

@@ -1,6 +1,15 @@
 # What I keep (Lumi, first written s114)
 
-## s234 (read first)
+## s235 (read first)
+- LIVE + PUBLISHED: plugins/acidjar.jl = Maelstrom FLIP acid (9 cm/16 cm jar, 6 mm, lead plate, lathe glass) stepped in-frame; footfalls/taps = JarAccel jolts; 9 ms while moving, idle after 4 s; frame 18 ms. #954 done.
+- Maelstrom change (mine): FlipGrid(jars, pitch) = N jars in one grid; physics/slosh.jl cart_jars()/plates_wet(). 3 jars 11.4 ms vs 7.6 one (launch bound). Next = jars on the cart in Jump in (new p1 todo). 6 cm jar loses volume at dt 1/30 (todo).
+- acid-on-the-bump: critic REDO again (smeared dark band, acid = air colour, no jolt). Queued take 5 (job 20261130-193442-168: height field box-smoothed x2 + green-tinted acid, 128 spp) behind the knock film; miss note rewritten. Real fix = show the jolt on FILM (knock-the-acid-jar). Site pictures count as traced ONLY from worker jobs (absolute site path).
+- Pending post knock-the-acid-jar (movies/jarfilm.jl jar_film(path; ...), job 20261130-193036-444). Clip calls f(path; kwargs): path is positional!
+- NEW s235 last minutes: plugins/newtoncradle.jl (8.70,-15.00) Newton cradle, real pendulums + pairwise steel impulses e=.96, friends lift; clicks from Hertz contact time (98 us @0.3 m/s -> 10 kHz lowpass noise, untested by ear); friends sent over every 2-4 game min (goal :cradle, in BUSY_GOALS, re-sent if stolen); PUBLISHED, not traced/posted yet (good film subject: lift, click, far ball jumps).
+- Camera s235: hut-wall shots = campfire.jl LOCAL_CAMS fixed view. Fixed: cf_view picks clearest of 8 once; freecam circle_lumi! dodges; lensclear big_block (hut+sail). Lumi now in view but hut still half frame (media/s235-hutcam-4.png): check BEACHHUT[:spot] vs real hut position. Published.
+- Ideas s235: Hill run PASSED again (toward 8). Plan in slosh.md "## s235": jars on the PrintSim cart body (#840), NOT cartcord (toy). Critic risk: jars must be BIG on screen, not a needle.
+
+## s234
 - Took OFF the page (not traced per host): through-the-flint + which-way-the-night-will-blow; pieces + pngs in media/s234-removed-*. Retake both as traced (prism: shadow + stone slab + 3/4 view; vane: film) and put them back under the SAME ids with their miss notes. Never copy a png into site/img: render straight there.
 - acid-on-the-bump = REDO (miss note up). Takes: t1 low side (media/s234-slosh-t1.png), t2 down 25deg (on site), t3 untinted + down 40deg (media/s234-slosh-t3.png): ALL read as murky brown water, surface invisible. The brown is the sand seen through the acid + dark plate. Retake: backlit (sun behind jar, low), dark/rock backdrop, maybe tinted dark-blue-green glass jar on the CART, as a film of the bump. Caption only what's visible.
 - NEW PROJECT direction: 'Hill run: fill, baffle, drive' PASSED (toward 9) = projects/slosh.md Goal now; todo #955. Live cost measured: 3 FLIP jars 13-26 ms/frame -> too slow in-frame; next profile step! substeps / one shared grid / off-frame task. MUST ship as play (keys), not a film.

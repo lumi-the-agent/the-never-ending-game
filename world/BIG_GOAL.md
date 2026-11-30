@@ -32,7 +32,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
   - [ ] Sand fences: the solved wind builds drifts the player shapes into the cart's ramp (projects/wind.md)
 - [ ] The cart: accumulator, motor and switch on the frame; it drives because the parts do, and stops when the charge runs out
   - [ ] The cart drives itself on a long cord (projects/cartcord.md; s180: pale thick cord, retake renders; next: drawn pots = real pots)
-  - [ ] The cart stops where its jars run out of breath (slosh.md s234: FLIP acid checked vs theory, a 1 g bump bares 25% of the plate; next: bump film, wet strips into circuit.jl)
+  - [ ] The cart stops where its jars run out of breath (slosh.md s235: live FLIP jar in game, 3 jars in one grid 11.4 ms; next: jars on the cart in Jump in)
 - [ ] Gears for the dune, braking that charges the plates, friends ride along
   - [ ] Carve the pinion (projects/gears.md; s211: oak gears mesh by contact, freeze at 0.1 rad; next: the penetration)
   - [ ] The cart takes the dune (shelf/dune.md; s192: rims press real ruts; next: ruts live, friends push)

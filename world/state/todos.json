@@ -13349,12 +13349,12 @@
       "id": 954,
       "kind": "fix",
       "priority": 2,
-      "result": "",
+      "result": "s235: acidjar rewritten: lathe glass (no Tessellation), Maelstrom FLIP acid live (9 cm jar, 16 cm acid, 6 mm), surface from the solved level set every frame. Loads in the sandbox (live_reload ok), published s235. Evidence media/s235-livejar-2.png (tilted surface after a 30 cm/s jolt); system 9.2 ms median while sloshing, frame 17.8 median / 25 p95; idle after 4 s quiet.",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Fix acidjar plugin start! in the sandbox: Makie can't convert a Tessellation{Cylinder} to a Mesh",
-      "updated": "2026-11-30T18:44:56.656"
+      "updated": "2026-11-30T19:30:22.707"
     },
     {
       "created": "2026-11-30T18:47:08.467",
@@ -13366,9 +13366,51 @@
       "result": "",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "doing",
       "title": "Hill run mini game: fill the jars, drive the cart over the bump, score = distance up the dune",
-      "updated": "2026-11-30T18:47:08.467"
+      "updated": "2026-11-30T19:30:22.722"
+    },
+    {
+      "created": "2026-11-30T19:30:22.788",
+      "detail": "s235: Maelstrom FlipGrid(jars, pitch) works (wet .872/.869/.857 under 0.3 g = single jar .869). Live acidjar plugin shows the pattern (JarAccel stir swapped per step, surface mesh from surface_height). Watch: 6 cm jar LOSES volume at 1/30 s steps; 9 cm jar holds. Done when: Jump in, drive the cart over a bump, the three jars' acid visibly sloshes and the current panel dips; frame < 33 ms.",
+      "est_minutes": 120.0,
+      "id": 956,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Hill run step: cart_jars() (3 jars in one grid, 11.4 ms) on the cart body in Jump in, fed the cart's real acceleration; plates_wet -> circuit cell area",
+      "updated": "2026-11-30T19:30:22.788"
+    },
+    {
+      "created": "2026-11-30T19:30:22.797",
+      "detail": "s235 measured with physics/slosh.jl level_run(fps=30) vs fps=60. The 9 cm/16 cm jar holds at 0.88 at 1/30. Suspect project! volume recovery clamp 0.01/dt or band too thin on 12-cell grid.",
+      "est_minutes": 60.0,
+      "id": 957,
+      "kind": "fix",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Maelstrom: small jar (6 cm radius, 10 cm) loses volume steadily at dt = 1/30 (0.88 -> 0.29 in 3 s) but holds at 1/60: find why (cfl/substeps, recover clamp)",
+      "updated": "2026-11-30T19:30:22.797"
+    },
+    {
+      "created": "2026-11-30T19:43:08.639",
+      "detail": "s235: added lensclear.jl big_block (hut + land yacht sail as camera blockers, CAMERA_BLOCKERS[\"bigthings\"]). But in Jump in with Lumi 2.2 m from the hut door, turning Lumi 180 deg left the camera at the SAME eye (media/s235-hutcam.png vs s235-hutcam-2.png: Lumi's face at the lens, hut wall filling the frame). So the hut shot comes from another path. Done when: perfectionist-0232 play script (reviews/_play0232.jl) shows Lumi unobstructed > 80 px in every Jump in and berry race shot.",
+      "est_minutes": 60.0,
+      "id": 958,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "Jump in camera by the beach hut ignores obstruction: find which camera path drives it (CAMERA_GROUPS / camera_shot / a plugin view), not follow_view",
+      "updated": "2026-11-30T19:44:37.521"
     }
   ]
 }

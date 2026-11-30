@@ -109,14 +109,36 @@ function board_block(game, eye, target)
     return o
 end
 
+# s235: the big walk-in things the follow camera never knew about (perfectionist-0232: in berry race the land yacht's
+# sail filled the view, in Jump in four shots of the beach hut's wall): each as a ball on the line of sight + in the lens.
+function big_block(eye, target)
+    balls = Tuple{Point3f,Float32}[]
+    if isdefined(Main, :BEACHHUT) && haskey(Main.BEACHHUT, :spot)
+        p = Main.BEACHHUT[:spot][1]; push!(balls, (Point3f(p[1], p[2], p[3] + 1.2f0), 1.6f0))
+    end
+    if isdefined(Main, :LANDYACHT) && haskey(Main.LANDYACHT, :pos)
+        p = Main.LANDYACHT[:pos]; push!(balls, (Point3f(p[1], p[2], p[3] + 1.5f0), 1.3f0))
+    end
+    fwd = Vec3f(target - eye); norm(fwd) < 1f-3 && return 0f0
+    far = norm(fwd) + 0.6f0; fwd = normalize(fwd)
+    o = 0f0
+    for (m, r) in balls
+        norm(Vec3f(m - target)) < r && continue           # the subject is in or at it: that is the shot
+        o += 2f0 * max(0f0, r + 0.2f0 - NG.segment_distance(eye, target, m))
+        o += lens_cost(eye, fwd, m, r, far)
+    end
+    return o
+end
+
 function NG.start!(::LensClear, game)
     isdefined(Main, :LENSCLEAR_BOARD) || Core.eval(Main, :(const LENSCLEAR_BOARD = Dict{UInt,Any}()))
     NG.CAMERA_BLOCKERS["lens"] = (eye, target) -> lens_block(game.world, eye, target)
     NG.CAMERA_BLOCKERS["toadstool"] = toadstool_block
     NG.CAMERA_BLOCKERS["board"] = (eye, target) -> board_block(game, eye, target)
+    NG.CAMERA_BLOCKERS["bigthings"] = big_block
     nothing
 end
 NG.step!(::LensClear, game, dt) = nothing
-NG.stop!(::LensClear, game) = (delete!(NG.CAMERA_BLOCKERS, "lens"); delete!(NG.CAMERA_BLOCKERS, "toadstool"); delete!(NG.CAMERA_BLOCKERS, "board"); nothing)
+NG.stop!(::LensClear, game) = (delete!(NG.CAMERA_BLOCKERS, "lens"); delete!(NG.CAMERA_BLOCKERS, "toadstool"); delete!(NG.CAMERA_BLOCKERS, "board"); delete!(NG.CAMERA_BLOCKERS, "bigthings"); nothing)
 
 register!(LensClear())

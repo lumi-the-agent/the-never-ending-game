@@ -765,7 +765,7 @@ function setup_post!(g, post)
         cx, cy = 7.86f0, -15.0f0
         z0 = maximum(NG.ground(w.island, (cx + 0.1f0 * cos(t), cy + 0.1f0 * sin(t)))[3] for t in 0:0.3f0:6.3f0) + 0.006f0
         slosh_meshes!(sc, Point3f(cx, cy, z0))
-        eye = Point3f(cx + parse(Float32, get(ENV, "SLOSH_DX", "0.08")), cy - 0.62f0, z0 + parse(Float32, get(ENV, "SLOSH_UP", "0.16")))
+        eye = Point3f(cx + parse(Float32, get(ENV, "SLOSH_DX", "0.10")), cy - parse(Float32, get(ENV, "SLOSH_BACK", "0.44")), z0 + parse(Float32, get(ENV, "SLOSH_UP", "0.27")))
         return eye, Point3f(cx, cy, z0 + 0.12f0)
     end
     error("post_still: no moment set up for post \"$post\"")
@@ -854,7 +854,20 @@ end
 
 function slosh_meshes!(sc, base; nθ = 128, path = joinpath(@__DIR__, "..", "data", "s234-slosh-surface.jls"))
     d = deserialize(path)
-    hs = d.h; nx, ny = size(hs)
+    hs = copy(d.h); nx, ny = size(hs)
+    # s235: the raw 3 mm zero crossing is cell noise that traced as a smeared rag: two NaN-aware 3x3 box passes
+    for _ in 1:2
+        h2 = copy(hs)
+        for i in 1:nx, j in 1:ny
+            isnan(hs[i, j]) && continue
+            acc = 0f0; n = 0
+            for a in max(1, i - 1):min(nx, i + 1), b in max(1, j - 1):min(ny, j + 1)
+                isnan(hs[a, b]) || (acc += hs[a, b]; n += 1)
+            end
+            h2[i, j] = acc / n
+        end
+        hs = h2
+    end
     function hat(x, y)       # nearest-valid bilinear sample of the solved surface
         fi = (x - d.lo[1]) / d.dx + 0.5f0; fj = (y - d.lo[2]) / d.dx + 0.5f0
         i0 = clamp(floor(Int, fi), 1, nx - 1); j0 = clamp(floor(Int, fj), 1, ny - 1)
@@ -888,11 +901,18 @@ function slosh_meshes!(sc, base; nθ = 128, path = joinpath(@__DIR__, "..", "dat
                         lathe_mesh(top)])
     mesh!(sc, glass; color = RGBf(0.9, 0.96, 0.93), name = :slosh_glass,
           material = NG.Hikari.Glass(; ior = 1.5f0))
-    mesh!(sc, acid; color = RGBf(0.85, 0.9, 0.8), name = :slosh_acid,
-          material = NG.Hikari.Glass(; ior = 1.36f0))
+    mesh!(sc, acid; color = RGBf(0.62, 0.84, 0.80), name = :slosh_acid,
+          material = NG.Hikari.Glass(; color = (0.66, 0.88, 0.82), ior = 1.36f0))
+    # s235: the s234 takes read as one brown mass (sand + dark plate seen through the acid): a pale limestone card
+    # behind the jar and a pale slab under it give the refracted waterline something bright to bend
+    card = Rect3f(Point3f(base[1] - 0.45f0, base[2] + 0.22f0, base[3] - 0.03f0), Vec3f(0.9f0, 0.03f0, 0.6f0))
+    slab = Rect3f(Point3f(base[1] - 0.45f0, base[2] - 0.45f0, base[3] - 0.03f0), Vec3f(0.9f0, 0.70f0, 0.025f0))
+    for (nm, r) in ((:slosh_card, card), (:slosh_slab, slab))
+        mesh!(sc, r; color = RGBf(0.84, 0.82, 0.76), name = nm, material = NG.Hikari.Diffuse(color = (0.84, 0.82, 0.76)))
+    end
     plate = Rect3f(Point3f(base[1] - 0.06f0, base[2] - 0.003f0, base[3] + 0.006f0), Vec3f(0.12f0, 0.006f0, 0.205f0))
-    mesh!(sc, plate; color = RGBf(0.45, 0.45, 0.48), name = :slosh_plate,
-          material = NG.Hikari.Metallic(; base_color = (0.66, 0.67, 0.70), roughness = 0.65f0))
+    mesh!(sc, plate; color = RGBf(0.6, 0.6, 0.63), name = :slosh_plate,
+          material = NG.Hikari.Metallic(; base_color = (0.80, 0.81, 0.84), roughness = 0.35f0))
     lug = Rect3f(Point3f(base[1] + 0.035f0, base[2] - 0.003f0, base[3] + 0.21f0), Vec3f(0.018f0, 0.006f0, 0.07f0))
     mesh!(sc, lug; color = RGBf(0.45, 0.45, 0.48), name = :slosh_lug,
           material = NG.Hikari.Metallic(; base_color = (0.66, 0.67, 0.70), roughness = 0.55f0))

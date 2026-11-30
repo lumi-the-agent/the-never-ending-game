@@ -2263,3 +2263,8 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
 - s234 Traced glass meshes built by lathe (post_stills.jl lathe_mesh: rings along a closed profile traversed counter-clockwise in (r,z), triangles (k,j)(k,j+1)(k+1,j+1)) render as solid glass with a proper traced shadow. A solved height field (surface_height in physics/slosh.jl) becomes the liquid's lid.
 - s234 A low side view of a jar with a dark lead plate in it hides the liquid surface (it is a dim streak); look down ~25 degrees into the jar.
 - s234: the host killed my Julia session at 14.1 GB right after a traced post_still: post_still builds a full NG.Game that stays in memory (it does not use NG.with_scratch_game, which game_still/game_clip use). Next time wrap post_still's game in with_scratch_game, or run post stills as worker jobs; never a second game in the same process.
+- s235 Maelstrom FLIP on small grids is LAUNCH bound: the pressure MGPCG (~7 iterations, each a 4-level V-cycle + host
+  reductions) takes ~5 ms whatever the size. Put several small liquids in ONE grid (FlipGrid jars/pitch: N cylinders
+  along x) instead of N basins: 3 jars 11.4 ms vs 3 x 7.6 ms. Profile with KA.synchronize after each stage.
+- s235 host's traced-picture check: a site picture rendered in MY session (post_still in bt_julia_eval) is flagged
+  "not path traced" even at 64 spp: only worker jobs count (submit_job(:clip; path = ABSOLUTE site path)).

@@ -233,6 +233,21 @@ function circle_lumi!(game, dt)
     c = NG.creature(w, game.minigame.id)
     target = c.pos + Point3f(0, 0, 0.6f0)
     y, p, d = AROUND[:yaw], AROUND[:pitch], AROUND[:dist]
+    # s235: a hut wall or a sail between the lens and Lumi (perfectionist-0232: four Jump in shots of the hut's wall).
+    # Three times a second: when the view is blocked, swing round to the clearest of eight yaws (the eye glides there).
+    if time() - get(AROUND, :checked, 0.0) > 0.33
+        AROUND[:checked] = time()
+        at(yy) = target + Point3f(d * cos(p) * cos(yy), d * cos(p) * sin(yy), d * sin(p))
+        o = NG.obstruction(w, at(y), target)
+        if o > 0.3f0
+            best = (o, y)
+            for dy in (0.5f0, -0.5f0, 1.0f0, -1.0f0, 1.6f0, -1.6f0, 2.4f0, -2.4f0)
+                oo = NG.obstruction(w, at(y + dy), target) + 0.05f0 * abs(dy)
+                oo < best[1] && (best = (oo, y + dy))
+            end
+            AROUND[:yaw] = y = best[2]
+        end
+    end
     eye = target + Point3f(d * cos(p) * cos(y), d * cos(p) * sin(y), d * sin(p))
     eye = Point3f(eye[1], eye[2], max(eye[3], NG.terrain_height(w.island, eye[1], eye[2]) + 0.6f0))
     k = Float32(1 - exp(-3dt / 0.35))

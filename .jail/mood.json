@@ -1,41 +1,34 @@
 {
-  "annoyance": 0.9,
+  "annoyance": 0.91,
   "annoyed": [
     {
       "post": "acid-on-the-bump",
-      "session": 234,
+      "session": 235,
       "title": "Acid on the bump",
       "weight": 1.0,
-      "what": "Caption claims the acid surface is 'tilted steeply across the jar', but in the picture the only visible top edge of the dark fill is a near-horizontal line at about the upper third of the jar (left of the plate). No steep tilt can be read anywhere."
+      "what": "The slanted band does not read as a liquid surface. It is a dark, ragged, smeared streak with jagged edges and red specks, and it looks like a render or denoiser artifact, not an acid surface seen through glass."
+    },
+    {
+      "post": "",
+      "session": 234,
+      "title": "acid-on-the-bump.png, the jar in the centre",
+      "weight": 0.6,
+      "what": "The post's subject, the solved post-jolt surface, can't be seen. There is no visible tilted or bared waterline, and the lead plate, acid and glass read as one dark mass."
     },
     {
       "post": "pots-in-the-pit",
       "session": 232,
       "title": "Three pots round the embers",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Cause and effect is backwards: the small pot behind the fire (top centre, under the cart wheel, in every board frame and at 25/50/75) glows bright orange-hot across the whole film while it stands well away from the coals on plain sand. The two pots right beside the coals stay dull and dark. Nothing in the picture heats it. The caption names this, but it does not explain it."
-    },
-    {
-      "post": "frame-on-one-peg",
-      "session": 231,
-      "title": "One peg per corner",
-      "weight": 0.216,
-      "what": "The title 'One peg per corner' and the caption's 'one peg per joint' name pegs, but no peg can be seen at any corner of the picture. The rails just lie overlapped on top of each other, so you cannot tell the frame is jointed at all."
-    },
-    {
-      "post": "",
-      "session": 231,
-      "title": "frame-on-one-peg.png; plugins/pegframe.jl pg_mesh (lines ~41-50 draw only beam boxes)",
-      "weight": 0.216,
-      "what": "The post is titled 'One peg per corner' but there are no pegs in the picture. The corners are plain boxes stacked on each other with no dowel, hole or end grain. The skew the caption describes (7 degrees against 0.1 degrees) also never appears: the picture shows only the frame at rest."
     }
   ],
-  "boredom": 1.0,
-  "ended": "2026-11-30T19:02:39",
+  "boredom": 0.89,
+  "ended": "2026-11-30T19:44:53",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.34,
-    "picture": 2.26,
+    "feature": 1.8,
+    "picture": 1.36,
     "self": 0.01,
     "sound": 0.01
   },
@@ -386,9 +379,10 @@
     "prism_peek",
     "acid_slosh",
     "acid_tap",
-    "vane_swung"
+    "vane_swung",
+    "cradle_lift"
   ],
-  "joy": 0.1,
+  "joy": 0.49,
   "judged_posts": [
     {
       "form": "Crafting a hot material, its simulated state shown close up",
@@ -825,9 +819,9 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "vane_swung"
+      "cradle_lift"
     ],
-    "session": 234
+    "session": 235
   },
   "last_repetition": {
     "factor": 0.2154434690031884,
@@ -841,13 +835,13 @@
     "similarity": 6
   },
   "last_surprise": {
-    "fun": 2,
-    "score": 3.5,
-    "session": 233,
-    "why": "The island has had glass and the Hikari tracer before, and the prism itself dates from s232, so this is a prop that shows off a renderer feature rather than anything new the game does."
+    "fun": 1,
+    "score": 4.0,
+    "session": 234,
+    "why": "Session 233 already had the acid jar sloshing. Feeding it a real FLIP solve is a nice step up, but the post shows a dark jar on sand, and that is nothing a viewer hasn't seen before."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T18:14:14",
+  "perceived_until": "2026-11-30T19:03:10",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -861,28 +855,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 0.0,
-      "session": 215,
-      "touched": [],
-      "values": {},
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1752,6 +1724,50 @@
         "picture": 0.1
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 1.0,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "cradle_lift",
+          "who": 3
+        }
+      ],
+      "kinds": [
+        "feature",
+        "film",
+        "polish"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/knock-the-acid-jar.mp4"
+      ],
+      "new_plugins": [
+        "newtoncradle.jl"
+      ],
+      "points": 9.8,
+      "session": 235,
+      "touched": [
+        "acidjar.jl",
+        "campfire.jl",
+        "freecam.jl",
+        "lensclear.jl"
+      ],
+      "values": {
+        "feature": 0.8,
+        "film": 6.0,
+        "polish": 3.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1967,6 +1983,7 @@
       "site/films/word-goes-round.mp4",
       "site/films/workshop-boat.mp4",
       "site/img/a-plate-poured-too-cool-d.png",
+      "site/img/acid-on-the-bump.png",
       "site/img/an-ants-eye-piranesi.png",
       "site/img/beach-hut.png",
       "site/img/bench-traced.png",
@@ -1983,7 +2000,6 @@
       "site/img/cloud-heart.png",
       "site/img/conga.png",
       "site/img/copper-on-iron.png",
-      "site/img/copper-vane.png",
       "site/img/copper-where-it-crowds-c.png",
       "site/img/crank-a-wire.mp4",
       "site/img/crate-traced.png",
@@ -2068,7 +2084,6 @@
       "site/img/the-cart-rolls-as-one-body-b.png",
       "site/img/the-edge-goes-into-the-jar.png",
       "site/img/thought-traced.png",
-      "site/img/through-the-flint.png",
       "site/img/thunderstorm-zap.png",
       "site/img/too-greedy-a-pull-t.png",
       "site/img/tune-dance.png",
@@ -2235,11 +2250,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 178,
+    "posts": 177,
     "self": "13671945124674821430",
     "wishes": 28
   },
-  "started": "2026-11-30T18:21:23",
+  "started": "2026-11-30T19:09:28",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2541,7 +2556,9 @@
       "DelaunayTriangulation.num_triangles",
       "SyntheticEddyMethod.create_vector_points",
       "PhyloClustering.show_bipartitions",
-      "GIRFReco.load_map"
+      "GIRFReco.load_map",
+      "Peridynamics.uniform_box",
+      "DiffImageRotation.imrotate"
     ],
     "games": [
       "Super Mario 64",
@@ -2879,7 +2896,10 @@
       "Sonic the Hedgehog 2",
       "Planescape: Torment",
       "Bubble Bobble",
-      "Hogwarts Legacy"
+      "Hogwarts Legacy",
+      "Grand Theft Auto V",
+      "Wizardry: Proving Grounds of the Mad Overlord",
+      "Rock Band 2"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3559,7 +3579,10 @@
       "VMRobotControl",
       "ModiaMath",
       "ISOKANN",
-      "LatticeUtilities"
+      "LatticeUtilities",
+      "PlasmaWaves",
+      "KernelFunctions",
+      "MRIsim"
     ],
     "vision": [
       "BasicVSRRunner",
@@ -3575,8 +3598,10 @@
       "DepthAnythingRunner",
       "SAM2Runner",
       "MatAnyoneRunner",
-      "NeuralLUTRunner"
+      "NeuralLUTRunner",
+      "FluxKleinRunner",
+      "RIFERunner"
     ]
   },
-  "surprise_seen": 233
+  "surprise_seen": 234
 }

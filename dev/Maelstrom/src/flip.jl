@@ -43,26 +43,37 @@ struct FlipGrid
     radius::Float32
     floor::Float32
     levels::Int32
+    jars::Int32       # s235 (Lumi): `jars` cylinders of `radius` in a row along x, `pitch` apart, in one grid:
+    pitch::Float32    # the pressure solve is launch bound on small grids, so three jars cost about what one does
 end
 
-function FlipGrid(b::Basin; dx, top = b.rimwall, pad = 2)
+function FlipGrid(b::Basin; dx, top = b.rimwall, pad = 2, jars = 1, pitch = 0f0)
     dx = Float32(dx)
     nxy = ceil(Int, 2 * (b.radius + pad * dx) / dx)
+    nx0 = ceil(Int, (2 * (b.radius + pad * dx) + (jars - 1) * pitch) / dx)
     loz = -b.depth - dx
     nz0 = ceil(Int, (top - loz) / dx)
     levels = 2
     while true
         m = 2^(levels - 1)
-        nx = m * cld(nxy, m); nz = m * cld(nz0, m)
-        (nx ÷ m)^2 * (nz ÷ m) <= 1024 && return FlipGrid(Point3f(-nx * dx / 2, -nx * dx / 2, loz), dx,
-                                                         (Int32(nx), Int32(nx), Int32(nz)), b.radius, -b.depth,
-                                                         Int32(levels))
+        nx = m * cld(nx0, m); ny = m * cld(nxy, m); nz = m * cld(nz0, m)
+        (nx ÷ m) * (ny ÷ m) * (nz ÷ m) <= 1024 && return FlipGrid(Point3f(-nx * dx / 2, -ny * dx / 2, loz), dx,
+                                                                 (Int32(nx), Int32(ny), Int32(nz)), b.radius, -b.depth,
+                                                                 Int32(levels), Int32(jars), Float32(pitch))
         levels += 1
     end
 end
 
+"The axis (x) of the jar nearest to `x`: jars sit at (k - (jars + 1) / 2) * pitch."
+@inline function jarcentre(g::FlipGrid, x)
+    g.jars == Int32(1) && return 0f0
+    h = 0.5f0 * (g.jars - 1)
+    k = clamp(round(x / g.pitch + h), 0f0, Float32(g.jars - 1))
+    return (k - h) * g.pitch
+end
+
 @inline cellcentre(g::FlipGrid, i, j, k) = g.lo + Vec3f(i - 0.5f0, j - 0.5f0, k - 0.5f0) * g.dx
-@inline issolid(g::FlipGrid, p) = p[1] * p[1] + p[2] * p[2] > g.radius * g.radius || p[3] < g.floor
+@inline issolid(g::FlipGrid, p) = (x = p[1] - jarcentre(g, p[1]); x * x + p[2] * p[2] > g.radius * g.radius || p[3] < g.floor)
 @inline issolidcell(g::FlipGrid, i, j, k) = issolid(g, cellcentre(g, i, j, k))
 
 # Where a component's samples sit within a cell, in cells: u on the x faces, v on the y
@@ -186,8 +197,9 @@ mutable struct FlipBasin{B,S,F3,I3,T3,U3,L,P,I1,F1}
     iterations::Vector{Int}
 end
 
-function FlipBasin(b::Basin, backend; dx, stir = Stir(b), band = 4, nmin = 8, cfl = 2f0, capacity = 12_000_000)
-    g = FlipGrid(b; dx)
+function FlipBasin(b::Basin, backend; dx, stir = Stir(b), band = 4, nmin = 8, cfl = 2f0, capacity = 12_000_000,
+                   jars = 1, pitch = 0f0)
+    g = FlipGrid(b; dx, jars, pitch)
     nx, ny, nz = Int.(g.n)
     F(dims...) = KA.zeros(backend, Float32, dims...)
     U(dims...) = KA.zeros(backend, UInt8, dims...)
@@ -380,8 +392,9 @@ end
 "`p` moved back inside the basin's wall and above its floor, a quarter cell in, if it left them."
 @inline function inwalls(g::FlipGrid, p)
     m = 0.25f0 * g.dx
-    r = sqrt(p[1] * p[1] + p[2] * p[2])
-    r > g.radius - m && (p = Point3f(p[1] * (g.radius - m) / r, p[2] * (g.radius - m) / r, p[3]))
+    c = jarcentre(g, p[1]); x = p[1] - c
+    r = sqrt(x * x + p[2] * p[2])
+    r > g.radius - m && (p = Point3f(c + x * (g.radius - m) / r, p[2] * (g.radius - m) / r, p[3]))
     p[3] < g.floor + m && (p = Point3f(p[1], p[2], g.floor + m))
     return p
 end

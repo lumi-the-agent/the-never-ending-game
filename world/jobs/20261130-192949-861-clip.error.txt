@@ -1,0 +1,22 @@
+MethodError: no method matching jar_film(::String; samples::Int64, path::String, seconds::Float64)
+The function `jar_film` exists, but no method is defined for this combination of argument types.
+
+Closest candidates are:
+  jar_film(; path, seconds, samples, size, rasterize)
+   @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/jarfilm.jl:6
+
+Stacktrace:
+ [1] invokelatest
+   @ ./Base_compiler.jl:250 [inlined]
+ [2] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:214
+ [3] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:373
+ [4] top-level scope
+   @ none:1
+ [5] eval(m::Module, e::Any)
+   @ Core ./boot.jl:489
+ [6] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:283
+ [7] _start()
+   @ Base ./client.jl:550

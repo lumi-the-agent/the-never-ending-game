@@ -79,11 +79,26 @@ function cf_ensure!(game)
     # the chase view stood behind Lumi, its body hid the fire (s152): from the sea side, Lumi and the ring both in view
     isdefined(Main, :LOCAL_CAMS) || Core.eval(Main, :(const LOCAL_CAMS = Dict{String,Any}()))
     oo = CF[:o]
-    Main.LOCAL_CAMS["campfire"] = gm -> (get(CF, :near, false) && gm.minigame isa NG.JumpIn) ?
-        (Point3f(oo[1] - 0.6f0, oo[2] - 2.7f0, oo[3] + 1.5f0), Point3f(oo[1] - 0.3f0, oo[2] + 0.1f0, oo[3] + 0.35f0)) : nothing
+    Main.LOCAL_CAMS["campfire"] = gm -> (get(CF, :near, false) && gm.minigame isa NG.JumpIn) ? cf_view(gm.world) : nothing
     Main.LOCAL_KEYS["campfire"] = gm -> get(CF, :near, false) ?
         (any(b -> b.burning, CF[:bodies]) ? "8 throw sea water on the nearest wood" : "7 light the fire   8 throw sea water") : nothing
     return
+end
+
+# s235: the one fixed view from the south looked straight into the beach hut's wall (perfectionist-0232: four Jump in shots
+# of wall under '8 throw sea water'). The hut and the ring stay put: pick, once, the clearest of eight views round the ring
+# (the old south one first), by the engine's obstruction (trees, creatures, terrain + lensclear's hut and sail).
+function cf_view(w)
+    get!(CF, :view) do
+        oo = CF[:o]; target = Point3f(oo[1] - 0.3f0, oo[2] + 0.1f0, oo[3] + 0.35f0)
+        best = (Inf32, Point3f(0), target)
+        for (k, a) in enumerate(-pi / 2 .+ (0, 0.6, -0.6, 1.2, -1.2, 1.9, -1.9, pi))
+            eye = Point3f(oo[1] + 2.75f0 * cos(a) - 0.3f0, oo[2] + 2.75f0 * sin(a), oo[3] + 1.5f0)
+            o = NG.obstruction(w, eye, target) + 0.05f0 * k
+            o < best[1] && (best = (o, eye, target))
+        end
+        (best[2], best[3])
+    end
 end
 
 function cf_reset!(burning)
