@@ -2202,3 +2202,11 @@ own lines got switched off on its 2nd load (breathmeter s212 looked like "regist
   leaves the flag on and the system then runs half-built (KeyError every frame, switched off).
 - (s225) GeometryBasics `merge` needs one mesh type: Sphere and Cylinder normal_meshes differ (FaceView normals); build
   every part of a merged mesh from the same primitive.
+
+## s226 lessons
+- An emissive thing "not visible" in a trace: look for its SHADOW first. The s225 arc burned under the ring (rotation
+  qrotation(x, beta + pi) points z at the brush at a = beta, the LOWER one); its jagged shadow on the post gave it away.
+  Before rendering, compute the object's world position vs the camera eye (a sandbox eval), not after four takes.
+- Two copies of a plugin's parts in one scene: plot names must be unique (Makie errors "a plot named ... already").
+- windrod.jl: crank speed (1 vs 3 turns/s) and a 6 mm/turn traverse barely change the lay with the hand 2 cm below
+  the core: the wire lags and smooths the guide. Variety must come from layers/slack/crossings.

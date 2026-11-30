@@ -57,8 +57,8 @@ function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, hei
                 rig.target = c + Point3f(0.035f0, 0.0f0, 0.0f0)
                 return nothing
             end
-            rig.eye = c + Point3f(0.03f0, -0.17f0 + 0.04f0u, 0.05f0 - 0.01f0u)   # south: the upper brush's trailing edge
-            rig.target = c + Point3f(0.065f0, 0.0f0, 0.01f0)
+            rig.eye = c + Point3f(0.075f0, -0.075f0 + 0.01f0u, 0.055f0)   # s226: right at the top brush, the ring big
+            rig.target = c + Point3f(0.045f0, 0.0f0, 0.012f0)
             return nothing
         end
         if close                                                # s218: drum 1 alone, its two coils big in frame

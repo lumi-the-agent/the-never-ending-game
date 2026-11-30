@@ -12924,17 +12924,17 @@
     },
     {
       "created": "2026-11-30T10:30:08.184",
-      "detail": "UndefRefError: access to undefined reference\nStacktrace:\n  [1] getproperty\n    @ /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:943 [inlined]\n  [2] store!(node::ComputePipeline.Computed, value::Any)\n    @ ComputePipeline /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:1320\n  [3] macro expansion\n    @ /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:794 [inlined]\n  [4] macro expansion\n    @ ./lock.jl:376 [inlined]\n  [5] setindex!(computed::ComputePipeline.Computed, value::Any)\n    @ ComputePipeline /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:793\n  [6] cw_show!(k::Int64, θ::Float64)\n    @ Main.Plugin_coilwinder /sim/Programmieren/SimGame/world/plugins/coilwinder.jl:64\n  [7] cw_build!(game::Game)\n    @ Main.Plugin_coilwinder /sim/Programmieren/SimGame/world/plugins/coilwinder.jl:54\n  [8] step!(::Main.Plugin_coilwinder.CoilWinder, game::Game, dt::Float64)\n    @ Main.Plugin_coilwinder /sim/Programmieren/SimGame/world/plugins/coilwinder.jl:74\n  [9] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [10] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n [11] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n [12] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n [13] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [14] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n [15] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [16] top-level scope\n    @ none:1\n [17] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [18] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [19] _start()\n    @ Base ./client.jl:550",
+      "detail": "a plot named :coilw_spoolpost is already in this scene. Names identify plots, so they must be unique; `label` is the one that may repeat.\nStacktrace:\n  [1] error(s::String)\n    @ Base ./error.jl:44\n  [2] assign_name!(scene::Makie.Scene, plot::Makie.Plot)\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/scenes.jl:707\n  [3] push!(scene::Makie.Scene, plot::Makie.Plot)\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/scenes.jl:717\n  [4] plot!(scene::Makie.Scene, plot::Makie.Mesh{Tuple{GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/interfaces.jl:232\n  [5] _create_plot!(F::Function, attributes::Dict{Symbol, Any}, scene::Makie.Scene, args::GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, GeometryBasics.FaceView{GeometryBasics.Vec{3, Float32}, Vector{GeometryBasics.Vec{3, Float32}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/figureplotting.jl:575\n  [6] mesh!(::Makie.Scene, ::Vararg{Any}; kw::@Kwargs{color::ColorTypes.RGB{Float32}, material::Hikari.Principled{Tuple{Float64, Float64, Float64}, Int64, Float64, Float64, Int64, Nothing, Int64, Int64, Tuple{Int64, Float64, Float64}, Float64, Float64, Int64, Float64, Tuple{Int64, Int64, Int64}, Int64, Int64, Nothing, Int64, Int64, Int64, Int64, Float64, Float64, Tuple{Int64, Int64, Int64}, Nothing, Int64, Float64, Tuple{Int64, Int64, Int64}, Tuple{Int64, Int64, Int64}, Int64, Int64, Float64, Bool, Symbol}, name::Symbol})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/recipes.jl:465\n  [7] mesh!\n    @ /sim/Programmieren/SimGame/dev/Makie/Makie/src/recipes.jl:463 [inlined]\n  [8] wood\n    @ /sim/Programmieren/SimGame/world/plugins/coilwinder.jl:37 [inlined]\n  [9] cw_build_one!(sc::Makie.Scene, w::NeverendingGame.World, file::String, dx::Float32)\n    @ Main.Plugin_coilwinder /sim/Programmieren/SimGame/world/plugins/coilwinder.jl:42\n [10] #cw_build!##0\n    @ ./none:-1 [inlined]\n [11] iterate\n    @ ./generator.jl:48 [inlined]\n [12] collect(itr::Base.Generator{Tuple{Tuple{String, Float32}, Tuple{String, Float32}}, Main.Plugin_coilwinder.var\"#cw_build!##0#cw_build!##1\"{NeverendingGame.World, Makie.Scene}})\n    @ Base ./array.jl:790\n [13] cw_build!(game::Game)\n    @ Main.Plugin_coilwinder /sim/Programmieren/SimGame/world/plugins/coilwinder.jl:79\n [14] step!(::Main.Plugin_coilwinder.CoilWinder, game::Game, dt::Float64)\n    @ Main.Plugin_coilwinder /sim/Programmieren/SimGame/world/plugins/coilwinder",
       "est_minutes": 15.0,
       "id": 924,
       "kind": "fix",
       "priority": 1,
-      "result": "Closed at 2026-11-30T10:30:13.891: plugin coilwinder loaded cleanly.\nHappened again at 2026-11-30T10:30:14.060.\nClosed at 2026-11-30T10:30:41.739: plugin coilwinder loaded cleanly.\nHappened again at 2026-11-30T10:30:42.003.\nClosed at 2026-11-30T10:31:07.623: plugin coilwinder loaded cleanly.",
+      "result": "Closed at 2026-11-30T10:30:13.891: plugin coilwinder loaded cleanly.\nHappened again at 2026-11-30T10:30:14.060.\nClosed at 2026-11-30T10:30:41.739: plugin coilwinder loaded cleanly.\nHappened again at 2026-11-30T10:30:42.003.\nClosed at 2026-11-30T10:31:07.623: plugin coilwinder loaded cleanly.\nHappened again at 2026-11-30T11:38:15.946.\nClosed at 2026-11-30T11:39:52.371: plugin coilwinder loaded cleanly.",
       "source": "system",
       "spent_minutes": 0.0,
       "status": "dropped",
       "title": "system:coilwinder.CoilWinder failed in step! and was switched off",
-      "updated": "2026-11-30T10:31:07.623"
+      "updated": "2026-11-30T11:39:52.371"
     },
     {
       "created": "2026-11-30T11:11:26.200",
@@ -12949,6 +12949,48 @@
       "status": "open",
       "title": "Press the turning drum with Lumi's wing: load slows it, current climbs, the blue arcs on the ring grow (projects/motorbench.md)",
       "updated": "2026-11-30T11:11:26.200"
+    },
+    {
+      "created": "2026-11-30T11:39:41.626",
+      "detail": "LoadError: syntax: invalid keyword argument name \"CW[:nid]\" around /sim/Programmieren/SimGame/world/plugins/coilwinder.jl:28\nStacktrace:\n  [1] top-level scope\n    @ /sim/Programmieren/SimGame/world/plugins/coilwinder.jl:27\n  [2] include(mod::Module, _path::String)\n    @ Base ./Base.jl:306\n  [3] #load_plugin##0\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/plugins.jl:87 [inlined]\n  [4] with(::NeverendingGame.var\"#load_plugin##0#load_plugin##1\"{String, Module}, ::Pair{Base.ScopedValues.ScopedValue{Union{Nothing, NeverendingGame.Plugin}}, NeverendingGame.Plugin})\n    @ Base.ScopedValues ./scopedvalues.jl:269\n  [5] load_plugin(name::String, path::String)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/plugins.jl:86\n  [6] load!\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:125 [inlined]\n  [7] check_plugins!(g::Game)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:191\n  [8] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:461\n  [9] top-level scope\n    @ none:1\n [10] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [11] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [12] _start()\n    @ Base ./client.jl:550\nin expression starting at /sim/Programmieren/SimGame/world/plugins/coilwinder.jl:27",
+      "est_minutes": 15.0,
+      "id": 926,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-30T11:39:52.371: plugin coilwinder loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "Plugin coilwinder does not load",
+      "updated": "2026-11-30T11:39:52.371"
+    },
+    {
+      "created": "2026-11-30T11:44:44.005",
+      "detail": "projects/fieldcoil.md. s226 found crank speed alone does not spoil the lay (10 turns, 26-27 mOhm both). Done when: a solved second layer in data/, shown on the coilwinder, with its turns/mOhm/layers differing measurably from a careful one, traced still.",
+      "est_minutes": 15.0,
+      "id": 927,
+      "kind": "build",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The winder's second layer: the hand sweeps back, turns cross and the coil loses copper fill",
+      "updated": "2026-11-30T11:44:44.005"
+    },
+    {
+      "created": "2026-11-30T11:44:44.241",
+      "detail": "plugins/coilwinder.jl plays solved windings; the player should turn the crank (key) and pick careful/hasty. Done when: a UI test turns the crank in Jump in and the wire advances, screenshot.",
+      "est_minutes": 15.0,
+      "id": 928,
+      "kind": "build",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Lumi's wing on the coil winder's crank in Jump in",
+      "updated": "2026-11-30T11:44:44.241"
     }
   ]
 }

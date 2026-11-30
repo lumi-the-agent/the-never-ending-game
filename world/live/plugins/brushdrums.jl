@@ -244,7 +244,7 @@ function bd_ensure!(game)
             m = bd_arcmesh(j)
             p = game.dash === nothing ?
                 mesh!(sc, m; color = RGBf(0.6, 0.75, 1.0), name = bd_name("spark"),
-                      material = NG.Hikari.Emission(color = (0.2, 0.4, 1.0), strength = 8.0)) :
+                      material = NG.Hikari.Emission(color = (0.12, 0.3, 1.0), strength = 16.0)) :
                 mesh!(sc, m; color = RGBf(0.6, 0.75, 1.0), name = bd_name("spark"), shading = Makie.NoShading)
             p.visible[] = false
             # parked at its commutator from the start (s224: built at the origin, a film's keep_near! deleted it)
@@ -614,8 +614,10 @@ function bd_spark!(k, Ef, nb, ω, I, dt)
     β = Float32(k == 1 ? get(BD, :beta, 0.0) : BD_BRUSH[k])
     # the arc is built in the ring's frame: x along the shaft, y along the surface (trailing), z outwards; turn it so
     # z points at the upper brush and y along the copper's motion
+    # s226: a turn by φ about x sends z to (0, -sin φ, cos φ); the upper brush sits at a = β + π, dir (0, -sin β, cos β),
+    # so φ = β. (s225 turned by β + π: the arc burned under the ring at the LOWER brush, hidden; only its shadow showed.)
     sg = Float32(ω < 0 ? -1 : 1)
-    q = Makie.qrotation(Vec3f(1, 0, 0), β + Float32(pi))
+    q = Makie.qrotation(Vec3f(1, 0, 0), β)
     sq = sg > 0 ? Makie.Quaternionf(0, 0, 0, 1) : Makie.qrotation(Vec3f(0, 0, 1), Float32(pi))
     Makie.rotate!(p, q * sq)
     Makie.scale!(p, Vec3f(1, s, 1))                      # longer, never off the copper
