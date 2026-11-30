@@ -2237,3 +2237,11 @@ own lines got switched off on its 2nd load (breathmeter s212 looked like "regist
   N glow shells may compile many variants. Prefer changing an emitter's strength over toggling its visibility.
 - s229 lesson: a retake of a missed post is not the session's post (rule 14). Queue the session's own new post by the
   middle of the session, independent of any retake; the end-of-session window is too short for plugin change + render + look.
+- s230 PLUGIN CACHES: a plugin's Main.<DICT> survives live_reload, and builds only when DICT[:scene] !== the scene:
+  after moving a plugin's position, `delete!(Main.DICT, :scene)` to rebuild. Sandbox world time runs several times
+  faster than wall time: loops keyed on w.t need a pin (`DICT[:hold] = tau`) for stills/screenshots.
+- s230: never Base.include another PLUGIN file from a plugin (it re-registers that plugin's System under yours:
+  'system:pegframe.PlankBreak' showed up). Include physics/ files only (mo_wood lives in physics/motorlook.jl).
+- s230 WORKER KILLS: the host's 14 GB cap counts RAM + GPU together (RSS in worker.log shows only RAM: 7 GB looked
+  fine while the GPU held 13-15 GB). post_still builds the whole island with no culling -> killed. Use game_clip's
+  `keep = ((x, y, z), radius)` (keep_near!) or add the same to post_still before any traced still of a small thing.

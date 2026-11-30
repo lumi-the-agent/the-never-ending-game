@@ -698,10 +698,22 @@ function setup_post!(g, post)
         return c - 0.62f0 * Point3f(u[1], u[2], 0) - 0.15f0 * Point3f(side[1], side[2], 0) + Point3f(0, 0, 0.36f0),
                c + 0.12f0 * Point3f(u[1], u[2], 0) + 0.12f0 * Point3f(side[1], side[2], 0) + Point3f(0, 0, 0.02f0)
     end
+    if post == "pegframe"
+        # s230: the cart frame on one peg per corner, at the top of Lumi's 40 N push (racked 6.9 deg, solved 1:1)
+        Main.PEGFRAME[:hold] = 4.6
+        Base.invokelatest(NG.step!, only(g.plugins["pegframe"].systems), g, 0.0)
+        for c in w.creatures
+            flatd(c.pos, (9.4f0, -16.5f0)) < 3 && (c.pos = NG.ground(w.island, (2f0, -12f0)); c.goal = NG.Goal())
+        end
+        o = Main.PEGFRAME[:o]
+        c = o + Point3f(0.25f0, 0.17f0, 0.0f0)
+        return c + Point3f(-0.45f0, -0.75f0, 0.85f0), c + Point3f(0, 0, -0.06f0)
+    end
     error("post_still: no moment set up for post \"$post\"")
 end
 
-function post_still(path; post = "visit", size = (1280, 720), samples = 256, hour = 11.0, rasterize = false)
+function post_still(path; post = "visit", size = (1280, 720), samples = 256, hour = 11.0, rasterize = false,
+                    keep = post == "pegframe" ? ((9.45f0, -16.55f0, 0.5f0), 2.5) : nothing)
     # s207: the castplate trace was killed twice at the 14 GB limit; the clay film got through with one compile at a
     # time and no warm-up step_systems! (NOTES 'Traced render memory'): do the same for the newer posts
     lean = post in ("castplate",)
@@ -729,6 +741,9 @@ function post_still(path; post = "visit", size = (1280, 720), samples = 256, hou
     end
     rig = NG.CameraRig(; mode = :fixed); rig.eye = eye; rig.target = target
     NG.update_camera!(rig, w, scene, 0.0; snap = true)
+    # s230: the host caps RAM + GPU at 14 GB; the whole island traced went over it (pegframe killed 3x). Close posts
+    # keep only what is near their subject, as game_clip's keep does.
+    keep === nothing || NG.keep_near!(scene, keep...)
     post == "thought" && Base.invokelatest(think_aloud!, g)   # the plugins are newer than this call
     if rasterize
         screen = RayMakie.Screen(root_scene; visible = false, rasterize = true)

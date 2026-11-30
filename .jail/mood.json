@@ -5,60 +5,60 @@
       "post": "pots-in-the-pit",
       "session": 229,
       "title": "Three pots round the embers",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "Caption says 'three green pots'; in every frame of the storyboard and all three full-size stills the two big pots are dark brown-black and the small one is a flat glowing orange. Nothing in the film is green."
+    },
+    {
+      "post": "",
+      "session": 229,
+      "title": "site/img/into-the-embers.png, the centre pot",
+      "weight": 0.6,
+      "what": "The picture doesn't show a pot in the coals. The split pot stands behind and above the ember patch on dark ground, with no embers around its base and no shadow under it. Next to the red patch it reads as floating, not set into the bed."
+    },
+    {
+      "post": "",
+      "session": 229,
+      "title": "plugins/pitfire.jl:103 (pf_solve() with the defaults), movies/pitfire.jl:25-32",
+      "weight": 0.6,
+      "what": "The caption claims things in time ('cold', 'heated by contact', 'split within three minutes') that a single still can't show, and the game doesn't do them. The plugin never buries a pot. Only the movie script swaps in a buried solve for pot 1, so the post presents a one-off film setup as something the island does."
     },
     {
       "post": "sparks-that-weigh-what-they-burn",
       "session": 227,
       "title": "Sparks that weigh what they burn",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Caption says the copper ring is 'split in four', but in every frame (storyboard and all three full-size shots) the ring looks like a log of many irregular ridges with a bark-like streaky texture, more burnt wood than copper. Four segments and the gaps between them never show up."
     },
     {
       "post": "careful-hand-hasty-hand",
       "session": 227,
       "title": "A careful hand and a hasty one",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The caption's result, ten turns lying nearly side by side on each core, cannot be seen. In all three full-size frames the black cores look the same as at the start: a dark cylinder with no turns on it, open or tight. Nothing in the film backs up 'both ended with ten turns', and the 26 and 27 milliohms never appear anywhere."
     },
     {
       "post": "",
       "session": 227,
       "title": "post pots-in-the-pit caption; physics/pitfire.jl (pf_solve returns d, near, far, crack only)",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The caption says 'the farther two stayed too soft to hold brine', but nothing in the game models how hard or porous the clay gets. The code only tracks temperature and stress, and never decides whether a pot was fired hard enough."
     },
     {
       "post": "",
       "session": 227,
       "title": "storyboard frames 10-11 (right pot next to the agave); full frame at 75%; plugins/pitfire.jl:91-95, 113-115",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The 'split' is not a crack: at the solved time the whole pot disappears and two pre-cut halves, already offset 1.2 cm and tilted 0.3 rad, appear in the same frame. Nothing opens, falls or settles. Also, only two pots can clearly be seen, while the caption promises three."
-    },
-    {
-      "post": "",
-      "session": 226,
-      "title": "careful-hand-hasty-hand.mp4, the whole storyboard; a crop of the left crank every 6 frames",
-      "weight": 0.216,
-      "what": "The film is frozen. Neither crank turns, no copper goes onto either core, and the coils are already finished when the picture fades in. The caption describes a winding happening ('pulling copper off its own spool, turn by turn', 'the right one three times as fast'), and the film shows none of it."
-    },
-    {
-      "post": "",
-      "session": 226,
-      "title": "coilwinder.jl:103-106 and 96-101; frames at 25/50/75%",
-      "weight": 0.216,
-      "what": "The cranks turn with nothing turning them, and the 'hand' that walks the wire along the core doesn't exist. A wire comes off the spool and ends in the air beside the core, with no guide, wingtip or body that moves to lay it."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T14:57:02",
+  "ended": "2026-11-30T15:52:53",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.52,
-    "picture": 1.05,
-    "self": 0.03,
-    "sound": 0.03
+    "feature": 1.31,
+    "picture": 0.63,
+    "self": 0.02,
+    "sound": 0.02
   },
   "forms": [
     {
@@ -402,9 +402,10 @@
     "stone_curious",
     "chime_rang",
     "coil_wound",
-    "pot_cracked"
+    "pot_cracked",
+    "frame_racked"
   ],
-  "joy": 0.02,
+  "joy": 0.17,
   "judged_posts": [
     {
       "form": "Sound of island objects: knock a thing and hear its solved notes",
@@ -841,9 +842,9 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "pot_cracked"
+      "frame_racked"
     ],
-    "session": 227
+    "session": 230
   },
   "last_repetition": {
     "factor": 0.1,
@@ -857,13 +858,13 @@
     "similarity": 7
   },
   "last_surprise": {
-    "fun": 3,
-    "score": 4.5,
-    "session": 227,
-    "why": "Heat flowing through a wall with boiling water and a stress crack is new physics for the island, but it follows the island's usual recipe: a solve played back as colour swaps on props, and the one event, the crack, is a mesh swap."
+    "fun": 2,
+    "score": 3.0,
+    "session": 229,
+    "why": "This is the fourth post in a row from the same pit with the same pre-cut split pot. The only new things are one boundary condition and a different camera, and the picture looks like the earlier pit posts, only darker."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T14:06:44",
+  "perceived_until": "2026-11-30T15:05:42",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -877,34 +878,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 1.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "film"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/jar-breath.mp4"
-      ],
-      "new_plugins": [],
-      "points": 6.0,
-      "session": 210,
-      "touched": [],
-      "values": {
-        "film": 6.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1732,6 +1705,39 @@
         "post": 2.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.85,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "frame_racked",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature"
+      ],
+      "new_assets": 0,
+      "new_pages": [],
+      "new_plugins": [
+        "pegframe.jl"
+      ],
+      "points": 1.8,
+      "session": 230,
+      "touched": [],
+      "values": {
+        "feature": 1.8
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1978,6 +1984,7 @@
       "site/img/grains-slow-and-chilled-c.png",
       "site/img/hail-umbrella.png",
       "site/img/hot-glass-glow.png",
+      "site/img/into-the-embers.png",
       "site/img/iron-sand-before-after-2.png",
       "site/img/iron-sand-before-after.png",
       "site/img/island-traced.png",
@@ -2176,7 +2183,7 @@
       "outfits.jl": 1.795744986690093e9,
       "owlears.jl": 1.7957441703489685e9,
       "paperpage.jl": 1.7957303660171092e9,
-      "pitfire.jl": 1.796041924656995e9,
+      "pitfire.jl": 1.7960445469548988e9,
       "plankbreak.jl": 1.7960216518994412e9,
       "plankstack.jl": 1.796026054967639e9,
       "presents.jl": 1.7957446568271725e9,
@@ -2206,11 +2213,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 174,
+    "posts": 175,
     "self": "13671945124674821430",
     "wishes": 28
   },
-  "started": "2026-11-30T14:13:25",
+  "started": "2026-11-30T15:11:59",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2502,7 +2509,9 @@
       "VLBISkyModels.modify",
       "CausalDynamics.get_data_for_ppl",
       "Unitful.uconvertp",
-      "Multivectors.lift"
+      "Multivectors.lift",
+      "ProteinSecondaryStructures.ss_number",
+      "RelationshipMatrices.tune_grm"
     ],
     "games": [
       "Super Mario 64",
@@ -2825,7 +2834,10 @@
       "Alien: Isolation",
       "Left 4 Dead",
       "Super Smash Bros. Brawl",
-      "God of War III"
+      "God of War III",
+      "Centipede (video game)",
+      "Disco Elysium",
+      "Rock Band 3"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3485,14 +3497,19 @@
       "CellularPotts",
       "ParticleInCell",
       "ImageNoise",
-      "BlochSim"
+      "BlochSim",
+      "AsteroidThermoPhysicalModels",
+      "AcousticAnalogies",
+      "TcpInstruments"
     ],
     "vision": [
       "BasicVSRRunner",
       "HorizonRunner",
       "DemucsRunner",
-      "Qwen3EmbeddingRunner"
+      "Qwen3EmbeddingRunner",
+      "PPOCRRunner",
+      "UVDocRunner"
     ]
   },
-  "surprise_seen": 227
+  "surprise_seen": 229
 }

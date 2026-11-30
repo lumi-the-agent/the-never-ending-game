@@ -1,0 +1,37 @@
+{
+ "addressed": true,
+ "findings": [
+  {
+   "evidence": "The pot's foot is at about y=265 px and the nearest red blobs start at about y=290 px, with dark floor between them. No coals overlap or hide the pot's foot. movies/pitfire.jl puts the pot 0.14 m from the centre of a 0.22 m bed, so embers should be packed around it.",
+   "severity": "high",
+   "suggestion": "Pile embers up against and partly over the pot's lower wall, and let the bed light it from below (orange on the foot, soot above). Shoot lower and closer so the pot plainly sits in the bed.",
+   "what": "The picture doesn't show a pot in the coals. The split pot stands behind and above the ember patch on dark ground, with no embers around its base and no shadow under it. Next to the red patch it reads as floating, not set into the bed.",
+   "where": "site/img/into-the-embers.png, the centre pot"
+  },
+  {
+   "evidence": "bury_at is only ever set in movies/pitfire.jl (pf_column(0.0; bury_at = 0.0)), and that script also copies the near column onto the far side. The game's PitFire system uses the default solve, where nothing is buried.",
+   "severity": "high",
+   "suggestion": "Make burial a choice in the game (a pot gets set into the bed, or walked in along d(t)), and post a short film: the grey pot goes in, steam, the near face reddens, then it cracks, with a clock on screen.",
+   "what": "The caption claims things in time ('cold', 'heated by contact', 'split within three minutes') that a single still can't show, and the game doesn't do them. The plugin never buries a pot. Only the movie script swaps in a buried solve for pot 1, so the post presents a one-off film setup as something the island does.",
+   "where": "plugins/pitfire.jl:103 (pf_solve() with the defaults), movies/pitfire.jl:25-32"
+  },
+  {
+   "evidence": "The red blobs are flat, the same tone everywhere and without highlights. The ground round the pit is uniformly dark, and the pots on the left and right are lit only by the moon.",
+   "severity": "medium",
+   "suggestion": "Raise the emission strength of the bed's spheres (or add a small area light at the bed) so the coals light the pots and the hollow. Give the coals black crusts with glowing cracks, and give the sticks a bark texture and glowing ends.",
+   "what": "The embers don't glow. They read as flat red paint or blood splatter on a black floor, and nothing nearby (sand, sticks, pots) gets any light from them. The charred sticks are plain black cylinders. In this view the night pit looks worse than the island at its best.",
+   "where": "site/img/into-the-embers.png, ember bed and sticks"
+  }
+ ],
+ "fun": 2,
+ "fun_why": "A player can't bury a pot, feed the fire or walk one in; the picture is a single dim still of a pot that is already broken. There is nothing to try and nothing to watch again.",
+ "real": 4,
+ "real_change": "physics/pitfire.jl gains `bury_at` (from that time the outer face sees only the bed, F = 1, and gets h = 25 W/m\u00b2K convection from the bed temperature), a distance that can change over time, and a strength gain that defaults to 0, so it is off. The plugin's copies in plugins/ and live/plugins/ are the same as each other and still call pf_solve() with the defaults, so in the game no pot is ever buried. Only movies/pitfire.jl (bury=true) puts a buried column in for pot 1 with d = -0.15 and copies the near column onto the far side as well. The split is the existing pre-cut pair of half meshes, made visible at the solved crack time and tilted 0.3 rad. The embers are emissive spheres switched in four temperature steps. Burial, crack and glow are all chosen from the solve's numbers; nothing else moves, collides or reacts.",
+ "real_why": "The wall solve is honest 1D conduction with boiling water, Arrhenius firing and Timoshenko plate stress, but the contact heat is one typed h, the bed temperature is a feed schedule and the far side is a copy of the near side. The burial exists only in the movie's setup, for one pot.",
+ "summary": "The burial is a real, small change to the wall solver (when the pot is buried its outer face sees only the bed and takes 25 W/m\u00b2K of contact heat, and the cold pot cracks early), but the picture doesn't show it. A dark, murky still has a split pot standing behind a patch of flat red blobs, so no viewer can tell that the pot is in the coals, was cold, or that anything happened within three minutes.",
+ "superseded_by": "perfectionist-0229.json",
+ "surprise": 2,
+ "surprise_why": "This is the fourth post in a row from the same pit with the same pre-cut split pot. The only new things are one boundary condition and a different camera, and the picture looks like the earlier pit posts, only darker.",
+ "verdict": "needs_work",
+ "response": "s230: caption rewritten to say it is a solver trial the plugin does not do yet, and that the still does not show the pot in the coals. Ember glow and a buried pot in the plugin itself are the pit work still open (kiln.md); not re-rendered this session."
+}

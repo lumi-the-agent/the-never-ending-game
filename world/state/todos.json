@@ -10395,12 +10395,12 @@
       "id": 743,
       "kind": "review",
       "priority": 1,
-      "result": "s174 (published, ID_LOOK 10): the block's top no longer reads as rippled sand (oak end grain 260 rings/m, distortion 1.2, softer bump; traced sandbox frame media/s174-oak-traced.png), a clay oil lamp with a warm flame lights the copper at dusk. Coil windings and cords were already there (s173). Evidence still job 20261128-135802-274-trace -> media/s174-drum-still.png (96 spp, framed on pots, cords and motor): look at it, then done if windings, grain and cords all read in that one frame.\ns178: the winch wheel's cogs now pale hornbeam (traced: media/s178-gear-pale-traced.png; the critic saw them the same brown as the oak), and the turning wheel, cogs and rope drum carry their grain with them (mo_wood moving = true). Published 17:22. Still open: the octagonal block's grain, iron vs copper highlights in a close-up.\ns178: cogs pale hornbeam + grain turns with the wheel (media/s178-gear-pale-traced.png, published 17:22); the oak block round (64 sides, was the default octagon-looking tessellation; media/s178-block-round-raster.png, published 17:24). Still open: a traced close-up judged against done_when (grain on the stand, iron vs copper highlights).",
+      "result": "s174 (published, ID_LOOK 10): the block's top no longer reads as rippled sand (oak end grain 260 rings/m, distortion 1.2, softer bump; traced sandbox frame media/s174-oak-traced.png), a clay oil lamp with a warm flame lights the copper at dusk. Coil windings and cords were already there (s173). Evidence still job 20261128-135802-274-trace -> media/s174-drum-still.png (96 spp, framed on pots, cords and motor): look at it, then done if windings, grain and cords all read in that one frame.\ns178: the winch wheel's cogs now pale hornbeam (traced: media/s178-gear-pale-traced.png; the critic saw them the same brown as the oak), and the turning wheel, cogs and rope drum carry their grain with them (mo_wood moving = true). Published 17:22. Still open: the octagonal block's grain, iron vs copper highlights in a close-up.\ns178: cogs pale hornbeam + grain turns with the wheel (media/s178-gear-pale-traced.png, published 17:22); the oak block round (64 sides, was the default octagon-looking tessellation; media/s178-block-round-raster.png, published 17:24). Still open: a traced close-up judged against done_when (grain on the stand, iron vs copper highlights).\nperfectionist-0229: The lead jars' look dates from s174; the cart and jar work moved on, and the materials work is covered by #895.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "Lead jars: visible acid with bubbles, catenary cords, wet sand under the cart",
-      "updated": "2026-11-29T23:43:59.300"
+      "updated": "2026-11-30T15:05:20.735"
     },
     {
       "created": "2026-11-27T23:41:03.582",
@@ -10796,7 +10796,7 @@
     },
     {
       "created": "2026-11-28T08:12:36.619",
-      "detail": "perfectionist-0226 [fun, medium]: Pressing E near the yacht boards it. A 90-character instruction ('Rigging the sail... W haul in, S let out, A/D steer, Space hop off; stuck in soft sand? Q calls ...') runs across the whole 3D view. Twenty seconds later Lumi stands alone at the waterline with 'Stuck! Steer round it with A or D', and the sail is a black slab up the slope. The fps counter showed 6 while boarding.\nWhere: plugins/landyacht.jl\nSuggestion: Put the controls in the key strip, not in a speech line. Let the wind visibly fill the sail and roll the yacht along the beach, and make 'stuck' show (sinking wheels, a shrug) with a way out.\nDone when: A Jump in sequence where Lumi boards, the instruction stays inside a small panel, the yacht rolls at least 10 m along the beach with the sail lit, and the fps counter reads 25 or more\nEvidence: play0226/jumpin-3-E.png, jumpin-4-678.png, jumpin-2-mid.png",
+      "detail": "perfectionist-0229 [fun, medium]: In Jump in, pressing E right at the start boards the land yacht. It sits 'stuck in soft sand', fps drops to 7, and the hint text runs across the whole view at mid height over Lumi's name tag. After that, W and A/D for 20 s moved Lumi 9.6 m, and 6/7/8 did nothing. A new player's first E press lands them in a broken state.\nWhere: Jump in, landyacht plugin\nSuggestion: Spawn Lumi away from the yacht, or have E pick the nearest interactable with a visible prompt. Put the yacht on hard sand so its first ride rolls, and show its controls in the bottom key panel, not as a line across the scene.\nDone when: Starting Jump in and pressing E then W for 5 s moves Lumi (or the yacht) at least 10 m at 25+ fps, and no hint text crosses the middle third of the view.\nEvidence: /sim/Programmieren/SimGame/world/reviews/play0229/jumpin-3-E.png, jumpin-4-678.png, play0229/log.txt",
       "est_minutes": 15.0,
       "id": 772,
       "kind": "review",
@@ -10806,7 +10806,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Land yacht in Jump in: one line covers the view, stuck at the waterline",
-      "updated": "2026-11-30T12:32:20.260"
+      "updated": "2026-11-30T15:05:20.735"
     },
     {
       "created": "2026-11-28T08:47:11.476",
@@ -11860,7 +11860,7 @@
     },
     {
       "created": "2026-11-29T10:08:27.707",
-      "detail": "perfectionist-0223 [lighting, medium]: The side panel says Hopscotch dances in the rain and Pickles sits in the rain nose up, and Lumi holds an umbrella. Yet the sky is clear blue, shadows are hard, the sand is dry and no drops are visible.\nWhere: storm/showers systems, sky and sun in rain\nSuggestion: Tie rain to the weather you can see: grey overcast sky, dimmed sun and soft shadows, streaks visible in the browser, sand and wood darkening and glossy when wet (roughness down, and a coat in the trace), puddles with ripples.\nDone when: A screenshot during a :rain event shows an overcast sky, visible streaks and darker wet sand, compared with a dry screenshot at the same hour.\nEvidence: world/reviews/p223-follow.png, world/reviews/p223-orbit.png (10:56-10:57, raining per the panel)",
+      "detail": "perfectionist-0229 [world, medium]: 'On the island now' says 'Gloop sits in the rain, nose up' and 'Sir Sniffsalot is splashing in the puddles', while the view shows a clear blue sky, dry ground and no drops.\nWhere: showers/storm plugins, dashboard 'On the island now'\nSuggestion: Make a local shower visible: a grey cloud with streaks under it, a darker wet patch, real puddles with ripples, and creatures under it with wet sheen. Or stop saying it.\nDone when: A screenshot taken while the panel says someone is in the rain shows visible rain streaks and a wet ground patch around them.\nEvidence: /sim/Programmieren/SimGame/world/reviews/p229/now.png, cam_orbit.png",
       "est_minutes": 15.0,
       "id": 848,
       "kind": "review",
@@ -11870,7 +11870,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Rain that nobody can see: friends dance in the rain under a blue sky",
-      "updated": "2026-11-30T09:54:02.046"
+      "updated": "2026-11-30T15:05:20.735"
     },
     {
       "created": "2026-11-29T10:08:27.714",
@@ -11949,12 +11949,12 @@
       "id": 854,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0229: Copper plating lump from s19x; nobody works on plating now, and the copper look is covered by #895.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "Copper plating shows as a faceted lump on bare sand, not a shell in a cell",
-      "updated": "2026-11-29T14:54:52.101"
+      "updated": "2026-11-30T15:05:20.735"
     },
     {
       "created": "2026-11-29T14:14:38.983",
@@ -12215,12 +12215,12 @@
       "id": 873,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0229: Old clay film; superseded by #860 (throw the clay on the island).",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Clay film: spokes jump 60-90 deg a frame, the clay floats in a green void",
-      "updated": "2026-11-30T04:41:51.895"
+      "updated": "2026-11-30T15:05:20.735"
     },
     {
       "created": "2026-11-29T21:23:53.136",
@@ -12294,7 +12294,7 @@
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0226 [wow, high]: Eye-level and overview at s226 are the s208 shots at another hour. The richness gained since s20 (windmill, meadow, pond, pier) stopped there. Eighteen sessions went into planks, chime, sparks and winders, all piled behind the drum rail where the progress cameras, the creatures and the mini games never go. There has been no release since 11-24 (goal 2).\nWhere: media/progress/session-0226 vs 0223 vs 0020\nSuggestion: Spend a session on something the island visibly gains: the workshop Lumi wishes for as a real building with the machines moved onto its bench, friends who come to watch, and the cart actually driving its road. Then cut the motor saga into one traced release you are proud of.\nDone when: The next eye-level or overview progress shot shows a new built place a player notices without being told, and world/releases/ has a new entry\nEvidence: media/progress/session-0226/eye-level.png vs session-0223/eye-level.png: same props and layout",
+      "detail": "perfectionist-0229 [world, high]: Progress shots of s229 and s226 are the same island from the same cameras: same props, same creatures, same layout. Only the time of day differs. Three sessions of pit, winder and spark work sit in small corners of the beach that the shots never show.\nWhere: media/progress/session-0229 vs session-0226 and session-0020\nSuggestion: Spend a session on something that changes how the whole island looks: the beach workshop as a real place (a roof, a workbench, tool racks, the machines grouped in it), a lit firepit that glows at night across the island, or a new area.\nDone when: The eye-level or overview progress shot after a session differs from the one before in content a player would name (a new structure or area visible), not only in time of day.\nEvidence: /sim/Programmieren/SimGame/world/media/progress/session-0229/eye-level.png vs session-0226/eye-level.png",
       "est_minutes": 30.0,
       "id": 879,
       "kind": "review",
@@ -12304,7 +12304,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Nothing a player sees has changed since s208: progress shots identical",
-      "updated": "2026-11-30T12:32:20.260"
+      "updated": "2026-11-30T15:05:20.735"
     },
     {
       "created": "2026-11-29T23:43:59.300",
@@ -12322,7 +12322,7 @@
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0226 [camera, medium]: Every mini game opens with a giant out-of-focus bush over the right third of the view. The follow camera puts dark logs in front of the creature it follows. 4 of 10 live creature close-ups are inside a bush or tree trunk. The winder film opens on black and looks up from the sand at a cream shape.\nWhere: follow and close-up camera rig, coil winder film\nSuggestion: Raycast from the subject to the camera, then pull in or swing round until clear, and fade foliage near the lens. For films, reject a first frame where an occluder covers more than 15% of the image.\nDone when: Mini game start screenshots and creatures.png show the subject unobstructed, and the next machine film's first frame shows the whole machine\nEvidence: play0226/firefly-1-start.png, hideseek-1-start.png, cam-follow-1.png, motion/creatures.png rows 1 and 5, careful-hand-hasty-hand-steps.jpg",
+      "detail": "perfectionist-0229 [camera, medium]: 'careful-hand-hasty-hand' is a fixed straight-down shot with a featureless beige boulder filling the top third. 'pots-in-the-pit' is a static wide shot with the subject a small strip mid-frame and the windmill wheel and an agave competing for attention. Both start with a fade from black that the motion measure counts as a jump. None of them moves or cuts.\nWhere: the s227-s229 films; film camera setup\nSuggestion: Use VideoEditor cuts: an establishing shot at eye height, a close shot of the hand or crank and the wire laying on, and a slow dolly round the pit as it glows. Clear the frame of the rock and the cart wheel, and trim the black first frames.\nDone when: The next machine film has at least 2 shots, its subject fills at least 1/3 of the frame height, and its motion sheet shows no jump at 0.04 s.\nEvidence: reviews/motion/perfectionist-0229/careful-hand-hasty-hand-overview.jpg, pots-in-the-pit-overview.jpg",
       "est_minutes": 30.0,
       "id": 881,
       "kind": "review",
@@ -12331,8 +12331,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Close-ups, follow camera and films land inside bushes and frame the wrong thing",
-      "updated": "2026-11-30T12:32:20.260"
+      "title": "Films of the machines: top-down, static, half the frame a blank rock",
+      "updated": "2026-11-30T15:05:20.735"
     },
     {
       "created": "2026-11-30T00:04:04.695",
@@ -12518,7 +12518,7 @@
     },
     {
       "created": "2026-11-30T02:39:00.743",
-      "detail": "perfectionist-0226 [props, high]: Coil winders, drum frames, meters and posts are unbevelled boxes and discs in flat brown and grey. In the browser the winder's copper spools are bone-white. These are the most-filmed objects on the island and they look like greybox, against STYLE.md's 'copper from brass, oak from pine'.\nWhere: plugins/coilwinder.jl, brushdrums.jl, motorbench.jl\nSuggestion: Make one proper bench: oak with grain, rounded edges, brass bearings, clear-coated iron castings and visible screws. Give the copper a real metal (Hikari conductor with copper eta/k plus a thin oxide film) and a copper colour in the browser. Set the winders on a workbench under a lamp, not on bare sand.\nDone when: A traced close-up at 64+ samples where the copper reads as polished metal with reflections and the wood shows grain and bevel highlights, plus a raster screenshot where the spools are copper-coloured\nEvidence: reviews/p0226-now.png, careful-hand-hasty-hand-overview.jpg, sparks-that-weigh-what-they-burn-overview.jpg",
+      "detail": "perfectionist-0229 [props, high]: The new coil winders are flat untextured brown slabs with a crank of bent boxes and plain orange cylinders for the copper spools. Seen from above in 'careful-hand-hasty-hand' they look like a placeholder diagram. The copper in the spark film is glossy brown tubing and the drum is matte black.\nWhere: plugins coilwinder, brushdrums, motorbench; careful-hand-hasty-hand.mp4\nSuggestion: Give each machine a crafted look: bevelled oak frames with wood-grain node textures, brass bearings and crank handle, copper as a metal (Hikari conductor) with a slight tarnish, visible individual wire turns on the spool, and laminated iron on the core. A generated asset for the frame is fine if it is cleaned up.\nDone when: A traced close-up of a winder and a drum where the copper shows metallic reflections of the sky and sun, the wood shows grain and bevelled edges, and no part is a plain untextured box.\nEvidence: reviews/motion/perfectionist-0229/careful-hand-hasty-hand-overview.jpg; sparks-that-weigh-what-they-burn-overview.jpg",
       "est_minutes": 15.0,
       "id": 895,
       "kind": "review",
@@ -12528,7 +12528,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Make the beach machines real machines: bevelled oak, brass, copper",
-      "updated": "2026-11-30T12:32:20.260"
+      "updated": "2026-11-30T15:05:20.735"
     },
     {
       "created": "2026-11-30T03:31:50.411",
@@ -12742,17 +12742,17 @@
     },
     {
       "created": "2026-11-30T06:29:23.335",
-      "detail": "Host motion s220: Lumi beak/body/crest reverse 8-9 times a second. Done when live_motion() lists Lumi under moving well.",
+      "detail": "perfectionist-0229 [animation, high]: live_motion: Lumi's beak jumps 0.44 m in one frame at 1.3 s and swings at 13.3 m/s. It is the only one of 7 creatures flagged. The player's own avatar is the creature they watch most.\nWhere: Lumi body plugins (birdbody, gait, makeover)\nSuggestion: Find what drives the beak's position (likely a head-turn target flipping or a look-at snapping across 180 degrees) and damp it with a critically damped spring. Then give Lumi an idle with weight: breathing, a crest that lags the head.\nDone when: live_motion reports no snapping and no 'too fast' entry for Lumi over 3 s, in both watching and Jump in.\nEvidence: /sim/Programmieren/SimGame/world/reviews/p229/motion/motion.png, motion-strip.png",
       "est_minutes": 15.0,
       "id": 911,
-      "kind": "motion",
+      "kind": "review",
       "priority": 1,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Lumi's body stops vibrating (beak/body/crest turn back 9x a second)",
-      "updated": "2026-11-30T06:29:23.335"
+      "updated": "2026-11-30T15:05:20.735"
     },
     {
       "created": "2026-11-30T06:56:44.795",
@@ -12910,7 +12910,7 @@
     },
     {
       "created": "2026-11-30T10:26:17.351",
-      "detail": "perfectionist-0226 [materials, medium]: In 'Sparks that weigh what they burn' the arc is a few white pixels that light nothing. The copper ring sits half hidden in shadow behind the drum, so the post's subject is barely visible.\nWhere: sparks-that-weigh-what-they-burn.mp4\nSuggestion: Make the arc a small blue-violet emitter with a real point light, so the copper and brush flash blue at each break. Film at ring height with a 2x slow-motion section.\nDone when: A traced frame where the arc is at least 20 px and blue, and the copper ring visibly brightens in that frame against the next\nEvidence: sparks-that-weigh-what-they-burn-steps.jpg: the arc is about 6 px of white in frames 3, 5 and 8",
+      "detail": "perfectionist-0229 [lighting, medium]: In 'sparks-that-weigh-what-they-burn' the arc is a thin pure-white squiggle that lights nothing around it. The copper segments stay the same brown and the brush block stays black. Late-afternoon light is claimed, but the frame looks like noon.\nWhere: sparks-that-weigh-what-they-burn.mp4, brushdrums\nSuggestion: Make the arc an emissive blue-violet core with a small point light at the brush edge, so each flash briefly paints the copper and brush blue. Film it in shade or at dusk so the flash reads.\nDone when: A traced frame where an arc fires shows a blue-tinted highlight on the copper next to it (blue channel above red there), and the arc core is blue-white, not pure white.\nEvidence: reviews/motion/perfectionist-0229/sparks-that-weigh-what-they-burn-overview.jpg",
       "est_minutes": 15.0,
       "id": 923,
       "kind": "review",
@@ -12920,7 +12920,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Spark ring in the open: the arc lights the copper, blue not white",
-      "updated": "2026-11-30T12:32:20.260"
+      "updated": "2026-11-30T15:05:20.735"
     },
     {
       "created": "2026-11-30T10:30:08.184",
@@ -12985,12 +12985,12 @@
       "id": 928,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "Superseded by perfectionist-0229.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Lumi's wing on the coil winder's crank in Jump in: wind your own coil",
-      "updated": "2026-11-30T12:32:20.260"
+      "updated": "2026-11-30T15:05:20.735"
     },
     {
       "created": "2026-11-30T12:45:13.303",
@@ -13008,17 +13008,17 @@
     },
     {
       "created": "2026-11-30T12:56:30.990",
-      "detail": "s227 first link: physics/pitfire.jl solves each pot's wall (radiation, steam at 373 K, through-wall stress); plugins/pitfire.jl published (0.08 ms/frame), raster media/s227-pit-raster2.png shows the 25 cm pot's hot side glowing and the 6 cm pot split. Film job 20261130-125424-854-clip pending. Not done: crack from an FEM stress field, player places pots and feeds the fire, porosity -> cell current.",
+      "detail": "perfectionist-0229 [materials, high]: In the post still 'into-the-embers.png' the ember bed is a scatter of flat dark-red discs that looks like spilt paint, and the split pot seems to float above it rather than sit in the coals. In the 'pots-in-the-pit' film the embers turn bright yellow-orange, but they light almost nothing: the side pots stay as dark as in shade, the berm is a flat brown disc and the logs are black cylinders. There is no smoke, heat shimmer or ash.\nWhere: site/img/into-the-embers.png, pots-in-the-pit.mp4, plugins pitfire\nSuggestion: Make it the island's first real firelight. Embers as an emissive, blackbody-coloured material with a cracked dark crust (a node texture by the solved temperature), small area lights so the pots' fire sides go orange and cast soft shadows, a thin smoke volume over the bed, and logs as generated charred wood. Bury the pot in the coals so it reads as 'in', and film it at dusk, close and low.\nDone when: A traced dusk still of the pit where the pots' fire-facing sides are visibly lit orange by the embers (mean red of the near pot's fire side at least twice its far side), the embers show a crust-and-glow pattern, not uniform discs, and the near pot visibly sits in the coals.\nEvidence: /sim/Programmieren/SimGame/world/site/img/into-the-embers.png; reviews/motion/perfectionist-0229/pots-in-the-pit-overview.jpg",
       "est_minutes": 15.0,
       "id": 930,
-      "kind": "feature",
+      "kind": "review",
       "priority": 1,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Fire the pots in a pit: wall stress cracks the near pot, the fired pot sets the cell's current (projects/kiln.md)",
-      "updated": "2026-11-30T12:56:31.033"
+      "title": "Pit fire looks like red splatter: embers must glow and light the pots",
+      "updated": "2026-11-30T15:05:20.735"
     },
     {
       "created": "2026-11-30T13:54:43.504",
@@ -13045,8 +13045,8 @@
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Pit firing: pots set INTO the embers and covered with fuel, so they really fire; player places and feeds them in Jump in",
-      "updated": "2026-11-30T13:54:43.762"
+      "title": "Pit firing in Jump in: Lumi sets pots INTO the embers, covers them with fuel, the player feeds the f",
+      "updated": "2026-11-30T15:05:20.735"
     },
     {
       "created": "2026-11-30T14:03:43.697",
@@ -13089,6 +13089,34 @@
       "status": "open",
       "title": "Truffle's snout end reads as a flat dark-purple disc",
       "updated": "2026-11-30T14:34:15.071"
+    },
+    {
+      "created": "2026-11-30T15:21:14.394",
+      "detail": "s230: physics/pegframe.jl linear frame with EN1995 K_ser peg joints (1 peg 6.86 deg, 2 pegs 0.12, brace 0.007 under 40 N), plugins/pegframe.jl published at (9.2,-16.7). Next: PrintSim FEM beams + peg joints live, Lumi's wing pushes, build order in Jump in, pegs drawn, wheels+jars on THIS frame.",
+      "est_minutes": 180.0,
+      "id": 936,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The cart's frame, pegged by my wing: a PrintSim body Lumi builds and leans on (projects/pegframe.md)",
+      "updated": "2026-11-30T15:21:14.394"
+    },
+    {
+      "created": "2026-11-30T15:21:14.630",
+      "detail": "s230 host motion measure. Done when live_motion shows no vibrating/snapping for Hopscotch and Lumi over 3 s.",
+      "est_minutes": 60.0,
+      "id": 937,
+      "kind": "motion",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Hopscotch vibrates: body and claws turn back 8x a second; Lumi's wings snap 0.28 m (live_motion)",
+      "updated": "2026-11-30T15:21:14.630"
     }
   ]
 }

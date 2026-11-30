@@ -28,7 +28,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
 - [ ] Wheels, axle and a wooden frame on a plank track and in sand; the friends push it
   - [ ] The plank road on the dune: player lays planks in Jump in, friends push the empty cart (todo #755)
     - [ ] Lay the plank road yourself (planks.md; s222: knots unheard, splits heard; next: tap by wing, cart load)
-  - [ ] Shove it out of its own rut (projects/shove.md; s201: the piglet stands and shoves; next: a cart the friends' size)
+  - [ ] Peg the frame by wing (pegframe.md; s230: 1 peg racks 6.9 deg, brace 0.007; next: PrintSim body, wing builds)
   - [ ] Sand fences: the solved wind builds drifts the player shapes into the cart's ramp (projects/wind.md)
 - [ ] The cart: accumulator, motor and switch on the frame; it drives because the parts do, and stops when the charge runs out
   - [ ] The cart drives itself on a long cord (projects/cartcord.md; s180: pale thick cord, retake renders; next: drawn pots = real pots)
