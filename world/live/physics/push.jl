@@ -26,9 +26,9 @@ pu_box(lo, hi) = sampled_box(Vec3{Float64}(lo...), Vec3{Float64}(hi...))
 
 Cart box x in [0, 0.7]; the friend stands behind it (x < 0), chest at the back board, legs angled back.
 """
-function build_push(dev; mu = 0.45, m_friend = 60.0, hip = 80.0, knee = 60.0, m_cart = 23.1, fix_torso = false)
+function build_push(dev; mu = 0.45, m_friend = 60.0, hip = 80.0, knee = 60.0, m_cart = 23.1, fix_torso = false, ground_z = 0.0)
     b = ModelBuilder()
-    ground = add_mesh!(b, pu_box((-3.0, -1.0, -0.1), (3.0, 1.0, 0.0)); static = mu, kinetic = 0.8mu)
+    ground = add_mesh!(b, pu_box((-3.0, -1.0, ground_z - 0.1), (3.0, 1.0, ground_z)); static = mu, kinetic = 0.8mu)
     cart = add_body!(dev, b, pu_box((0.0, -0.2, 0.002), (0.7, 0.2, 0.35)); mass = m_cart, static = 0.02, kinetic = 0.02)
     # torso: 0.6 m long, its front end touching the back board at x = 0, at hip height 0.55 m
     torso = add_body!(dev, b, pu_box((-0.62, -0.12, 0.50), (-0.005, 0.12, 0.72)); mass = 0.7m_friend, static = 0.5, kinetic = 0.4, fixed = fix_torso)
@@ -93,9 +93,9 @@ end
 push_run(; kw...) = (r = push_test(; kw...); (; log = r.log, kw = Dict(kw)))
 
 "Which way does each command turn its joint? Torso held fixed, one motor at a time, `steps` at `rpm` for `seconds`: shin centre travel (x, z)."
-function motor_signs(; steps = 200, rpm = 6.0, seconds = 0.3, dt = 1e-3, dev = Mantle.Device())
+function motor_signs(; steps = 200, rpm = 6.0, seconds = 0.3, dt = 1e-3, ground_z = 0.0, dev = Mantle.Device())
     map(1:2) do which      # 1: left hip, 2: left knee
-        P = build_push(dev; fix_torso = true)
+        P = build_push(dev; fix_torso = true, ground_z)
         solver = BodySolver(dev, P.b); state = AffineState(dev, P.b); PS.prime!(solver, state)
         command!(solver, P.motors[which]; rpm, steps)
         s0 = body_motions(state, P.b)[P.legs[1].shin].p
@@ -107,3 +107,6 @@ function motor_signs(; steps = 200, rpm = 6.0, seconds = 0.3, dt = 1e-3, dev = M
         (; motor = which == 1 ? :hip : :knee, steps, dx_cm = 100d[1], dz_cm = 100d[3])
     end
 end
+
+"Worker entry: motor_signs with the ground dropped `ground_z` (hooves hang free), both signs of each motor."
+signs_run(; ground_z = -0.1, steps = 200) = (; plus = motor_signs(; ground_z, steps), minus = motor_signs(; ground_z, steps = -steps))

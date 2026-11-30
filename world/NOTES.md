@@ -2300,3 +2300,7 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
   so the post plays a cut-off file ("moov atom not found") for hours and the critic calls it redo. Render to media/,
   then copy into site/films/ when the job is done.
 - game_clip's first 2 frames (and the last) are black: a traced still taken as a 0.1 s clip is ALL black (s240). Take seconds >= 0.3 and pick a frame after the 3rd.
+
+## PrintSim gears (s241)
+- IPC gear mesh "freeze"/NaN is step size vs load, not the tooth geometry: gear_pair at dt 1e-3 freezes at once, 4e-4 NaNs at the 2nd tooth handover, 2e-4 runs clean (ratio 1.9995). Halve dt before blaming contact.
+- The raster preview of a game_clip film in my own session took >28 min for 160 frames (s241): queue the traced job early, preview in parallel.

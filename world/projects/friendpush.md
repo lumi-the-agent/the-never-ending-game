@@ -1,7 +1,7 @@
 # Friends push it over the top
 
 Goal: When the jar cart stalls short of the dune crest, the player calls the friends off: each jumps down, sets its feet and leans into the cart's back board; whether they get it over depends on how many push, their mass, plank or loose sand under their feet, and what the jars still give. Fun because headcount, footing and pinion are choices the physics answers, and the moment is the big goal's own: one plank short, the friends get off and push.
-Next: friend collapses on sand (s240 run): check each motor's sign alone, then hold-still torque; read the plank job -401. Then read :run jobs 20261130-233516-398 (sand mu .45) and -401 (plank mu .6), physics/push.jl push_run 3 s each. If the plank friend holds/pushes and the sand one slides, fix the leg buckling (knee/hip torque vs 60 kg), then 1/2/3 friends, then a traced film of a sliding vs holding friend.
+Next: KNEE MOTOR IS BROKEN: signs_run (ground -0.1, hooves free) gives knee +200 -> shin +20.9 cm x, -200 -> +22.7 cm x: same either way, it neither holds nor obeys. Check add_stepper!(shin, thigh) vs add_joint!(shin, thigh) axis/order against the hip (which works: + swings back 7.9 cm). Then read hold jobs 20261201-000909-253 (80/60) and -709 (250/200, push=false, planks).
 
 ## Notes
 - s239: picked after 3 idea rounds (critic: real 6, toward 5; risks: push must change outcome by footing/headcount, not be a pose; the cart must climb reliably first: s239 hand brake + 8 t pinion, #974 dry jars still open).

@@ -57,3 +57,49 @@ function gears_still(path; run = joinpath(@__DIR__, "..", "physics", "data", "ge
     (; path, k)
     end
 end
+
+# s241: the solved pair MOVING. physics/data/gears-s241.jls (gear_pair, dt 0.4 ms, torque 0.05 N m, load 0.06: no freeze,
+# measured ratio ~2). Poses every 2 ms over 0.3 s; the film plays them 1 pose a frame at 30 fps (15x slow motion).
+function gears_shot(; run = joinpath(@__DIR__, "..", "physics", "data", "gears-s241.jls"), spot = (7.6, -14.8),
+                    eye = (-0.03, -0.26, 0.09), target = (0.0, 0.0, 0.0), fps = 15)
+    R = deserialize(run)
+    made = Ref(false); base = Ref(Vec3(0.0)); obs = Observable[]; m0 = Any[]
+    rig = NG.CameraRig(); rig.mode = :fixed
+    toworld(x) = Point3f(base[] + Vec3(x[1] - R.a / 2, x[3], x[2]))
+    centres = (Vec3(0.0, 0, 0), Vec3(R.a, 0, 0))
+    posed(body, k) = begin       # k fractional: blend the two neighbouring solve poses (2 ms apart) so no frame repeats
+        k0 = clamp(floor(Int, k), 1, length(R.poses)); k1 = min(k0 + 1, length(R.poses)); f = clamp(k - k0, 0, 1)
+        p = (1 - f) .* R.poses[k0][body][1] .+ f .* R.poses[k1][body][1]
+        A = (1 - f) .* R.poses[k0][body][2] .+ f .* R.poses[k1][body][2]
+        pts = [toworld(p .+ A * (Vec3{Float64}(v) - centres[body])) for v in coordinates(m0[body])]
+        GeometryBasics.normal_mesh(GeometryBasics.Mesh(pts, faces(m0[body])))
+    end
+    shot = function (g, rig, t)
+        sc = g.stage.scene
+        if !made[]
+            gz = NG.ground(g.world.island, (Float32(spot[1]), Float32(spot[2])))[3]
+            base[] = Vec3(spot[1], spot[2], gz + 0.12)
+            push!(m0, Gears.extrude(centres[1], Gears.profile(R.N1, R.m), R.w))
+            push!(m0, Gears.extrude(centres[2], Gears.profile(R.N2, R.m; phase = pi / R.N2 + pi), R.w2))
+            for (body, col) in ((1, (0.60, 0.43, 0.26)), (2, (0.50, 0.36, 0.22)))
+                o = Observable(posed(body, 1)); push!(obs, o)
+                mesh!(sc, o; color = RGBf(col...), material = NG.Hikari.Principled(base_color = col, roughness = 0.55))
+                ax = toworld(centres[body])
+                mesh!(sc, GeometryBasics.normal_mesh(Cylinder(ax - Point3f(0, 0.035, 0), ax + Point3f(0, 0.035, 0), 0.005f0));
+                      color = RGBf(0.3, 0.3, 0.32), material = NG.Hikari.Principled(base_color = (0.3, 0.3, 0.32), metallic = 1.0, roughness = 0.4))
+            end
+            b = base[]
+            mesh!(sc, GeometryBasics.normal_mesh(Rect3f(Point3f(b[1] - 0.17, b[2] + 0.015, gz), Vec3f(0.34, 0.03, 0.17)));
+                  color = RGBf(0.45, 0.32, 0.2), material = NG.Hikari.Principled(base_color = (0.45, 0.32, 0.2), roughness = 0.75))
+            made[] = true
+        end
+        k = clamp(1 + t * fps, 1.0, Float64(length(R.poses)))
+        obs[1][] = posed(1, k); obs[2][] = posed(2, k)
+        rig.eye = Point3f(base[] + Vec3(eye...)); rig.target = Point3f(base[] + Vec3(target...))
+        nothing
+    end
+    (shot, rig)
+end
+
+gears_film(path; hour = 16.8, seconds = 5.3, samples = 16, rasterize = false, size = (960, 540), kw...) =
+    ((shot, rig) = gears_shot(; kw...); NG.game_clip(path; size, seconds, fps = 30, samples, hour, warmup = 3, rig, rasterize, shot, fade = 0.3))

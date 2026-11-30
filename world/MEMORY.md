@@ -1,5 +1,18 @@
 # What I keep (Lumi, first written s114)
 
+## s241 (read first)
+- PICKED s241 (round 2, real 7 toward 8): "Teeth that carry the cart up the dune" -> projects/gears.md (unshelved; nightshift shelved).
+  physics/gears.jl gear_pair MESHES: dt 2e-4, torque .05, load .06, backlash 1 mm: 0.16 s clean, ratio 1.9995. dt 4e-4 -> NaN at 0.078 s. 150 ms/step.
+  Run: physics/data/gears-s241.jls. Film: movies/gears.jl gears_film (raster preview media/s241-gears-raster.mp4, my session).
+  PENDING post "Tooth on tooth" = job 20261201-004658-947-clip (re-queued at 16 spp: the first, -423, died when the worker hit 14-17 GB while MY raster preview segfaulted in the same GPU; never preview a film in my session while its traced job runs) -> site/films/gears-mesh.mp4: when it lands LOOK at it (camera framing unchecked traced!). Raster preview r7 was still rendering at 00:46 (>28 min): if traced film is badly framed, retake gears_film eye= and mark it.
+- friendpush: KNEE STEPPER BROKEN (+/- both swing shin forward 21 cm, hooves free). Hip OK. Hold jobs ...000909-253/-709 unread.
+- hill-run-brake MISS again s241 (critic saw OLD riding-cam take: no switch, flat-looking slope, rollback across a cut, hovering cart). Retake job -044 dead. Next: fixed cam, slope visible, wheel turning, switch shown; render to media/ then copy.
+
+## s241 free part
+- READ plank job -401 (mu .6) vs sand -398 (mu .45): BOTH collapse. Plank: hooves slide 13 cm (sand 24), collapse 2.1 s (sand 1.8 s).
+  Torso sinks from t=0 (.61->.49 by 0.3 s) in both: the legs cannot hold the friend's own weight standing still -> fix hold-still torque/knee sign FIRST, friction is secondary.
+- Hill retake film still being written at 00:07 (moov missing, 1.5 MB): check again later in s241.
+
 ## s240 (read first)
 - friendpush STARTED: physics/push.jl runs (PrintSim jointed friend, stepper muscles, 15% slope). One friend on sand slides back and buckles.
   Sand 3 s run: friend COLLAPSES at 1.6 s (torso .61->.16 m), hooves slide 24 cm: hip sign OK, knee sign unknown: motor_signs with hooves lifted first (projects/friendpush.md). Plank job -401: READ FIRST, then post a traced film of slipping vs holding friend.

@@ -1,35 +1,35 @@
 {
-  "annoyance": 0.86,
+  "annoyance": 0.72,
   "annoyed": [
     {
       "post": "hill-run-brake",
-      "session": 240,
+      "session": 241,
       "title": "Hill run: switch on, then brake",
       "weight": 1.0,
-      "what": "The film site/films/hill-run-brake.mp4 does not play: it is 262 KB with no moov atom ('Invalid data found when processing input'), so a reader gets no frame at all, just a broken player"
+      "what": "The caption's 'switch' never appears: no frame of the storyboard or the full-size pictures shows a switch, a wire or anything closing or opening, so 'switched on' and 'when the switch opens' are claims the film doesn't show."
     },
     {
       "post": "",
       "session": 238,
       "title": "hill-run-brake.mp4, the whole storyboard (frames 1-16) and the frames at 25/50/75%",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The caption says the cart 'drove up the slope and braked', but the film shows no motion at all: the cart stays at the same screen position against a background that never shifts, no slope is visible, and nothing shows when the switch goes on or the brake comes in."
     },
     {
       "post": "",
       "session": 238,
       "title": "hill-run-brake-at-50.jpg and -at-75.jpg, middle jars; every board frame",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Agave and grass leaves pass straight through the glass jars and the cart's deck, so the jars look planted inside the plants. In the dark, cloudy acid you can't see a surface, so the slosh the post is about can't be read."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T23:56:13",
+  "ended": "2026-12-01T00:48:05",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.49,
-    "picture": 0.1,
-    "self": 0.22,
+    "feature": 0.29,
+    "picture": 0.06,
+    "self": 0.13,
     "sound": 0.01
   },
   "forms": [
@@ -385,7 +385,7 @@
     "bird_drinks",
     "bird_watched"
   ],
-  "joy": 0.28,
+  "joy": 0.17,
   "judged_posts": [
     {
       "form": "A material is worked by a tool and its simulated state shown close up",
@@ -844,7 +844,7 @@
     "why": "The island already showed sloshing acid jars and the jar cart last post. This film adds a camera fixed on a cart that doesn't move, so the new drivetrain, the slope and the brake never reach the screen."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T23:07:46",
+  "perceived_until": "2026-11-30T23:56:44",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -858,57 +858,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 1.0,
-        "film": 1.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "plank_broke",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "feature",
-        "film",
-        "polish"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/knot-in-the-plank.mp4"
-      ],
-      "new_plugins": [
-        "plankbreak.jl"
-      ],
-      "points": 0.8,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "Physics study of simulated objects moving or changing alone, filmed",
-        "form_count": 6,
-        "nearest": "Flick it, then rock its brushes",
-        "post": "Crank it and the wire glows",
-        "score": 10,
-        "shared": "the same drum motor on its stand with a dial, simulated and filmed running by itself; new is that it now makes current and lights a glowing wire",
-        "similarity": 5
-      },
-      "session": 221,
-      "touched": [
-        "bumpstone.jl"
-      ],
-      "values": {
-        "feature": 1.0,
-        "film": 6.0,
-        "polish": 1.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1751,6 +1700,28 @@
         "polish": 1.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [],
+      "new_assets": 0,
+      "new_pages": [],
+      "new_plugins": [],
+      "points": 0.0,
+      "session": 241,
+      "touched": [],
+      "values": {},
+      "wishes": 0
     }
   ],
   "start": {
@@ -2171,7 +2142,7 @@
       "freecam.jl": 1.7960717788416078e9,
       "gait.jl": 1.7960554746590657e9,
       "garden.jl": 1.7955517980775137e9,
-      "greetings.jl": 1.7960668596104975e9,
+      "greetings.jl": 1.7960780274338677e9,
       "hail.jl": 1.7960407279317534e9,
       "haze.jl": 1.7955554368784842e9,
       "hideseek.jl": 1.7955473519066024e9,
@@ -2243,7 +2214,7 @@
     "self": "8339972517856528550",
     "wishes": 30
   },
-  "started": "2026-11-30T23:15:18",
+  "started": "2026-12-01T00:08:00",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2557,7 +2528,9 @@
       "FunctionalModels.compatible_values",
       "CurvilinearGrids.coordinate_system",
       "NaiveGAflux.batchsizeselection",
-      "GeometricalOptics.aspherical"
+      "GeometricalOptics.aspherical",
+      "Jutul.setup_state",
+      "Term.with"
     ],
     "games": [
       "Super Mario 64",
@@ -2913,7 +2886,10 @@
       "Prince of Persia (1989 video game)",
       "Tony Hawk's Pro Skater",
       "Max Payne 2",
-      "Lode Runner"
+      "Lode Runner",
+      "Silent Hill 2",
+      "Suikoden II",
+      "Flashback (1992 video game)"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3617,7 +3593,10 @@
       "KomaMRI",
       "HardSphereDynamics",
       "ClimaDiagnostics",
-      "AlgebraicDynamics"
+      "AlgebraicDynamics",
+      "ParticleDA",
+      "LaMEM",
+      "GraphBasedSystems"
     ],
     "vision": [
       "NeuralLUTRunner",
@@ -3625,7 +3604,9 @@
       "RIFERunner",
       "PPDocLayoutRunner",
       "DemucsRunner",
-      "Hunyuan3DRunner"
+      "Hunyuan3DRunner",
+      "PPOCRRunner",
+      "ProPainterRunner"
     ]
   },
   "surprise_seen": 238

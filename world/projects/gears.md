@@ -1,6 +1,6 @@
 # Carve the pinion: tooth count is the dune
 Goal: the player carves the cart's wooden pinion and wheel gear (tooth count, grain direction); few pinion teeth crawl up the dune, many race on the flat and stall on the slope, a tooth cut across the grain snaps under the climb's torque. One number carved by hand decides whether the friends reach the top.
-Next: (s238 the choice is LIVE in hillrun.jl by ratio: P swaps 8/12/16 t on a 120 t spur, 16 stalls, 8 climbs) make the ratio come from contact: (1) the NaN at first contact with w2 = 1.3w (print per-step energy, steps 1-20); (2) gate ratio within 1 %, < 33 ms; (3) swap the cart's kinematic 120/N for the solved mesh; (4) Lumi's wing lifts the pinion off a peg on screen
+Next: (s241 the pair MESHES by contact: dt 0.2 ms, ratio 1.9995 over 0.16 s, no ratio typed) (1) why dt 0.4 ms goes NaN at the 2nd tooth handover (0.078 s) and whether 0.2 ms holds at cart torque; (2) speed: 150 ms/step on GPU is far from live, profile prime!/contact; (3) tooth root stress vs oak strength -> a tooth breaks off as its own body; (4) the solved mesh replaces hillrun's 120/N ratio.
 
 ## s211 (idea passed after 3 rounds: real 6, toward 8)
 physics/gears.jl: involute spur gears (20 deg, ISO 53 rack), extruded, PrintSim affine bodies on hinges, IPC contact, no ratio.
@@ -20,3 +20,8 @@ physics/gears.jl: involute spur gears (20 deg, ISO 53 rack), extruded, PrintSim 
 - Copper heats: R(T) for armature + field, I^2R in, 0.6 W/K out. A 16 t stall warms the armature 3.6 K in 14 s.
 - Measured at soc 0.75, 14 s W: 8 t 4.46 m / 12 t 1.69 m / 16 t 0 m (12.2 A). P swaps (brakes first; ~1 s to stop the roll-back).
 - Film job 20261130-214131-169-clip (movies/hillfilm.jl pinion_film) -> pending/pinion-swap.json.
+
+## s241 (idea passed round 2 as 'Teeth that carry the cart up the dune': real 7, toward 8)
+- The s211 freeze was step size/load: gear_pair(dt=4e-4, torque .05, load .06, backlash 1 mm) meshes, ratio ~2, NaN at 0.078 s
+  (pinion 0.52 rad: the next tooth pair coming in). dt=2e-4: 0.16 s clean, pinion 1.02 rad, wheel -0.503, ratio 1.9995. 150 ms/step.
+- Run saved physics/data/gears-s241.jls; movies/gears.jl gears_shot/gears_film plays it (poses blended, 15 poses per film s = 15x slow).
