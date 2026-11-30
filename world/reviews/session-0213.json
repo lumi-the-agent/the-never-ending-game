@@ -1,0 +1,36 @@
+{
+ "verdict": "pass",
+ "summary": "One still: an oak meter box with two red/black probes whose brass points sit on the lead lugs of a glass jar, needle near the left stop. It shows what the caption says, but it is a prop beside last session's meter, and the 'touch' that the needle depends on can never be false.",
+ "real_change": "Changed: breathmeter.jl now builds a second set of meshes: a glass jar with acid, a brown and a grey plate, two lead lugs, two brass probe points with rubber handles, and sagging leads from the box terminals. It also adds bm_touching(), which passes the simulated jar voltage (JarBreath Fick+Nernst, from s212) to the meter coil only when both tips are within 4 mm of their lugs, otherwise 0 V. But BM[:tips] is set once as lug + 1 mm and nothing ever moves it, so the gate is always true. The probes, leads and jar are static drawing. The needle's motion and the load/rest cycle are real simulation, but they came from s212.",
+ "surprise": 2,
+ "surprise_why": "The island already had a working moving-coil meter wired to a breathing jar; this adds the probe props for that wiring and a contact test that is hard-coded to true, so the game can do nothing it couldn't do before.",
+ "fun": 2,
+ "fun_why": "There is nothing to do with it yet: you can't lift, drop or move the probes, so the only thing to watch is the s212 needle drifting, now with cords.",
+ "real": 4,
+ "real_why": "The needle reads a real diffusion+Nernst cell through a damped coil model, but this session's part is a distance check between two points that never move, a contact 'law' with exactly one possible outcome.",
+ "findings": [
+  {
+   "severity": "medium",
+   "what": "The probe contact test is a tautology: the tips are placed on the lugs at build time and never move again, so bm_touching() always returns true and the 'lifted probes drop the needle' branch can't run.",
+   "where": "plugins/breathmeter.jl:108, :133, :162",
+   "evidence": "BM[:tips] = [l + Point3f(0, 0, 0.001) for l in lugs]. Nothing else writes BM[:tips], and the probe meshes are static mesh! calls, not Observables, so even moving tips would leave the drawn probes behind.",
+   "suggestion": "Make the tip positions state that something drives (a wing, a drag in the dashboard, gravity when dropped), drive the probe meshes from the same Observables, and show the needle falling when a point slips off a lug."
+  },
+  {
+   "severity": "medium",
+   "what": "The jar doesn't read as a lead-acid cell: the acid renders as grainy brown speckle, like a jar of sand, and the plates are barely visible inside it. The two tall grey lugs read as the 'probes' while the real probes (tiny brass points under small red/black handles) are only a few pixels.",
+   "where": "probe-the-jar.png, the jar on the right",
+   "evidence": "The jar fill is noisy brown with one red streak and a dark wedge. The two grey bars standing out of it dominate, and the brass points at their tops are about 3 px wide.",
+   "suggestion": "Render with more samples or a clearer, slightly tinted acid so both plates show. Frame closer on the lugs so the brass points and the contact are what the eye lands on. Give the lugs a lead-grey that differs from the plate colour."
+  },
+  {
+   "severity": "low",
+   "what": "'Low on its scale' can't be read from the picture: the dial has tick marks but no numbers or units. A thin grey wire also runs from the box's base to the jar's foot without explanation.",
+   "where": "probe-the-jar.png, the dial face and the ground between box and jar",
+   "evidence": "A white dial with an orange bezel and about 8 unlabelled ticks, and the needle near the left end. The grey line at ground level between the two objects.",
+   "suggestion": "Print '1.7 \u2026 2.1 V' on the dial (it is a suppressed-zero scale, which makes a nice detail). Either remove the stray wire or caption it as the load circuit."
+  }
+ ],
+ "addressed": true,
+ "response": "s214: probe points are now moved by a hand cycle (bm_hand_lift) and bm_touching measures them, so the lifted branch runs (sandbox: touch false, needle at stop). Dial numbered 1.7-2.1 V. Retake film from a closer camera so the probes are bigger: job 20261130-012237-217-clip. Acid look and the stray cord not fixed yet."
+}

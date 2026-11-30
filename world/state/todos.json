@@ -12431,6 +12431,62 @@
       "status": "open",
       "title": "Sundial retake: carved stone face, light studs, shadow filmed through a day",
       "updated": "2026-11-30T00:41:07.343"
+    },
+    {
+      "created": "2026-11-30T01:25:54.779",
+      "detail": "Host motion measure s214: Pinchy body/claw_l/claw_r turn back 9/s. Yaw is steady (sampled 3 s). gait.jl already sets Crabbit stride 6.5 and GAIT_MAX=16 rad/s caps phase (sin(phase) = 5/s), so find the 2x term: body_pose :run lift abs(sin), squash cos(2 phase), or the leg Step rotation with heading pi/2. Done when live_motion lists no vibrating creature two runs in a row.",
+      "est_minutes": 15.0,
+      "id": 889,
+      "kind": "fix",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Pinchy's body and claws shake 9 times a second while it sprints in tag",
+      "updated": "2026-11-30T01:25:54.779"
+    },
+    {
+      "created": "2026-11-30T01:25:55.014",
+      "detail": "breathmeter.jl: replace bm_hand_lift timer with the tip pose of Lumi's wing (or the player's in Jump in), contact by Raycore distance to the lug. Next of projects/jarbreath.md.",
+      "est_minutes": 15.0,
+      "id": 890,
+      "kind": "build",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The probe in Lumi's own wingtip",
+      "updated": "2026-11-30T01:25:55.014"
+    },
+    {
+      "created": "2026-11-30T01:25:55.030",
+      "detail": "s213 still: acid = brown grain. ThinDielectric acid suspected of the worker OOM (retraces died at 15 GB). Try Dielectric with a medium or a thin Principled transmission; one trace at 960x540 denoise=false, watch worker RSS.",
+      "est_minutes": 15.0,
+      "id": 891,
+      "kind": "fix",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Jar acid reads as clear liquid with a meniscus in traces",
+      "updated": "2026-11-30T01:25:55.030"
+    },
+    {
+      "created": "2026-11-30T01:52:19.141",
+      "detail": "Passed idea s214. Done when: a nonlinear B-H field solve takes the layout from placed parts; a reversed coil and an off-angle brush measurably fail and a right build spins a PrintSim armature; traced film shows both.",
+      "est_minutes": 15.0,
+      "id": 892,
+      "kind": "build",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "Put the cart's motor together and it turns (projects/motorbench.md)",
+      "updated": "2026-11-30T01:52:19.198"
     }
   ]
 }

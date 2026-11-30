@@ -2115,6 +2115,8 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
 - (s211) Build every picture's game through NG.with_scratch_game(root, size) do g, root_scene ... end (movies/gears.jl): a bare NG.Game stays in memory, a second one in the same session pushed it to 15.9 GB and the host killed it.
 
 ## Traced renders killed at 14 GB (s212, profiled)
+- s214 HOST NUMBERS: the host kills any process over 14 GB counted as RAM + GPU together. The probe films died at RAM 8.5-9.4 + GPU 4.7-5.6 GB. So it's not one leak: compile RAM (~8.5 GB, rss_GB in the Lava 'compiled from scratch' log) plus the scene on the GPU. Two levers: fewer kernels compiled per job (fewer material types) and less GPU (smaller film, fewer textures/meshes loaded; check what holds 5.5 GB). Measure both in the worker log before guessing.
+- s214: denoise=false is NOT enough for the breathmeter scene: clip 20261130-013528-559 (24 spp, denoise=false) also 'worker stopped twice' (exit 143), like s213's two retraces and clip 20261130-012237-217 (denoise on). The only trace of this spot that passed was before bm_round (72-gon) + acid ThinDielectric. Next test, one variable at a time: drop the acid mesh; then 16-gon rounds; watch rss_GB in the worker log as it compiles.
 - A traced still in a full game: load 2.5 GB, Game 2.9, Stage (548 plots) 6.0, screen 6.3, then Hikari's
   `gpu_aux_buffer_kernel!` (denoiser guides, `guides.jl` pixel_guides) compiles FROM SCRATCH: 36 s, 3.8 MB, peak 8.9 GB RAM
   (+5.5 GB GPU) -> host kill. It inlines every material type of the scene (guide_material, surface_alpha_dispatch),

@@ -46,6 +46,47 @@ function bm_bar(p, q, w, th)
     GeometryBasics.normal_mesh(GeometryBasics.Mesh(P, F))
 end
 
+"Many bars p=>q (w wide, th thick) as one mesh: the dial's numbers."
+function bm_bars(segs, w, th)
+    P = Point3f[]; F = GLTriangleFace[]
+    for (p, q) in segs
+        m = bm_bar(p, q, w, th); o = length(P)
+        append!(P, GeometryBasics.coordinates(m)); append!(F, [GLTriangleFace((f .+ o)...) for f in GeometryBasics.faces(m)])
+    end
+    GeometryBasics.normal_mesh(GeometryBasics.Mesh(P, F))
+end
+
+# seven-segment glyphs, segments a..g as (x0,z0,x1,z1) on a 1 x 2 cell
+const BM_SEG = Dict('a' => (0, 2, 1, 2), 'b' => (1, 2, 1, 1), 'c' => (1, 1, 1, 0), 'd' => (0, 0, 1, 0),
+                    'e' => (0, 0, 0, 1), 'f' => (0, 1, 0, 2), 'g' => (0, 1, 1, 1))
+const BM_GLYPH = Dict('0' => "abcdef", '1' => "bc", '2' => "abged", '7' => "abc", '8' => "abcdefg", '9' => "abcdfg")
+
+"Segments of the label s (like \"1.8\") centred at o on the dial card (x right, z up), cell width u."
+function bm_label(s, o, u)
+    segs = Pair{Point3f,Point3f}[]; x = -0.5f0 * u * (1.6f0 * (count(!=('.'), s)) - 0.6f0)
+    for ch in s
+        if ch == '.'
+            push!(segs, (o + Point3f(x - 0.2u, 0, 0)) => (o + Point3f(x - 0.05u, 0, 0))); continue
+        end
+        for sg in BM_GLYPH[ch]
+            (a, b, c, d) = BM_SEG[sg]
+            push!(segs, (o + Point3f(x + a * u, 0, b * u)) => (o + Point3f(x + c * u, 0, d * u)))
+        end
+        x += 1.6f0 * u
+    end
+    segs
+end
+
+"The probe i's brass point, handle and lead from its tip position."
+function bm_probe(i, tip, term)
+    back = tip + Point3f(-0.035, (i == 1 ? -1 : 1) * 0.01f0, 0.06)   # the handle leans back to the box
+    point = GeometryBasics.normal_mesh(bm_round(tip, tip + 0.3f0 * (back - tip), 0.0016f0))
+    handle = bm_tube([tip + f * (back - tip) for f in range(0.3f0, 1f0; length = 6)], 0.0045f0)
+    a = term + Point3f(0, 0, 0.012)
+    lead = bm_tube([a + f * (back - a) - Point3f(0, 0, 0.05f0 * 4f0 * f * (1 - f)) for f in range(0f0, 1f0; length = 24)], 0.0022f0)
+    point, handle, lead
+end
+
 # s213: the jar the probes test, beside the box; its lugs are where the probe tips must touch
 const BM_JAR = (dx = 0.24f0, r = 0.065f0, h = 0.17f0, acid = 0.13f0, gap = 0.018f0, pw = 0.085f0, ph = 0.10f0, lug = 0.045f0)
 const BM_TOUCH = 0.004f0      # m: a tip farther than this from its lug's top makes no contact
@@ -78,6 +119,11 @@ function bm_build!(game)
         mesh!(scene, bm_bar(f + r1 * d, f + r2 * d, iseven(k) ? 0.0022f0 : 0.0014f0, 0.0004f0); color = :black, material = ink,
               name = Symbol("breathmeter_tick", k))
     end
+    f0 = c + Point3f(0, -0.0145, 0)
+    labels = reduce(vcat, [let φ = deg2rad(135 - 90 * k / 8); bm_label(string(round(1.7 + 0.05k; digits = 1)), f0 + 0.039f0 * Point3f(cos(φ), 0, sin(φ)) - Point3f(0, 0, 0.0035), 0.0035f0) end
+                           for k in 0:2:8])
+    push!(labels, (f0 + Point3f(-0.004, 0, -0.03)) => (f0 + Point3f(-0.001, 0, -0.036)), (f0 + Point3f(-0.001, 0, -0.036)) => (f0 + Point3f(0.002, 0, -0.03)))  # V
+    mesh!(scene, bm_bars(labels, 0.0009f0, 0.0004f0); color = :black, material = ink, name = :breathmeter_numbers)
     BM[:c] = c
     BM[:needle] = Observable(bm_bar(c, c + Point3f(0, 0, 0.058), 0.0025f0, 0.001f0))
     mesh!(scene, BM[:needle]; color = RGBf(0.6, 0.08, 0.05), name = :breathmeter_needle,
@@ -105,17 +151,16 @@ function bm_build!(game)
         mesh!(scene, GeometryBasics.normal_mesh(bm_round(t, t + Point3f(0, 0, 0.012), 0.007f0)); color = RGBf(0.85, 0.65, 0.3),
               material = brass, name = Symbol("breathmeter_term", i))
     end
-    BM[:tips] = [l + Point3f(0, 0, 0.001) for l in lugs]   # where the points rest now (the hand comes next)
+    BM[:rest_tips] = [l + Point3f(0, 0, 0.001) for l in lugs]   # where a point sits when it is set down on its lug
+    BM[:tips] = copy(BM[:rest_tips]); BM[:terms] = terms
     rubber = ((0.55, 0.06, 0.04), (0.06, 0.06, 0.06))
+    BM[:probe] = [Observable(bm_probe(i, BM[:tips][i], terms[i])) for i in 1:2]
     for i in 1:2
-        tip = BM[:tips][i]; back = tip + Point3f(-0.035, (i == 1 ? -1 : 1) * 0.01f0, 0.06)   # the handle leans back to the box
-        mesh!(scene, GeometryBasics.normal_mesh(bm_round(tip, tip + 0.3f0 * (back - tip), 0.0016f0)); color = RGBf(0.85, 0.65, 0.3),
-              material = brass, name = Symbol("breathmeter_point", i))
-        mesh!(scene, bm_tube([tip + f * (back - tip) for f in range(0.3f0, 1f0; length = 6)], 0.0045f0); color = RGBf(rubber[i]...),
+        pr = BM[:probe][i]
+        mesh!(scene, lift(p -> p[1], pr); color = RGBf(0.85, 0.65, 0.3), material = brass, name = Symbol("breathmeter_point", i))
+        mesh!(scene, lift(p -> p[2], pr); color = RGBf(rubber[i]...),
               material = H.Principled(base_color = rubber[i], roughness = 0.5), name = Symbol("breathmeter_handle", i))
-        a = terms[i] + Point3f(0, 0, 0.012); b = back
-        sag = [a + f * (b - a) - Point3f(0, 0, 0.05f0 * 4f0 * f * (1 - f)) for f in range(0f0, 1f0; length = 24)]
-        mesh!(scene, bm_tube(sag, 0.0022f0); color = RGBf(rubber[i]...),
+        mesh!(scene, lift(p -> p[3], pr); color = RGBf(rubber[i]...),
               material = H.Principled(base_color = rubber[i], roughness = 0.55), name = Symbol("breathmeter_lead", i))
     end
     # the load's knife switch on the box top: blade down = the drum pulls 1.5 A, up = the jar rests
@@ -142,6 +187,14 @@ function NG.start!(::BreathMeter, game)
     bm_build!(game)
 end
 
+"Lumi's hand on the red probe: every 14 s it lifts it 3 cm for 4 s and sets it down again (eased, 0.6 s each way).
+The meter does not know: bm_touching measures the point's distance to the lug."
+function bm_hand_lift(t; period = 14.0, up = 8.0, hold = 4.0, ease = 0.6, height = 0.03f0)
+    τ = mod(t, period) - up
+    s = τ < 0 ? 0.0 : τ < ease ? τ / ease : τ < ease + hold ? 1.0 : τ < 2ease + hold ? 1 - (τ - ease - hold) / ease : 0.0
+    Float32(height * (3s^2 - 2s^3))
+end
+
 function NG.step!(::BreathMeter, game, dt)
     game.stage === nothing && return
     get(BM, :scene, nothing) === game.stage.scene || bm_build!(game)
@@ -159,6 +212,12 @@ function NG.step!(::BreathMeter, game, dt)
         end
     end
     BM[:V] = V
+    BM[:t] = get(BM, :t, 0.0) + dt
+    h = bm_hand_lift(BM[:t])                              # the hand's lift of the red probe, m
+    tip = BM[:rest_tips][1] + Point3f(-0.4f0 * h, 0, h)
+    if norm(tip - BM[:tips][1]) > 1f-5
+        BM[:tips][1] = tip; BM[:probe][1][] = bm_probe(1, tip, BM[:terms][1])
+    end
     Vm = bm_touching() ? V : 0.0                          # lifted probes: no circuit, the needle drops to its stop
     θ = Main.Meter.step!(BM[:mp], BM[:ms], Vm, dt)
     φ = deg2rad(135) - θ                                   # 0 rad at 1.7 V on the left, sweep pi/2 to the right
