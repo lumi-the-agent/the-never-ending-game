@@ -19,7 +19,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
 - [ ] An iron-cored wound stator (electromagnet): the motor gets strong enough for a wheel
   - [ ] Iron filings show the stator's field (projects/filings.md; s208: filings on the FEM field, leak below the poles; next: close the arch)
   - [ ] Put the motor together and it turns (motorbench.md; s219: seat a coil anywhere, solved live; next: held in the wing)
-- [ ] The motor run backwards: a windmill generator that lights a wire
+- [ ] The motor run backwards: a windmill generator that lights a wire (s220: cranked by hand, the wire glows)
   - [ ] The night's wind drives the morning cart (projects/windmill.md; s190: wheel, pinion, drum, jar drawn; next: a load draws the jar)
   - [ ] Land yacht: the cart sails on its own sail, axle dynamo charges the pots; sail it yourself (landyacht.md, #763)
 - [ ] Lead plates in acid that store what the windmill makes (Plante's accumulator: charge, fizz, discharge)

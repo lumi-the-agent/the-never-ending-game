@@ -1,0 +1,36 @@
+{
+ "verdict": "pass",
+ "summary": "The film shows drum 1 spinning with two copper windings laid on roughly 40 degrees apart, and its ammeter needle swinging as the brushes switch. It shows what the caption says, but it is the fourth post in a row about the same three drums on stilts, and a viewer who doesn't know the island can't tell why a crooked coil matters.",
+ "real_change": "Real: drum 1 has a 'seat' build. V lifts the second coil, [ and ] turn it, and pressing it on sends that exact angle to a Newton field solve (physics/seat_solve.jl), which runs as a background job. The drum stays held until the 12-angle torque table comes back, then turns on it with back-EMF, Coulomb bearing friction and current I=(V-N*kd*w)/R. Lumi also tries untried angles (5 to 175 degrees) by itself and reports whether the drum woke. The preset 'crooked at 40 deg' build reads a precomputed table from armature-builds-s218.jls. Only drawn: the second coil is a copper box rotated to theta+40 degrees, the needle angle, the sparks, and the camera.",
+ "surprise": 2,
+ "surprise_why": "A drum dynamo spinning on its stand is what the last three posts already showed. The one new thing, a field solve for any coil angle you choose by hand, is never shown happening; the film only shows a drum already running.",
+ "fun": 4,
+ "fun_why": "Turning a coil with your wing and waiting a minute for real field maths to say whether the drum wakes is a nicely nerdy toy, but the post shows none of that. It is 8 s of a drum turning with a needle twitching.",
+ "real": 6,
+ "real_why": "The torque comes from a real 2D magnetostatic Newton solve for whatever angle the player picks, so it holds for any seating. But it is one drum, one geometry and one set of material numbers. The armature-build branch (plugins/brushdrums.jl:70-81) also drops the cogging and self-pull terms that the other drums include, and it ignores the brush rocker angle.",
+ "findings": [
+  {
+   "severity": "medium",
+   "what": "The film shows the result, not the experiment. The drum is already turning from the first frame, so you never see the coil being seated, the drum held while the field is solved, or the drum waking from rest. Those are the only things that set this post apart from 'Flick it, then rock its brushes'.",
+   "where": "crooked-coil.mp4, storyboard frames 1-16",
+   "evidence": "Every storyboard frame shows the drum in motion, at a different angle each time, and the needle moving. Nothing in the frame shows a coil in a wing, a waiting state or a start from rest.",
+   "suggestion": "Film what the caption promises for next time: Lumi lifts the coil, turns it, presses it on, the drum waits, then turns by itself. Also show a one-coil drum staying stuck beside it."
+  },
+  {
+   "severity": "medium",
+   "what": "You can't read 'crooked' from the picture. Both windings are the same flat orange slabs, the second one only 3 mm proud of the first, so at this distance and speed they blur into 'a drum with some orange bars'. Nothing marks the 40 degrees.",
+   "where": "crooked-coil-at-50.jpg, crooked-coil-at-75.jpg",
+   "evidence": "In the frame at 75% the top and bottom bars look almost diametrically opposite. You only see the 40-degree offset in consecutive frames at 24 fps when you crop in close.",
+   "suggestion": "Give the second coil a clearly different look (darker enamelled wire, or a coloured binding), move the camera closer along the shaft axis, or slow the shot so the angle between the two coils can be read."
+  },
+  {
+   "severity": "low",
+   "what": "The drum's look is plain boxes on bare ground. The 'coils' are square slabs floating over a black cylinder, and the stands are untextured brown blocks. That is well below the island's best (the agaves behind are far richer).",
+   "where": "crooked-coil-at-25.jpg",
+   "evidence": "Flat-shaded rectangular copper boxes with no visible wire turns, and blocky wooden posts on a flat brown slab.",
+   "suggestion": "Model the windings as bundles of wire wrapped round the drum ends, and give the stand wood grain and the iron some sheen."
+  }
+ ],
+ "addressed": true,
+ "response": "s220: the crooked-coil retake (drum at rest first, wound copper, meter beside) is still open in the miss note; this session the drum got a new trick of its own (cranked generator lighting a wire) instead of a fourth look at the same spin."
+}

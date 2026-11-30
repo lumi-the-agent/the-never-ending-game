@@ -6,7 +6,7 @@ const NG = NeverendingGame
 const BDF_SPOT = (8.05f0, -15.35f0)
 
 function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, height = 540, fps = 24, seconds = 10.0,
-                         hour = 14.0, keep_radius = 5, build = 0, close = false, fade = 0.3)
+                         hour = 14.0, keep_radius = 5, build = 0, close = false, fade = 0.3, gen = false, crank_at = 1.0)
     ENV["MANTLE_COMPILE_TASKS"] = "1"
     s = BDF_SPOT
     G = Ref(0f0)
@@ -24,11 +24,23 @@ function brushdrums_clip(path; rasterize = false, samples = 24, width = 960, hei
         end
         isdefined(Main, :BRUSHDRUMS) && haskey(Main.BRUSHDRUMS, :t) && (Main.BRUSHDRUMS[:t] = 7.9)   # let go right as the film starts
         isdefined(Main, :BRUSHDRUMS) && (Main.BRUSHDRUMS[:arm_build] = build)   # s218: drum 1's second coil as the player put it
+        if gen && isdefined(Main, :BRUSHDRUMS)             # s220: drum 1 on the iron wire, at rest, crank let go at crank_at
+            B = Main.BRUSHDRUMS
+            B[:gen] = true; B[:film_crank] = true; B[:cranking] = false; B[:wireT] = 293.0; B[:wire_ok] = true
+            haskey(B, :state) && (B[:state][1] = (deg2rad(30), 0.0, 0.0))
+        end
     end
     shot = function (gm, rig, t)
         u = Float32(clamp(t / seconds, 0, 1)); u = u * u * (3 - 2u)
         gz = G[]
         rig.mode = :fixed
+        if gen                                                  # s220: the crank, drum 1 and its wire in front
+            isdefined(Main, :BRUSHDRUMS) && (Main.BRUSHDRUMS[:cranking] = t >= crank_at)
+            x = s[1] - 0.33f0
+            rig.eye = Point3f(x - 0.14f0 + 0.03f0u, s[2] - 0.36f0 + 0.04f0u, gz + 0.26f0)
+            rig.target = Point3f(x + 0.025f0, s[2] - 0.04f0, gz + 0.15f0)
+            return nothing
+        end
         if close                                                # s218: drum 1 alone, its two coils big in frame
             x = s[1] - 0.33f0
             rig.eye = Point3f(x - 0.16f0 + 0.04f0u, s[2] - 0.30f0, gz + 0.30f0)

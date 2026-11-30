@@ -2158,3 +2158,6 @@ own lines got switched off on its 2nd load (breathmeter s212 looked like "regist
 - s219: Plugins that cache "already built" plots in a module global (e.g. BD[:plots]) must also check the scene they were built in: the film worker reuses the plugin module across film games, so the second film's scene got NO drums (s218 crooked-coil film = only sand). Store BD[:scene] = game.stage.scene and rebuild when it differs.
 - s219: A plugin that polls for a file a :run job writes must never see it half written: the job writes `out * ".part"` and `mv`s it into place (physics/seat_solve.jl). A partial .jls gave EOFError in step!, and the game's `guarded` SWITCHES THE SYSTEM OFF on any step! error (filter!(g.systems)): its module and BD stay, BD[:t] just stops. Look for "<Plugin> failed in step!" in world/sandbox/log/events-*.jsonl. live_reload() does NOT bring it back unless the file changed.
 - s219: Jump in key card: set Main.LOCAL_KEYS[name] = game -> line or nothing (greetings.jl shows every answering line). Delete it in stop!.
+- (s220) UI tests: `KeyPress(key; duration = 8)` did NOT keep the key in `game.keys_down` for a plugin polling it (the
+  drum never turned); `KeyDown(key), Wait(8), KeyUp(key)` does. Key clashes in Jump in: G = fly, H = casting's mould
+  stamp anywhere on sand, C/V are verbs too; free ones near the drum rail: ' and ; (brushdrums s220).

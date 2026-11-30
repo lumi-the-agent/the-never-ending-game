@@ -12711,6 +12711,62 @@
       "status": "open",
       "title": "Turn the shaft by hand and the same motor lights a wire (passed idea s219)",
       "updated": "2026-11-30T05:53:15.750"
+    },
+    {
+      "created": "2026-11-30T06:29:23.047",
+      "detail": "Idea passed s219: 'Turn the shaft by hand and the same motor lights a wire'. Done when: at the rail ' swaps cell for wire, holding ; cranks, wire glows from the solved EMF; traced film posted.",
+      "est_minutes": 15.0,
+      "id": 909,
+      "kind": "feature",
+      "priority": 1,
+      "result": "s220: brushdrums.jl generator (EMF from solved kd(θ), CRC iron ρ(T), radiation+air cooling, melts 1811 K). tests/s220_crank.jl passes: 8 s of ; -> 1479 K, 1484 rpm, 0.41 A (tests/shots/s220-crank.png). Raster media/s220-crank-raster2.png. Published. Film site/img/crank-a-wire.mp4 pending (job 20261130-062513-273-clip).",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "done",
+      "title": "Crank drum 1 by hand and its iron wire glows (generator)",
+      "updated": "2026-11-30T06:29:23.310"
+    },
+    {
+      "created": "2026-11-30T06:29:23.318",
+      "detail": "Done when: a traced film shows Lumi's wingtip on the crank knob going round with it while the wire glows; a 1:12 gear between crank and drum so the crank turns ~2 rev/s while the drum does ~1500 rpm (torque x12 at the wing).",
+      "est_minutes": 15.0,
+      "id": 910,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Lumi's wing turns the drum crank, geared to hand speed",
+      "updated": "2026-11-30T06:29:23.318"
+    },
+    {
+      "created": "2026-11-30T06:29:23.335",
+      "detail": "Host motion s220: Lumi beak/body/crest reverse 8-9 times a second. Done when live_motion() lists Lumi under moving well.",
+      "est_minutes": 15.0,
+      "id": 911,
+      "kind": "motion",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Lumi's body stops vibrating (beak/body/crest turn back 9x a second)",
+      "updated": "2026-11-30T06:29:23.335"
+    },
+    {
+      "created": "2026-11-30T06:56:44.795",
+      "detail": "MethodError: Cannot `convert` an object of type GeometryBasics.Vec{3, Float64} to an object of type Float64\nThe function `convert` exists, but no method is defined for this combination of argument types.\n\nClosest candidates are:\n  convert(::Type{T}, !Matched::VectorizationBase.AbstractSIMD) where T<:Union{Bool, Float16, Float32, Float64, Int16, Int32, Int64, Int8, UInt16, UInt32, UInt64, UInt8, SIMDTypes.Bit}\n   @ VectorizationBase ~/.julia/packages/VectorizationBase/F4R96/src/base_defs.jl:201\n  convert(::Type{T}, !Matched::IntervalArithmetic.ExactReal) where T<:Real\n   @ IntervalArithmetic ~/.julia/packages/IntervalArithmetic/s1hSL/src/intervals/exact_literals.jl:143\n  convert(::Type{T}, !Matched::FastInterpolations.GridIdx) where T<:Number\n   @ FastInterpolations ~/.julia/packages/FastInterpolations/bU1MM/src/core/eval_ops.jl:127\n  ...\n\nStacktrace:\n  [1] setindex!(h::Dict{Int64, Float64}, v0::GeometryBasics.Vec{3, Float64}, key::Int64)\n    @ Base ./dict.jl:355\n  [2] setindex!(h::Dict{Int64, Float64}, v0::GeometryBasics.Vec{3, Float64}, key0::Int32)\n    @ Base ./dict.jl:351\n  [3] step!(::Main.Plugin_bumpstone.BumpStone, game::Game, dt::Float64)\n    @ Main.Plugin_bumpstone /sim/Programmieren/SimGame/world/plugins/bumpstone.jl:60\n  [4] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [5] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [6] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [7] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [8] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [9] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n [10] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [11] top-level scope\n    @ none:1\n [12] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [13] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [14] _start()\n    @ Base ./client.jl:550",
+      "est_minutes": 15.0,
+      "id": 912,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-30T06:57:22.875: plugin bumpstone loaded cleanly.\nHappened again at 2026-11-30T06:57:23.027.\nClosed at 2026-11-30T06:58:01.035: plugin bumpstone loaded cleanly.\nHappened again at 2026-11-30T06:58:01.190.\nClosed at 2026-11-30T06:58:24.586: plugin bumpstone loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:bumpstone.BumpStone failed in step! and was switched off",
+      "updated": "2026-11-30T06:58:24.586"
     }
   ]
 }

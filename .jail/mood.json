@@ -1,62 +1,48 @@
 {
-  "annoyance": 1.0,
+  "annoyance": 0.95,
   "annoyed": [
     {
       "post": "crooked-coil",
       "session": 219,
       "title": "A second coil, put on crooked",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "Caption says 'the second one put on crooked', but in no storyboard frame or full-size still can you tell which of the copper pieces is the second coil, or that any of them is crooked. All the copper slabs look like the same flat orange bars going round the drum."
     },
     {
       "post": "flick-and-rock",
       "session": 218,
       "title": "Flick it, then rock its brushes",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "Title and caption say the drums are flicked and 'let go together', but no hand, creature or lever appears in any frame of the storyboard; nothing releases anything, so every motion starts with no cause."
     },
     {
       "post": "a-clock-that-waits-for-its-shadow",
       "session": 218,
       "title": "A clock that waits for its shadow",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The post is about a shadow landing on the hour studs, and the caption itself admits that no shadow falls on the face. The picture shows nothing the title promises, so the studs placed by the 'shadow maths' cannot be checked."
     },
     {
       "post": "",
       "session": 218,
       "title": "flick-and-rock.mp4, all 16 storyboard frames",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The title and the action in the film disagree: nobody flicks a drum and no brushes are rocked. The film only shows the timed automatic release that has run every 8 s since s216."
     },
     {
       "post": "probe-the-jar",
       "session": 217,
       "title": "Two probes on a tired jar",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "Contact: the two leads leave the side of the wooden case at mid-height, while the two brass terminals on top of the meter have nothing connected. The wiring does not go where a meter's wiring would go."
-    },
-    {
-      "post": "one-coil-backwards",
-      "session": 216,
-      "title": "One coil wound backwards",
-      "weight": 0.216,
-      "what": "Nothing happens in 7 s: every storyboard frame shows the same two boxes from the same camera; no hand taps the cards, no drum turns, so the film is a still with flickering filings."
-    },
-    {
-      "post": "",
-      "session": 216,
-      "title": "one-coil-backwards, whole storyboard; at-50 and at-75 frames",
-      "weight": 0.216,
-      "what": "The caption's point (left pushes with 24 mNm, right with none) is not shown: both drums sit still, no number or motion appears, and the two filing patterns look almost the same to a viewer."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T06:13:48",
+  "ended": "2026-11-30T06:59:17",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.27,
-    "picture": 0.16,
+    "feature": 1.16,
+    "picture": 0.1,
     "self": 0.01,
     "sound": 0.01
   },
@@ -393,7 +379,7 @@
     "coil_trial",
     "coil_seated"
   ],
-  "joy": 0.21,
+  "joy": 0.43,
   "judged_posts": [
     {
       "form": "Debug still of a new ability Lumi is learning (climbing)",
@@ -847,13 +833,13 @@
     "similarity": 7
   },
   "last_surprise": {
-    "fun": 3,
+    "fun": 4,
     "score": 4.0,
-    "session": 218,
-    "why": "This is the fourth post in a row about the same drum-motor bench, and what it shows (one-coil drums stall, two-coil drum runs) is the same result as the s216/s217 setup with a different camera. The new interactive flick, rocker and coil cycling never appear on screen."
+    "session": 219,
+    "why": "A drum dynamo spinning on its stand is what the last three posts already showed. The one new thing, a field solve for any coil angle you choose by hand, is never shown happening; the film only shows a drum already running."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T05:28:29",
+  "perceived_until": "2026-11-30T06:14:19",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -867,38 +853,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 1.0,
-        "picture": 2.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "film",
-        "picture"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/films/shoulder-to-it.mp4",
-        "site/img/shoulder-to-it-c.png",
-        "site/img/shoulder-to-it-d.png"
-      ],
-      "new_plugins": [],
-      "points": 6.1,
-      "session": 200,
-      "touched": [],
-      "values": {
-        "film": 6.0,
-        "picture": 0.1
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1663,6 +1617,42 @@
         "post": 2.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.6166666666666667,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "feature",
+        "film",
+        "polish"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/crank-a-wire.mp4"
+      ],
+      "new_plugins": [
+        "bumpstone.jl"
+      ],
+      "points": 8.8,
+      "session": 220,
+      "touched": [
+        "brushdrums.jl"
+      ],
+      "values": {
+        "feature": 1.8,
+        "film": 6.0,
+        "polish": 1.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -2033,7 +2023,7 @@
       "boomerang.jl": 1.7957555002133827e9,
       "breathmeter.jl": 1.7959980670855722e9,
       "browsernight.jl": 1.7954000366191897e9,
-      "brushdrums.jl": 1.7960115373859289e9,
+      "brushdrums.jl": 1.7960152260488718e9,
       "builder.jl": 1.7960090019582493e9,
       "bumpcue.jl": 1.7955534233863404e9,
       "butterflies.jl": 1.7955211366525671e9,
@@ -2122,11 +2112,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 167,
+    "posts": 168,
     "self": "8271952318550364617",
     "wishes": 26
   },
-  "started": "2026-11-30T05:34:41",
+  "started": "2026-11-30T06:21:04",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2398,7 +2388,9 @@
       "ThreadPinningCore.with_pinthreads",
       "TrixiData.mesh_tandem_spheres_hex_p2",
       "HerbInterpret.make_interpreter",
-      "SequentialZfpCompression.SeqCompressor"
+      "SequentialZfpCompression.SeqCompressor",
+      "ActionModels.Turing.summarize",
+      "CVortex.redistribute_particles_on_grid"
     ],
     "games": [
       "Super Mario 64",
@@ -2691,7 +2683,10 @@
       "Iceborne",
       "Devil May Cry 3: Dante's Awakening",
       "Sensible World of Soccer",
-      "The Sims 3"
+      "The Sims 3",
+      "The Chronicles of Riddick: Escape from Butcher Bay",
+      "Wipeout (video game)",
+      "The Witcher 3: Wild Hunt"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3306,14 +3301,19 @@
       "ValkyrieRobot",
       "FLOWVPM",
       "BMesh",
-      "MetaImageFormat"
+      "MetaImageFormat",
+      "WaterWaves1D",
+      "Chamber",
+      "PGFPlots"
     ],
     "vision": [
       "PPOCRRunner",
       "SAM2Runner",
       "ZImageRunner",
-      "Hunyuan3DRunner"
+      "Hunyuan3DRunner",
+      "QwenImageEditRunner",
+      "DepthAnythingRunner"
     ]
   },
-  "surprise_seen": 218
+  "surprise_seen": 219
 }
