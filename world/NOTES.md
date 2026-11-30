@@ -2210,3 +2210,12 @@ own lines got switched off on its 2nd load (breathmeter s212 looked like "regist
 - Two copies of a plugin's parts in one scene: plot names must be unique (Makie errors "a plot named ... already").
 - windrod.jl: crank speed (1 vs 3 turns/s) and a 6 mm/turn traverse barely change the lay with the hand 2 cm below
   the core: the wire lags and smooths the guide. Variety must come from layers/slack/crossings.
+- (s227, 2nd time after coilwinder s226) Makie plot `name`s must be UNIQUE in a scene: a plugin that gives every plot
+  `name = :myplugin` dies on the 2nd plot ("a plot named ... is already in this scene"). Number them
+  (`pfn() = Symbol("pitfire_", n[] += 1)`) and drop by prefix (`startswith(string(name), "pitfire_")`).
+  Also `rotate!` is ambiguous in plugins (LinearAlgebra vs Makie): write `Makie.rotate!`. searchsortedlast needs a
+  Vector, not a Tuple. live_eval code runs as a function of `game`; systems are `game.systems[i].plugin/.system`.
+- (s227) pit firing physics in physics/pitfire.jl (1D wall columns, steam pinned at 373 K): reuse for kilns/hot pots.
+- (s227) A film's `setup` writes plugin state BEFORE the plugin's first build: a build that (re)sets that state
+  (coilwinder's `CW[:t] = rest`) silently undoes the film's start. Builds must keep state that is already set
+  (`get(D, :t, default)`). This froze the whole s226 winder film. Check a raster sheet of the FIRST seconds of every film.

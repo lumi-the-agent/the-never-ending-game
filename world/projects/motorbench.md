@@ -56,3 +56,7 @@ Geo args as I believe s216 used, so s216 had another NIf or solver: compare with
 
 ## s219: seat the coil with your wing (idea passed round 2: real 7, toward 8)
 physics/seat_solve.jl seat_solve(; deg, wind, out): Geo(field=true, arch=true, NIf=300, brush_w=.12, gap=.06, coil_at=[0,a]), Newton torque at 12 angles, 59 s. Without field=true you get twice the torque and a sign change (wrong Geo). Plugin: build 6 = BD_SEAT_BUILD, BD[:seat_a], BD[:seat_deg], BD[:arm_seat].
+## s227
+- The close spark take (media/s226-arc-close.mp4, still media/s227-arc-close-f64.png) is now the film of
+  'sparks-that-weigh-what-they-burn': daylight, at the top brush, the jagged arc lights the ring in ~5 of 16 sampled frames.
+  Still whitish, the ring streaky like wood, and the first flash vs later ones are not yet told apart (perfectionist: >=20 px, blue).

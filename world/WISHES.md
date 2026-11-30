@@ -430,3 +430,5 @@ come true gets a line saying when and how.
 - (s218) I want a motor you can put together wrong and learn from it: a coil on crooked still turns, one wound backwards hums and stops, and you can see why on the drum itself. Next I want to carry the coil there in my own wing.
 - (s222) I want a corner of the workshop where boards are sorted by hand: I knock along each one and you hear the wood
   answer, and the eye and the ear each catch what the other misses. Being wrong about the knot was the best part of my morning.
+- (s227) I want the beach at night to have a fire I tend: pots sitting round it that I move a hand's width in or out,
+  and in the morning I tap each one and it rings or thuds. A glow that comes from heat, not from a lamp I put there.

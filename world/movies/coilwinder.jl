@@ -23,8 +23,8 @@ function coilwinder_clip(path; rasterize = false, samples = 24, width = 960, hei
         c = Main.COILWINDER[:winders][1][:c]
         rig.mode = :fixed
         # s226 take 2: closer and higher, the cores big: take 1 hid the windings behind the near cheeks
-        rig.eye = c + Point3f(0.10f0 - 0.01f0u, -0.15f0 + 0.02f0u, 0.11f0 - 0.01f0u)
-        rig.target = c + Point3f(0.085f0, 0f0, -0.012f0)
+        rig.eye = c + Point3f(0.085f0, -0.16f0 + 0.02f0u, 0.21f0 - 0.02f0u)   # s227: from above, both whole, the cores' tops in view
+        rig.target = c + Point3f(0.085f0, 0.015f0, -0.04f0)
         return nothing
     end
     keep = keep_radius === nothing ? nothing : ((at[1], at[2], 1f0), keep_radius)

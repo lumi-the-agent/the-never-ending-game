@@ -139,7 +139,11 @@ function draw!(s::Hail, w)
     end
 end
 
-umbrella_top(me) = me.pos + Point3f(0, 0, UMB_TOP)
+"s227 (#921): held beside Lumi, in its right wing, not through its head: the pole stands 0.42 m to its side."
+function umbrella_top(me)
+    a = me.yaw + NG.species_of(me).heading - Float32(pi) / 2          # Lumi's right
+    return me.pos + Point3f(0.42f0 * cos(a), 0.42f0 * sin(a), UMB_TOP)
+end
 
 "Trunks, bushes and rocks round the spot as upright cylinders (x, y, radius, top)."
 function obstacles(w, c)

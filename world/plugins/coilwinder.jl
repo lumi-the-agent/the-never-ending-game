@@ -80,7 +80,7 @@ function cw_build!(game)
         haskey(p.attributes, :name) && startswith(string(p.attributes[:name][]), "coilw_") && delete!(sc, p)
     end
     CW[:winders] = [cw_build_one!(sc, w, f, dx) for (f, dx) in CW_WINDERS]
-    CW[:t] = CW_CYCLE[1] + 0.5; CW[:scene] = sc; CW[:v] = 3          # start at the wound rest: a still sees the coils
+    CW[:t] = get(CW, :t, CW_CYCLE[1] + 0.5); CW[:scene] = sc; CW[:v] = 3   # s227: keep a clock a film set (setup runs BEFORE this build; it reset t=0 to the wound rest, the s226 film froze)
     for W in CW[:winders]
         nf = length(W[:data].frames); cw_show!(W, nf, W[:data].ω * (nf - 1) / 30)
     end

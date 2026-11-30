@@ -8533,12 +8533,12 @@
       "id": 610,
       "kind": "feature",
       "priority": 1,
-      "result": "Partly: the CPU plate model in plugins/paperpage.jl has the centre-of-pressure moment and tumbles by itself (sandbox: tilt 29->94->68->153->18 deg over 1.5 s). The PrintSim sheet air.jl still needs it; left open as the sheet step.\nReopened: marked done by mistake. Its done_when (the PrintSim sheet swings twice) is not met; only the rigid page in paperpage.jl tumbles.",
+      "result": "Partly: the CPU plate model in plugins/paperpage.jl has the centre-of-pressure moment and tumbles by itself (sandbox: tilt 29->94->68->153->18 deg over 1.5 s). The PrintSim sheet air.jl still needs it; left open as the sheet step.\nReopened: marked done by mistake. Its done_when (the PrintSim sheet swings twice) is not met; only the rigid page in paperpage.jl tumbles.\nperfectionist-0226: Paper flutter has been stale for a long time and is not on any goal's path now",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Paper that flutters: a pitching moment in PrintSim's air drag",
-      "updated": "2026-11-26T22:58:34.418"
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-26T22:55:34.087",
@@ -8547,12 +8547,12 @@
       "id": 611,
       "kind": "fix",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0226: Goes with #610; PrintSim sheets are not used by anything on the island",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "PrintSim sheets: contact turns NaN at game step sizes, and 0.5 s per step",
-      "updated": "2026-11-26T22:55:34.087"
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-26T22:55:34.092",
@@ -10796,17 +10796,17 @@
     },
     {
       "created": "2026-11-28T08:12:36.619",
-      "detail": "s167 the yacht sails in Jump in (17 m on the solved flow) but the wheels stay still, Lumi stands, and it rolls off the sand onto grass past a pine. Done when: a traced chase film (540x960, 8 s) of the yacht rolling on sand with turning wheels, ruts behind it (sandfield), Lumi seated, no prop covering it; then post it.",
+      "detail": "perfectionist-0226 [fun, medium]: Pressing E near the yacht boards it. A 90-character instruction ('Rigging the sail... W haul in, S let out, A/D steer, Space hop off; stuck in soft sand? Q calls ...') runs across the whole 3D view. Twenty seconds later Lumi stands alone at the waterline with 'Stuck! Steer round it with A or D', and the sail is a black slab up the slope. The fps counter showed 6 while boarding.\nWhere: plugins/landyacht.jl\nSuggestion: Put the controls in the key strip, not in a speech line. Let the wind visibly fill the sail and roll the yacht along the beach, and make 'stuck' show (sinking wheels, a shrug) with a way out.\nDone when: A Jump in sequence where Lumi boards, the instruction stays inside a small panel, the yacht rolls at least 10 m along the beach with the sail lit, and the fps counter reads 25 or more\nEvidence: play0226/jumpin-3-E.png, jumpin-4-678.png, jumpin-2-mid.png",
       "est_minutes": 15.0,
       "id": 772,
-      "kind": "feature",
-      "priority": 1,
+      "kind": "review",
+      "priority": 2,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "The sailing yacht looks the part: wheels spin by distance rolled, Lumi sits holding the sheet, ruts in the sand, friends aboard",
-      "updated": "2026-11-28T08:12:36.619"
+      "title": "Land yacht in Jump in: one line covers the view, stuck at the waterline",
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-28T08:47:11.476",
@@ -11459,12 +11459,12 @@
       "id": 819,
       "kind": "feature",
       "priority": 1,
-      "result": "s186 ROTOR DONE, GENERATOR NOT YET: plugins/windmill.jl published (post mill by the pots at (5.0,-12.9); J 92 kg m2 / 108 kg summed from drawn oak+canvas parts; Q = CCBlade torque at WIND[:ms](t, 4 m; hub x,y) - neck bearing 7.7 N m; K reefs; 0.22 ms/frame). Sim at 4.6 m/s: settles 8.6 rpm on the slow branch, fast branch (~57 rpm) above a hump. Evidence: media/s186-mill-traced2.png (path traced), media/s186-mill-boards2.png; film job 20261128-233933-080-clip -> pending post sails-by-the-pots. Open: cog wheel + pinion into motor.jl as generator so its k^2 load brakes the rotor into the jar.\ns187: dynamo COUPLED and published. physics/mill.jl Mill.Dynamo (EMF ke 0.052 x G Omega, coil R(T), fan-cooled coil temperature by a rotating-cylinder Nu, cutout) + plugins/windmill.jl: G near the mill cycles pinion out/6/10/16 (default 6:1 meshed), Plante.form every 2 s of island time at the dynamo's mean EMF on plates pre-formed by six hourly swaps (246.6 mAh), cell floor 2.05 V. Sandbox: pushed over the hump to 80 rpm the mill holds 85.5 rpm at 3.8 m/s, EMF 2.78 V vs full jar 2.76 V -> 7 mA; 0.14 ms/frame median (0.27 p95). Steady states (projects/windmill.md s187): dynamo takes 1-6 W of the sails' 90-250 W; reefing makes a light mill FASTER; G16 gale hot spot ~102 C. OPEN: discharge in plante.jl (the jar is full, so the mill's current fizzes), the G key not yet played through Jump in, pinion + cog wheel not drawn.",
+      "result": "s186 ROTOR DONE, GENERATOR NOT YET: plugins/windmill.jl published (post mill by the pots at (5.0,-12.9); J 92 kg m2 / 108 kg summed from drawn oak+canvas parts; Q = CCBlade torque at WIND[:ms](t, 4 m; hub x,y) - neck bearing 7.7 N m; K reefs; 0.22 ms/frame). Sim at 4.6 m/s: settles 8.6 rpm on the slow branch, fast branch (~57 rpm) above a hump. Evidence: media/s186-mill-traced2.png (path traced), media/s186-mill-boards2.png; film job 20261128-233933-080-clip -> pending post sails-by-the-pots. Open: cog wheel + pinion into motor.jl as generator so its k^2 load brakes the rotor into the jar.\ns187: dynamo COUPLED and published. physics/mill.jl Mill.Dynamo (EMF ke 0.052 x G Omega, coil R(T), fan-cooled coil temperature by a rotating-cylinder Nu, cutout) + plugins/windmill.jl: G near the mill cycles pinion out/6/10/16 (default 6:1 meshed), Plante.form every 2 s of island time at the dynamo's mean EMF on plates pre-formed by six hourly swaps (246.6 mAh), cell floor 2.05 V. Sandbox: pushed over the hump to 80 rpm the mill holds 85.5 rpm at 3.8 m/s, EMF 2.78 V vs full jar 2.76 V -> 7 mA; 0.14 ms/frame median (0.27 p95). Steady states (projects/windmill.md s187): dynamo takes 1-6 W of the sails' 90-250 W; reefing makes a light mill FASTER; G16 gale hot spot ~102 C. OPEN: discharge in plante.jl (the jar is full, so the mill's current fizzes), the G key not yet played through Jump in, pinion + cog wheel not drawn.\nperfectionist-0226: The rotor is done (s186); the generator half is the same as #815",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "The mill's rotor by blade element momentum (CCBlade.jl) in the same gust field, braked by the generator into the jar",
-      "updated": "2026-11-29T00:27:08.406"
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-28T23:34:23.201",
@@ -11669,12 +11669,12 @@
       "id": 834,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "Superseded by perfectionist-0226.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Friends 'on the bench' stand beside it; sit them on it",
-      "updated": "2026-11-30T07:26:16.253"
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-29T03:36:19.288",
@@ -12042,7 +12042,7 @@
     },
     {
       "created": "2026-11-29T17:30:55.974",
-      "detail": "perfectionist-0223 [performance, high]: This review: live_path_tracing(true), and 15 s later both the screenshot and the status call fail with ECONNRESET. The sandbox restarts and is back about 90 s later. The dashboard's 'Path tracing' button is still a crash button.\nWhere: dashboard 'Path tracing' button / RayMakie live screen\nSuggestion: Compile the trace path ahead (precompile workload or warm it in the worker) or run the first samples asynchronously so the watchdog never sees a stalled frame. Raise the watchdog's limit while tracing compiles.\nDone when: live_path_tracing(true), then a screenshot 15 s later shows a traced image, and live_status still answers 60 s later.\nEvidence: bt_julia_eval in this review: (true, ArgumentError invalid JSON, IOError ECONNRESET, 88 s)",
+      "detail": "perfectionist-0226 [performance, high]: Pressing 'Path tracing' kills the game: the socket was gone within 12 s, and the log ends while Lava compiles Hikari kernels at RSS 8.33 GB against the 10 GB budget. During ordinary play the fps counter fell to 15 (Hide and seek start), 12 (Berry race start) and 6 (boarding the yacht with E).\nWhere: .jail/logs/sandbox.log; mini game start; landyacht.jl\nSuggestion: Find what the 8 GB is before tracing starts (#905), and compile the trace kernels in a separate process or cache them. Profile the mini game start and yacht boarding (plot creation, compiling on first use) and do that work once at load.\nDone when: live_path_tracing(true) for 60 s leaves live_status answering and a traced screenshot, and the fps counter stays at 25 or more in screenshots taken at each mini game's start and while boarding the yacht\nEvidence: live_path_tracing(true) -> ECONNRESET; play0226/hideseek-1-start.png (15 fps), berry-1-start.png (12 fps), jumpin-3-E.png (6 fps)",
       "est_minutes": 60.0,
       "id": 861,
       "kind": "review",
@@ -12051,8 +12051,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Live path tracing still gets the sandbox killed within 10 s",
-      "updated": "2026-11-30T09:54:02.046"
+      "title": "Live path tracing kills the sandbox; play drops to 6-15 fps",
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-29T17:30:56.202",
@@ -12285,16 +12285,16 @@
       "id": 878,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0226: Folded into #910 (wing on the drum crank) and #928 (the winder crank): the visible-verb ask lives there",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Crank the drum and SEE the wire glow: the verb ends in a number off screen",
-      "updated": "2026-11-30T07:26:16.253"
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0223 [world, high]: session-0223 and session-0220 eye-level and overview differ only in the time of day (10:54 vs 17:40) and where the creatures happen to be. Fifteen sessions of physics are invisible from the island's two main views.\nWhere: world/media/progress/session-0223 vs session-0220\nSuggestion: Make one built thing big and visible from the meadow: the cart actually driving its plank road across the visible beach face, or the chime on a tall driftwood post on the hill. The island should show what Lumi builds.\nDone when: The next progress eye-level or overview shot shows a new machine or structure that was not there at s208, identifiable without a caption.\nEvidence: world/media/progress/session-0223/eye-level.png, overview.png",
+      "detail": "perfectionist-0226 [wow, high]: Eye-level and overview at s226 are the s208 shots at another hour. The richness gained since s20 (windmill, meadow, pond, pier) stopped there. Eighteen sessions went into planks, chime, sparks and winders, all piled behind the drum rail where the progress cameras, the creatures and the mini games never go. There has been no release since 11-24 (goal 2).\nWhere: media/progress/session-0226 vs 0223 vs 0020\nSuggestion: Spend a session on something the island visibly gains: the workshop Lumi wishes for as a real building with the machines moved onto its bench, friends who come to watch, and the cart actually driving its road. Then cut the motor saga into one traced release you are proud of.\nDone when: The next eye-level or overview progress shot shows a new built place a player notices without being told, and world/releases/ has a new entry\nEvidence: media/progress/session-0226/eye-level.png vs session-0223/eye-level.png: same props and layout",
       "est_minutes": 30.0,
       "id": 879,
       "kind": "review",
@@ -12304,7 +12304,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Nothing a player sees has changed since s208: progress shots identical",
-      "updated": "2026-11-30T09:54:02.046"
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-29T23:43:59.300",
@@ -12322,7 +12322,7 @@
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0223 [camera, medium]: The follow camera stands behind the windmill's tower, which covers the left half of the frame. In the motion run the camera moves into a bush and shows nothing but green leaf for 18 of 24 frames.\nWhere: follow camera, live_motion close-ups\nSuggestion: Ray-cast from target to eye against props and foliage and pull the eye in front of the first hit, or swing it around to a clear side. Let the camera prefer the side where the subject's face is lit.\nDone when: Ten follow screenshots 5 s apart and one live_motion strip show the subject unobstructed in every frame.\nEvidence: world/reviews/p223-follow.png, world/reviews/motion/p223/motion-strip.png",
+      "detail": "perfectionist-0226 [camera, medium]: Every mini game opens with a giant out-of-focus bush over the right third of the view. The follow camera puts dark logs in front of the creature it follows. 4 of 10 live creature close-ups are inside a bush or tree trunk. The winder film opens on black and looks up from the sand at a cream shape.\nWhere: follow and close-up camera rig, coil winder film\nSuggestion: Raycast from the subject to the camera, then pull in or swing round until clear, and fade foliage near the lens. For films, reject a first frame where an occluder covers more than 15% of the image.\nDone when: Mini game start screenshots and creatures.png show the subject unobstructed, and the next machine film's first frame shows the whole machine\nEvidence: play0226/firefly-1-start.png, hideseek-1-start.png, cam-follow-1.png, motion/creatures.png rows 1 and 5, careful-hand-hasty-hand-steps.jpg",
       "est_minutes": 30.0,
       "id": 881,
       "kind": "review",
@@ -12331,8 +12331,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Close-ups and films land inside bushes and frame the wrong thing",
-      "updated": "2026-11-30T09:54:02.046"
+      "title": "Close-ups, follow camera and films land inside bushes and frame the wrong thing",
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-30T00:04:04.695",
@@ -12439,12 +12439,12 @@
       "id": 889,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "Superseded by perfectionist-0226.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Gloop and Wibbles vibrate; Wibbles' orange ovals hide its face",
-      "updated": "2026-11-30T07:26:16.253"
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-30T01:25:55.014",
@@ -12518,7 +12518,7 @@
     },
     {
       "created": "2026-11-30T02:39:00.743",
-      "detail": "perfectionist-0220 [props, high]: The three motors are a black cylinder each, orange rectangular blocks for coils, square brown posts and a cream dial, on a flat brown slab on sand. It reads as programmer art next to the soft island and the generated mill.\nWhere: motor/drum rail by the sundial\nSuggestion: Laminated iron drums with visible plates and a metallic Hikari conductor, copper windings as a coil sweep (wire turns, not a box) with coated copper, a brass commutator and carbon brushes, an oak bench with grain, and a dial with a glass face (thin dielectric). Light them with a workshop lamp at dusk.\nDone when: A traced still of the rail at 64+ samples shows readable copper turns, metallic iron and a glass dial face; no part is a plain box or a plain cylinder.\nEvidence: reviews/p220/flick-and-rock-last.png, reviews/p220/crooked-tile.png",
+      "detail": "perfectionist-0226 [props, high]: Coil winders, drum frames, meters and posts are unbevelled boxes and discs in flat brown and grey. In the browser the winder's copper spools are bone-white. These are the most-filmed objects on the island and they look like greybox, against STYLE.md's 'copper from brass, oak from pine'.\nWhere: plugins/coilwinder.jl, brushdrums.jl, motorbench.jl\nSuggestion: Make one proper bench: oak with grain, rounded edges, brass bearings, clear-coated iron castings and visible screws. Give the copper a real metal (Hikari conductor with copper eta/k plus a thin oxide film) and a copper colour in the browser. Set the winders on a workbench under a lamp, not on bare sand.\nDone when: A traced close-up at 64+ samples where the copper reads as polished metal with reflections and the wood shows grain and bevel highlights, plus a raster screenshot where the spools are copper-coloured\nEvidence: reviews/p0226-now.png, careful-hand-hasty-hand-overview.jpg, sparks-that-weigh-what-they-burn-overview.jpg",
       "est_minutes": 15.0,
       "id": 895,
       "kind": "review",
@@ -12527,8 +12527,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Drum rail is black cylinders, box coils and brown posts: make real machines",
-      "updated": "2026-11-30T07:26:16.253"
+      "title": "Make the beach machines real machines: bevelled oak, brass, copper",
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-30T03:31:50.411",
@@ -12859,12 +12859,12 @@
       "id": 919,
       "kind": "review",
       "priority": 1,
-      "result": "s223: physics in and published (brushdrums.jl; live log ~1.1 mJ at the start, 0.02-0.3 mJ running; 0.3 ms/frame). Traced still media/s223-spark-still.png shows NO arc (fps 1 -> dt 1 s); film not made yet.",
+      "result": "s223: physics in and published (brushdrums.jl; live log ~1.1 mJ at the start, 0.02-0.3 mJ running; 0.3 ms/frame). Traced still media/s223-spark-still.png shows NO arc (fps 1 -> dt 1 s); film not made yet.\nperfectionist-0226: The sparks post now has a traced film with the arc on the ring; that it is small and white goes under #923",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "done",
       "title": "A spark post without a spark: film the drum's start at dusk, whole and lit",
-      "updated": "2026-11-30T09:54:02.046"
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-30T09:33:50.830",
@@ -12882,7 +12882,7 @@
     },
     {
       "created": "2026-11-30T09:54:02.046",
-      "detail": "perfectionist-0223 [creatures, high]: In the rain Lumi holds a red umbrella: a flat red disc on a black rod. The rod runs vertically through Lumi's beak and eyes instead of sitting in a wing. Lumi stands with both wings held stiffly sideways, a T-pose, and does not move them.\nWhere: Lumi's rain outfit / umbrella (outfits.jl?), live game during rain\nSuggestion: The pole goes into one wing tip held near the chest, offset from the head. The canopy gets ribs and a sag, and is translucent in the trace (light through red fabric is exactly what Hikari can show). The free wing gets an idle fidget, and Lumi tilts the umbrella into the wind it already knows from WIND.\nDone when: A live_motion strip during rain shows the pole beside Lumi's head held by a wing, the face unobstructed in all 24 frames, and the wings not frozen in one pose.\nEvidence: world/reviews/motion/p223/motion-strip.png (first 7 frames), world/reviews/motion/p223/creatures.png (top-left)",
+      "detail": "perfectionist-0226 [creatures, high]: In the close-ups Marshmallow's red umbrella pole goes straight down through the top of its head into the wool. Its three legs vibrate 12 times a second.\nWhere: umbrella and rain props (outfits or showers), Marshmallow\nSuggestion: Seat the handle in a hand or wing, or clip the umbrella to the back tilted with the wind. Give the leg idle a deadband so standing legs stay still.\nDone when: A creatures.png close-up of any umbrella holder shows the pole outside the head, and live_motion lists no vibrating legs\nEvidence: reviews/motion/creatures.png row 4 left; live_motion: Marshmallow leg_1..3 at 12/s, 41% uneven",
       "est_minutes": 30.0,
       "id": 921,
       "kind": "review",
@@ -12892,7 +12892,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Lumi's umbrella pole runs through its face; arms frozen spread out",
-      "updated": "2026-11-30T09:54:02.046"
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-30T10:26:17.117",
@@ -12901,26 +12901,26 @@
       "id": 922,
       "kind": "build",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0226: Duplicate of #928: the live winding verb at the bench is the same thing",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Wind the coil live: windrod as a Mantle kernel, spool verb at the bench in Jump in",
-      "updated": "2026-11-30T10:26:17.117"
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-30T10:26:17.351",
-      "detail": "Retake of 'sparks-that-weigh-what-they-burn' (miss). Done when: a traced frame shows the arc on a visible copper ring, the ring measurably brighter next to it, colour blue.",
+      "detail": "perfectionist-0226 [materials, medium]: In 'Sparks that weigh what they burn' the arc is a few white pixels that light nothing. The copper ring sits half hidden in shadow behind the drum, so the post's subject is barely visible.\nWhere: sparks-that-weigh-what-they-burn.mp4\nSuggestion: Make the arc a small blue-violet emitter with a real point light, so the copper and brush flash blue at each break. Film at ring height with a 2x slow-motion section.\nDone when: A traced frame where the arc is at least 20 px and blue, and the copper ring visibly brightens in that frame against the next\nEvidence: sparks-that-weigh-what-they-burn-steps.jpg: the arc is about 6 px of white in frames 3, 5 and 8",
       "est_minutes": 15.0,
       "id": 923,
-      "kind": "build",
-      "priority": 1,
+      "kind": "review",
+      "priority": 2,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Spark ring in the open: the arc lights the copper, blue not white",
-      "updated": "2026-11-30T10:26:17.351"
+      "updated": "2026-11-30T12:32:20.260"
     },
     {
       "created": "2026-11-30T10:30:08.184",
@@ -12980,17 +12980,45 @@
     },
     {
       "created": "2026-11-30T11:44:44.241",
-      "detail": "plugins/coilwinder.jl plays solved windings; the player should turn the crank (key) and pick careful/hasty. Done when: a UI test turns the crank in Jump in and the wire advances, screenshot.",
+      "detail": "perfectionist-0226 [fun, high]: Two coil winders by the brush rail loop a pre-solved winding forever. In Jump in the key strip has 12 verbs (sing, swallow, rewind, boomerang...) but nothing for the winders, drums, planks or chime the last 20 sessions built. A player cannot crank, wind, tap or test any of them.\nWhere: plugins/coilwinder.jl, Jump in key strip\nSuggestion: Walk up to the winder in Jump in and hold a key to crank at your own speed. The solver lays real turns. Too fast and they gap or cross, and a tag on the coil shows turns, milliohms and a grade. Then the coil drops into the drum motor and the drum spins harder or weaker. That makes a ten-second skill toy with a score to beat, and it puts the whole motor saga in the player's hands.\nDone when: Jump in screenshots: Lumi's wing on the crank, the coil building while a key is held, a neat and a gappy coil side by side, and the drum's measured speed differing by the coil wound\nEvidence: play0226/jumpin-3-E.png (key strip), careful-hand-hasty-hand-overview.jpg (12 near-identical frames)",
       "est_minutes": 15.0,
       "id": 928,
-      "kind": "build",
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Lumi's wing on the coil winder's crank in Jump in: wind your own coil",
+      "updated": "2026-11-30T12:32:20.260"
+    },
+    {
+      "created": "2026-11-30T12:45:13.303",
+      "detail": "MethodError: no method matching searchsortedlast(::NTuple{4, Float64}, ::Float64)\nThe function `searchsortedlast` exists, but no method is defined for this combination of argument types.\n\nClosest candidates are:\n  searchsortedlast(!Matched::AbstractVector, ::Any, !Matched::T, !Matched::T, !Matched::Base.Order.Ordering) where T<:Integer\n   @ Base sort.jl:205\n  searchsortedlast(!Matched::AbstractRange{<:Integer}, ::Real, !Matched::Union{Base.Order.Lt{typeof(<)}, Base.Order.ReverseOrdering{Base.Order.Lt{typeof(<)}}, Base.Order.DirectOrdering})\n   @ Base sort.jl:271\n  searchsortedlast(!Matched::AbstractRange{<:Real}, ::Real, !Matched::Union{Base.Order.Lt{typeof(<)}, Base.Order.ReverseOrdering{Base.Order.Lt{typeof(<)}}, Base.Order.DirectOrdering})\n   @ Base sort.jl:245\n  ...\n\nStacktrace:\n  [1] pf_show!(t::Float64)\n    @ Main.Plugin_pitfire /sim/Programmieren/SimGame/world/plugins/pitfire.jl:109\n  [2] step!(::Main.Plugin_pitfire.PitFire, game::Game, dt::Float64)\n    @ Main.Plugin_pitfire /sim/Programmieren/SimGame/world/plugins/pitfire.jl:124\n  [3] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [4] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [5] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [6] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [7] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [8] (::NeverendingGame.var\"#advance!#414\"{NeverendingGame.CameraRig, Game, Scene, NeverendingGame.World})(dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:488\n  [9] film!(g::Game, root_scene::Scene, path::String; size::Tuple{Int64, Int64}, seconds::Float64, fps::Int64, samples::Int64, max_depth::Int64, hour::Float64, warmup::Float64, rig::NeverendingGame.CameraRig, rasterize::Bool, setup::var\"#33#34\"{Float64, Float64, Base.RefValue{Float32}, Tuple{Float32, Float32}}, shot::var\"#35#36\"{Float64, Vector{Any}, Base.RefValue{Float32}, Tuple{Float32, Float32}}, fade::Int64, denoise::Bool, keep::Tuple{Tuple{Float32, Float32, Float32}, Int64})\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:495\n [10] film!\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:477 [inlined]\n [11] #409\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:437 [inlined]\n [12] with_scratch_game(f::NeverendingGame.var\"#409#410\"{Tuple{Int64, Int64}, Float64, Int64, Int64, Int64, Float64, Float64, NeverendingGame.CameraRig, Bool, var\"#33#34\"{Float64, Float64, Base.RefValue{Float32}, Tuple{Float32, Float32}}, var\"#35#36\"{Float64, Vector{Any}, Base.RefValue{Float3",
+      "est_minutes": 15.0,
+      "id": 929,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-30T12:45:18.811: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T12:45:19.117.\nClosed at 2026-11-30T12:46:14.343: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T12:46:14.765.\nClosed at 2026-11-30T12:46:29.877: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T12:46:30.610.\nClosed at 2026-11-30T12:47:23.770: plugin pitfire loaded cleanly.\nHappened again at 2026-11-30T12:49:05.405.\nClosed at 2026-11-30T12:51:03.546: plugin pitfire loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:pitfire.PitFire failed in step! and was switched off",
+      "updated": "2026-11-30T12:51:03.546"
+    },
+    {
+      "created": "2026-11-30T12:56:30.990",
+      "detail": "s227 first link: physics/pitfire.jl solves each pot's wall (radiation, steam at 373 K, through-wall stress); plugins/pitfire.jl published (0.08 ms/frame), raster media/s227-pit-raster2.png shows the 25 cm pot's hot side glowing and the 6 cm pot split. Film job 20261130-125424-854-clip pending. Not done: crack from an FEM stress field, player places pots and feeds the fire, porosity -> cell current.",
+      "est_minutes": 15.0,
+      "id": 930,
+      "kind": "feature",
       "priority": 1,
       "result": "",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
-      "title": "Lumi's wing on the coil winder's crank in Jump in",
-      "updated": "2026-11-30T11:44:44.241"
+      "status": "doing",
+      "title": "Fire the pots in a pit: wall stress cracks the near pot, the fired pot sets the cell's current (projects/kiln.md)",
+      "updated": "2026-11-30T12:56:31.033"
     }
   ]
 }

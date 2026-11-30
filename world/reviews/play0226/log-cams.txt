@@ -1,0 +1,36 @@
+1.7960377596e9  daytime 676796.3998956993
+1.7960377596e9  ui elements with Camera: ["Mini game", "Play", "Camera: follow", "Wish…", "Send", "Path tracing: off"]
+1.7960377635e9  camera now orbit
+1.7960378311e9  shot /sim/Programmieren/SimGame/world/reviews/play0226/cam-orbit-1.png
+1.7960378369e9  shot /sim/Programmieren/SimGame/world/reviews/play0226/cam-orbit-2.png
+1.7960378409e9  shot /sim/Programmieren/SimGame/world/reviews/play0226/cam-orbit-3.png
+1.7960378433e9  camera now fixed
+1.7960378477e9  shot /sim/Programmieren/SimGame/world/reviews/play0226/cam-free-1.png
+1.796037852e9  shot /sim/Programmieren/SimGame/world/reviews/play0226/cam-free-2.png
+1.7960378558e9  shot /sim/Programmieren/SimGame/world/reviews/play0226/cam-free-3.png
+1.7960378582e9  camera now follow
+1.7960378623e9  shot /sim/Programmieren/SimGame/world/reviews/play0226/cam-follow-1.png
+1.7960378667e9  shot /sim/Programmieren/SimGame/world/reviews/play0226/cam-follow-2.png
+1.796037871e9  shot /sim/Programmieren/SimGame/world/reviews/play0226/cam-follow-3.png
+1.796037871e9  === Firefly catch (WASD)
+1.7960378762e9  started: Main.Plugin_firefly_catch.FireflyCatch  state ready
+1.7960378784e9  shot /sim/Programmieren/SimGame/world/reviews/play0226/firefly-1-start.png
+1.7960378786e9  ERROR: UndefVarError: `collect_vector` not defined in `Makie`
+Suggestion: check for spelling errors or missing imports.
+Stacktrace:
+ [1] getproperty
+   @ ./Base_compiler.jl:47 [inlined]
+ [2] texts_of(g::Game)
+   @ Main.Review0226 /sim/Programmieren/SimGame/world/reviews/_play0226.jl:27
+ [3] hud
+   @ /sim/Programmieren/SimGame/world/reviews/_play0226.jl:38 [inlined]
+ [4] play_minigame(g::Game, option::String, tag::String; drive::Main.Review0226.var"#run_review##6#run_review##7")
+   @ Main.Review0226 /sim/Programmieren/SimGame/world/reviews/_play0226.jl:50
+ [5] play_minigame
+   @ /sim/Programmieren/SimGame/world/reviews/_play0226.jl:42 [inlined]
+ [6] run_review(g::Game)
+   @ Main.Review0226 /sim/Programmieren/SimGame/world/reviews/_play0226.jl:92
+ [7] (::Main.Review0226.var"#start!##0#start!##1")(g::Game)
+   @ Main.Review0226 /sim/Programmieren/SimGame/world/reviews/_play0226.jl:120
+ [8] (::Main.Review0226.var"#start!##2#start!##3"{Game, NeverendingGame.TestRun, NeverendingGame.UITest})()
+   @ Main.Review0226 /sim/Programmieren/SimGame/world/reviews/_play0226.jl:132

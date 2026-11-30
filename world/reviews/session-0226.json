@@ -1,0 +1,36 @@
+{
+  "addressed": true,
+  "findings": [
+    {
+      "evidence": "At 1 turn/s the left crank handle should be at a different angle in every storyboard cell (0.6 s = 216 degrees). It points the same way, to the right, in every frame from 0.3 s to 9.9 s. By frame 8 the left core already shows its full band of copper turns. Only the camera drifts slightly. The plugin starts at CW_CYCLE[1]+0.5, the 'wound rest' (coilwinder.jl:83), and the film seems to have been recorded in that rest phase.",
+      "severity": "high",
+      "suggestion": "Record from t=0 of the cycle so both cores start bare and the viewer sees the right crank going three times round for every turn of the left one, with the turns building up side by side.",
+      "what": "The film is frozen. Neither crank turns, no copper goes onto either core, and the coils are already finished when the picture fades in. The caption describes a winding happening ('pulling copper off its own spool, turn by turn', 'the right one three times as fast'), and the film shows none of it.",
+      "where": "careful-hand-hasty-hand.mp4, the whole storyboard; a crop of the left crank every 6 frames"
+    },
+    {
+      "evidence": "The turning group is rotated by D.omega*(k-1)/30 with no actor. The free wire is a sagging line drawn between the solve's last node and the top of the spool. Nothing at the crank handle in any frame. The caption's title is about 'a careful hand and a hasty one'.",
+      "severity": "high",
+      "suggestion": "Draw the hand's guide (a fork or eyelet riding a rail between the cheeks) at the solve's gx, and put Lumi's wing on the crank as the caption promises. At the very least, show the guide that makes the difference between the two winders.",
+      "what": "The cranks turn with nothing turning them, and the 'hand' that walks the wire along the core doesn't exist. A wire comes off the spool and ends in the air beside the core, with no guide, wingtip or body that moves to lay it.",
+      "where": "coilwinder.jl:103-106 and 96-101; frames at 25/50/75%"
+    },
+    {
+      "evidence": "The plugin header says the careless hand walks 6 mm a turn and 'lays an open helix with gaps'. The caption says the right one turns three times as fast and ends with turns side by side. windcoil_solve moves the guide by pitch*omega/2pi per frame, so the pitch per turn doesn't depend on how fast the crank turns. At equal pitch, a matching coil is what the code is set up to produce, not a finding. In close crops of the right core, the turns can't be made out at all.",
+      "severity": "medium",
+      "suggestion": "Frame both cores close up, side on, lit from the front, so the turns can be counted. Either compare different pitches (or real slip and lag that depend on speed) or say plainly that a faster crank at the same guide pitch gives the same coil, and fix the plugin header to match what was solved.",
+      "what": "The comparison can't be seen. The right winder's coil is a dark band hidden behind its left cheek, seen from below. The code's own header describes a different experiment from the caption, so the 'twist' (the hasty hand lays a tight coil) is either untested or comes out that way by construction.",
+      "where": "careful-hand-hasty-hand-at-75.jpg, the right winder; coilwinder.jl:7-9 vs caption"
+    }
+  ],
+  "fun": 1,
+  "fun_why": "There is nothing to watch twice: no crank turns, no wire goes on, and the one interesting result (gappy turns or not) can't be seen because the right coil is behind its flange.",
+  "real": 4,
+  "real_change": "plugins/coilwinder.jl builds a second winder 17 cm east of the first, with a supply spool under each, and plays back two pre-solved frame tables (data/windcoil.jls, data/windcoil-fast.jls) made offline by tools/windcoil_solve.jl with physics/windrod.jl (XPBD copper rod with bending, gravity and contact with the core, cheeks and itself). In the game nothing is simulated live. The core, cheeks, shaft and crank are rotated as a group by omega*t. The spool's rotation is worked out from the number of nodes paid out. The free wire from the spool to the hand is a parabola drawn between two points. No hand, guide or body turns the crank. The game keeps nothing except a :coil_wound event with the turns and milliohms from the table. brushdrums.jl was not part of what this post shows.",
+  "real_why": "The offline XPBD wire solve really lays copper by contact. In the game it is replayed for one core and one wire at two fixed hand settings, the crank spins by itself, and the 'hasty hand' result follows from how the hand was programmed: the guide always walks a set pitch per turn, so turning faster without changing the pitch should lay the same coil.",
+  "summary": "The film is ten seconds of two winders standing still. Both coils are already wound at the first lit frame, neither crank turns once in 240 frames, and the 'hasty' coil is hidden behind its own cheek, so the post shows none of the winding or the speed comparison its caption describes. The wire solver underneath is real work, but here it is played back from tables and kept off camera.",
+  "superseded_by": "perfectionist-0226.json",
+  "surprise": 2,
+  "surprise_why": "This is the s224 coil winder copied a second time with a second table, and the film shows no motion at all, so a viewer who knows the island sees two props they have already seen, standing still.",
+  "verdict": "needs_work"
+}
