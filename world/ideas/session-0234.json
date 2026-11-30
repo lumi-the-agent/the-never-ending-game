@@ -1,0 +1,17 @@
+{"ideas": [
+{"title": "Hill run: fill, baffle, drive",
+ "goal": "A mini game the player plays again and again: fill the cart's three open lead jars, choose baffles or none, then drive the solved cart yourself (throttle and brake keys) up the plank road over the bump and onto the dune. The score is how far up the dune the cart gets before it stops. Take the bump too hard and the acid bares the plates, so the current and the push drop right where you need them; too full and acid slops over the rim and is gone for the rest of the run; baffles calm it but add lead weight the motor must carry. Each run teaches you how to drive the hill.",
+ "toward": "This is the big goal's evening run itself, as play: the cart stops where its jars say, with the fill and the driving deciding it.",
+ "idea": "Three Maelstrom FLIP jars (coarse, ~6 mm cells after the 1.5 s settle) ride in the cart body's own frame, forced by its real acceleration and tilt each step. Each plate's wetted strips set its cell current in circuit.jl, which drives the motor torque in the existing cart Drive. Baffles are solid cells in Maelstrom's grid (obstacles, which Maelstrom lacks) and their mass goes into the cart body. Spilled particles leave the jar for good. Watching: the cart lurches over the bump, the acid in its glass jars climbs one wall, the motor note sags, and the cart crawls to a stop a few planks higher or lower than last time.",
+ "form": "A mini game in the menu with a distance score that depends on the physics (the reviewer's done_when for a physics game), filmed as a player's run: the first post that is play, not a lone object."},
+{"title": "Rock it free",
+ "goal": "When the cart is stuck in soft sand, the player rocks it with throttle pulses timed to the cart's own rocking on its sand-sunk wheels; pumping at the right rhythm builds the swing until it climbs out of its rut, pumping wrong digs it deeper. A rhythm skill like pumping a swing.",
+ "toward": "Getting stuck on the dune is the big goal's climax; this makes it something the player does instead of watching.",
+ "idea": "The cart body on the solved sand (rims press real ruts, shelf/dune.md) with the motor torque as the player's pulse; the sand's pressure-sinkage law sets the restoring force, so the rocking period is the sand's own. The jars slosh along and their wetted plates feed back into the torque.",
+ "form": "A play mode inside the hill run when the cart stalls; a film of a player rocking it out."},
+{"title": "Baffles cut from the plate",
+ "goal": "In the hill run the player cuts lead strips from a cast plate and fits them in a jar as baffles; the lead comes from the same plate stock that makes capacity, so every baffle is charge you did not form. A real trade that changes the run's distance.",
+ "toward": "Ties the plate casting, the jars and the drive into one choice.",
+ "idea": "Solid-cell obstacles in Maelstrom's grid from the strip's geometry (a general obstacle feature, also for splashes against rocks); the strip's mass and lost plate area enter the cart and circuit.",
+ "form": "A step of the hill run, shown as the player's choice and its effect on the run's distance."}
+]}

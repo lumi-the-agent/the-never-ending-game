@@ -13327,6 +13327,48 @@
       "status": "open",
       "title": "The acid jar by the prism: sit it level on the slope, see it rock in a traced close-up, and let Lumi's wing knock it",
       "updated": "2026-11-30T18:11:23.883"
+    },
+    {
+      "created": "2026-11-30T18:44:56.542",
+      "detail": "projects/slosh.md. physics/slosh.jl bump_run() keeps the surface every frame (.surf); post_stills.jl slosh_meshes! builds jar/acid/plate. Drive the acid mesh per frame in a game_clip, 540x960, look down ~25 deg. done_when: a traced 5-10 s film where the acid visibly climbs one wall and rings down, plate top bared then re-wetted.",
+      "est_minutes": 15.0,
+      "id": 953,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Acid on the bump as a film: the solved surface sloshing in its glass jar, and the motor current dipping with the dry plate",
+      "updated": "2026-11-30T18:44:56.542"
+    },
+    {
+      "created": "2026-11-30T18:44:56.656",
+      "detail": "Sandbox log s234: system:acidjar.AcidJar failed in start! (Conversion failed for Makie.Mesh with Tessellation{3,Float32,Cylinder}). The live game still runs it. Probably normal_mesh(Tessellation) returning the tessellation in a stale world; replace with the lathe_mesh from movies/post_stills.jl and make the jar the same as the solved one (R 9 cm, 16 cm acid).",
+      "est_minutes": 15.0,
+      "id": 954,
+      "kind": "fix",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Fix acidjar plugin start! in the sandbox: Makie can't convert a Tessellation{Cylinder} to a Mesh",
+      "updated": "2026-11-30T18:44:56.656"
+    },
+    {
+      "created": "2026-11-30T18:47:08.467",
+      "detail": "projects/slosh.md (Goal passed s234). First: measure 3 live FLIP jars in the cart frame per frame. done_when: the Mini game menu has Hill run, the player drives with keys, a play run's distance changes with fill level and how hard the bump is taken, fps >= 30.",
+      "est_minutes": 15.0,
+      "id": 955,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Hill run mini game: fill the jars, drive the cart over the bump, score = distance up the dune",
+      "updated": "2026-11-30T18:47:08.467"
     }
   ]
 }

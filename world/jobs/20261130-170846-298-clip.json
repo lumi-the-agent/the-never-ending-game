@@ -1,16 +1,23 @@
 {
+  "created": "2026-11-30T17:08:46.298",
+  "finished": "2026-11-30T18:39:57.666",
   "id": "20261130-170846-298-clip",
   "kind": "clip",
-  "status": "queued",
   "params": {
-    "path": "media/s232-vane-take4.png",
-    "script": "movies/post_stills.jl",
     "call": "post_still",
     "kwargs": {
-      "post": "weathervane",
       "hour": 18.2,
+      "post": "weathervane",
       "samples": 128
-    }
+    },
+    "path": "media/s232-vane-take4.png",
+    "script": "movies/post_stills.jl"
   },
-  "created": "2026-11-30T17:08:46.298"
+  "result": {
+    "path": "media/s232-vane-take4.png",
+    "post": "weathervane"
+  },
+  "seconds": 388.7,
+  "started": "2026-11-30T18:33:28.927",
+  "status": "done"
 }

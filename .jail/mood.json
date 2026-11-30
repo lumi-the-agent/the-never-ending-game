@@ -1,48 +1,41 @@
 {
-  "annoyance": 1.0,
+  "annoyance": 0.9,
   "annoyed": [
     {
-      "post": "through-the-flint",
-      "session": 233,
-      "title": "Through the flint",
+      "post": "acid-on-the-bump",
+      "session": 234,
+      "title": "Acid on the bump",
       "weight": 1.0,
-      "what": "The picture: the 'prism' is seen straight on its long face, so it reads as a trapezoidal glass box or a TV screen showing sky, not a triangular prism; the triangular cross-section that makes it a prism is never visible."
-    },
-    {
-      "post": "which-way-the-night-will-blow",
-      "session": 232,
-      "title": "Which way the night will blow",
-      "weight": 0.6,
-      "what": "The vane, which the post is about, is a tiny dark shape in the upper middle of the picture, and the bird's spiky crest covers the bottom of its pole. The pole seems to grow straight out of the bird's head."
+      "what": "Caption claims the acid surface is 'tilted steeply across the jar', but in the picture the only visible top edge of the dark fill is a near-horizontal line at about the upper third of the jar (left of the plate). No steep tilt can be read anywhere."
     },
     {
       "post": "pots-in-the-pit",
       "session": 232,
       "title": "Three pots round the embers",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "Cause and effect is backwards: the small pot behind the fire (top centre, under the cart wheel, in every board frame and at 25/50/75) glows bright orange-hot across the whole film while it stands well away from the coals on plain sand. The two pots right beside the coals stay dull and dark. Nothing in the picture heats it. The caption names this, but it does not explain it."
     },
     {
       "post": "frame-on-one-peg",
       "session": 231,
       "title": "One peg per corner",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The title 'One peg per corner' and the caption's 'one peg per joint' name pegs, but no peg can be seen at any corner of the picture. The rails just lie overlapped on top of each other, so you cannot tell the frame is jointed at all."
     },
     {
       "post": "",
       "session": 231,
       "title": "frame-on-one-peg.png; plugins/pegframe.jl pg_mesh (lines ~41-50 draw only beam boxes)",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The post is titled 'One peg per corner' but there are no pegs in the picture. The corners are plain boxes stacked on each other with no dowel, hole or end grain. The skew the caption describes (7 degrees against 0.1 degrees) also never appears: the picture shows only the frame at rest."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T18:13:44",
+  "ended": "2026-11-30T19:02:39",
   "fatigue": {
     "asset": 0.01,
-    "feature": 2.24,
-    "picture": 2.1,
+    "feature": 1.34,
+    "picture": 2.26,
     "self": 0.01,
     "sound": 0.01
   },
@@ -50,8 +43,7 @@
     {
       "form": "New or improved crafted prop or simulated variant shown, nothing happens",
       "posts": [
-        "Through the flint",
-        "Which way the night will blow",
+        "Acid on the bump",
         "One peg per corner"
       ]
     },
@@ -64,7 +56,8 @@
         "A knot in the plank",
         "Crank it and the wire glows",
         "A second coil, put on crooked",
-        "Flick it, then rock its brushes"
+        "Flick it, then rock its brushes",
+        "One coil wound backwards"
       ]
     },
     {
@@ -392,17 +385,11 @@
     "frame_racked",
     "prism_peek",
     "acid_slosh",
-    "acid_tap"
+    "acid_tap",
+    "vane_swung"
   ],
-  "joy": 0.21,
+  "joy": 0.1,
   "judged_posts": [
-    {
-      "form": "Crafting a hot material, its simulated state shown close up",
-      "recipe": "one glowing crafted object lights its surroundings, a still",
-      "session": 143,
-      "title": "Hot glass lights the sand",
-      "what": "A still of a red-hot glass bubble on the end of a pipe in the dark, its red glow falling on the ground below; nobody holds it and nothing else on the island changes."
-    },
     {
       "form": "Crafting a hot material, its simulated state shown close up",
       "recipe": "a material is worked and its simulated state changes, close fixed view",
@@ -815,6 +802,13 @@
       "session": 233,
       "title": "Through the flint",
       "what": "A traced still of a flint glass prism on a stone slab in the afternoon sun, with the sky and a toadstool seen refracted through it with faint colour fringes; nothing moves and the only change is how the glass prop looks."
+    },
+    {
+      "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+      "recipe": "simulated object disturbed, its after-state shown frozen in a traced still",
+      "session": 234,
+      "title": "Acid on the bump",
+      "what": "A traced still of a glass jar of acid with a lead plate on the sand by the agaves, its acid surface frozen in the tilted shape a simulated sideways jolt left it in; nothing moves, the acid and plate read as one dark mass, and the island is unchanged."
     }
   ],
   "kinds_ever": [
@@ -831,30 +825,29 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "acid_slosh",
-      "acid_tap"
+      "vane_swung"
     ],
-    "session": 233
+    "session": 234
   },
   "last_repetition": {
-    "factor": 0.1,
+    "factor": 0.2154434690031884,
     "form": "New or improved crafted prop or simulated variant shown, nothing happens",
-    "form_count": 2,
-    "nearest": "Lead in glass",
-    "post": "Through the flint",
-    "score": 7,
-    "session": 233,
-    "shared": "traced close still of a glass object, payoff is only how the glass looks, nothing happens",
-    "similarity": 7
+    "form_count": 1,
+    "nearest": "Over the edge",
+    "post": "Acid on the bump",
+    "score": 6,
+    "session": 234,
+    "shared": "simulated jolt/shove result frozen in a close still; same lead-in-glass jar as 'Lead in glass' and 'Its breath back'",
+    "similarity": 6
   },
   "last_surprise": {
     "fun": 2,
     "score": 3.5,
-    "session": 232,
-    "why": "It is one more prop by the mill, driven by a wind field the mill's sails and the grass already use, and the still picture shows nothing the island couldn't show before."
+    "session": 233,
+    "why": "The island has had glass and the Hikari tracer before, and the prism itself dates from s232, so this is a prop that shows off a renderer feature rather than anything new the game does."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T17:30:57",
+  "perceived_until": "2026-11-30T18:14:14",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -868,39 +861,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 1.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "picture",
-        "polish"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/probe-the-jar-c.png"
-      ],
-      "new_plugins": [],
-      "points": 2.1,
-      "session": 214,
-      "touched": [
-        "breathmeter.jl",
-        "makeover.jl"
-      ],
-      "values": {
-        "picture": 0.1,
-        "polish": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1749,6 +1709,49 @@
         "post": 2.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 1.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "vane_swung",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "picture"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/acid-on-the-bump.png"
+      ],
+      "new_plugins": [],
+      "points": 0.0,
+      "repeat_factor": 0.2154434690031884,
+      "repetition": {
+        "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+        "form_count": 1,
+        "nearest": "Over the edge",
+        "post": "Acid on the bump",
+        "score": 6,
+        "shared": "simulated jolt/shove result frozen in a close still; same lead-in-glass jar as 'Lead in glass' and 'Its breath back'",
+        "similarity": 6
+      },
+      "session": 234,
+      "touched": [],
+      "values": {
+        "picture": 0.1
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -2065,6 +2068,7 @@
       "site/img/the-cart-rolls-as-one-body-b.png",
       "site/img/the-edge-goes-into-the-jar.png",
       "site/img/thought-traced.png",
+      "site/img/through-the-flint.png",
       "site/img/thunderstorm-zap.png",
       "site/img/too-greedy-a-pull-t.png",
       "site/img/tune-dance.png",
@@ -2122,6 +2126,7 @@
       "releases/2026-11-24-a-day-in-my-new-life/a-day-in-my-new-life.mp4"
     ],
     "plugins": {
+      "acidjar.jl": 1.7960587768061974e9,
       "areas.jl": 1.7956727950725677e9,
       "ballplay.jl": 1.7955211366487784e9,
       "beach.jl": 1.7959575660170064e9,
@@ -2202,7 +2207,7 @@
       "plankbreak.jl": 1.7960216518994412e9,
       "plankstack.jl": 1.796026054967639e9,
       "presents.jl": 1.7957446568271725e9,
-      "prism.jl": 1.7960553119273818e9,
+      "prism.jl": 1.7960576164034808e9,
       "raingauge.jl": 1.795972927533952e9,
       "sandprobe.jl": 1.795922246650348e9,
       "separation.jl": 1.7959131721164687e9,
@@ -2230,11 +2235,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 177,
+    "posts": 178,
     "self": "13671945124674821430",
     "wishes": 28
   },
-  "started": "2026-11-30T17:38:08",
+  "started": "2026-11-30T18:21:23",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2534,7 +2539,9 @@
       "ARFIMA.arfima",
       "GeometricTheoremProver.prove",
       "DelaunayTriangulation.num_triangles",
-      "SyntheticEddyMethod.create_vector_points"
+      "SyntheticEddyMethod.create_vector_points",
+      "PhyloClustering.show_bipartitions",
+      "GIRFReco.load_map"
     ],
     "games": [
       "Super Mario 64",
@@ -2869,7 +2876,10 @@
       "Portal (video game)",
       "Age of Empires II",
       "Papers, Please",
-      "Sonic the Hedgehog 2"
+      "Sonic the Hedgehog 2",
+      "Planescape: Torment",
+      "Bubble Bobble",
+      "Hogwarts Legacy"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3546,7 +3556,10 @@
       "YaoPlots",
       "MPIFiles",
       "UltraDark",
-      "VMRobotControl"
+      "VMRobotControl",
+      "ModiaMath",
+      "ISOKANN",
+      "LatticeUtilities"
     ],
     "vision": [
       "BasicVSRRunner",
@@ -3560,8 +3573,10 @@
       "ProPainterRunner",
       "DeepFilterRunner",
       "DepthAnythingRunner",
-      "SAM2Runner"
+      "SAM2Runner",
+      "MatAnyoneRunner",
+      "NeuralLUTRunner"
     ]
   },
-  "surprise_seen": 232
+  "surprise_seen": 233
 }

@@ -5,6 +5,7 @@
 # `rasterize = true` gives a quick preview in the agent session. A :trace job cannot do this: it renders the
 # latest snapshot, where the creatures are somewhere else (s50).
 using NeverendingGame, Makie, RayMakie
+using Serialization, GeometryBasics
 const NG = NeverendingGame
 
 by_name(w, n) = w.creatures[findfirst(c -> c.name == n, w.creatures)]
@@ -751,13 +752,30 @@ function setup_post!(g, post)
         d = Vec3f(cos(φ), sin(φ), 0)
         return c + 0.42f0 * d + Point3f(0, 0, parse(Float32, get(ENV, "PRISM_UP", "0.05"))), c
     end
+    if post == "slosh"
+        # s234: the jar's acid as Maelstrom solved it (physics/slosh.jl bump_run: 9 cm jar, 16 cm acid, 3 mm cells,
+        # a 1 g jolt for 0.15 s along x): the frame where the lead plate is most bared (data/s234-slosh-surface.jls)
+        for c in w.creatures
+            flatd(c.pos, (7.86f0, -15.0f0)) < 4 && (c.pos = NG.ground(w.island, (2f0, -2f0)); c.goal = NG.Goal())
+        end
+        sc = g.stage.scene
+        for p in copy(sc.plots)
+            haskey(p.attributes, :name) && startswith(string(p.attributes[:name][]), "acidjar_") && delete!(sc, p)
+        end
+        cx, cy = 7.86f0, -15.0f0
+        z0 = maximum(NG.ground(w.island, (cx + 0.1f0 * cos(t), cy + 0.1f0 * sin(t)))[3] for t in 0:0.3f0:6.3f0) + 0.006f0
+        slosh_meshes!(sc, Point3f(cx, cy, z0))
+        eye = Point3f(cx + parse(Float32, get(ENV, "SLOSH_DX", "0.08")), cy - 0.62f0, z0 + parse(Float32, get(ENV, "SLOSH_UP", "0.16")))
+        return eye, Point3f(cx, cy, z0 + 0.12f0)
+    end
     error("post_still: no moment set up for post \"$post\"")
 end
 
 function post_still(path; post = "visit", size = (1280, 720), samples = 256, hour = 11.0, rasterize = false,
                     keep = post == "pegframe" ? ((9.45f0, -16.55f0, 0.5f0), 2.5) : post == "nightshift" ? ((5.0f0, -13.0f0, 2.0f0), 5.0) :
                            post == "weathervane" ? ((6.3f0, -11.0f0, 1.5f0), 3.0) :
-                           post == "prism" ? ((7.6f0, -15.0f0, 0.5f0), 6.0) : nothing)
+                           post == "prism" ? ((7.6f0, -15.0f0, 0.5f0), 6.0) :
+                           post == "slosh" ? ((7.86f0, -15.0f0, 0.4f0), 5.0) : nothing)
     # s207: the castplate trace was killed twice at the 14 GB limit; the clay film got through with one compile at a
     # time and no warm-up step_systems! (NOTES 'Traced render memory'): do the same for the newer posts
     lean = post in ("castplate",)
@@ -788,10 +806,10 @@ function post_still(path; post = "visit", size = (1280, 720), samples = 256, hou
     # s230: the host caps RAM + GPU at 14 GB; the whole island traced went over it (pegframe killed 3x). Close posts
     # keep only what is near their subject, as game_clip's keep does.
     keep === nothing || NG.keep_near!(scene, keep...)
-    if post == "prism"      # s233: the workshop clutter right by the slab (lead gauge, agave leaves) hides the glass
+    if post in ("prism", "slosh")      # s233: the workshop clutter right by the slab (lead gauge, agave leaves) hides the glass
         for p in copy(scene.plots)
             nm = haskey(p.attributes, :name) ? string(p.attributes[:name][]) : ""
-            startswith(nm, "prism_") && continue
+            startswith(nm, post == "prism" ? "prism_" : "slosh_") && continue
             bb = Makie.boundingbox(p)
             all(isfinite, minimum(bb)) || continue
             maximum(widths(bb)) < 2.5 || continue
@@ -817,4 +835,75 @@ function post_still(path; post = "visit", size = (1280, 720), samples = 256, hou
     Main.BUILDER[:job] = nothing
     isdefined(Main, :KITE) && (Main.KITE[:flyer] = Int32(0))
     return (path = path, post = post)
+end
+
+# s234: lathe strips: rows[k] is a ring of Nθ points along a closed profile traversed counter-clockwise in (r, z);
+# triangles (k,j) (k,j+1) (k+1,j+1) then face outward
+function lathe_mesh(rows)
+    nθ = length(rows[1]); pts = Point3f[]; fs = GLTriangleFace[]
+    for k in 1:length(rows)-1
+        o = length(pts); append!(pts, rows[k]); append!(pts, rows[k+1])
+        for j in 1:nθ
+            j2 = j % nθ + 1
+            a, b = o + j, o + j2; c, d = o + nθ + j, o + nθ + j2
+            push!(fs, GLTriangleFace(a, b, d)); push!(fs, GLTriangleFace(a, d, c))
+        end
+    end
+    return GeometryBasics.Mesh(pts, fs)
+end
+
+function slosh_meshes!(sc, base; nθ = 128, path = joinpath(@__DIR__, "..", "data", "s234-slosh-surface.jls"))
+    d = deserialize(path)
+    hs = d.h; nx, ny = size(hs)
+    function hat(x, y)       # nearest-valid bilinear sample of the solved surface
+        fi = (x - d.lo[1]) / d.dx + 0.5f0; fj = (y - d.lo[2]) / d.dx + 0.5f0
+        i0 = clamp(floor(Int, fi), 1, nx - 1); j0 = clamp(floor(Int, fj), 1, ny - 1)
+        tx = clamp(fi - i0, 0f0, 1f0); ty = clamp(fj - j0, 0f0, 1f0)
+        acc = 0f0; wsum = 0f0
+        for (ii, jj, ww) in ((i0, j0, (1 - tx) * (1 - ty)), (i0 + 1, j0, tx * (1 - ty)), (i0, j0 + 1, (1 - tx) * ty), (i0 + 1, j0 + 1, tx * ty))
+            isnan(hs[ii, jj]) && continue; acc += ww * hs[ii, jj]; wsum += ww
+        end
+        if wsum < 1f-3         # off the solved columns: the nearest one that has a surface
+            best = Inf32; v = 0.16f0
+            for ii in max(1, i0 - 3):min(nx, i0 + 3), jj in max(1, j0 - 3):min(ny, j0 + 3)
+                isnan(hs[ii, jj]) && continue
+                dd = (ii - fi)^2 + (jj - fj)^2; dd < best && (best = dd; v = hs[ii, jj])
+            end
+            return v
+        end
+        return acc / wsum
+    end
+    θs = [2f0 * pi * (j - 1) / nθ for j in 1:nθ]
+    ring(r, zf) = [Point3f(base[1] + r * cos(θ), base[2] + r * sin(θ), base[3] + zf(r * cos(θ), r * sin(θ))) for θ in θs]
+    Ro, Ri, Hw, Tb = 0.0945f0, 0.0905f0, 0.25f0, 0.007f0
+    glass = vcat_meshes([lathe_mesh([ring(0f0, (x, y) -> -Tb), ring(Ro, (x, y) -> -Tb)]),
+                         lathe_mesh([ring(Ro, (x, y) -> -Tb), ring(Ro, (x, y) -> Hw)]),
+                         lathe_mesh([ring(Ro, (x, y) -> Hw), ring(Ri, (x, y) -> Hw)]),
+                         lathe_mesh([ring(Ri, (x, y) -> Hw), ring(Ri, (x, y) -> 0f0)]),
+                         lathe_mesh([ring(Ri, (x, y) -> 0f0), ring(0f0, (x, y) -> 0f0)])])
+    Ra = 0.0900f0; ε = 0.0004f0
+    top = [ring(Ra * (1 - (k - 1) / 40), (x, y) -> hat(x, y)) for k in 1:41]
+    acid = vcat_meshes([lathe_mesh([ring(0f0, (x, y) -> ε), ring(Ra, (x, y) -> ε)]),
+                        lathe_mesh([ring(Ra, (x, y) -> ε), ring(Ra, (x, y) -> hat(x, y))]),
+                        lathe_mesh(top)])
+    mesh!(sc, glass; color = RGBf(0.9, 0.96, 0.93), name = :slosh_glass,
+          material = NG.Hikari.Glass(; ior = 1.5f0))
+    mesh!(sc, acid; color = RGBf(0.85, 0.9, 0.8), name = :slosh_acid,
+          material = NG.Hikari.Glass(; ior = 1.36f0))
+    plate = Rect3f(Point3f(base[1] - 0.06f0, base[2] - 0.003f0, base[3] + 0.006f0), Vec3f(0.12f0, 0.006f0, 0.205f0))
+    mesh!(sc, plate; color = RGBf(0.45, 0.45, 0.48), name = :slosh_plate,
+          material = NG.Hikari.Metallic(; base_color = (0.66, 0.67, 0.70), roughness = 0.65f0))
+    lug = Rect3f(Point3f(base[1] + 0.035f0, base[2] - 0.003f0, base[3] + 0.21f0), Vec3f(0.018f0, 0.006f0, 0.07f0))
+    mesh!(sc, lug; color = RGBf(0.45, 0.45, 0.48), name = :slosh_lug,
+          material = NG.Hikari.Metallic(; base_color = (0.66, 0.67, 0.70), roughness = 0.55f0))
+    return
+end
+
+function vcat_meshes(ms)
+    pts = Point3f[]; fs = GLTriangleFace[]
+    for m in ms
+        o = length(pts); append!(pts, coordinates(m))
+        append!(fs, [GLTriangleFace(f[1] + o, f[2] + o, f[3] + o) for f in faces(m)])
+    end
+    return GeometryBasics.Mesh(pts, fs)
 end
