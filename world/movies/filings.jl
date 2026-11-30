@@ -195,11 +195,13 @@ function filings_pair_parts(; left, right, hold = 1.4, every = 0.9, flight = 0.1
 end
 
 function filings_pair_clip(path; rasterize = false, samples = 24, width = 960, height = 540, fps = 24, seconds = 10.0,
-                           hour = 17.6, kw...)
+                           hour = 17.6, keep_radius = 12, spot = (-2.4f0, 18.8f0), kw...)
     ENV["MANTLE_COMPILE_TASKS"] = "1"
-    setup, shot = filings_pair_parts(; kw...)
+    setup, shot = filings_pair_parts(; spot = Float32.(Tuple(spot)), kw...)
+    # only the bench corner is traced: the whole island's materials took the worker past 14 GB (s216)
+    keep = keep_radius === nothing ? nothing : ((spot[1], spot[2], 2f0), keep_radius)
     res = NG.game_clip(path; size = (width, height), seconds, fps, samples, hour, warmup = 0.3, rasterize,
-                       rig = NG.CameraRig(; mode = :fixed), setup, shot, fade = 0.3)
+                       rig = NG.CameraRig(; mode = :fixed), setup, shot, fade = 0.3, keep)
     return merge(res, (; path))
 end
 

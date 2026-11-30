@@ -1,34 +1,42 @@
 {
-  "annoyance": 0.48,
+  "annoyance": 1.0,
   "annoyed": [
     {
       "post": "probe-the-jar",
-      "session": 214,
+      "session": 216,
       "title": "Two probes on a tired jar",
-      "weight": 0.6,
-      "what": "Picture: the two probes stand bolt upright on their brass points on top of the grey lugs with nothing holding them, no hand, clip or stand. A pen-shaped probe can't balance on its tip, so they read as frozen in mid-air rather than 'resting'."
+      "weight": 1.0,
+      "what": "Dial labels read '1.7, 18, 19, 20, 21': only the first has a decimal point, so the scale as drawn runs to 21 volts, not the 2.1 the caption promises."
+    },
+    {
+      "post": "one-coil-backwards",
+      "session": 216,
+      "title": "One coil wound backwards",
+      "weight": 1.0,
+      "what": "Nothing happens in 7 s: every storyboard frame shows the same two boxes from the same camera; no hand taps the cards, no drum turns, so the film is a still with flickering filings."
     },
     {
       "post": "a-clock-that-waits-for-its-shadow",
       "session": 213,
       "title": "A clock that waits for its shadow",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The light contradicts the shadow: the shadows of the grass clumps (right, and lower left) fall toward the camera, so the sun is behind the dial and its face should be in its own shade. Yet the face is evenly lit and a crisp rod shadow lies across it."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T02:58:55",
+  "ended": "2026-11-30T03:51:27",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.41,
-    "picture": 1.25,
+    "feature": 1.25,
+    "picture": 0.75,
     "self": 0.01,
-    "sound": 0.05
+    "sound": 0.03
   },
   "forms": [
     {
-      "form": "New or improved crafted prop shown, nothing happens",
+      "form": "New or improved crafted prop or simulated variant shown, nothing happens",
       "posts": [
+        "One coil wound backwards",
         "Two probes on a tired jar",
         "A clock that waits for its shadow",
         "Slow and chilled",
@@ -41,8 +49,7 @@
         "Its breath back",
         "A plate poured too cool",
         "Too greedy a pull",
-        "Too thin to stand",
-        "Off the end of the planks"
+        "Too thin to stand"
       ]
     },
     {
@@ -356,17 +363,11 @@
     "rain_gauge_filling",
     "lead_remelt",
     "jar_breath_back",
-    "jar_out_of_breath"
+    "jar_out_of_breath",
+    "brushdrums_release"
   ],
-  "joy": 0.07,
+  "joy": 0.14,
   "judged_posts": [
-    {
-      "form": "Change to how the island is lit or looks (light, weather effect)",
-      "recipe": "fixed view, glowing specks pulse over the evening ground",
-      "session": 133,
-      "title": "Fireflies, a take that misses",
-      "what": "From a fixed low view of the garden with the stone lantern in late dusk light, many white dots blink over the grass, all brightening together in pulses; they barely move and nothing else changes."
-    },
     {
       "form": "Debug still of a new ability Lumi is learning (climbing)",
       "recipe": "debug still of a new body ability's sensing",
@@ -779,6 +780,13 @@
       "session": 213,
       "title": "Two probes on a tired jar",
       "what": "A still of the breath meter with a new glass battery jar beside it and two leads whose probe points rest on the jar's lugs, the needle low on its scale; nothing moves and the only change is that the jar and probes now stand by the meter."
+    },
+    {
+      "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+      "recipe": "two simulated variants side by side, shown still",
+      "session": 216,
+      "title": "One coil wound backwards",
+      "what": "After a fade-in, a fixed dusk view of two dark motor blocks side by side on a slope, each with a white card of filings on top. Nothing moves except a faint shimmer of noise in the filings, and the difference between the two field patterns is barely visible."
     }
   ],
   "kinds_ever": [
@@ -795,21 +803,20 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "jar_breath_back",
-      "jar_out_of_breath"
+      "brushdrums_release"
     ],
-    "session": 213
+    "session": 216
   },
   "last_repetition": {
     "factor": 0.1,
-    "form": "New or improved crafted prop shown, nothing happens",
-    "form_count": 3,
-    "nearest": "A clock that waits for its shadow",
-    "post": "Two probes on a tired jar",
-    "score": 8,
-    "session": 213,
-    "shared": "a new crafted prop shown still next to the same battery jars, nothing happens on screen",
-    "similarity": 6
+    "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+    "form_count": 4,
+    "nearest": "Slow and chilled",
+    "post": "One coil wound backwards",
+    "score": 10,
+    "session": 216,
+    "shared": "two variants of one object side by side, their simulated inner structure (grains / field) shown on a surface, nothing happens",
+    "similarity": 7
   },
   "last_surprise": {
     "fun": 2,
@@ -818,7 +825,7 @@
     "why": "The island already had a working moving-coil meter wired to a breathing jar; this adds the probe props for that wiring and a contact test that is hard-coded to true, so the game can do nothing it couldn't do before."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T02:12:11",
+  "perceived_until": "2026-11-30T02:59:24",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -832,49 +839,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 1.0,
-        "picture": 1.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "film",
-        "picture",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/films/it-drives-itself.mp4",
-        "site/img/it-drives-itself.png"
-      ],
-      "new_plugins": [],
-      "points": 0.8,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "Physics study of simulated objects moving alone, filmed",
-        "form_count": 7,
-        "nearest": "The cart on a cord",
-        "post": "It drives itself",
-        "score": 10,
-        "shared": "the same motor-driven cart rolling slowly along planks, unattended, camera alongside; only the onboard jars as power source are new and that is not visible",
-        "similarity": 7
-      },
-      "session": 196,
-      "touched": [],
-      "values": {
-        "film": 6.0,
-        "picture": 0.1,
-        "post": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1622,6 +1586,55 @@
       "touched": [],
       "values": {},
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 1.0,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "brushdrums_release",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature",
+        "film",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/one-coil-backwards.mp4"
+      ],
+      "new_plugins": [
+        "brushdrums.jl"
+      ],
+      "points": 1.0,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+        "form_count": 4,
+        "nearest": "Slow and chilled",
+        "post": "One coil wound backwards",
+        "score": 10,
+        "shared": "two variants of one object side by side, their simulated inner structure (grains / field) shown on a surface, nothing happens",
+        "similarity": 7
+      },
+      "session": 216,
+      "touched": [],
+      "values": {
+        "feature": 2.4,
+        "film": 6.0,
+        "post": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -2081,7 +2094,7 @@
     "self": "8271952318550364617",
     "wishes": 24
   },
-  "started": "2026-11-30T02:18:02",
+  "started": "2026-11-30T03:06:21",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2345,7 +2358,9 @@
       "AstroIC.vmean",
       "EvoDynamics.runmodel",
       "MicroMagnetic.hopfion",
-      "CausalTables.ape"
+      "CausalTables.ape",
+      "AudioSchedules.AudioSchedule",
+      "PyThermo.riemann_interface"
     ],
     "games": [
       "Super Mario 64",
@@ -2626,7 +2641,10 @@
       "Rome: Total War",
       "The Legend of Zelda: Breath of the Wild",
       "Mass Effect 3",
-      "Hotline Miami"
+      "Hotline Miami",
+      "Dead Space (2008 video game)",
+      "Crazy Taxi (video game)",
+      "Virtua Fighter 4"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2732,7 +2750,8 @@
       "https://www.bbc.co.uk/news/articles/cm93r0zgwnreo",
       "https://www.bbc.co.uk/news/articles/c60rk0kgxklzo",
       "https://www.bbc.co.uk/news/articles/c6174pld80rko",
-      "https://www.bbc.co.uk/news/articles/cmx2rd4glgy0o"
+      "https://www.bbc.co.uk/news/articles/cmx2rd4glgy0o",
+      "https://www.bbc.co.uk/news/articles/c64gn0lkvzq9o"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3223,7 +3242,10 @@
       "MDLovoFit",
       "SciBmad",
       "KittyTerminalImages",
-      "Checkerboard"
+      "Checkerboard",
+      "AbstractControlProcesses",
+      "View5D",
+      "SoftDotMessagePassingRules"
     ],
     "vision": [
       "QwenImageEditRunner",
@@ -3241,7 +3263,9 @@
       "ZImageRunner",
       "RIFERunner",
       "BonsaiRunner",
-      "DepthAnythingRunner"
+      "DepthAnythingRunner",
+      "DeepFilterRunner",
+      "NeuralLUTRunner"
     ]
   },
   "surprise_seen": 213

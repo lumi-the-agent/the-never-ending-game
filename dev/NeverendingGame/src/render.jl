@@ -392,7 +392,8 @@ the generated trees, flowers, lamps and the cottage, not only the engine's primi
 `denoise`: OIDN on the GPU (`GPUOIDN`).
 """
 function game_still(path::AbstractString; root::AbstractString = game_root(), size = (1280, 720), samples::Int = 128,
-                    max_depth::Int = 8, rig::CameraRig = CameraRig(), steps::Int = 3, denoise::Bool = true)
+                    max_depth::Int = 8, rig::CameraRig = CameraRig(), steps::Int = 3, denoise::Bool = true,
+                    keep = nothing)
     return with_scratch_game(root, size) do g, root_scene
         w = g.world
         # like the dashboard: the 3D view is a child of a root scene, so plugins get their 2D overlay (HUDs, emotes)
@@ -405,6 +406,7 @@ function game_still(path::AbstractString; root::AbstractString = game_root(), si
             sync_actors!(g)
         end
         foreach(p -> (p.visible[] = false), g.stage.overlay.plots)   # a clean still: no HUD text over the picture
+        keep === nothing || keep_near!(scene, keep...)              # a close still: only what is near (s216)
         sync_sun!(g.stage, w)
         update_camera!(rig, w, scene, 0.0; snap = true)
         img = with_screen(screen -> Makie.colorbuffer(screen; samples), traced_screen(root_scene; denoise, max_depth)...)
@@ -423,20 +425,57 @@ the mp4 at `path` with the follow camera (`rig`). `rasterize = true` gives a qui
 preview of the same clip. Nothing is logged: the live world and its logs are untouched.
 `setup(g)` stages a moment once; `shot(g, rig, t)` directs every frame (set `rig.eye`/`rig.target`
 of a `:fixed` rig for cuts and dollies; return a number to end the clip at that second);
-`fade` seconds fade in from and out to black. `denoise`: every traced frame through OIDN on the
+`fade` seconds fade in from and out to black. `keep = (centre, radius)`: only the plots near a close shot are
+traced (`keep_near!`), so the worker compiles and uploads less. `denoise`: every traced frame through OIDN on the
 GPU (`GPUOIDN`, spatial: each frame on its own).
 """
 function game_clip(path::AbstractString; root::AbstractString = game_root(), size = (1280, 720), seconds::Real = 8,
                    fps::Int = 24, samples::Int = 48, max_depth::Int = 6, hour = nothing, warmup::Real = 20,
                    rig::CameraRig = CameraRig(), rasterize::Bool = false, setup = nothing,
-                   shot = nothing, fade::Real = 0, denoise::Bool = true)
+                   shot = nothing, fade::Real = 0, denoise::Bool = true, keep = nothing)
     return with_scratch_game(root, size) do g, root_scene
-        film!(g, root_scene, path; size, seconds, fps, samples, max_depth, hour, warmup, rig, rasterize, setup, shot, fade, denoise)
+        film!(g, root_scene, path; size, seconds, fps, samples, max_depth, hour, warmup, rig, rasterize, setup, shot, fade,
+              denoise, keep)
     end
 end
 
+"""
+    keep_near!(scene, center, radius) -> (; kept, dropped)
+
+Delete every plot of `scene` (and its child scenes) whose bounding box lies wholly farther than
+`radius` from `center`, before a traced screen is made. A close shot of one spot then compiles and
+uploads only the materials near it: with the whole island (548 plots) the worker's compile of the
+integrator for every material type took it past the host's 14 GB (RAM 8.4 + GPU 5.8, s216), and
+every film since s213 died there. The stage keeps updating the dropped plots; they draw nowhere.
+"""
+function keep_near!(scene::Scene, center, radius::Real)
+    c = Point3f(center...)
+    kept = dropped = 0
+    for p in copy(scene.plots)
+        bb = Makie.boundingbox(p)
+        lo, hi = minimum(bb), maximum(bb)
+        if any(isnan, lo) || any(isnan, hi)
+            kept += 1
+            continue
+        end
+        d = norm(max.(lo .- c, 0f0, c .- hi))             # distance from the centre to the box
+        if d > radius
+            delete!(scene, p)
+            dropped += 1
+        else
+            kept += 1
+        end
+    end
+    for child in scene.children
+        r = keep_near!(child, center, radius)
+        kept += r.kept; dropped += r.dropped
+    end
+    @info "keep_near!" kept dropped radius
+    return (; kept, dropped)
+end
+
 function film!(g, root_scene::Scene, path::AbstractString; size, seconds, fps, samples, max_depth, hour, warmup, rig,
-               rasterize, setup, shot, fade, denoise)
+               rasterize, setup, shot, fade, denoise, keep = nothing)
     w = g.world
     hour === nothing || skip_to_hour!(w, hour)
     scene = Scene(root_scene; viewport = Rect2i(0, 0, size...), lights = stage_lights(w))
@@ -455,6 +494,7 @@ function film!(g, root_scene::Scene, path::AbstractString; size, seconds, fps, s
     for _ in 1:round(Int, warmup * 30)
         Base.invokelatest(advance!, 1 / 30)   # plugins were loaded after this call began
     end
+    keep === nothing || keep_near!(scene, keep...)
     screen, oidn = rasterize ? (RayMakie.Screen(root_scene; visible = false, rasterize, exposure = FILM_EXPOSURE), nothing) :
                    traced_screen(root_scene; denoise, max_depth)
     rasterize || (g.screen = screen)        # plugins see a path traced screen: no re-pushed glowing plots (OOM)

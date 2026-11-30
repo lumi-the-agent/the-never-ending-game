@@ -2115,6 +2115,7 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
 - (s211) Build every picture's game through NG.with_scratch_game(root, size) do g, root_scene ... end (movies/gears.jl): a bare NG.Game stays in memory, a second one in the same session pushed it to 15.9 GB and the host killed it.
 
 ## Traced renders killed at 14 GB (s212, profiled)
+- s216 MEASURED + FIX: load 2.34 GB, Game 2.89, Stage 3.04 (RSS now, not peak). The first traced colorbuffer then JIT-compiles Hikari's volpath render! + kernels for the scene's whole material set: my own eval process was SIGTERMed there (whole island, 578 plots, ~9 material types). With `NG.keep_near!(scene, centre, 12)` (drops 503 plots, keeps 75, 2 material types) the same run survived: RSS 8.0 (peak 9.24), GPU live 2.25 (was 5.8), first frame 202 s (compile), then 0.58 s/frame at 16 spp 960x540. Use `game_clip(...; keep = (centre, radius))` for every close shot; trace jobs take `keep_radius` (centred on `target`, game_still keep=) since s216 -- engine edits reach the worker only after a `submit_job(:restart)` (filings_pair_clip has keep_radius=12 default). Still open: a whole-island film; real fix there = per-material-type kernels (#882) or fewer material types.
 - s214 HOST NUMBERS: the host kills any process over 14 GB counted as RAM + GPU together. The probe films died at RAM 8.5-9.4 + GPU 4.7-5.6 GB. So it's not one leak: compile RAM (~8.5 GB, rss_GB in the Lava 'compiled from scratch' log) plus the scene on the GPU. Two levers: fewer kernels compiled per job (fewer material types) and less GPU (smaller film, fewer textures/meshes loaded; check what holds 5.5 GB). Measure both in the worker log before guessing.
 - s214: denoise=false is NOT enough for the breathmeter scene: clip 20261130-013528-559 (24 spp, denoise=false) also 'worker stopped twice' (exit 143), like s213's two retraces and clip 20261130-012237-217 (denoise on). The only trace of this spot that passed was before bm_round (72-gon) + acid ThinDielectric. Next test, one variable at a time: drop the acid mesh; then 16-gon rounds; watch rss_GB in the worker log as it compiles.
 - A traced still in a full game: load 2.5 GB, Game 2.9, Stage (548 plots) 6.0, screen 6.3, then Hikari's
@@ -2136,3 +2137,14 @@ own lines got switched off on its 2nd load (breathmeter s212 looked like "regist
 - Filings data for films must hold plain NamedTuples (the film process has no Motor2D types): Filings.record does that.
 - game_clip(path.png) fails in VideoIO (crf option): it only writes mp4.
 - When waiting on a worker job, copy the id from the submit_job result, never retype it (s215 lost 10 min on a wrong id).
+
+## Films at hour 17.6 are dusk now (s216)
+- filings_pair_clip's default hour 17.6 gave a blue-dark film (one-coil-backwards.mp4): the sun is down by then this season. Look at the traced frame's light before queuing; take ~14-15 for a lit bench, or light the bench (a lamp) if dusk is wanted.
+
+## Post checks before queuing (s216 critic, again)
+- The thing the caption is about must be VISIBLE: filings cards hid the reversed coil. Lift/shrink the card or cut to the coil.
+- Something must happen in a film: a still with flickering filings is not a film. Show the push (drum turns / sticks).
+- Caption only claims what is in the frame (no 'by the sundial', no hand that isn't there). Dial numbers need the decimal point.
+- Light: no hour >= 17 this season; check a traced frame's light first. No stray props (the stick) in the foreground.
+- Filings films: every=0.55 s taps with no visible tapper read as flicker. Show the tap (a finger/wing, the card jumping) and tap rarely (every 2-3 s), so the settled pattern stays on screen.
+- Probe dial: bm_label prints '1.7' then '18 19..' (decimal only on the first): fix the label code, not the caption.

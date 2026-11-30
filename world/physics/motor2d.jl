@@ -72,6 +72,11 @@ Base.@kwdef struct Geo
     arch::Bool = false           # s179: the yoke as an ARCH over the top (fits the bench): back bars behind the poles from
     ztop::Float64 = 0.05         # z = -stone_w up to ztop, one top bar ztop..ztop + 2 yoke (all the flux, so twice as thick)
     parts::Vector{Part} = Part[] # s215: when given, the stator IS these parts (field/arch/stones are ignored)
+    # s216: the commutator by contact (see `commutated`): brush angle off the neutral line (rad), the brushes' and the
+    # ring gaps' half-widths (rad). All 0 = the ideal switch.
+    brush::Float64 = 0.0
+    brush_w::Float64 = 0.0
+    gap::Float64 = 0.0
 end
 
 """
@@ -83,10 +88,26 @@ function sides(g, θ)
     out = Tuple{NTuple{2,Float64},Int}[]
     for k in 1:g.coils
         φ = θ + (k - 1) * pi / g.coils
-        sk = sin(φ) >= 0 ? 1 : -1
+        sk = commutated(g, φ)
         push!(out, ((g.rs * sin(φ), -g.rs * cos(φ)), sk), ((-g.rs * sin(φ), g.rs * cos(φ)), -sk))
     end
     out
+end
+
+"""
+    commutated(g, φ) -> -1, 0 or 1
+
+The sign the split ring gives coil k at angle φ, by contact (s216). Each coil's two copper half rings turn with it; their
+two gaps (half-width `g.gap`) sit at φ and φ + π, the carbon brushes (half-width `g.brush_w`) stand fixed at `g.brush`
+and `g.brush + π`. A brush that overlaps a gap touches either no copper or both halves: the coil is open or shorted
+and carries nothing (0). Otherwise the half under the + brush decides the sign. With `g.gap = 0`, `g.brush_w = 0`
+and `g.brush = 0` this is the ideal commutator sin(φ) >= 0 the solver had before.
+"""
+function commutated(g, φ)
+    ψ = mod(φ - g.brush, 2pi)
+    d = min(ψ, abs(ψ - pi), 2pi - ψ)                       # angle from the + brush to the nearest gap
+    g.gap + g.brush_w > 0 && d < g.gap + g.brush_w && return 0
+    return ψ <= pi ? 1 : -1
 end
 
 "Material at a cell centre: (nu, which copper side 0/1.., M vector)."

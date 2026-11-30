@@ -1,6 +1,8 @@
 {
   "created": "2026-11-30T02:58:15.997",
+  "error": "the worker stopped twice while running it",
   "id": "20261130-025815-997-clip",
+  "interrupted": 2,
   "kind": "clip",
   "params": {
     "call": "filings_pair_clip",
@@ -24,5 +26,6 @@
     "path": "/sim/Programmieren/SimGame/world/site/img/one-coil-backwards.mp4",
     "script": "movies/filings.jl"
   },
-  "status": "queued"
+  "started": "2026-11-30T03:11:35.584",
+  "status": "failed"
 }

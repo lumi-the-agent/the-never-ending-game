@@ -12529,6 +12529,62 @@
       "status": "open",
       "title": "Motor parts look like real parts: laminated iron, wound copper coils with visible turns, on the workshop bench not bare grass",
       "updated": "2026-11-30T02:39:00.743"
+    },
+    {
+      "created": "2026-11-30T03:31:50.411",
+      "detail": "Passed idea s216. Physics done: physics/motor2d.jl commutated() + back-EMF tables physics/data/brushes-s216.jls (projects/motorbench.md s216: one coil brushes right 379 rpm from 90, stuck at 30; turned 60 creeps back from 30, stalls from 120; two coils start anywhere ~710 rpm, 1.4 A). Build: step the drums live in plugins/motorbench.jl from those tables (same equations per frame), big current dial per drum, rocker knob key in Jump in. Film with game_clip keep=(bench,12). Done when: a traced film shows the three outcomes clearly and the knob changes the outcome in Jump in.",
+      "est_minutes": 120.0,
+      "id": 896,
+      "kind": "feature",
+      "priority": 1,
+      "result": "s216: plugins/brushdrums.jl published (three builds live from brushes-s216.jls, release from 30 deg every 8 s, 0.2 ms/frame in sandbox and live; raster media/brushdrums-s216.png). Not done: brush rocker key in Jump in, current dials, lit traced film (keep=(centre,12)); the spot is crowded by agave plants.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "Rock the brushes until it wakes: three bench drums from one rest angle, stall / creep back / spin, brush rocker in Jump in",
+      "updated": "2026-11-30T03:37:46.813"
+    },
+    {
+      "created": "2026-11-30T03:31:50.569",
+      "detail": "s216: close shots fixed by game_clip keep=(centre,r) (keep_near!: 505 of 606 plots dropped, film 20261130-032139-503 finished, 3.3 s/frame). Whole-island stills/films and the sandbox's live_path_tracing still compile every material at once (RSS 9.3 + GPU 5.8 > 14 GB). Done when: a 4 s whole-island clip finishes in the worker and live_path_tracing runs 5 min in the sandbox.",
+      "est_minutes": 120.0,
+      "id": 897,
+      "kind": "engine",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Whole-island traced films and live path tracing survive: per-material-type kernels (#882) or fewer material types",
+      "updated": "2026-11-30T03:31:50.569"
+    },
+    {
+      "created": "2026-11-30T03:35:00.222",
+      "detail": "KeyError: key \"one coil, brushes right\" not found\nStacktrace:\n  [1] getindex(h::Dict{String, Vector{Float64}}, key::String)\n    @ Base ./dict.jl:477\n  [2] bd_step(name::String, θ::Float64, ω::Float64, h::Float64)\n    @ Main.Plugin_brushdrums /sim/Programmieren/SimGame/world/plugins/brushdrums.jl:45\n  [3] step!(::Main.Plugin_brushdrums.BrushDrums, game::Game, dt::Float64)\n    @ Main.Plugin_brushdrums /sim/Programmieren/SimGame/world/plugins/brushdrums.jl:127\n  [4] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [5] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [6] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [7] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [8] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [9] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n [10] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [11] top-level scope\n    @ none:1\n [12] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [13] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [14] _start()\n    @ Base ./client.jl:550",
+      "est_minutes": 15.0,
+      "id": 898,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-30T03:35:16.228: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:35:16.408.\nClosed at 2026-11-30T03:35:50.315: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:35:50.558.\nClosed at 2026-11-30T03:36:16.134: plugin brushdrums loaded cleanly.\nHappened again at 2026-11-30T03:36:16.404.\nClosed at 2026-11-30T03:36:40.022: plugin brushdrums loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:brushdrums.BrushDrums failed in step! and was switched off",
+      "updated": "2026-11-30T03:36:40.022"
+    },
+    {
+      "created": "2026-11-30T03:35:36.871",
+      "detail": "LoadError: syntax: invalid keyword argument name \"BD[:nplot]\" around /sim/Programmieren/SimGame/world/plugins/brushdrums.jl:56\nStacktrace:\n  [1] top-level scope\n    @ /sim/Programmieren/SimGame/world/plugins/brushdrums.jl:56\n  [2] include(mod::Module, _path::String)\n    @ Base ./Base.jl:306\n  [3] #load_plugin##0\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/plugins.jl:87 [inlined]\n  [4] with(::NeverendingGame.var\"#load_plugin##0#load_plugin##1\"{String, Module}, ::Pair{Base.ScopedValues.ScopedValue{Union{Nothing, NeverendingGame.Plugin}}, NeverendingGame.Plugin})\n    @ Base.ScopedValues ./scopedvalues.jl:269\n  [5] load_plugin(name::String, path::String)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/plugins.jl:86\n  [6] load!\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:125 [inlined]\n  [7] check_plugins!(g::Game)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:191\n  [8] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:461\n  [9] top-level scope\n    @ none:1\n [10] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [11] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [12] _start()\n    @ Base ./client.jl:550\nin expression starting at /sim/Programmieren/SimGame/world/plugins/brushdrums.jl:56",
+      "est_minutes": 15.0,
+      "id": 899,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-30T03:35:50.315: plugin brushdrums loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "Plugin brushdrums does not load",
+      "updated": "2026-11-30T03:35:50.315"
     }
   ]
 }
