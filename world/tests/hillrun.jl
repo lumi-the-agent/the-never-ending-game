@@ -35,7 +35,7 @@ end
 uitest("Hill run: rolling back down charges the jars and they fizz") do game
     H = Main.HILLRUN; M = game.plugins["hillrun"].mod
     H[:auto] = nothing
-    H[:st] = (P = Point2f(M.HR_AT...), yaw = M.HR_YAW0, v = 0.0, d = 0.0); H[:soc] = 0.92
+    H[:st] = (P = Point2f(M.HR_AT...), yaw = M.HR_YAW0, v = 0.0, d = 0.0); H[:soc] = 0.92; H[:pinion] = 12   # regen measured on 12 t
     Base.invokelatest(M.hr_refill!)
     interact!(game, [Wait(0.2)])
     H[:auto] = Set([:w]); interact!(game, [Wait(6.5)])
@@ -73,10 +73,36 @@ uitest("Hill run: P swaps the pinion, 16 teeth stall, 8 climb") do game
     check(H[:pinion] == 8, "second P gave $(H[:pinion])")
     Base.invokelatest(M.hr_refill!); H[:soc] = 0.72   # the jolts above can leave the plates dry (open: slosh.md); this tests the gear
     d0 = H[:st].d; interact!(game, [KeyPress(Keyboard.w; duration = 3.0)])
-    d8 = H[:st].d - d0
+    d8 = H[:st].d - d0; dbg = (park = get(H, :park, nothing), swap = get(H, :swap, nothing), aboard = H[:aboard], v = H[:st].v, I = H[:I], wet = H[:wet])
     screenshot(game, "hillrun-pinion8")
     interact!(game, [KeyPress(Keyboard.space; duration = 0.2), Wait(0.3), MouseTo(ui_pos(game, "Stop")), LeftClick(), Wait(0.3)])
     H[:pinion] = 12
     check(d16 < 0.1, "the 16-tooth pinion climbed $(round(d16, digits = 2)) m: should stall ($(round(I16, digits = 1)) A)")
-    check(d8 > 0.4, "the 8-tooth pinion climbed only $(round(d8, digits = 2)) m in 3 s")
+    check(d8 > 0.4, "the 8-tooth pinion climbed only $(round(d8, digits = 2)) m in 3 s $dbg")
+end
+
+# s239 (perfectionist 238): the first thing a player does. Board with E on full jars and the default pinion, hold W 4 s:
+# it must climb at least a metre; S, then W again, must go forward again. The hand brake holds it until the first W.
+uitest("Hill run: a player's first W climbs a metre") do game
+    H = Main.HILLRUN; M = game.plugins["hillrun"].mod
+    H[:auto] = nothing; H[:aboard] = false; H[:soc] = 0.75; delete!(H, :pinion)
+    H[:st] = (P = Point2f(M.HR_AT...), yaw = M.HR_YAW0, v = 0.0, d = 0.0)
+    Base.invokelatest(M.hr_refill!); H[:pinion] = 8
+    interact!(game, [MouseTo(ui_pos(game, "Play")), LeftClick(), Wait(0.5)])
+    H[:st].P == Point2f(M.HR_AT...) || (H[:st] = (P = Point2f(M.HR_AT...), yaw = M.HR_YAW0, v = 0.0, d = 0.0); interact!(game, [Wait(0.2)]))
+    st = H[:st]; lumi = creature(game.world, "Lumi")
+    lumi.pos = NeverendingGame.ground(game.world.island, (st.P[1] - 0.6f0 * sin(st.yaw), st.P[2] + 0.6f0 * cos(st.yaw)))
+    interact!(game, [KeyPress(Keyboard.e; duration = 0.2), Wait(1.0)])
+    check(H[:aboard], "E did not board")
+    d0 = H[:st].d
+    check(abs(d0) < 0.02, "boarded, the cart rolled $(round(d0, digits = 2)) m before W")
+    interact!(game, [KeyPress(Keyboard.w; duration = 4.0)])
+    d1 = H[:st].d
+    screenshot(game, "hillrun-first-w")
+    check(d1 - d0 >= 1.0, "W 4 s climbed only $(round(d1 - d0, digits = 2)) m (wet $(round.(H[:wet], digits = 2)), soc $(round(H[:soc], digits = 2)))")
+    interact!(game, [KeyPress(Keyboard.s; duration = 0.5)])
+    d2 = H[:st].d
+    interact!(game, [KeyPress(Keyboard.w; duration = 3.0)])
+    check(H[:st].d - d2 > 0.3, "W after S went $(round(H[:st].d - d2, digits = 2)) m")
+    interact!(game, [KeyPress(Keyboard.space; duration = 0.2), Wait(0.3), MouseTo(ui_pos(game, "Stop")), LeftClick(), Wait(0.3)])
 end

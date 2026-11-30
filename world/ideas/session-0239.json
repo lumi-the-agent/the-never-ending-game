@@ -1,0 +1,12 @@
+{"ideas": [
+{"title": "Last night's wind, this morning's distance",
+ "goal": "Every session's morning the player boards the cart whose jars hold exactly what last night's real island wind put in them through the mill, and drives it up the dune until it stops; a peg marks where. Tonight the player chooses the sail area and how many jars to wire to the mill, and tomorrow's peg says whether that was right. A daily rhythm with a decision and a measured answer.",
+ "toward": "The heart of the big goal: the cart that runs on yesterday's wind and stops on the dune where the numbers say.",
+ "idea": "Wire the existing pieces end to end with no fudge: the nightshift solve (island wind at hub height from the weather model, sail aerodynamics, the dynamo's real k and the Plante charge acceptance with gassing above 60% soc) runs the night as a :run job on the session's real hours; its per-jar soc becomes the hillrun cart's soc at dawn; the cart's motor, gears, rolling resistance on sand and planks, slope and jar resistance decide where it stops. Someone watching sees Lumi wire the mill at dusk, the sails turning in the dark, and at dawn the cart creeping up and stopping beside yesterday's peg, a little higher or lower.",
+ "form": "Glue between nightshift.jl and hillrun.jl + a dawn run in Jump in + a film of the dawn run next to yesterday's peg."},
+{"title": "Friends push it over the top",
+ "goal": "When the cart stalls short of the dune top with friends aboard, the player calls them off: each friend jumps down, sets its feet and leans into the cart's back; whether they get it over depends on how many push, how much they weigh, whether their feet are on plank or loose sand, and how much the jars still give.",
+ "toward": "The moment of the big goal: one plank short, the friends get off and push.",
+ "idea": "Friends as articulated bodies in PrintSim (torso + two legs, joints with torque limits) contacting the cart's back board through IPC; their push is what the contact solver transmits, limited by leg torque and by Coulomb friction under their feet on the sand heightfield (feet slip and furrow on loose sand, hold on planks). The cart's motor still pulls through the chosen pinion. A watcher sees bodies leaning, feet slipping, the cart inching over the crest.",
+ "form": "Creature physics + hillrun plugin; playable in Jump in; film of the crest."}
+]}

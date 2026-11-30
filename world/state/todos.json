@@ -11753,12 +11753,12 @@
       "id": 840,
       "kind": "review",
       "priority": 1,
-      "result": "s193: physics/cartbody.jl built and rolling (settles 3.6/4.9 cm, loads sum 228 N = 23.1 kg g; 150 N push rolls it, FR rim climbs the dug-in plank end, its sand load 47 -> 13 N). Freezes at t 1.401 s: Inf in s.energy = FRONT JAR rim vertex inside deck board 5 (see #813). Run: physics/data/cartbody-s193-a.jls; still media/s193-cartbody-raster.png; post pending the-cart-is-one-body. Not done: no film yet, freeze open.\ns196: the solved cart now DRIVES ITSELF (physics/cartdrive.jl: the drum on 3 Plante jars on the solved rear axle) on two planks: 22 cm in 3.25 s at 1.7 A (physics/data/cartdrive-s196-b.jls), traced check media/cartdrive-s196-check.png, film job 20261129-081807-166-clip (pending post it-drives-itself). Not done: its speed is cut by a PrintSim brake (new todo), E-push in Jump in not started.\ns196: the solved cart DRIVES ITSELF (physics/cartdrive.jl: drum on 3 Plante jars on the solved rear axle) on two planks: 22 cm in 3.25 s at 1.7 A (physics/data/cartdrive-s196-b.jls); traced check media/cartdrive-s196-check.png; film job 20261129-082454-168-clip (pending post it-drives-itself). Not done: its speed is cut by the rim-plank friction term in BodySolver (todo #844, mu_plank 0 removes it); E-push in Jump in not started. | s236: plugins/hillrun.jl PUBLISHED: a drivable jar cart in Jump in (E on, W switch, S brake, A/D, Space off), longitudinal model (rolling 0.06, slope, brake mu .45, 3 Plante jars in series EMF 2.05 V, R_j = 0.04/wet, drum motor k .08, gear 10) + 3-jar FLIP grid fed a + g sin(pitch) and v^2 curvature. Auto test: W 0->0.77 m/s, current 12.6 A start -> 2 A at speed, sags/rises with slope; hard brake wet .87 -> .68. hillrun 13 ms median / 19 p95 while moving, frame 22/31.5 ms p95; parked .06 ms. Raster media/s236/hillrun-raster.png. NOT yet: the PrintSim cart body, shoving by hand, E boarding tested only via code path (HR[:auto]). | s236 later: real slosh dip on a 0.4 m/s brake is only ~5% wet (.94 -> .89); the .68 seen first was the volume leak (#962), not slosh. A hill run needs harder stops/bumps for the jars to matter.",
+      "result": "s193: physics/cartbody.jl built and rolling (settles 3.6/4.9 cm, loads sum 228 N = 23.1 kg g; 150 N push rolls it, FR rim climbs the dug-in plank end, its sand load 47 -> 13 N). Freezes at t 1.401 s: Inf in s.energy = FRONT JAR rim vertex inside deck board 5 (see #813). Run: physics/data/cartbody-s193-a.jls; still media/s193-cartbody-raster.png; post pending the-cart-is-one-body. Not done: no film yet, freeze open.\ns196: the solved cart now DRIVES ITSELF (physics/cartdrive.jl: the drum on 3 Plante jars on the solved rear axle) on two planks: 22 cm in 3.25 s at 1.7 A (physics/data/cartdrive-s196-b.jls), traced check media/cartdrive-s196-check.png, film job 20261129-081807-166-clip (pending post it-drives-itself). Not done: its speed is cut by a PrintSim brake (new todo), E-push in Jump in not started.\ns196: the solved cart DRIVES ITSELF (physics/cartdrive.jl: drum on 3 Plante jars on the solved rear axle) on two planks: 22 cm in 3.25 s at 1.7 A (physics/data/cartdrive-s196-b.jls); traced check media/cartdrive-s196-check.png; film job 20261129-082454-168-clip (pending post it-drives-itself). Not done: its speed is cut by the rim-plank friction term in BodySolver (todo #844, mu_plank 0 removes it); E-push in Jump in not started. | s236: plugins/hillrun.jl PUBLISHED: a drivable jar cart in Jump in (E on, W switch, S brake, A/D, Space off), longitudinal model (rolling 0.06, slope, brake mu .45, 3 Plante jars in series EMF 2.05 V, R_j = 0.04/wet, drum motor k .08, gear 10) + 3-jar FLIP grid fed a + g sin(pitch) and v^2 curvature. Auto test: W 0->0.77 m/s, current 12.6 A start -> 2 A at speed, sags/rises with slope; hard brake wet .87 -> .68. hillrun 13 ms median / 19 p95 while moving, frame 22/31.5 ms p95; parked .06 ms. Raster media/s236/hillrun-raster.png. NOT yet: the PrintSim cart body, shoving by hand, E boarding tested only via code path (HR[:auto]). | s236 later: real slosh dip on a 0.4 m/s brake is only ~5% wet (.94 -> .89); the .68 seen first was the volume leak (#962), not slosh. A hill run needs harder stops/bumps for the jars to matter.\nperfectionist-0238: Superseded: the drivable cart in Jump in is now the hill-run cart (#955, #968)",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "Let the player drive and shove the solved cart in Jump in",
-      "updated": "2026-11-29T14:54:52.101"
+      "updated": "2026-11-30T22:18:31.230"
     },
     {
       "created": "2026-11-29T06:10:41.204",
@@ -12322,17 +12322,17 @@
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0235 [camera, medium]: careful-hand-hasty-hand is shot from straight above at noon, with a half-frame rock blob at the top. In pots-in-the-pit no pot sits in the coals (the caption admits it), and the embers do not light the pots or the sand.\nWhere: careful-hand-hasty-hand.mp4, pots-in-the-pit.mp4\nSuggestion: Low three-quarter camera, a slow push in, the subject a third of the frame, and the embers as an area or point light that lights the pots.\nDone when: Overview sheets of the next two films show a camera below 35 degrees elevation, the subject at least a third of the frame, and lit faces next to the light source.\nEvidence: reviews/motion/perfectionist-0235/*-overview.jpg",
+      "detail": "perfectionist-0238 [camera, high]: hill-run-brake: 9 s from a locked camera low behind an agave; the cart never visibly drives or brakes, only grass sways, and the jars are dark. knock-the-acid-jar: 6 s on a grey backdrop where the jar does not visibly move and the slosh is a few pixels; it opens with a fade from black. A viewer cannot tell what either film is about.\nWhere: site/films/hill-run-brake.mp4, site/films/knock-the-acid-jar.mp4\nSuggestion: Film the cart from the side as it climbs and stops, tracking with it, low sun behind; cut to a close-up on one jar at the brake where the acid climbs the glass. Make the knock big and visible (a wing hitting the jar, the jar sliding a centimetre). Check the overview before posting.\nDone when: The film's overview sheet shows the cart in a different place in at least 6 of its 12 frames, and a close frame where the acid surface is visibly tilted by more than 15 degrees.\nEvidence: reviews/motion/perfectionist-0238/hill-run-brake-overview.jpg, knock-the-acid-jar-strip.jpg",
       "est_minutes": 30.0,
       "id": 881,
       "kind": "review",
-      "priority": 2,
+      "priority": 1,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Frame films on their subject: no top-down, light the pit with its embers",
-      "updated": "2026-11-30T19:57:21.075"
+      "title": "Films that show nothing happening: locked camera, cart and jar never move",
+      "updated": "2026-11-30T22:18:31.230"
     },
     {
       "created": "2026-11-30T00:04:04.695",
@@ -12518,7 +12518,7 @@
     },
     {
       "created": "2026-11-30T02:39:00.743",
-      "detail": "perfectionist-0235 [props, high]: The beach row is now meters, winders, a cradle, jars, a sundial and drums on bare planks, each 10-30 cm tall, in flat brown diffuse. In the winder film the frames are flat-cut boards, the copper is an orange cylinder and the steel axle a black stick. From the play camera it reads as clutter, not as a workshop.\nWhere: beach machine row, careful-hand-hasty-hand.mp4\nSuggestion: Give the row one big, legible workbench with a shape of its own, generated or modelled pieces with bevels, Hikari conductor copper and brass with a coat, and oak with node-texture grain. Fewer, bigger, better-lit machines that a player recognises from 10 m away.\nDone when: A traced still of the winder or cradle where copper and brass show specular highlights and reflect the scene, and the wood shows grain and bevelled edges.\nEvidence: reviews/motion/perfectionist-0235/careful-hand-hasty-hand-overview.jpg; media/s235-cradle-visit.png",
+      "detail": "perfectionist-0238 [props, high]: Close up the cart is a dark plain board on grey plastic wheels with a grey ball for the motor and a grey disc for the spur gear; the plates are grey slabs. It is parked inside an agave bush, its nose in the machine row. It does not look like something Lumi built from materials it made.\nWhere: plugins/hillrun.jl, beach below the prism\nSuggestion: Oak grain on the deck and spokes, iron tyres, a copper-wound motor with visible field coil, brass bearings, cut teeth on the spur. Give it a clear stretch of road of its own away from the clutter.\nDone when: A close screenshot of the cart shows wood grain, at least two metals that read as metal, and nothing growing through it.\nEvidence: media/progress/session-0238/dashboard.png, reviews/play0238/cart-3-w4.png",
       "est_minutes": 15.0,
       "id": 895,
       "kind": "review",
@@ -12527,8 +12527,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Make the beach machines real machines: bevelled oak, brass, copper, pegs",
-      "updated": "2026-11-30T19:57:21.075"
+      "title": "The jar cart is grey untextured CAD: make it oak, brass and copper",
+      "updated": "2026-11-30T22:18:31.230"
     },
     {
       "created": "2026-11-30T03:31:50.411",
@@ -13232,17 +13232,17 @@
     },
     {
       "created": "2026-11-30T17:30:35.700",
-      "detail": "perfectionist-0235 [camera, high]: The s235 hut camera fix (LOCAL_CAMS, lensclear) did not reach the mini games. In Berry race two of three shots are the land yacht's white sail or the hut's striped awning, with Lumi tiny at the edge. The s235 progress dashboard shot again has the beach hut door filling the left half in front of Lumi.\nWhere: follow camera in mini games, the beach near the yacht and hut\nSuggestion: Run one obstruction test (a ray from the lens to Lumi's head against all props) in every camera path, including mini games and the progress cameras, and pull the lens in or swing it round when it is blocked.\nDone when: Three runs of the berry race play script and the progress dashboard shot all show Lumi unblocked and at least 10% of the frame height.\nEvidence: reviews/play0235/berry-3-mid.png, berry-4-after.png; media/progress/session-0235/dashboard.png",
+      "detail": "perfectionist-0238 [camera, medium]: In Berry race the follow view's left half is the yacht's white sail and the bottom right the striped awning; Lumi is a small figure between them. The fix of s235 did not reach this spot.\nWhere: Berry race, follow camera by the beach hut\nSuggestion: Test the follow camera against every mesh between eye and Lumi (not a list of known blockers), and pull in or swing away.\nDone when: Ten follow-camera shots taken during Berry race show Lumi unobstructed and at least 10% of the frame height in all of them.\nEvidence: reviews/play0238/berry-3-mid.png",
       "est_minutes": 30.0,
       "id": 946,
       "kind": "review",
-      "priority": 1,
+      "priority": 2,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Follow camera still frames the yacht's sail and hut awning, not Lumi",
-      "updated": "2026-11-30T19:57:21.075"
+      "updated": "2026-11-30T22:18:31.230"
     },
     {
       "created": "2026-11-30T17:30:35.700",
@@ -13265,12 +13265,12 @@
       "id": 948,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0238: Played 45 s: no lime discs, HUD 'Fireflies 0/8, 44 s left, nearest 3 m to your left' readable, Lumi walked 21.8 m freely",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Firefly catch is broken: lime discs fill the screen, Lumi jams in machines",
-      "updated": "2026-11-30T19:57:21.075"
+      "updated": "2026-11-30T22:18:31.230"
     },
     {
       "created": "2026-11-30T17:30:35.700",
@@ -13335,12 +13335,12 @@
       "id": 953,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0238: knock-the-acid-jar.mp4 is now a 6 s 960x540 film that plays; its look is a new finding (traced acid like mud)",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Film the acid jar for real: knock-the-acid-jar.mp4 is a broken 48-byte file",
-      "updated": "2026-11-30T19:57:21.075"
+      "updated": "2026-11-30T22:18:31.230"
     },
     {
       "created": "2026-11-30T18:44:56.656",
@@ -13419,12 +13419,12 @@
       "id": 959,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0238: live_motion: 7 of 7 creatures moving well, Lumi's strip shows no foot snap",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Lumi's feet snap 0.27 m in one frame while it stands still",
-      "updated": "2026-11-30T19:57:21.075"
+      "updated": "2026-11-30T22:18:31.230"
     },
     {
       "created": "2026-11-30T19:57:21.075",
@@ -13433,12 +13433,12 @@
       "id": 960,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0238: This review saw 17:21-17:55: sunset with sun disc on the sea and long shadows in orbit and follow",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "The live island is flat late-morning light every time anyone looks",
-      "updated": "2026-11-30T19:57:21.075"
+      "updated": "2026-11-30T22:18:31.230"
     },
     {
       "created": "2026-11-30T20:08:18.397",
@@ -13461,12 +13461,12 @@
       "id": 962,
       "kind": "fix",
       "priority": 1,
-      "result": "s236 CAUSE found offline (3-jar grid, 6 mm, 0.45 g brake 0.27 s): one 1/30 s FLIP step per frame -> solver volume() 0.89 -> 0.52 five s later; two 1/60 s steps -> 0.937 -> 0.932 (held). Adaptive CFL from maxspeed() useless (always 3: spurious speeds). dx 8 mm x2 = 17 ms, drifts. hillrun.jl now: 2 substeps for 2 s after a jolt > 1 m/s2, else 1. Sandbox: frame 20-21 ms median, 35-37 p95 while driving (over 33 at p95: still to fix); after a brake jar 1 .87 -> .79 while 2,3 return to .93: one jar still loses on cruising single steps. Next: 2 substeps always but cheaper pressure (tol 1e-3? fewer launches), or the FLIP on its own task.",
+      "result": "s236 CAUSE found offline (3-jar grid, 6 mm, 0.45 g brake 0.27 s): one 1/30 s FLIP step per frame -> solver volume() 0.89 -> 0.52 five s later; two 1/60 s steps -> 0.937 -> 0.932 (held). Adaptive CFL from maxspeed() useless (always 3: spurious speeds). dx 8 mm x2 = 17 ms, drifts. hillrun.jl now: 2 substeps for 2 s after a jolt > 1 m/s2, else 1. Sandbox: frame 20-21 ms median, 35-37 p95 while driving (over 33 at p95: still to fix); after a brake jar 1 .87 -> .79 while 2,3 return to .93: one jar still loses on cruising single steps. Next: 2 substeps always but cheaper pressure (tol 1e-3? fewer launches), or the FLIP on its own task.\nperfectionist-0238: Duplicate of #974 (acid lost after brake/roll-back); keep the newer one",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "Hill run cart loses acid: after a hard brake the jars' plates stay drier (wet .87 -> .68 and never back), and a 56 m/s2 stop emptied the middle jar",
-      "updated": "2026-11-30T20:13:29.481"
+      "updated": "2026-11-30T22:18:31.230"
     },
     {
       "created": "2026-11-30T20:13:29.488",
@@ -13475,12 +13475,12 @@
       "id": 963,
       "kind": "feature",
       "priority": 1,
-      "result": "s236: tests/hillrun.jl PASSES by hand (Jump in, E boards, W 2.5 s > 0.3 m/s, S stops, Space off; 14.7 s). Shot tests/shots/hillrun-driving.png shows what is wrong for a player: the follow camera is high and far, the cart a speck under Lumi (Lumi stands, not sat in it), E is also Jump in's wave (parade), the bottom hint lists walking keys, not the cart's; another plugin's bubble text overlaps mid-view. Next: a low chase camera beside the jars while aboard (like freecam's yacht case), cart keys in the hint bar, then a slope/bump course where sloshing costs the climb. | s236 later: FIXED camera + hint: aboard, a low ride-along view beside the jars (LOCAL_CAMS 'hillrun', :claim; greetings.jl takes it in any camera pick, freecam yields), cart keys in the bottom hint bar, Lumi walks behind the cart instead of sitting in the acid. tests/hillrun.jl passes; shot tests/shots/hillrun-driving.png (jars ~40% of the frame). Published. Still open: the cart drives straight through the jar bench/meters/the lone acid jar (no collisions), E also waves (greetings), a hill course; frame 23 ms median / 40 p95 while driving. | s236 tried cart contact with Raycore (physics/echo.jl stage_triangles + echo_tlas on KA.CPU()): every small plot within 8 m = 2.79 M triangles, 3.9 s to build (a frame stall), and Raycore.closest_hit needs the adapted accel (closest_hit(::AbstractAdaptedAccel, ray)): reverted. Next: keep only plots whose bbox meets the cart's 1 m-wide corridor and decimate meshscatters (grass), or rays in a GPU kernel like echo_kernel!. | s236 later: E by the cart no longer waves (hillrun uses_e, greetings flower_e list); spoked oak wheels + iron tyres (Metallic); one φ copy per frame for plates + surface. Published. Left: contact with the bench, a hill/bump course. | s236 end: CONTACT (box rays: world bboxes of things within 8 m, slab test from the nose at 3 heights x 3 lanes, stop over 3 cm of give; hr_solids!/hr_clear), found the old spot had a chime post 9 cm ahead -> cart moved to the foot of a 15% slope (8.5,-13.5, yaw 1.5, 8 m clear). It crawls up at ~0.3 m/s; hold S stopped = reverse; hr_refill!() refills. A 2.7 m/s run into the wet sand threw ALL the acid out (wet 0,0,0) and then the cart could not climb: a real consequence; a player refill at the bench is next. tests/hillrun.jl passes (board, uphill, brake, back up, off). Published.",
+      "result": "s236: tests/hillrun.jl PASSES by hand (Jump in, E boards, W 2.5 s > 0.3 m/s, S stops, Space off; 14.7 s). Shot tests/shots/hillrun-driving.png shows what is wrong for a player: the follow camera is high and far, the cart a speck under Lumi (Lumi stands, not sat in it), E is also Jump in's wave (parade), the bottom hint lists walking keys, not the cart's; another plugin's bubble text overlaps mid-view. Next: a low chase camera beside the jars while aboard (like freecam's yacht case), cart keys in the hint bar, then a slope/bump course where sloshing costs the climb. | s236 later: FIXED camera + hint: aboard, a low ride-along view beside the jars (LOCAL_CAMS 'hillrun', :claim; greetings.jl takes it in any camera pick, freecam yields), cart keys in the bottom hint bar, Lumi walks behind the cart instead of sitting in the acid. tests/hillrun.jl passes; shot tests/shots/hillrun-driving.png (jars ~40% of the frame). Published. Still open: the cart drives straight through the jar bench/meters/the lone acid jar (no collisions), E also waves (greetings), a hill course; frame 23 ms median / 40 p95 while driving. | s236 tried cart contact with Raycore (physics/echo.jl stage_triangles + echo_tlas on KA.CPU()): every small plot within 8 m = 2.79 M triangles, 3.9 s to build (a frame stall), and Raycore.closest_hit needs the adapted accel (closest_hit(::AbstractAdaptedAccel, ray)): reverted. Next: keep only plots whose bbox meets the cart's 1 m-wide corridor and decimate meshscatters (grass), or rays in a GPU kernel like echo_kernel!. | s236 later: E by the cart no longer waves (hillrun uses_e, greetings flower_e list); spoked oak wheels + iron tyres (Metallic); one φ copy per frame for plates + surface. Published. Left: contact with the bench, a hill/bump course. | s236 end: CONTACT (box rays: world bboxes of things within 8 m, slab test from the nose at 3 heights x 3 lanes, stop over 3 cm of give; hr_solids!/hr_clear), found the old spot had a chime post 9 cm ahead -> cart moved to the foot of a 15% slope (8.5,-13.5, yaw 1.5, 8 m clear). It crawls up at ~0.3 m/s; hold S stopped = reverse; hr_refill!() refills. A 2.7 m/s run into the wet sand threw ALL the acid out (wet 0,0,0) and then the cart could not climb: a real consequence; a player refill at the bench is next. tests/hillrun.jl passes (board, uphill, brake, back up, off). Published.\nperfectionist-0238: By-hand test exists; what remains (W does not climb) is #968 and this review's first finding",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "Hill run: play it by hand in Jump in (E, W, S, A/D) and give it a real hill to climb that the jars can just about take",
-      "updated": "2026-11-30T20:13:29.488"
+      "updated": "2026-11-30T22:18:31.230"
     },
     {
       "created": "2026-11-30T20:23:24.077",
@@ -13517,12 +13517,12 @@
       "id": 966,
       "kind": "motion",
       "priority": 2,
-      "result": "s236 end: could not reproduce: Pinchy had moved on (goal :flowers at 2.06,-4.75, no solids within 2 m); live_motion in the sandbox: 7 of 7 moving well. It happens only while it is stuck by the wheelbarrow on its way to bed: next time send it to bed from (-3.76,-13.35) and measure.",
+      "result": "s236 end: could not reproduce: Pinchy had moved on (goal :flowers at 2.06,-4.75, no solids within 2 m); live_motion in the sandbox: 7 of 7 moving well. It happens only while it is stuck by the wheelbarrow on its way to bed: next time send it to bed from (-3.76,-13.35) and measure.\nperfectionist-0238: Not reproduced by the author or in this review's live_motion (7 of 7 well)",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Pinchy vibrates by the wheelbarrow: stuck walking to bed, body and claws flip 9 times a second",
-      "updated": "2026-11-30T20:38:50.161"
+      "updated": "2026-11-30T22:18:31.230"
     },
     {
       "created": "2026-11-30T21:09:23.273",
@@ -13540,17 +13540,17 @@
     },
     {
       "created": "2026-11-30T21:09:23.512",
-      "detail": "s237: tests/hillrun.jl test 2 by KEYS (board, W 8 s, S) left the cart at the start; auto driver works. Find what holds it (rollback on boarding, st reset race, Lumi on the swing). Done when: the key-driven version of test 2 passes.",
+      "detail": "perfectionist-0238 [fun, high]: Jump in, E beside the cart (aboard = true), hold W 4 s with wet = [0.88, 0.86, 0.89] and the default 12-tooth pinion: d changed -0.14 m, v = 0. P to 16 teeth, W 3 s: d 0, v 0. A and D then W: it ended 0.75 m BEHIND its start. The first thing a player does with the new toy fails, and the default pinion is one the author's own note says stalls.\nWhere: plugins/hillrun.jl, the cart below the prism\nSuggestion: Start on the pinion that climbs, put a flat run-up before the slope so W always moves the cart forward at once, and let the slope be where the gearing matters. Show the result: a distance-up-the-dune mark that the player tries to beat with 8 vs 12 teeth.\nDone when: The same script (board, W 4 s on default settings, full jars) moves the cart forward at least 1 m, and a second W press after S also moves it forward.\nEvidence: reviews/play0238/log.txt (Hill run section), reviews/play0238/cart-2-w.png .. cart-7-steer.png",
       "est_minutes": 15.0,
       "id": 968,
-      "kind": "fix",
-      "priority": 2,
+      "kind": "review",
+      "priority": 1,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Hill run by keys: after one run the next W press does not climb (cart state race)",
-      "updated": "2026-11-30T21:09:23.512"
+      "title": "The jar cart does not drive by hand: W on full jars rolls it back",
+      "updated": "2026-11-30T22:18:31.230"
     },
     {
       "created": "2026-11-30T21:19:42.832",
@@ -13649,6 +13649,76 @@
       "status": "dropped",
       "title": "KeyPress(Keyboard.g) in Jump in: G is Lumi's flight (HELD), plugins reading G see one frame; list keys in one place",
       "updated": "2026-11-30T21:50:25.592"
+    },
+    {
+      "created": "2026-11-30T22:18:31.230",
+      "detail": "perfectionist-0238 [materials, high]: In both traced films the acid in the jar renders as near-black brown sludge with sawtooth facets at the surface, the lead plate is a matte flat blue rectangle, and the jar glass is a grey tint. In raster the same acid is pale green and reads as liquid. Water and glass must look like what they are; this is the opposite of what a path tracer can show.\nWhere: site/films/knock-the-acid-jar.mp4, site/films/hill-run-brake.mp4\nSuggestion: Dielectric acid with a light absorption (IOR 1.35, faint green), a smoothed surface mesh (more particles per cell or a surface filter before marching cubes), lead as a grey rough metal with oxide patches, clear glass with a thin wall. Backlight the jar so its caustic falls on the sand.\nDone when: A 64-sample traced still of a jar shows the acid clear enough to see the plate through it, a smooth meniscus, a grey metallic plate and a caustic or refracted shadow on the ground.\nEvidence: reviews/p0238_knock-the-acid-jar.png, reviews/p0238_hill-run-brake.png",
+      "est_minutes": 30.0,
+      "id": 976,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Traced acid is opaque brown mud with a jagged surface; plate a blue box",
+      "updated": "2026-11-30T22:18:31.230"
+    },
+    {
+      "created": "2026-11-30T22:18:31.230",
+      "detail": "perfectionist-0238 [creatures, medium]: Aboard (H[:aboard] = true) Lumi is a yellow sliver at the left edge, standing on the ground beside the cart, with no wing on the switch and no reaction when the cart stalls or rolls back.\nWhere: Jump in, aboard the jar cart\nSuggestion: Sit Lumi on the deck behind the jars, a wing on the switch lever that moves when W is held, leaning forward up the slope and wobbling at the brake; a sulk when the cart stalls.\nDone when: An aboard screenshot shows all of Lumi seated on the cart with a wing on a lever, and its pose differs between W held and S held.\nEvidence: reviews/play0238/cart-3-w4.png, cart-5-p.png",
+      "est_minutes": 30.0,
+      "id": 977,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Lumi does not ride its cart: it stands beside it, cut off by the screen",
+      "updated": "2026-11-30T22:18:31.230"
+    },
+    {
+      "created": "2026-11-30T22:18:31.230",
+      "detail": "perfectionist-0238 [performance, medium]: The top bar reads 30 fps beside the cart and 13, 23 and 14 fps aboard while W is held (the live FLIP solve of three jars plus the ride camera).\nWhere: plugins/hillrun.jl\nSuggestion: Profile the aboard frame: the FLIP substeps, mesh extraction of the surface and the stacked hint panels; extract the surface every other frame or on the GPU.\nDone when: live_status frame p95 under 33 ms while aboard and driving with W held for 5 s.\nEvidence: reviews/play0238/cart-1-aboard.png (13 fps), cart-6-w2.png (14 fps)",
+      "est_minutes": 30.0,
+      "id": 978,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Boarding the jar cart drops the game from 30 to 13 fps",
+      "updated": "2026-11-30T22:18:31.230"
+    },
+    {
+      "created": "2026-11-30T22:18:31.230",
+      "detail": "perfectionist-0238 [ui, low]: Aboard, the hint area shows two lines for the drum bench and the windmill (V lift, [ ] turn, , . brushes, ' wire + crank, K reef the sails, 5 pinion) above 'Jar cart: W switch on, S brake...'. The player cannot tell which keys belong to what they are driving.\nWhere: bottom hint bars in Jump in, near the beach machines\nSuggestion: When aboard, show only the cart's keys; show a bench's keys only when Lumi faces it within reach.\nDone when: An aboard screenshot shows a single hint bar with only the cart's keys.\nEvidence: reviews/play0238/cart-3-w4.png",
+      "est_minutes": 30.0,
+      "id": 979,
+      "kind": "review",
+      "priority": 3,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Aboard the cart, nine bench and mill keys stack above the cart's own",
+      "updated": "2026-11-30T22:18:31.230"
+    },
+    {
+      "created": "2026-11-30T22:33:41.241",
+      "detail": "Median cost per part of the frame:\nlive:eyes                                72011.7 ms\nlive:motion                              40486.7 ms\nlive:test                                666.6 ms\nlive:eval                                118.7 ms\ninterval                                 34.0 ms\nsystem:hillrun.HillRun                   14.0 ms",
+      "est_minutes": 15.0,
+      "id": 980,
+      "kind": "perf",
+      "priority": 1,
+      "result": "",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Frames are slow: p95 45 ms (budget 33 ms)",
+      "updated": "2026-11-30T22:33:41.241"
     }
   ]
 }

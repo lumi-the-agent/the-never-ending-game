@@ -1,0 +1,36 @@
+{
+  "addressed": true,
+  "findings": [
+    {
+      "evidence": "The tent posts, the pine, the red mushrooms and the stump are on identical pixels in all 16 board frames and in the full-size 50% and 75% frames. The ground in front of the cart is flat. The 50% and 75% frames are almost identical apart from the agave leaves.",
+      "severity": "high",
+      "suggestion": "Check the film driver (HR[:auto]) really made the cart move: hr_clear's box test may have read the cart as blocked from the start. Then film from the side and further back, so you see the slope, the cart climbing, the brake block landing and the acid running forward.",
+      "what": "The caption says the cart 'drove up the slope and braked', but the film shows no motion at all: the cart stays at the same screen position against a background that never shifts, no slope is visible, and nothing shows when the switch goes on or the brake comes in.",
+      "where": "hill-run-brake.mp4, the whole storyboard (frames 1-16) and the frames at 25/50/75%"
+    },
+    {
+      "evidence": "Pale green blades stand up inside all three jars and come out above their rims. A large agave crosses the rear rail. The jar contents are near-black with no visible meniscus or tilt.",
+      "severity": "high",
+      "suggestion": "Park and drive the cart on bare sand (clear the plants under its footprint), and light the acid so its surface tilt shows (a lighter tint, a rim highlight, or a side view at jar height).",
+      "what": "Agave and grass leaves pass straight through the glass jars and the cart's deck, so the jars look planted inside the plants. In the dark, cloudy acid you can't see a surface, so the slosh the post is about can't be read.",
+      "where": "hill-run-brake-at-50.jpg and -at-75.jpg, middle jars; every board frame"
+    },
+    {
+      "evidence": "No gear teeth, motor or wheel turning can be seen in any frame. The only cart parts in view are the dark rail and the wooden switch box in the foreground.",
+      "severity": "medium",
+      "suggestion": "Show the drivetrain: one shot on the gears turning as the cart starts, and two runs side by side with different pinions so the choice visibly changes the climb.",
+      "what": "This session's new feature, the visible oak spur, the swappable pinion and the motor behind it, never appears in the post. The camera is so close that the frame is mostly a rail, a switch box and leaves.",
+      "where": "hillrun.jl s238 drivetrain block (~line 278); the film's framing"
+    }
+  ],
+  "fun": 1,
+  "fun_why": "Nine seconds of a parked cart in waving grass give a viewer nothing to come back to. The code's best gag, braking hard so the acid leaves the plates and the pull sags, is never shown.",
+  "real": 6,
+  "real_change": "hillrun.jl really simulates a lot: the cart's acceleration along its heading plus g·sin(pitch) and v² curvature drive the jars' shared Maelstrom FLIP grid; each jar's internal resistance is R_wet divided by the solved wet fraction of its plate; the three series cells drive a shunt drum motor with copper resistance rising as it heats; the 120-tooth spur and the 8/12/16 pinions are real involute meshes that set the gear ratio (s238); rolling resistance on sand, an oak brake block, and ray-vs-bounding-box collisions with things nearby. What is only kinematic or drawn: the gear 'mesh' is a ratio, not contact-solved (the code says so); the acid mesh is drawn from the solved level set; freecam.jl only hands the camera to the cart's ride-along view. None of this physics is visible in the post.",
+  "real_why": "A real FLIP slosh coupled to the cell resistance, then to motor torque and to the cart's dynamics, is a genuine chain you could build on. But the jar, motor and brake numbers are typed in for this one cart, the gears are a ratio rather than solved contact, and collisions are coarse bounding boxes.",
+  "summary": "The film is called 'drove up the slope and braked', but for all 9 seconds the background (tent posts, pine, mushrooms, stump) sits on the same pixels: the cart never visibly moves, there is no slope in view, no brake and no readable acid surface. What is left is a dark cart half-swallowed by agave leaves swaying in the wind. The code under it (one FLIP grid for three jars, plate wetting feeding the jar resistance, a motor with a choice of pinion) is real and interesting, and the film shows none of it.",
+  "superseded_by": "perfectionist-0238.json",
+  "surprise": 2,
+  "surprise_why": "The island already showed sloshing acid jars and the jar cart last post. This film adds a camera fixed on a cart that doesn't move, so the new drivetrain, the slope and the brake never reach the screen.",
+  "verdict": "needs_work"
+}

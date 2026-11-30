@@ -33,7 +33,7 @@ const HR_RA = 0.35                  # ohm, armature + brushes
 # rear axle, so the ratio is 120/N (kinematics of meshed teeth; the contact-solved mesh is still projects/gears.md).
 const HR_SPUR = 120
 const HR_PINIONS = (8, 12, 16)
-hr_gear() = HR_SPUR / get(HR, :pinion, 12)
+hr_gear() = HR_SPUR / get(HR, :pinion, 8)
 const HR_MOD = 0.0013                     # m, module: the spur 15.6 cm across, inside the 20 cm wheel
 const HR_GY = -0.255f0                    # gear plane, outboard of the camera-side rear wheel
 hr_gc(N) = Point3f(-0.24f0, HR_GY, Float32(HR_RW + HR_MOD * (HR_SPUR + N) / 2))   # pinion centre: motor slid on its slot
@@ -213,7 +213,7 @@ function hr_place!(game, st)
     for p in HR[:wheels]; Makie.update!(p; rotation = fill(qw, 4)); end
     if haskey(HR, :spur)                       # the spur turns with the axle, the pinion the other way, 120/N as fast
         Makie.update!(HR[:spur]; rotation = [qw])
-        N = get(HR, :pinion, 12); q0 = Makie.qrotation(Vec3f(1, 0, 0), Float32(pi / 2))
+        N = get(HR, :pinion, 8); q0 = Makie.qrotation(Vec3f(1, 0, 0), Float32(pi / 2))
         qp = Makie.qrotation(Vec3f(0, 1, 0), Float32(-st.d / HR_RW * HR_SPUR / N)) * q0
         for (i, n) in enumerate(HR_PINIONS)
             HR[:pins][i].visible[] = n == N; HR[:mots][i].visible[] = n == N
@@ -280,10 +280,10 @@ function NG.start!(::HillRun, game)
     pins = Any[]; mots = Any[]
     for N in HR_PINIONS
         push!(pins, meshscatter!(sc, [hr_gc(N)]; marker = hr_gearmesh(N; phase = -pi / 2 + pi / N), markersize = 1f0, rotation = q0,
-                                 color = RGBf(0.58, 0.42, 0.26), material = oak, name = Symbol("hillrun_pinion", N), visible = N == get(HR, :pinion, 12)))
+                                 color = RGBf(0.58, 0.42, 0.26), material = oak, name = Symbol("hillrun_pinion", N), visible = N == get(HR, :pinion, 8)))
         push!(mots, meshscatter!(sc, [hr_gc(N)]; marker = GeometryBasics.mesh(Cylinder(Point3f(0, 0, 0.012), Point3f(0, 0, 0.09), 0.034f0)),
                                  markersize = 1f0, rotation = q0, color = RGBf(0.30, 0.29, 0.28), name = Symbol("hillrun_motor", N),
-                                 material = NG.Hikari.Metallic(; base_color = (0.45, 0.44, 0.43), roughness = 0.5f0), visible = N == get(HR, :pinion, 12)))
+                                 material = NG.Hikari.Metallic(; base_color = (0.45, 0.44, 0.43), roughness = 0.5f0), visible = N == get(HR, :pinion, 8)))
     end
     HR[:spur] = spur; HR[:pins] = pins; HR[:mots] = mots
     HR[:plots] = Any[fp, gp, pp, ap, wp, tp, bp, spur, pins..., mots...]; HR[:wheels] = [wp, tp]; HR[:acid] = ap; HR[:sim] = s
@@ -291,7 +291,7 @@ function NG.start!(::HillRun, game)
     isdefined(Main, :LOCAL_CAMS) || Core.eval(Main, :(const LOCAL_CAMS = Dict{String,Any}()))
     (Main.LOCAL_CAMS["hillrun"] = g -> haskey(HR, :view) ? (HR[:view][1], HR[:view][2], :claim) : nothing)
     hr_solids!(game)
-    HR[:quiet] = 0; HR[:aboard] = false; HR[:wet] = [1.0, 1.0, 1.0]; HR[:I] = 0.0; HR[:prev_v] = 0.0
+    HR[:quiet] = 0; HR[:aboard] = false; HR[:pinion] = 8; HR[:wet] = [1.0, 1.0, 1.0]; HR[:I] = 0.0; HR[:prev_v] = 0.0
     hr_place!(game, HR[:st])
     return
 end
@@ -395,7 +395,7 @@ function NG.step!(::HillRun, game, dt)
     aboard = HR[:aboard]
     e_now = K.e in k
     if playing && !aboard && e_now && !get(HR, :e_was, false) && hypot(lumi.pos[1] - st.P[1], lumi.pos[2] - st.P[2]) < 1.5
-        HR[:aboard] = aboard = true
+        HR[:aboard] = aboard = true; HR[:park] = true     # s239: the hand brake stays on until the first W (it rolled back on boarding)
         NG.say!(w, lumi, "W: switch on. S: brake. P: swap the pinion. Gently, or the acid leaves the plates!"; duration = 4.0)
         NG.log_event!(game.log, w.t, :hillrun_board)
     end
@@ -405,7 +405,7 @@ function NG.step!(::HillRun, game, dt)
     aboard && g_now && !get(HR, :g_was, false) && (HR[:swap] = true)
     HR[:g_was] = g_now
     if get(HR, :swap, false) && abs(st.v) < 0.02
-        i = findfirst(==(get(HR, :pinion, 12)), HR_PINIONS)
+        i = findfirst(==(get(HR, :pinion, 8)), HR_PINIONS)
         HR[:pinion] = HR_PINIONS[mod1(i + 1, length(HR_PINIONS))]; HR[:swap] = false
         lumi === nothing || NG.say!(w, lumi, string(HR[:pinion], " teeth on the motor: 120/", HR[:pinion], " = ",
             round(hr_gear(), digits = 1), " to 1"); duration = 3.0)
@@ -421,8 +421,9 @@ function NG.step!(::HillRun, game, dt)
         NG.log_event!(game.log, w.t, :hillrun_leave; d = round(st.d, digits = 1))
     end
     h = Float64(HR_DT)
+    aboard && K.w in k && (HR[:park] = false)
     on = aboard && K.w in k && !get(HR, :swap, false)
-    brake = (aboard && K.s in k) || !aboard || get(HR, :swap, false)   # nobody aboard: parked; a pinion swap: braked until it stands
+    brake = (aboard && K.s in k) || !aboard || get(HR, :swap, false) || get(HR, :park, false)   # nobody aboard: parked; a pinion swap: braked until it stands
     # S held on a stopped cart throws the switch the other way: the jars drive the motor backwards (reverse)
     if aboard && K.s in k && !(K.w in k)
         abs(st.v) < 0.01 && !haskey(HR, :s_from) && (HR[:s_from] = w.t)
