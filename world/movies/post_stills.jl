@@ -738,12 +738,26 @@ function setup_post!(g, post)
         c = Point3f(6.8f0, -11.4f0, z + 2.2f0)    # take 2 posted; take 3 low+close showed the tail edge-on, dark
         return c + Point3f(-1.5f0, 0.3f0, -0.9f0), c
     end
+    if post == "prism"
+        # s233: the SF2 flint prism on its slab, close and low across its axis, so the eye looks THROUGH both
+        # slanted faces: the island behind it is bent ~50 degrees and its edges split red/blue by dispersion
+        for c in w.creatures
+            flatd(c.pos, (7.6f0, -15.0f0)) < 4 && (c.pos = NG.ground(w.island, (2f0, -2f0)); c.goal = NG.Goal())
+        end
+        a = get(ENV, "PRISM_VIEW", "0.0")
+        φ = 0.6f0 + Float32(pi / 2) + parse(Float32, a)
+        z = NG.terrain_height(w.island, 7.6f0, -15.0f0)
+        c = Point3f(7.6f0, -15.0f0, z + 0.07f0)
+        d = Vec3f(cos(φ), sin(φ), 0)
+        return c + 0.42f0 * d + Point3f(0, 0, parse(Float32, get(ENV, "PRISM_UP", "0.05"))), c
+    end
     error("post_still: no moment set up for post \"$post\"")
 end
 
 function post_still(path; post = "visit", size = (1280, 720), samples = 256, hour = 11.0, rasterize = false,
                     keep = post == "pegframe" ? ((9.45f0, -16.55f0, 0.5f0), 2.5) : post == "nightshift" ? ((5.0f0, -13.0f0, 2.0f0), 5.0) :
-                           post == "weathervane" ? ((6.3f0, -11.0f0, 1.5f0), 3.0) : nothing)
+                           post == "weathervane" ? ((6.3f0, -11.0f0, 1.5f0), 3.0) :
+                           post == "prism" ? ((7.6f0, -15.0f0, 0.5f0), 6.0) : nothing)
     # s207: the castplate trace was killed twice at the 14 GB limit; the clay film got through with one compile at a
     # time and no warm-up step_systems! (NOTES 'Traced render memory'): do the same for the newer posts
     lean = post in ("castplate",)
@@ -774,6 +788,18 @@ function post_still(path; post = "visit", size = (1280, 720), samples = 256, hou
     # s230: the host caps RAM + GPU at 14 GB; the whole island traced went over it (pegframe killed 3x). Close posts
     # keep only what is near their subject, as game_clip's keep does.
     keep === nothing || NG.keep_near!(scene, keep...)
+    if post == "prism"      # s233: the workshop clutter right by the slab (lead gauge, agave leaves) hides the glass
+        for p in copy(scene.plots)
+            nm = haskey(p.attributes, :name) ? string(p.attributes[:name][]) : ""
+            startswith(nm, "prism_") && continue
+            bb = Makie.boundingbox(p)
+            all(isfinite, minimum(bb)) || continue
+            maximum(widths(bb)) < 2.5 || continue
+            m = minimum(bb); M = maximum(bb)
+            dx = max(m[1] - 7.6f0, 0f0, 7.6f0 - M[1]); dy = max(m[2] + 15.0f0, 0f0, -15.0f0 - M[2])
+            hypot(dx, dy) < 0.9f0 && delete!(scene, p)
+        end
+    end
     post == "thought" && Base.invokelatest(think_aloud!, g)   # the plugins are newer than this call
     if rasterize
         screen = RayMakie.Screen(root_scene; visible = false, rasterize = true)

@@ -1,0 +1,36 @@
+{
+  "addressed": true,
+  "findings": [
+    {
+      "evidence": "The arrow and tail plate sit at about (600-710, 155-250) px in a 1280x720 frame, dull brown on dark green, and the post disappears behind Lumi's crest feathers.",
+      "severity": "medium",
+      "suggestion": "Frame the vane from the side, against open sky, with the sun on the copper and Lumi beside the post, not in front of it.",
+      "what": "The subject is tiny and backlit. The vane covers about 5% of the frame, reads as a dark brown silhouette against the bright green tree, and the copper doesn't look like metal (no highlight or sheen). Lumi's head covers the post, so it looks as if the vane is sprouting from Lumi's crest.",
+      "where": "copper-vane.png, centre of the frame"
+    },
+    {
+      "evidence": "The single PNG shows no motion, no visible wind (grass, flag) and no compass reading to compare against.",
+      "severity": "medium",
+      "suggestion": "Post a short film of a gust backing the wind: the vane overshoots, settles, and a friend calls out the new direction. That is what the code actually does.",
+      "what": "The caption's point is that the vane is turned only by the island's gusts, which is true in the code, but a still picture can't show it. A viewer sees a fixed sculpture.",
+      "where": "post which-way-the-night-will-blow"
+    },
+    {
+      "evidence": "There are no sails or mill silhouette in the frame.",
+      "severity": "low",
+      "suggestion": "Pull the camera back so the mill's sails and the vane can both be seen turning in the same wind.",
+      "what": "The mill the caption names isn't recognisable. Only a wooden box on stilts at the right edge might be part of it.",
+      "where": "copper-vane.png, right edge"
+    }
+  ],
+  "fun": 2,
+  "fun_why": "There is nothing to do with it, and the one living part (it swings round, a friend shouts the wind direction) isn't in the post.",
+  "real": 5,
+  "real_change": "weathervane.jl adds a rigid arrow on a vertical pin. Its heading θ and spin ω are integrated every frame from the torque of the tail plate and the arrowhead in the island's WIND field (direction and speed at pin height). The relative air includes the plate's own swing, so it damps itself, and stiction holds it in light air. I re-ran vn_torque alone: from several starting angles it settles into the wind (θ→ψ+π) at 4 and 10 m/s, and at 1 m/s it sticks or drifts slowly. A big swing makes a friend within 8 m call out the wind's compass direction and emits :vane_swung. What is only drawn: the post, the compass arms and the arrow mesh (rotate! of the plot). Nothing else in the world reacts to the vane, and the vane does not affect the wind or the mill. The other changed plugins (freecam, gait, landyacht, prism) do not appear in this post.",
+  "real_why": "An honest one-axis rigid body with a real flat-plate law, self-damping and stiction that settles correctly, but it is a rig for one case: the geometry, inertia and areas are typed in and the result only drives a rotation.",
+  "summary": "A small copper weather vane on a post. The code really does turn it with the island's wind (a semi-implicit rigid body on a pin, flat-plate normal force with aerodynamic damping, pin friction). The post is a still picture in which the vane is a tiny dark silhouette against a tree behind Lumi's head, so none of that physics shows.",
+  "superseded_by": "perfectionist-0232.json",
+  "surprise": 2,
+  "surprise_why": "It is one more prop by the mill, driven by a wind field the mill's sails and the grass already use, and the still picture shows nothing the island couldn't show before.",
+  "verdict": "pass"
+}

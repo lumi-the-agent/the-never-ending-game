@@ -3,6 +3,10 @@
 # so the path tracer bends each wavelength by its own index and the sky and sun seen through the prism split into
 # fringes at its edges. Equilateral (60 degree) prism, 12 cm faces, 16 cm long, axis horizontal, lying on a 2 cm
 # limestone slab. In the raster it is a pale glass block; its colours exist only in the traced picture.
+# s233: the human's game had switched this off (MethodError in step!: a stale Prism type from the s232 load that
+# failed on `Hikari` before step! was defined); re-published so the live game loads this whole file again.
+# Hikari's sun is a delta light (sun.jl: escaped rays never paint its disc), so a path tracer cannot throw the
+# prism's spectrum onto a card yet: the colours are only seen THROUGH the glass.
 using GeometryBasics, Makie, LinearAlgebra
 const NG = NeverendingGame
 isdefined(Main, :PRISM) || Core.eval(Main, :(const PRISM = Dict{Symbol,Any}()))

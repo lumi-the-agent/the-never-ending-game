@@ -10805,8 +10805,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Land yacht in Jump in: one line covers the view, stuck at the waterline",
-      "updated": "2026-11-30T17:17:15.418"
+      "title": "Land yacht: its sail blocks the view, stuck at the waterline",
+      "updated": "2026-11-30T17:30:35.700"
     },
     {
       "created": "2026-11-28T08:47:11.476",
@@ -11865,12 +11865,12 @@
       "id": 848,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0232: The s232 eye-level shot shows rain streaks under an overcast dusk sky while friends dance in the rain",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Rain that nobody can see: friends dance in the rain under a blue sky",
-      "updated": "2026-11-30T15:05:20.735"
+      "updated": "2026-11-30T17:30:35.700"
     },
     {
       "created": "2026-11-29T10:08:27.714",
@@ -12303,8 +12303,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Nothing a player sees has changed since s208: progress shots identical",
-      "updated": "2026-11-30T15:05:20.735"
+      "title": "Nothing a player sees has changed since s208 except the dusk light",
+      "updated": "2026-11-30T17:30:35.700"
     },
     {
       "created": "2026-11-29T23:43:59.300",
@@ -12322,7 +12322,7 @@
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0229 [camera, medium]: 'careful-hand-hasty-hand' is a fixed straight-down shot with a featureless beige boulder filling the top third. 'pots-in-the-pit' is a static wide shot with the subject a small strip mid-frame and the windmill wheel and an agave competing for attention. Both start with a fade from black that the motion measure counts as a jump. None of them moves or cuts.\nWhere: the s227-s229 films; film camera setup\nSuggestion: Use VideoEditor cuts: an establishing shot at eye height, a close shot of the hand or crank and the wire laying on, and a slow dolly round the pit as it glows. Clear the frame of the rock and the cart wheel, and trim the black first frames.\nDone when: The next machine film has at least 2 shots, its subject fills at least 1/3 of the frame height, and its motion sheet shows no jump at 0.04 s.\nEvidence: reviews/motion/perfectionist-0229/careful-hand-hasty-hand-overview.jpg, pots-in-the-pit-overview.jpg",
+      "detail": "perfectionist-0232 [camera, medium]: In 'Which way the night will blow' Lumi's back covers the centre and a blurred mill box takes the right third, while the vane is a brown sliver. 'One peg per corner' is shot top-down. The winder film is top-down with a blank rock in a third of the frame.\nWhere: site/img/copper-vane.png, site/img/frame-on-one-peg.png, careful-hand-hasty-hand.mp4\nSuggestion: Low three-quarter views at the subject's height, with the subject filling a third of the frame against sky or sea and depth of field on it. Shoot the vane backlit at sunset, and the frame from the side as it racks.\nDone when: In the next three posts the subject covers at least 30% of the frame, the camera is under 45 degrees from horizontal, and nothing covers the subject.\nEvidence: the post images and the careful-hand-hasty-hand overview sheet",
       "est_minutes": 30.0,
       "id": 881,
       "kind": "review",
@@ -12331,8 +12331,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Films of the machines: top-down, static, half the frame a blank rock",
-      "updated": "2026-11-30T15:05:20.735"
+      "title": "Frame stills and films on their subject: no backs, no top-down, no rock",
+      "updated": "2026-11-30T17:30:35.700"
     },
     {
       "created": "2026-11-30T00:04:04.695",
@@ -12518,7 +12518,7 @@
     },
     {
       "created": "2026-11-30T02:39:00.743",
-      "detail": "perfectionist-0229 [props, high]: The new coil winders are flat untextured brown slabs with a crank of bent boxes and plain orange cylinders for the copper spools. Seen from above in 'careful-hand-hasty-hand' they look like a placeholder diagram. The copper in the spark film is glossy brown tubing and the drum is matte black.\nWhere: plugins coilwinder, brushdrums, motorbench; careful-hand-hasty-hand.mp4\nSuggestion: Give each machine a crafted look: bevelled oak frames with wood-grain node textures, brass bearings and crank handle, copper as a metal (Hikari conductor) with a slight tarnish, visible individual wire turns on the spool, and laminated iron on the core. A generated asset for the frame is fine if it is cleaned up.\nDone when: A traced close-up of a winder and a drum where the copper shows metallic reflections of the sky and sun, the wood shows grain and bevelled edges, and no part is a plain untextured box.\nEvidence: reviews/motion/perfectionist-0229/careful-hand-hasty-hand-overview.jpg; sparks-that-weigh-what-they-burn-overview.jpg",
+      "detail": "perfectionist-0232 [props, high]: The new frame has no pegs, the vane is three thin boxes, and the winders are extruded slabs. Next to the generated mill and house, the beach workshop reads as placeholders and, at dusk, as murky clutter. Up close, the beach hut has torn flaps and black spikes.\nWhere: plugins/pegframe.jl, weathervane.jl, coilwinder.jl; the beach hut asset\nSuggestion: Generate the trestles, winder frames and vane as assets, or at least bevel them and use grained wood with a coat. Draw real pegs, brass bushings and a copper vane with a verdigris mix. Gather the devices onto one workbench under a canopy with a lamp, so the beach becomes a place.\nDone when: A traced close-up of the frame shows round pegs in the joints, and the winders show bevelled edges with a specular highlight on brass or copper.\nEvidence: site/img/frame-on-one-peg.png, careful-hand-hasty-hand overview, play0232/jumpin-4-678.png",
       "est_minutes": 15.0,
       "id": 895,
       "kind": "review",
@@ -12527,8 +12527,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Make the beach machines real machines: bevelled oak, brass, copper",
-      "updated": "2026-11-30T15:05:20.735"
+      "title": "Make the beach machines real machines: bevelled oak, brass, copper, pegs",
+      "updated": "2026-11-30T17:30:35.700"
     },
     {
       "created": "2026-11-30T03:31:50.411",
@@ -12747,12 +12747,12 @@
       "id": 911,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0232: live_motion s232: Lumi's body and crest no longer vibrate; only the beak speed remains (#939)",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "done",
       "title": "Lumi's body stops vibrating (beak/body/crest turn back 9x a second)",
-      "updated": "2026-11-30T16:11:53.278"
+      "updated": "2026-11-30T17:30:35.700"
     },
     {
       "created": "2026-11-30T06:56:44.795",
@@ -12919,8 +12919,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Spark ring in the open: the arc lights the copper, blue not white",
-      "updated": "2026-11-30T15:05:20.735"
+      "title": "Spark drum strobes a quarter turn per frame; the arc must be blue and light the copper",
+      "updated": "2026-11-30T17:30:35.700"
     },
     {
       "created": "2026-11-30T10:30:08.184",
@@ -13008,17 +13008,17 @@
     },
     {
       "created": "2026-11-30T12:56:30.990",
-      "detail": "perfectionist-0229 [materials, high]: In the post still 'into-the-embers.png' the ember bed is a scatter of flat dark-red discs that looks like spilt paint, and the split pot seems to float above it rather than sit in the coals. In the 'pots-in-the-pit' film the embers turn bright yellow-orange, but they light almost nothing: the side pots stay as dark as in shade, the berm is a flat brown disc and the logs are black cylinders. There is no smoke, heat shimmer or ash.\nWhere: site/img/into-the-embers.png, pots-in-the-pit.mp4, plugins pitfire\nSuggestion: Make it the island's first real firelight. Embers as an emissive, blackbody-coloured material with a cracked dark crust (a node texture by the solved temperature), small area lights so the pots' fire sides go orange and cast soft shadows, a thin smoke volume over the bed, and logs as generated charred wood. Bury the pot in the coals so it reads as 'in', and film it at dusk, close and low.\nDone when: A traced dusk still of the pit where the pots' fire-facing sides are visibly lit orange by the embers (mean red of the near pot's fire side at least twice its far side), the embers show a crust-and-glow pattern, not uniform discs, and the near pot visibly sits in the coals.\nEvidence: /sim/Programmieren/SimGame/world/site/img/into-the-embers.png; reviews/motion/perfectionist-0229/pots-in-the-pit-overview.jpg",
+      "detail": "perfectionist-0232 [lighting, medium]: The embers glow yellow-orange and redden the berm, a clear step up. But the three pots stay unlit black shapes, the small glowing pot sits out on the sand behind the fire, and no pot is in the coals as the caption says.\nWhere: pots-in-the-pit.mp4\nSuggestion: Make the embers real point or area lights so the pots' fire sides go orange with a clay sheen. Set the pots into the coals, add smoke as a volume, and shoot at blue hour, low and close.\nDone when: In a traced frame, the side of each pot facing the coals has at least twice the mean luminance of its back.\nEvidence: reviews/motion/perfectionist-0232/pots-in-the-pit-overview.jpg",
       "est_minutes": 15.0,
       "id": 930,
       "kind": "review",
-      "priority": 1,
+      "priority": 2,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Pit fire looks like red splatter: embers must glow and light the pots",
-      "updated": "2026-11-30T15:05:20.735"
+      "title": "Pit fire: the embers glow now, the pots must catch their light",
+      "updated": "2026-11-30T17:30:35.700"
     },
     {
       "created": "2026-11-30T13:54:43.504",
@@ -13092,17 +13092,17 @@
     },
     {
       "created": "2026-11-30T15:21:14.394",
-      "detail": "s230: physics/pegframe.jl linear frame with EN1995 K_ser peg joints (1 peg 6.86 deg, 2 pegs 0.12, brace 0.007 under 40 N), plugins/pegframe.jl published at (9.2,-16.7). Next: PrintSim FEM beams + peg joints live, Lumi's wing pushes, build order in Jump in, pegs drawn, wheels+jars on THIS frame.",
+      "detail": "perfectionist-0232 [fun, high]: The frame's solve (7 degrees on one peg, 0.1 degrees on two) is a loop replayed on its own. The player can't push it, add a peg or brace it. The same holds for the vane and the prism: nothing added since s229 can be touched, and Things to try still names only the magnet top.\nWhere: plugins/pegframe.jl; Jump in\nSuggestion: E by the frame pushes a corner with Lumi's wing and the rails visibly shear. A key hammers in a peg (drawn, with a knock) or adds a diagonal brace. Let a friend lean on it and topple it.\nDone when: A Jump in screenshot shows Lumi's wing on a corner with the frame visibly out of square, and a second one after a peg shows it square under the same push.\nEvidence: Things to try in every play0232 shot; journal s230 'no pegs drawn, no wing doing the pushing'",
       "est_minutes": 180.0,
       "id": 936,
-      "kind": "feature",
+      "kind": "review",
       "priority": 1,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "The cart's frame, pegged by my wing: a PrintSim body Lumi builds and leans on (projects/pegframe.md)",
-      "updated": "2026-11-30T15:21:14.394"
+      "title": "Rack the peg frame with your own wing in Jump in",
+      "updated": "2026-11-30T17:30:35.700"
     },
     {
       "created": "2026-11-30T15:21:14.630",
@@ -13115,8 +13115,8 @@
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Hopscotch vibrates: body and claws turn back 8x a second; Lumi's wings snap 0.28 m (live_motion)",
-      "updated": "2026-11-30T15:21:14.630"
+      "title": "Hopscotch snaps and vibrates in live_motion (0.28-1.18 m one-frame jumps)",
+      "updated": "2026-11-30T17:30:35.700"
     },
     {
       "created": "2026-11-30T16:12:07.096",
@@ -13143,8 +13143,8 @@
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Lumi's beak/wing one-off snaps (0.2-0.4 m in one frame) after the heading low-pass",
-      "updated": "2026-11-30T16:12:07.104"
+      "title": "Lumi's beak still swings too fast (6.5 m/s) after the heading low-pass",
+      "updated": "2026-11-30T17:30:35.700"
     },
     {
       "created": "2026-11-30T16:31:46.661",
@@ -13223,12 +13223,110 @@
       "id": 945,
       "kind": "fix",
       "priority": 2,
+      "result": "perfectionist-0232: Duplicate of #937 (Hopscotch's motion)",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "Hopscotch snaps 1.18 m in one frame (35 m/s) in live_motion s232",
+      "updated": "2026-11-30T17:30:35.700"
+    },
+    {
+      "created": "2026-11-30T17:30:35.700",
+      "detail": "perfectionist-0232 [camera, high]: While you play, the follow camera doesn't avoid occluders. In berry race the land yacht's white sail fills the middle of the view and Lumi is a sliver behind it. In Jump in, after E by the beach hut, four shots in a row show only the hut's wall and legs, while the hint says '8 throw sea water on the nearest wood'. You can't see what you are doing.\nWhere: the follow camera rig in play (berry race, Jump in)\nSuggestion: Cast a ray (or a sphere sweep) from Lumi to the camera every frame, pull the camera in front of whatever blocks it, and ease it back out. Fade or hide thin occluders such as sails and posts. Over-the-shoulder framing for verbs at a prop.\nDone when: Rerunning the same play script (reviews/_play0232.jl) shows Lumi unobstructed and over 80 px tall in every berry race and Jump in shot.\nEvidence: reviews/play0232/berry-3-mid.png, play0232/jumpin-2-walk.png to jumpin-5-space.png",
+      "est_minutes": 30.0,
+      "id": 946,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Follow camera hides Lumi behind the yacht's sail and inside the beach hut",
+      "updated": "2026-11-30T17:30:35.700"
+    },
+    {
+      "created": "2026-11-30T17:30:35.700",
+      "detail": "perfectionist-0232 [materials, high]: The flint prism is the island's most promising object for showing off the tracer: dispersion that no raster engine can show. In the live view it is a dark tile on a slab, nobody has seen it traced, and the author already doubts that a directional sun will throw a spectrum.\nWhere: plugins/prism.jl (PR_AT 7.6,-15.0)\nSuggestion: Give the sun a small angular size, or put a slit with a spot or area light behind the prism. Set a white limestone card where the beam lands, and frame a traced short tight on the glass and the band. If Hikari can't carry the caustic onto a diffuse card, fix that in Hikari (light tracing or manifold sampling): that is the showcase.\nDone when: A traced still (64+ spp) shows a visible red-to-violet band on a surface beside the prism, with the prism over 200 px tall in the frame.\nEvidence: reviews/p0232-prism.png; journal s232 'Not yet seen traced'",
+      "est_minutes": 30.0,
+      "id": 947,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Trace the prism: a real spectrum thrown on a white card at golden hour",
+      "updated": "2026-11-30T17:30:35.700"
+    },
+    {
+      "created": "2026-11-30T17:30:35.700",
+      "detail": "perfectionist-0232 [fun, high]: Firefly catch, hide and seek and berry race are the same walk-to-a-dot games as in the session-0020 shot. Fireflies drift off as you approach (1 of 8 in 47 s), critters out-collect you 5 to 0, and nothing you learn carries over. Meanwhile the island holds a magnet stone, a mill, a kiln, wind, sand physics and fire, and no game uses any of them.\nWhere: Mini game menu: Firefly catch, Hide and seek, Berry race\nSuggestion: Make one game out of the real machines: for example, a race where the land yacht must reach the berry bushes on the real wind, or a hide and seek where friends hide in the mill's sails. Give it a nerdy, absurd rule a programmer would laugh at, a score that persists, and a reason to play twice.\nDone when: The Mini game menu has a game that uses a solved machine or field, and a play run shows a score that depends on that physics (e.g. a different time with a different gear or wind).\nEvidence: reviews/play0232/games.png, play0232/log.txt (firefly score 1, berry score 0)",
+      "est_minutes": 30.0,
+      "id": 948,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The three chase games are the s20 games: give them the island's physics",
+      "updated": "2026-11-30T17:30:35.700"
+    },
+    {
+      "created": "2026-11-30T17:30:35.700",
+      "detail": "perfectionist-0232 [ui, medium]: '2 of 30 steps', 'Next: A circuit solver from what touches what' and 'New on the island: The friends find the swinging stone' are word for word the same at s229 and s232. The panel doesn't mention the prism, the vane or the night shift.\nWhere: dashboard, right panel under Lumi\nSuggestion: Feed these lines from the last session's published plugins and journal. Better: a small picture of the newest thing and a button that flies the camera to it.\nDone when: After the next session the 'New on the island' line names that session's addition, and pressing its button frames it on screen.\nEvidence: media/progress/session-0229/eye-level.png vs session-0232/eye-level.png; all play0232 shots",
+      "est_minutes": 30.0,
+      "id": 949,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Lumi's panel is frozen: same goal, step and 'new' since s229",
+      "updated": "2026-11-30T17:30:35.700"
+    },
+    {
+      "created": "2026-11-30T18:02:34.103",
+      "detail": "s233: SunLight is delta (sun.jl). Done when a traced still shows a red-to-violet band beside the prism. NOTES 'Hikari sun and caustics'.",
+      "est_minutes": 15.0,
+      "id": 950,
+      "kind": "build",
+      "priority": 3,
       "result": "",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Hopscotch snaps 1.18 m in one frame (35 m/s) in live_motion s232",
-      "updated": "2026-11-30T17:18:46.662"
+      "title": "Sun as a real disc in Hikari: escaped rays after a specular bounce see the sun, so the flint prism throws a spectrum on a card",
+      "updated": "2026-11-30T18:02:34.103"
+    },
+    {
+      "created": "2026-11-30T18:09:45.529",
+      "detail": "ArgumentError: \nConversion failed for Makie.Mesh with args:\n    Tuple{GeometryBasics.Tessellation{3, Float32, GeometryBasics.Cylinder{Float32}, 1}} \nGot converted to:\n    Tuple{GeometryBasics.Tessellation{3, Float32, GeometryBasics.Cylinder{Float32}, 1}}\nMakie.Mesh requires to convert to argument types\n    Tuple{Union{GeometryBasics.Mesh, GeometryBasics.MetaMesh, AbstractVector{<:GeometryBasics.Mesh}}},\nwhich convert_arguments didn't succeed in. To fix this overload convert_arguments(P, args...) for Type{<:Makie.Mesh} or Makie.NoConversion() and return an object of the correct type.\n(Dim converts were not applied. This happens if `space = data` is not in data space or if the target type of the conversion is reachable without dim converts.)\n\n\nStacktrace:\n  [1] argument_error(PTrait::Makie.NoConversion, P::Type, attr::ComputePipeline.ComputeGraph, user_kw::Dict{Symbol, Any}, converted::Tuple{GeometryBasics.Tessellation{3, Float32, GeometryBasics.Cylinder{Float32}, 1}})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/compute-plots.jl:925\n  [2] build_plot(::Type{Makie.Mesh}, parent::Nothing, user_args::Tuple{GeometryBasics.Tessellation{3, Float32, GeometryBasics.Cylinder{Float32}, 1}}, user_attributes::Dict{Symbol, Any})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/compute-plots.jl:1011\n  [3] (Makie.Mesh)(user_args::Tuple{GeometryBasics.Tessellation{3, Float32, GeometryBasics.Cylinder{Float32}, 1}}, user_attributes::Dict{Symbol, Any})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/compute-plots.jl:957\n  [4] _create_plot!(F::Function, attributes::Dict{Symbol, Any}, scene::Makie.Scene, args::GeometryBasics.Tessellation{3, Float32, GeometryBasics.Cylinder{Float32}, 1})\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/figureplotting.jl:574\n  [5] #mesh!#89\n    @ /sim/Programmieren/SimGame/dev/Makie/Makie/src/recipes.jl:465 [inlined]\n  [6] mesh!\n    @ /sim/Programmieren/SimGame/dev/Makie/Makie/src/recipes.jl:463 [inlined]\n  [7] start!(::Main.Plugin_acidjar.AcidJar, game::Game)\n    @ Main.Plugin_acidjar /sim/Programmieren/SimGame/world/plugins/acidjar.jl:30\n  [8] (::NeverendingGame.var\"#step_systems!##0#step_systems!##1\"{Game, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:253\n  [9] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n [10] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:253\n [11] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n [12] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [13",
+      "est_minutes": 15.0,
+      "id": 951,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-30T18:09:52.196: plugin acidjar loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:acidjar.AcidJar failed in start! and was switched off",
+      "updated": "2026-11-30T18:09:52.196"
+    },
+    {
+      "created": "2026-11-30T18:11:23.883",
+      "detail": "s233 plugins/acidjar.jl, mode 2.7 Hz, 1.5 mm per footfall. Done when a traced still/film shows the surface tilted after a knock and the jar sits on the sand, not in it.",
+      "est_minutes": 15.0,
+      "id": 952,
+      "kind": "build",
+      "priority": 3,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The acid jar by the prism: sit it level on the slope, see it rock in a traced close-up, and let Lumi's wing knock it",
+      "updated": "2026-11-30T18:11:23.883"
     }
   ]
 }

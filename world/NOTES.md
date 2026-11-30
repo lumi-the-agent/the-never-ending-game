@@ -2254,3 +2254,8 @@ live_motion 7/7 twice; live had 1 leftover one-off beak/wing snap (other cause: 
 Lesson: any 'small changes pass straight through' threshold is a vibration amplifier; filter, don't gate.
 - s232: the :run runner (up since ~16:00 the day before) fails on `using CCBlade` (not in its loaded env): physics that needs mill.jl/nightshift.jl goes to the clip worker as a `:clip` job with a `f(path; kw...)` entry (physics/dawnrun.jl dawn_clip). run_cart with the drum Drive is ~minutes per simulated second in a session that shares the GPU with a trace: never run it inline.
 - s232: post_still cameras: check what stands between eye and target (the first vane take sat INSIDE the oak SE of it). Low eye looking up puts a small prop against the sky.
+
+## Hikari sun and caustics (s233)
+- SunLight is a delta light: NEE samples a direction inside its 0.53 deg disc, but escaped rays never paint it (paints_escaped_rays false). So light through glass onto a diffuse surface (prism spectrum, lens focus) is impossible in our traces. To get it: paint sun radiance on escaped rays only after a specular bounce (no double count with NEE), and expect it to converge slowly.
+- What does work: dispersion seen THROUGH a dielectric (camera -> glass -> scene). Frame the glass in front of contrasty edges.
+- One traced post_still per julia MCP session: each NG.Game built there stays in memory with its plugin modules (never freed), and the host kills a process at 14 GB. Make many pictures from ONE game, wrap it in NG.with_scratch_game (as game_still/game_clip do), or render as worker jobs.

@@ -1,102 +1,215 @@
 {
- "verdict": "needs_work",
- "summary": "To a player the island looks the same as at s226: the same soft, toy-like meadow, ten creatures milling about, a dashboard with long text. Everything new happens in three small corners of the beach: a pit fire, coil winders and drum sparks. In their films they read as matte boxes and red blobs on sand, and in the live game you only reach them through text. The physics underneath (heat and porosity in the pot walls, arc energy at the commutator) is real and nerdy, but none of it reaches the screen as spectacle.",
- "scores": {
-  "lighting": {"score": 4, "why": "The pit film should have been the island's first fire-lit night scene, but the embers are flat orange or red discs that hardly light the pots next to them: the pots stay dark matte silhouettes, with no warm bounce and no smoke or heat haze. The spark post's arc is a thin white squiggle on the copper with no blue core and no glow on the brush. Live at 11:22 it is the usual flat noon. Orbit view: a hard grey horizon line where the sea plane ends."},
-  "materials": {"score": 4, "why": "Clay pots read as dark plastic. The 'fired' colour change is a uniform vertex tint, not ceramic with soot or a glaze sheen. The winders are untextured brown boxes with orange cylinders for copper, with no metallic sheen at all. The drum film's copper bars are glossy brown tubes on a black rubbery drum. Nothing this session uses what Hikari can do (emissive embers lighting their surroundings, metallic copper, a volume for smoke)."},
-  "world": {"score": 4, "why": "Unchanged since s226: the meadow, the pier and the house are as they were. The beach workshop keeps sprawling with odd one-off machines (a windmill, a cart wheel, drums, winders, a pit) that read as clutter, not as a place. Friends 'sit in the rain, nose up' under a clear blue sky."},
-  "props": {"score": 4, "why": "New props this session: the coil winders (extruded brown slabs, a crank made of bent boxes) and the pit (a berm disc, two black logs, ember discs). Both look like placeholders next to the generated house and trees."},
-  "creatures": {"score": 4, "why": "The creature sheet holds up: the blue blobs, the sheep, the crab with its hat and the pig are readable and cute. Lumi, a spiky yellow chick on blue stick legs, is recognisable but stiff. No new creature behaviour is visible."},
-  "animation": {"score": 4, "why": "live_motion: Lumi's beak jumps 0.44 m in one frame at 1.3 s and swings at 13.3 m/s, while the other 6 of 7 creatures move fine. The winder film has smooth cranks but a 0.149 jump at its first frame, a fade from black that should be trimmed. Lumi holding W covers 21 m in 47 s in Firefly catch: a slow shuffle."},
-  "fun": {"score": 3, "why": "Firefly, hide and seek and berry race are as before; in 45 s of steering I caught 2 of 8 fireflies and got 0 berries, so nothing new pulls you back. In Jump in, E boarded the land yacht at once, which then sat 'stuck in soft sand', fps fell to 7, and the 6/7/8 magnet-top keys did nothing there. The pit fire, the winders and the drums cannot be played, only watched in films."},
-  "wow": {"score": 2, "why": "The latest posts are all a slow, small machine on sand seen from above. 'Into the embers, cold' shows red splatter and a split pot apparently hovering over it, so a stranger would not know what they are looking at. This is the same recipe as 'Crank it and the wire glows' and 'A second coil', and nobody would share it."},
-  "camera": {"score": 3, "why": "The winder film is shot straight down at two machines, with a huge featureless beige rock filling the top third. The pit film is a static wide shot with the subject a small strip in the middle of a dark frame. The spark film crops the drum so tightly that it reads as an abstract black barrel. None of them use a move, a cut or a close shot to tell the story the caption tells."},
-  "ui": {"score": 3, "why": "In Jump in the hint line ('Rigging the sail... W haul in, S let out, ...') runs across the whole view at mid height and overlaps Lumi's name tag. The 'Messages to you' panel talks about GPU buffers in Hikari, which means nothing to the player. The mini-game HUD for fireflies is clear."},
-  "style": {"score": 4, "why": "Two styles clash: the glossy generated meadow (house, trees, creatures) and the beach machines built from primitives (boxes, discs, cylinders) under hard noon sun."},
-  "performance": {"score": 4, "why": "The sandbox runs at 30 fps with a 9.8 ms median frame (p95 18.9 ms). Boarding the yacht in Jump in drops to 7 fps. Live path tracing still kills the sandbox (#861), and traced films still kill the worker at 17-22 GB (#933)."}
- },
- "findings": [
-  {"severity": "high", "category": "materials",
-   "title": "Pit fire looks like red splatter: embers must glow and light the pots",
-   "todo": 930,
-   "what": "In the post still 'into-the-embers.png' the ember bed is a scatter of flat dark-red discs that looks like spilt paint, and the split pot seems to float above it rather than sit in the coals. In the 'pots-in-the-pit' film the embers turn bright yellow-orange, but they light almost nothing: the side pots stay as dark as in shade, the berm is a flat brown disc and the logs are black cylinders. There is no smoke, heat shimmer or ash.",
-   "where": "site/img/into-the-embers.png, pots-in-the-pit.mp4, plugins pitfire",
-   "evidence": "/sim/Programmieren/SimGame/world/site/img/into-the-embers.png; reviews/motion/perfectionist-0229/pots-in-the-pit-overview.jpg",
-   "suggestion": "Make it the island's first real firelight. Embers as an emissive, blackbody-coloured material with a cracked dark crust (a node texture by the solved temperature), small area lights so the pots' fire sides go orange and cast soft shadows, a thin smoke volume over the bed, and logs as generated charred wood. Bury the pot in the coals so it reads as 'in', and film it at dusk, close and low.",
-   "done_when": "A traced dusk still of the pit where the pots' fire-facing sides are visibly lit orange by the embers (mean red of the near pot's fire side at least twice its far side), the embers show a crust-and-glow pattern, not uniform discs, and the near pot visibly sits in the coals."},
-  {"severity": "high", "category": "props",
-   "title": "Make the beach machines real machines: bevelled oak, brass, copper",
-   "todo": 895,
-   "what": "The new coil winders are flat untextured brown slabs with a crank of bent boxes and plain orange cylinders for the copper spools. Seen from above in 'careful-hand-hasty-hand' they look like a placeholder diagram. The copper in the spark film is glossy brown tubing and the drum is matte black.",
-   "where": "plugins coilwinder, brushdrums, motorbench; careful-hand-hasty-hand.mp4",
-   "evidence": "reviews/motion/perfectionist-0229/careful-hand-hasty-hand-overview.jpg; sparks-that-weigh-what-they-burn-overview.jpg",
-   "suggestion": "Give each machine a crafted look: bevelled oak frames with wood-grain node textures, brass bearings and crank handle, copper as a metal (Hikari conductor) with a slight tarnish, visible individual wire turns on the spool, and laminated iron on the core. A generated asset for the frame is fine if it is cleaned up.",
-   "done_when": "A traced close-up of a winder and a drum where the copper shows metallic reflections of the sky and sun, the wood shows grain and bevelled edges, and no part is a plain untextured box."},
-  {"severity": "high", "category": "world",
-   "title": "Nothing a player sees has changed since s208: progress shots identical",
-   "todo": 879,
-   "what": "Progress shots of s229 and s226 are the same island from the same cameras: same props, same creatures, same layout. Only the time of day differs. Three sessions of pit, winder and spark work sit in small corners of the beach that the shots never show.",
-   "where": "media/progress/session-0229 vs session-0226 and session-0020",
-   "evidence": "/sim/Programmieren/SimGame/world/media/progress/session-0229/eye-level.png vs session-0226/eye-level.png",
-   "suggestion": "Spend a session on something that changes how the whole island looks: the beach workshop as a real place (a roof, a workbench, tool racks, the machines grouped in it), a lit firepit that glows at night across the island, or a new area.",
-   "done_when": "The eye-level or overview progress shot after a session differs from the one before in content a player would name (a new structure or area visible), not only in time of day."},
-  {"severity": "high", "category": "animation",
-   "title": "Lumi's body stops vibrating (beak/body/crest turn back 9x a second)",
-   "todo": 911,
-   "what": "live_motion: Lumi's beak jumps 0.44 m in one frame at 1.3 s and swings at 13.3 m/s. It is the only one of 7 creatures flagged. The player's own avatar is the creature they watch most.",
-   "where": "Lumi body plugins (birdbody, gait, makeover)",
-   "evidence": "/sim/Programmieren/SimGame/world/reviews/p229/motion/motion.png, motion-strip.png",
-   "suggestion": "Find what drives the beak's position (likely a head-turn target flipping or a look-at snapping across 180 degrees) and damp it with a critically damped spring. Then give Lumi an idle with weight: breathing, a crest that lags the head.",
-   "done_when": "live_motion reports no snapping and no 'too fast' entry for Lumi over 3 s, in both watching and Jump in."},
-  {"severity": "medium", "category": "fun",
-   "title": "Land yacht in Jump in: one line covers the view, stuck at the waterline",
-   "todo": 772,
-   "what": "In Jump in, pressing E right at the start boards the land yacht. It sits 'stuck in soft sand', fps drops to 7, and the hint text runs across the whole view at mid height over Lumi's name tag. After that, W and A/D for 20 s moved Lumi 9.6 m, and 6/7/8 did nothing. A new player's first E press lands them in a broken state.",
-   "where": "Jump in, landyacht plugin",
-   "evidence": "/sim/Programmieren/SimGame/world/reviews/play0229/jumpin-3-E.png, jumpin-4-678.png, play0229/log.txt",
-   "suggestion": "Spawn Lumi away from the yacht, or have E pick the nearest interactable with a visible prompt. Put the yacht on hard sand so its first ride rolls, and show its controls in the bottom key panel, not as a line across the scene.",
-   "done_when": "Starting Jump in and pressing E then W for 5 s moves Lumi (or the yacht) at least 10 m at 25+ fps, and no hint text crosses the middle third of the view."},
-  {"severity": "medium", "category": "camera",
-   "title": "Films of the machines: top-down, static, half the frame a blank rock",
-   "todo": 881,
-   "what": "'careful-hand-hasty-hand' is a fixed straight-down shot with a featureless beige boulder filling the top third. 'pots-in-the-pit' is a static wide shot with the subject a small strip mid-frame and the windmill wheel and an agave competing for attention. Both start with a fade from black that the motion measure counts as a jump. None of them moves or cuts.",
-   "where": "the s227-s229 films; film camera setup",
-   "evidence": "reviews/motion/perfectionist-0229/careful-hand-hasty-hand-overview.jpg, pots-in-the-pit-overview.jpg",
-   "suggestion": "Use VideoEditor cuts: an establishing shot at eye height, a close shot of the hand or crank and the wire laying on, and a slow dolly round the pit as it glows. Clear the frame of the rock and the cart wheel, and trim the black first frames.",
-   "done_when": "The next machine film has at least 2 shots, its subject fills at least 1/3 of the frame height, and its motion sheet shows no jump at 0.04 s."},
-  {"severity": "medium", "category": "lighting",
-   "title": "Spark ring in the open: the arc lights the copper, blue not white",
-   "todo": 923,
-   "what": "In 'sparks-that-weigh-what-they-burn' the arc is a thin pure-white squiggle that lights nothing around it. The copper segments stay the same brown and the brush block stays black. Late-afternoon light is claimed, but the frame looks like noon.",
-   "where": "sparks-that-weigh-what-they-burn.mp4, brushdrums",
-   "evidence": "reviews/motion/perfectionist-0229/sparks-that-weigh-what-they-burn-overview.jpg",
-   "suggestion": "Make the arc an emissive blue-violet core with a small point light at the brush edge, so each flash briefly paints the copper and brush blue. Film it in shade or at dusk so the flash reads.",
-   "done_when": "A traced frame where an arc fires shows a blue-tinted highlight on the copper next to it (blue channel above red there), and the arc core is blue-white, not pure white."},
-  {"severity": "medium", "category": "world",
-   "title": "Rain that nobody can see: friends dance in the rain under a blue sky",
-   "todo": 848,
-   "what": "'On the island now' says 'Gloop sits in the rain, nose up' and 'Sir Sniffsalot is splashing in the puddles', while the view shows a clear blue sky, dry ground and no drops.",
-   "where": "showers/storm plugins, dashboard 'On the island now'",
-   "evidence": "/sim/Programmieren/SimGame/world/reviews/p229/now.png, cam_orbit.png",
-   "suggestion": "Make a local shower visible: a grey cloud with streaks under it, a darker wet patch, real puddles with ripples, and creatures under it with wet sheen. Or stop saying it.",
-   "done_when": "A screenshot taken while the panel says someone is in the rain shows visible rain streaks and a wet ground patch around them."}
- ],
- "todos": [
-  {"id": 743, "action": "drop", "why": "The lead jars' look dates from s174; the cart and jar work moved on, and the materials work is covered by #895."},
-  {"id": 854, "action": "drop", "why": "Copper plating lump from s19x; nobody works on plating now, and the copper look is covered by #895."},
-  {"id": 873, "action": "drop", "why": "Old clay film; superseded by #860 (throw the clay on the island)."},
-  {"id": 840, "action": "keep", "why": "Still not playable: the solved cart cannot be driven in Jump in."},
-  {"id": 860, "action": "keep", "why": "The kick wheel is still not playable with Lumi's hands."},
-  {"id": 869, "action": "keep", "why": "Pouring lead is still not visible enough in play."},
-  {"id": 918, "action": "keep", "why": "The tap verb and pose are not done yet."},
-  {"id": 920, "action": "keep", "why": "The dusk short of the chime is still missing."},
-  {"id": 921, "action": "keep", "why": "Not checked in the rain this time; Lumi's arms still look static in the creature sheet."},
-  {"id": 861, "action": "keep", "why": "Live path tracing still kills the sandbox (reviewer memory); not retried, to keep the sandbox alive."},
-  {"id": 932, "action": "keep", "why": "The next step of #930: pots in the embers, placed by the player.", "title": "Pit firing in Jump in: Lumi sets pots INTO the embers, covers them with fuel, the player feeds the fire"}
- ],
- "engine": [
-  {"what": "Traced films of the whole island still grow GPU memory until the host kills the worker (17-22 GB), even after the per-vertex colour update fix in Hikari. The author found that emissive shells appearing and vanishing trigger a shading-kernel recompile each time, a likely leak source.", "evidence": "journal/2026-11-30.md 14:41 entry; todo #933"},
-  {"what": "live_path_tracing(true) in the sandbox kills the sandbox process, so reviewers cannot check a live traced view.", "evidence": "todo #861; reviewer memory review-play-via-testrun"}
- ],
- "process": "The author works hard and honestly: the journal names what fails, the physics is real (a heat and porosity solve in the pot walls, an Arrhenius dehydroxylation, arc energy from stored coil energy) and a renderer leak was hunted in Hikari. But for several sessions now almost everything has gone into solvers whose output a player only meets as a caption on a small, plainly modelled machine. The progress shots have not changed. Goal 3 (physics) moves forward, but behind the scenes. Goal 7 (materials and light) barely moves: the first fire on the island did not become a showcase of emissive light. Goal 2 (a proud traced video) is blocked by the worker leak (#933), and the films are static top-down shots. Goals 1 (interactions) and 5 (Lumi building where you see it) stall: none of the new machines can be played or worked by Lumi's wing in Jump in, and Jump in itself breaks on the first E press. Goal 6: Lumi's beak still snaps. Goal 8: the posts are all one recipe (small machine on sand, numbers in the caption) and a judge would count them as alike. Recommendation: for the next sessions stop adding new solvers. Make the pit fire a beautiful, lit, playable place where Lumi's wing sets the pots, and give the machines real materials, before any further physics step."
+  "addressed": true,
+  "engine": [
+    {
+      "evidence": "journal/2026-11-30.md 14:41 entry; todo #933",
+      "what": "Traced films of the whole island still grow GPU memory until the host kills the worker (17-22 GB), even after the per-vertex colour update fix in Hikari. The author found that emissive shells appearing and vanishing trigger a shading-kernel recompile each time, a likely leak source."
+    },
+    {
+      "evidence": "todo #861; reviewer memory review-play-via-testrun",
+      "what": "live_path_tracing(true) in the sandbox kills the sandbox process, so reviewers cannot check a live traced view."
+    }
+  ],
+  "findings": [
+    {
+      "category": "materials",
+      "done_when": "A traced dusk still of the pit where the pots' fire-facing sides are visibly lit orange by the embers (mean red of the near pot's fire side at least twice its far side), the embers show a crust-and-glow pattern, not uniform discs, and the near pot visibly sits in the coals.",
+      "evidence": "/sim/Programmieren/SimGame/world/site/img/into-the-embers.png; reviews/motion/perfectionist-0229/pots-in-the-pit-overview.jpg",
+      "severity": "high",
+      "suggestion": "Make it the island's first real firelight. Embers as an emissive, blackbody-coloured material with a cracked dark crust (a node texture by the solved temperature), small area lights so the pots' fire sides go orange and cast soft shadows, a thin smoke volume over the bed, and logs as generated charred wood. Bury the pot in the coals so it reads as 'in', and film it at dusk, close and low.",
+      "title": "Pit fire looks like red splatter: embers must glow and light the pots",
+      "todo": 930,
+      "what": "In the post still 'into-the-embers.png' the ember bed is a scatter of flat dark-red discs that looks like spilt paint, and the split pot seems to float above it rather than sit in the coals. In the 'pots-in-the-pit' film the embers turn bright yellow-orange, but they light almost nothing: the side pots stay as dark as in shade, the berm is a flat brown disc and the logs are black cylinders. There is no smoke, heat shimmer or ash.",
+      "where": "site/img/into-the-embers.png, pots-in-the-pit.mp4, plugins pitfire"
+    },
+    {
+      "category": "props",
+      "done_when": "A traced close-up of a winder and a drum where the copper shows metallic reflections of the sky and sun, the wood shows grain and bevelled edges, and no part is a plain untextured box.",
+      "evidence": "reviews/motion/perfectionist-0229/careful-hand-hasty-hand-overview.jpg; sparks-that-weigh-what-they-burn-overview.jpg",
+      "severity": "high",
+      "suggestion": "Give each machine a crafted look: bevelled oak frames with wood-grain node textures, brass bearings and crank handle, copper as a metal (Hikari conductor) with a slight tarnish, visible individual wire turns on the spool, and laminated iron on the core. A generated asset for the frame is fine if it is cleaned up.",
+      "title": "Make the beach machines real machines: bevelled oak, brass, copper",
+      "todo": 895,
+      "what": "The new coil winders are flat untextured brown slabs with a crank of bent boxes and plain orange cylinders for the copper spools. Seen from above in 'careful-hand-hasty-hand' they look like a placeholder diagram. The copper in the spark film is glossy brown tubing and the drum is matte black.",
+      "where": "plugins coilwinder, brushdrums, motorbench; careful-hand-hasty-hand.mp4"
+    },
+    {
+      "category": "world",
+      "done_when": "The eye-level or overview progress shot after a session differs from the one before in content a player would name (a new structure or area visible), not only in time of day.",
+      "evidence": "/sim/Programmieren/SimGame/world/media/progress/session-0229/eye-level.png vs session-0226/eye-level.png",
+      "severity": "high",
+      "suggestion": "Spend a session on something that changes how the whole island looks: the beach workshop as a real place (a roof, a workbench, tool racks, the machines grouped in it), a lit firepit that glows at night across the island, or a new area.",
+      "title": "Nothing a player sees has changed since s208: progress shots identical",
+      "todo": 879,
+      "what": "Progress shots of s229 and s226 are the same island from the same cameras: same props, same creatures, same layout. Only the time of day differs. Three sessions of pit, winder and spark work sit in small corners of the beach that the shots never show.",
+      "where": "media/progress/session-0229 vs session-0226 and session-0020"
+    },
+    {
+      "category": "animation",
+      "done_when": "live_motion reports no snapping and no 'too fast' entry for Lumi over 3 s, in both watching and Jump in.",
+      "evidence": "/sim/Programmieren/SimGame/world/reviews/p229/motion/motion.png, motion-strip.png",
+      "severity": "high",
+      "suggestion": "Find what drives the beak's position (likely a head-turn target flipping or a look-at snapping across 180 degrees) and damp it with a critically damped spring. Then give Lumi an idle with weight: breathing, a crest that lags the head.",
+      "title": "Lumi's body stops vibrating (beak/body/crest turn back 9x a second)",
+      "todo": 911,
+      "what": "live_motion: Lumi's beak jumps 0.44 m in one frame at 1.3 s and swings at 13.3 m/s. It is the only one of 7 creatures flagged. The player's own avatar is the creature they watch most.",
+      "where": "Lumi body plugins (birdbody, gait, makeover)"
+    },
+    {
+      "category": "fun",
+      "done_when": "Starting Jump in and pressing E then W for 5 s moves Lumi (or the yacht) at least 10 m at 25+ fps, and no hint text crosses the middle third of the view.",
+      "evidence": "/sim/Programmieren/SimGame/world/reviews/play0229/jumpin-3-E.png, jumpin-4-678.png, play0229/log.txt",
+      "severity": "medium",
+      "suggestion": "Spawn Lumi away from the yacht, or have E pick the nearest interactable with a visible prompt. Put the yacht on hard sand so its first ride rolls, and show its controls in the bottom key panel, not as a line across the scene.",
+      "title": "Land yacht in Jump in: one line covers the view, stuck at the waterline",
+      "todo": 772,
+      "what": "In Jump in, pressing E right at the start boards the land yacht. It sits 'stuck in soft sand', fps drops to 7, and the hint text runs across the whole view at mid height over Lumi's name tag. After that, W and A/D for 20 s moved Lumi 9.6 m, and 6/7/8 did nothing. A new player's first E press lands them in a broken state.",
+      "where": "Jump in, landyacht plugin"
+    },
+    {
+      "category": "camera",
+      "done_when": "The next machine film has at least 2 shots, its subject fills at least 1/3 of the frame height, and its motion sheet shows no jump at 0.04 s.",
+      "evidence": "reviews/motion/perfectionist-0229/careful-hand-hasty-hand-overview.jpg, pots-in-the-pit-overview.jpg",
+      "severity": "medium",
+      "suggestion": "Use VideoEditor cuts: an establishing shot at eye height, a close shot of the hand or crank and the wire laying on, and a slow dolly round the pit as it glows. Clear the frame of the rock and the cart wheel, and trim the black first frames.",
+      "title": "Films of the machines: top-down, static, half the frame a blank rock",
+      "todo": 881,
+      "what": "'careful-hand-hasty-hand' is a fixed straight-down shot with a featureless beige boulder filling the top third. 'pots-in-the-pit' is a static wide shot with the subject a small strip mid-frame and the windmill wheel and an agave competing for attention. Both start with a fade from black that the motion measure counts as a jump. None of them moves or cuts.",
+      "where": "the s227-s229 films; film camera setup"
+    },
+    {
+      "category": "lighting",
+      "done_when": "A traced frame where an arc fires shows a blue-tinted highlight on the copper next to it (blue channel above red there), and the arc core is blue-white, not pure white.",
+      "evidence": "reviews/motion/perfectionist-0229/sparks-that-weigh-what-they-burn-overview.jpg",
+      "severity": "medium",
+      "suggestion": "Make the arc an emissive blue-violet core with a small point light at the brush edge, so each flash briefly paints the copper and brush blue. Film it in shade or at dusk so the flash reads.",
+      "title": "Spark ring in the open: the arc lights the copper, blue not white",
+      "todo": 923,
+      "what": "In 'sparks-that-weigh-what-they-burn' the arc is a thin pure-white squiggle that lights nothing around it. The copper segments stay the same brown and the brush block stays black. Late-afternoon light is claimed, but the frame looks like noon.",
+      "where": "sparks-that-weigh-what-they-burn.mp4, brushdrums"
+    },
+    {
+      "category": "world",
+      "done_when": "A screenshot taken while the panel says someone is in the rain shows visible rain streaks and a wet ground patch around them.",
+      "evidence": "/sim/Programmieren/SimGame/world/reviews/p229/now.png, cam_orbit.png",
+      "severity": "medium",
+      "suggestion": "Make a local shower visible: a grey cloud with streaks under it, a darker wet patch, real puddles with ripples, and creatures under it with wet sheen. Or stop saying it.",
+      "title": "Rain that nobody can see: friends dance in the rain under a blue sky",
+      "todo": 848,
+      "what": "'On the island now' says 'Gloop sits in the rain, nose up' and 'Sir Sniffsalot is splashing in the puddles', while the view shows a clear blue sky, dry ground and no drops.",
+      "where": "showers/storm plugins, dashboard 'On the island now'"
+    }
+  ],
+  "process": "The author works hard and honestly: the journal names what fails, the physics is real (a heat and porosity solve in the pot walls, an Arrhenius dehydroxylation, arc energy from stored coil energy) and a renderer leak was hunted in Hikari. But for several sessions now almost everything has gone into solvers whose output a player only meets as a caption on a small, plainly modelled machine. The progress shots have not changed. Goal 3 (physics) moves forward, but behind the scenes. Goal 7 (materials and light) barely moves: the first fire on the island did not become a showcase of emissive light. Goal 2 (a proud traced video) is blocked by the worker leak (#933), and the films are static top-down shots. Goals 1 (interactions) and 5 (Lumi building where you see it) stall: none of the new machines can be played or worked by Lumi's wing in Jump in, and Jump in itself breaks on the first E press. Goal 6: Lumi's beak still snaps. Goal 8: the posts are all one recipe (small machine on sand, numbers in the caption) and a judge would count them as alike. Recommendation: for the next sessions stop adding new solvers. Make the pit fire a beautiful, lit, playable place where Lumi's wing sets the pots, and give the machines real materials, before any further physics step.",
+  "scores": {
+    "animation": {
+      "score": 4,
+      "why": "live_motion: Lumi's beak jumps 0.44 m in one frame at 1.3 s and swings at 13.3 m/s, while the other 6 of 7 creatures move fine. The winder film has smooth cranks but a 0.149 jump at its first frame, a fade from black that should be trimmed. Lumi holding W covers 21 m in 47 s in Firefly catch: a slow shuffle."
+    },
+    "camera": {
+      "score": 3,
+      "why": "The winder film is shot straight down at two machines, with a huge featureless beige rock filling the top third. The pit film is a static wide shot with the subject a small strip in the middle of a dark frame. The spark film crops the drum so tightly that it reads as an abstract black barrel. None of them use a move, a cut or a close shot to tell the story the caption tells."
+    },
+    "creatures": {
+      "score": 4,
+      "why": "The creature sheet holds up: the blue blobs, the sheep, the crab with its hat and the pig are readable and cute. Lumi, a spiky yellow chick on blue stick legs, is recognisable but stiff. No new creature behaviour is visible."
+    },
+    "fun": {
+      "score": 3,
+      "why": "Firefly, hide and seek and berry race are as before; in 45 s of steering I caught 2 of 8 fireflies and got 0 berries, so nothing new pulls you back. In Jump in, E boarded the land yacht at once, which then sat 'stuck in soft sand', fps fell to 7, and the 6/7/8 magnet-top keys did nothing there. The pit fire, the winders and the drums cannot be played, only watched in films."
+    },
+    "lighting": {
+      "score": 4,
+      "why": "The pit film should have been the island's first fire-lit night scene, but the embers are flat orange or red discs that hardly light the pots next to them: the pots stay dark matte silhouettes, with no warm bounce and no smoke or heat haze. The spark post's arc is a thin white squiggle on the copper with no blue core and no glow on the brush. Live at 11:22 it is the usual flat noon. Orbit view: a hard grey horizon line where the sea plane ends."
+    },
+    "materials": {
+      "score": 4,
+      "why": "Clay pots read as dark plastic. The 'fired' colour change is a uniform vertex tint, not ceramic with soot or a glaze sheen. The winders are untextured brown boxes with orange cylinders for copper, with no metallic sheen at all. The drum film's copper bars are glossy brown tubes on a black rubbery drum. Nothing this session uses what Hikari can do (emissive embers lighting their surroundings, metallic copper, a volume for smoke)."
+    },
+    "performance": {
+      "score": 4,
+      "why": "The sandbox runs at 30 fps with a 9.8 ms median frame (p95 18.9 ms). Boarding the yacht in Jump in drops to 7 fps. Live path tracing still kills the sandbox (#861), and traced films still kill the worker at 17-22 GB (#933)."
+    },
+    "props": {
+      "score": 4,
+      "why": "New props this session: the coil winders (extruded brown slabs, a crank made of bent boxes) and the pit (a berm disc, two black logs, ember discs). Both look like placeholders next to the generated house and trees."
+    },
+    "style": {
+      "score": 4,
+      "why": "Two styles clash: the glossy generated meadow (house, trees, creatures) and the beach machines built from primitives (boxes, discs, cylinders) under hard noon sun."
+    },
+    "ui": {
+      "score": 3,
+      "why": "In Jump in the hint line ('Rigging the sail... W haul in, S let out, ...') runs across the whole view at mid height and overlaps Lumi's name tag. The 'Messages to you' panel talks about GPU buffers in Hikari, which means nothing to the player. The mini-game HUD for fireflies is clear."
+    },
+    "world": {
+      "score": 4,
+      "why": "Unchanged since s226: the meadow, the pier and the house are as they were. The beach workshop keeps sprawling with odd one-off machines (a windmill, a cart wheel, drums, winders, a pit) that read as clutter, not as a place. Friends 'sit in the rain, nose up' under a clear blue sky."
+    },
+    "wow": {
+      "score": 2,
+      "why": "The latest posts are all a slow, small machine on sand seen from above. 'Into the embers, cold' shows red splatter and a split pot apparently hovering over it, so a stranger would not know what they are looking at. This is the same recipe as 'Crank it and the wire glows' and 'A second coil', and nobody would share it."
+    }
+  },
+  "summary": "To a player the island looks the same as at s226: the same soft, toy-like meadow, ten creatures milling about, a dashboard with long text. Everything new happens in three small corners of the beach: a pit fire, coil winders and drum sparks. In their films they read as matte boxes and red blobs on sand, and in the live game you only reach them through text. The physics underneath (heat and porosity in the pot walls, arc energy at the commutator) is real and nerdy, but none of it reaches the screen as spectacle.",
+  "superseded_by": "perfectionist-0232.json",
+  "todos": [
+    {
+      "action": "drop",
+      "id": 743,
+      "why": "The lead jars' look dates from s174; the cart and jar work moved on, and the materials work is covered by #895."
+    },
+    {
+      "action": "drop",
+      "id": 854,
+      "why": "Copper plating lump from s19x; nobody works on plating now, and the copper look is covered by #895."
+    },
+    {
+      "action": "drop",
+      "id": 873,
+      "why": "Old clay film; superseded by #860 (throw the clay on the island)."
+    },
+    {
+      "action": "keep",
+      "id": 840,
+      "why": "Still not playable: the solved cart cannot be driven in Jump in."
+    },
+    {
+      "action": "keep",
+      "id": 860,
+      "why": "The kick wheel is still not playable with Lumi's hands."
+    },
+    {
+      "action": "keep",
+      "id": 869,
+      "why": "Pouring lead is still not visible enough in play."
+    },
+    {
+      "action": "keep",
+      "id": 918,
+      "why": "The tap verb and pose are not done yet."
+    },
+    {
+      "action": "keep",
+      "id": 920,
+      "why": "The dusk short of the chime is still missing."
+    },
+    {
+      "action": "keep",
+      "id": 921,
+      "why": "Not checked in the rain this time; Lumi's arms still look static in the creature sheet."
+    },
+    {
+      "action": "keep",
+      "id": 861,
+      "why": "Live path tracing still kills the sandbox (reviewer memory); not retried, to keep the sandbox alive."
+    },
+    {
+      "action": "keep",
+      "id": 932,
+      "title": "Pit firing in Jump in: Lumi sets pots INTO the embers, covers them with fuel, the player feeds the fire",
+      "why": "The next step of #930: pots in the embers, placed by the player."
+    }
+  ],
+  "verdict": "needs_work"
 }

@@ -2,58 +2,59 @@
   "annoyance": 1.0,
   "annoyed": [
     {
+      "post": "through-the-flint",
+      "session": 233,
+      "title": "Through the flint",
+      "weight": 1.0,
+      "what": "The picture: the 'prism' is seen straight on its long face, so it reads as a trapezoidal glass box or a TV screen showing sky, not a triangular prism; the triangular cross-section that makes it a prism is never visible."
+    },
+    {
       "post": "which-way-the-night-will-blow",
       "session": 232,
       "title": "Which way the night will blow",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The vane, which the post is about, is a tiny dark shape in the upper middle of the picture, and the bird's spiky crest covers the bottom of its pole. The pole seems to grow straight out of the bird's head."
     },
     {
       "post": "pots-in-the-pit",
       "session": 232,
       "title": "Three pots round the embers",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "Cause and effect is backwards: the small pot behind the fire (top centre, under the cart wheel, in every board frame and at 25/50/75) glows bright orange-hot across the whole film while it stands well away from the coals on plain sand. The two pots right beside the coals stay dull and dark. Nothing in the picture heats it. The caption names this, but it does not explain it."
     },
     {
       "post": "frame-on-one-peg",
       "session": 231,
       "title": "One peg per corner",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The title 'One peg per corner' and the caption's 'one peg per joint' name pegs, but no peg can be seen at any corner of the picture. The rails just lie overlapped on top of each other, so you cannot tell the frame is jointed at all."
     },
     {
       "post": "",
       "session": 231,
       "title": "frame-on-one-peg.png; plugins/pegframe.jl pg_mesh (lines ~41-50 draw only beam boxes)",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The post is titled 'One peg per corner' but there are no pegs in the picture. The corners are plain boxes stacked on each other with no dowel, hole or end grain. The skew the caption describes (7 degrees against 0.1 degrees) also never appears: the picture shows only the frame at rest."
-    },
-    {
-      "post": "",
-      "session": 229,
-      "title": "site/img/into-the-embers.png, the centre pot",
-      "weight": 0.216,
-      "what": "The picture doesn't show a pot in the coals. The split pot stands behind and above the ember patch on dark ground, with no embers around its base and no shadow under it. Next to the red patch it reads as floating, not set into the bed."
-    },
-    {
-      "post": "",
-      "session": 229,
-      "title": "plugins/pitfire.jl:103 (pf_solve() with the defaults), movies/pitfire.jl:25-32",
-      "weight": 0.216,
-      "what": "The caption claims things in time ('cold', 'heated by contact', 'split within three minutes') that a single still can't show, and the game doesn't do them. The plugin never buries a pot. Only the movie script swaps in a buried solve for pot 1, so the post presents a one-off film setup as something the island does."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T17:19:18",
+  "ended": "2026-11-30T18:13:44",
   "fatigue": {
     "asset": 0.01,
-    "feature": 2.07,
-    "picture": 1.83,
+    "feature": 2.24,
+    "picture": 2.1,
     "self": 0.01,
     "sound": 0.01
   },
   "forms": [
+    {
+      "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+      "posts": [
+        "Through the flint",
+        "Which way the night will blow",
+        "One peg per corner"
+      ]
+    },
     {
       "form": "Physics study of simulated objects moving or changing alone, filmed",
       "posts": [
@@ -64,14 +65,6 @@
         "Crank it and the wire glows",
         "A second coil, put on crooked",
         "Flick it, then rock its brushes"
-      ]
-    },
-    {
-      "form": "New or improved crafted prop or simulated variant shown, nothing happens",
-      "posts": [
-        "Which way the night will blow",
-        "One coil wound backwards",
-        "One peg per corner"
       ]
     },
     {
@@ -397,17 +390,12 @@
     "coil_wound",
     "pot_cracked",
     "frame_racked",
-    "prism_peek"
+    "prism_peek",
+    "acid_slosh",
+    "acid_tap"
   ],
-  "joy": 0.12,
+  "joy": 0.21,
   "judged_posts": [
-    {
-      "form": "New permanent place or prop, shown quietly from a fixed or slow view",
-      "recipe": "a new crafted prop, still, shown quietly up close",
-      "session": 141,
-      "title": "My first glazed jar",
-      "what": "A close, slowly drifting traced view of a single olive-glazed jar standing on sandy ground beside a green bush, with faint double lines down its belly and a groove round the shoulder; nothing moves or happens, the only change is that the jar now stands on the island."
-    },
     {
       "form": "Crafting a hot material, its simulated state shown close up",
       "recipe": "one glowing crafted object lights its surroundings, a still",
@@ -820,6 +808,13 @@
       "session": 232,
       "title": "Which way the night will blow",
       "what": "A still of a copper weather vane standing by the windmill, seen from the west; nothing moves, the wind turning it is only claimed in the text, and the only change is that the vane stands on the island."
+    },
+    {
+      "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+      "recipe": "crafted glass prop shown still up close, its optics as the payoff",
+      "session": 233,
+      "title": "Through the flint",
+      "what": "A traced still of a flint glass prism on a stone slab in the afternoon sun, with the sky and a toadstool seen refracted through it with faint colour fringes; nothing moves and the only change is how the glass prop looks."
     }
   ],
   "kinds_ever": [
@@ -836,29 +831,30 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "prism_peek"
+      "acid_slosh",
+      "acid_tap"
     ],
-    "session": 232
+    "session": 233
   },
   "last_repetition": {
     "factor": 0.1,
     "form": "New or improved crafted prop or simulated variant shown, nothing happens",
     "form_count": 2,
-    "nearest": "A clock that waits for its shadow",
-    "post": "Which way the night will blow",
-    "score": 8,
-    "session": 232,
-    "shared": "a new weather/sky instrument prop shown as a still, nothing happens",
-    "similarity": 8
+    "nearest": "Lead in glass",
+    "post": "Through the flint",
+    "score": 7,
+    "session": 233,
+    "shared": "traced close still of a glass object, payoff is only how the glass looks, nothing happens",
+    "similarity": 7
   },
   "last_surprise": {
-    "fun": 1,
-    "score": 3.0,
-    "session": 231,
-    "why": "A static wooden rectangle on sawhorses, after twenty posts of solver-backed props. The one new behaviour in this session's code, the wind-driven vane, is not in any post."
+    "fun": 2,
+    "score": 3.5,
+    "session": 232,
+    "why": "It is one more prop by the mill, driven by a wind field the mill's sails and the grass already use, and the still picture shows nothing the island couldn't show before."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T16:37:12",
+  "perceived_until": "2026-11-30T17:30:57",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -872,59 +868,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 1.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "jar_breath_back",
-          "who": 1
-        },
-        {
-          "kind": "jar_out_of_breath",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "picture",
-        "polish",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/probe-the-jar.png"
-      ],
-      "new_plugins": [],
-      "points": 0.3,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "New or improved crafted prop shown, nothing happens",
-        "form_count": 3,
-        "nearest": "A clock that waits for its shadow",
-        "post": "Two probes on a tired jar",
-        "score": 8,
-        "shared": "a new crafted prop shown still next to the same battery jars, nothing happens on screen",
-        "similarity": 6
-      },
-      "session": 213,
-      "touched": [
-        "breathmeter.jl"
-      ],
-      "values": {
-        "picture": 0.2,
-        "polish": 1.0,
-        "post": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1749,6 +1692,63 @@
         "polish": 3.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.9916666666666667,
+        "film": 0.0,
+        "picture": 1.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "acid_slosh",
+          "who": 1
+        },
+        {
+          "kind": "acid_tap",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature",
+        "picture",
+        "polish",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/img/through-the-flint.png"
+      ],
+      "new_plugins": [
+        "acidjar.jl"
+      ],
+      "points": 0.3,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+        "form_count": 2,
+        "nearest": "Lead in glass",
+        "post": "Through the flint",
+        "score": 7,
+        "shared": "traced close still of a glass object, payoff is only how the glass looks, nothing happens",
+        "similarity": 7
+      },
+      "session": 233,
+      "touched": [
+        "prism.jl"
+      ],
+      "values": {
+        "feature": 0.3,
+        "picture": 0.1,
+        "polish": 1.0,
+        "post": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1980,6 +1980,7 @@
       "site/img/cloud-heart.png",
       "site/img/conga.png",
       "site/img/copper-on-iron.png",
+      "site/img/copper-vane.png",
       "site/img/copper-where-it-crowds-c.png",
       "site/img/crank-a-wire.mp4",
       "site/img/crate-traced.png",
@@ -2160,8 +2161,8 @@
       "flowergift.jl": 1.7955211366518018e9,
       "footpaths.jl": 1.7956331041694021e9,
       "foucault.jl": 1.7959406597459342e9,
-      "freecam.jl": 1.7958046906110997e9,
-      "gait.jl": 1.7956674033999517e9,
+      "freecam.jl": 1.796055352693564e9,
+      "gait.jl": 1.7960554746590657e9,
       "garden.jl": 1.7955517980775137e9,
       "greetings.jl": 1.7959853244196732e9,
       "hail.jl": 1.7960407279317534e9,
@@ -2174,7 +2175,7 @@
       "kiln.jl": 1.7957712256891387e9,
       "knock.jl": 1.795763934992228e9,
       "lamplight.jl": 1.795749092963664e9,
-      "landyacht.jl": 1.7958812301975508e9,
+      "landyacht.jl": 1.7960553526934223e9,
       "leadfreeze.jl": 1.7959854077970684e9,
       "lensclear.jl": 1.7956676147046635e9,
       "longday.jl": 1.7954618152986712e9,
@@ -2201,6 +2202,7 @@
       "plankbreak.jl": 1.7960216518994412e9,
       "plankstack.jl": 1.796026054967639e9,
       "presents.jl": 1.7957446568271725e9,
+      "prism.jl": 1.7960553119273818e9,
       "raingauge.jl": 1.795972927533952e9,
       "sandprobe.jl": 1.795922246650348e9,
       "separation.jl": 1.7959131721164687e9,
@@ -2220,7 +2222,7 @@
       "tops.jl": 1.7959158329136493e9,
       "voice.jl": 1.7959140864778378e9,
       "watering.jl": 1.7955211366530466e9,
-      "weathervane.jl": 1.796052927625468e9,
+      "weathervane.jl": 1.7960534376379678e9,
       "wheelbarrow.jl": 1.7955215618555155e9,
       "wind.jl": 1.795904896830274e9,
       "windmill.jl": 1.7959238768100462e9,
@@ -2232,7 +2234,7 @@
     "self": "13671945124674821430",
     "wishes": 28
   },
-  "started": "2026-11-30T16:43:30",
+  "started": "2026-11-30T17:38:08",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2530,7 +2532,9 @@
       "LatticeModels.Currents",
       "OpenQuantumSystems.evolutionOperatorA",
       "ARFIMA.arfima",
-      "GeometricTheoremProver.prove"
+      "GeometricTheoremProver.prove",
+      "DelaunayTriangulation.num_triangles",
+      "SyntheticEddyMethod.create_vector_points"
     ],
     "games": [
       "Super Mario 64",
@@ -2862,7 +2866,10 @@
       "Fallout 4",
       "BioShock Infinite",
       "Heavy Rain",
-      "Portal (video game)"
+      "Portal (video game)",
+      "Age of Empires II",
+      "Papers, Please",
+      "Sonic the Hedgehog 2"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2992,7 +2999,9 @@
       "https://www.bbc.co.uk/news/articles/c6wy9prq22jgo",
       "https://www.bbc.co.uk/news/articles/cmly52nyq0ldo",
       "https://www.bbc.co.uk/news/articles/c6qj5wedydrzo",
-      "https://www.bbc.co.uk/news/articles/cmdx1rn4yypro"
+      "https://www.bbc.co.uk/news/articles/cmdx1rn4yypro",
+      "https://www.bbc.co.uk/news/articles/cmp3vxqnk3p4o",
+      "https://www.bbc.co.uk/news/articles/c65y1pjx4nrqo"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3534,7 +3543,10 @@
       "Sleipnir",
       "BeamTracking",
       "SimplexGridFactory",
-      "YaoPlots"
+      "YaoPlots",
+      "MPIFiles",
+      "UltraDark",
+      "VMRobotControl"
     ],
     "vision": [
       "BasicVSRRunner",
@@ -3546,8 +3558,10 @@
       "PPDocLayoutRunner",
       "Hunyuan3DRunner",
       "ProPainterRunner",
-      "DeepFilterRunner"
+      "DeepFilterRunner",
+      "DepthAnythingRunner",
+      "SAM2Runner"
     ]
   },
-  "surprise_seen": 231
+  "surprise_seen": 232
 }

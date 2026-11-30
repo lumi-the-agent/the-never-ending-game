@@ -201,7 +201,8 @@ function FlipBasin(b::Basin, backend; dx, stir = Stir(b), band = 4, nmin = 8, cf
     end
     levels = [l for l in levels]   # concretely typed
     # The stir's waves as a device array: `Stir` is adapted to the device per launch.
-    devstir = Stir(stir.basin, Mantle.devicearray(backend, collect(stir.waves)), stir.origin, stir.offset, stir.race)
+    # Any other forcing (an isbits callable `(p, vel, ρ0, _, t) -> acc`, e.g. a shaken jar's frame acceleration) goes as it is.
+    devstir = stir isa Stir ? Stir(stir.basin, Mantle.devicearray(backend, collect(stir.waves)), stir.origin, stir.offset, stir.race) : stir
     s = FlipBasin(b, g, backend, devstir,
                   F(nx + 1, ny, nz), F(nx, ny + 1, nz), F(nx, ny, nz + 1),
                   F(nx + 1, ny, nz), F(nx, ny + 1, nz), F(nx, ny, nz + 1),
