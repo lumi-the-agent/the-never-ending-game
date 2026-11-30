@@ -74,7 +74,7 @@ function ensure_plots!(game)
     # Emission only in quiet traced copies: in the raster an Emission mesh draws as a clipped white area light (s51)
     glow = NG.Hikari.Emission(color = (0.8, 1.0, 0.3), strength = 6.0)
     traced = (game.dash === nothing ? (; material = glow) : (;))
-    P[:flies] = meshscatter!(scene, fill(PARK, N_FLIES); marker = Sphere(Point3f(0), 1f0), markersize = 0.24f0,
+    P[:flies] = meshscatter!(scene, fill(PARK, N_FLIES); marker = Sphere(Point3f(0), 1f0), markersize = 0.07f0,     # s237: was 0.24 (review: lime discs a third of the screen)
         color = RGBf(0.78, 1, 0.28), traced..., shading = NoShading, visible = false)
     # a soft glow round each fly, so it reads as a light at noon too (perfectionist-0055: "plain white
     # puffs"): three thin shells per fly, fading out (one big shell shows a hard ring)
@@ -103,7 +103,7 @@ function ensure_plots!(game)
 end
 
 "Sizes of the three glow shells of every fly."
-halo_sizes(k) = repeat(Float32[0.42, 0.62, 0.9] .* k, N_FLIES)
+halo_sizes(k) = repeat(Float32[0.13, 0.2, 0.3] .* k, N_FLIES)   # s237: was .42/.62/.9 m
 const PLOT_KEYS = (:flies, :halo, :beams, :sparks, :hud, :card, (Symbol(:key_, i) for i in 1:length(KEY_NAMES))...)
 show_plots!(on::Bool) = foreach(k -> (P[k].visible[] = on), PLOT_KEYS)
 
@@ -399,7 +399,7 @@ function NG.step!(m::FireflyCatch, game, dt)
     # that are never freed (NG.path_traced, patches/raymakie-emissive-meshscatter-leak.md)
     redraw = !NG.path_traced(game) || w.t - get(P, :traced_draw, -1.0) > 0.5
     redraw && (P[:traced_draw] = w.t)
-    redraw && Makie.update!(P[:flies]; arg1 = pos, markersize = 0.27f0 + 0.07f0 * sin(Float32(6 * w.t)))   # they pulse, easy to spot
+    redraw && Makie.update!(P[:flies]; arg1 = pos, markersize = 0.08f0 + 0.02f0 * sin(Float32(6 * w.t)))   # they pulse, easy to spot (s237: was 0.27, a lime disc near the camera)
     # halos: raster and browser only (alpha shells turn into solid discs when traced)
     redraw && Makie.update!(P[:halo]; arg1 = [pos[(i - 1) ÷ 3 + 1] for i in 1:3N_FLIES],
         markersize = NG.path_traced(game) ? fill(0f0, 3N_FLIES) : halo_sizes(1f0 + 0.12f0 * sin(Float32(6 * w.t))))

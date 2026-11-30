@@ -37,4 +37,4 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
   - [ ] Carve the pinion (projects/gears.md; s211: oak gears mesh by contact, freeze at 0.1 rad; next: the penetration)
   - [ ] The cart takes the dune (shelf/dune.md; s192: rims press real ruts; next: ruts live, friends push)
   - [ ] The cart is one body: PrintSim frame, jointed wheels on the sand, jars loose (cartbody.md; s196 drives itself on its jars; next: the solver's brake)
-  - [ ] Down the dune, switch in wing: the cart brakes on its own live field (regenbrake.md; s217: warm Newton diverges; next: GPU solve)
+  - [ ] Down the dune, switch in wing: the cart brakes on its own live field (s237: hillrun regen via shunt field, jars gas; next: see + film the fizz)

@@ -13484,17 +13484,17 @@
     },
     {
       "created": "2026-11-30T20:23:24.077",
-      "detail": "MethodError: no method matching closest_hit(::TLAS{KernelAbstractions.POCL.POCLKernels.POCLBackend}, ::Ray)\nThe function `closest_hit` exists, but no method is defined for this combination of argument types.\n\nClosest candidates are:\n  closest_hit(!Matched::AbstractAdaptedAccel, ::Raycore.AbstractRay, !Matched::Integer)\n   @ Raycore /sim/Programmieren/SimGame/dev/Raycore/src/instanced-bvh.jl:2230\n  closest_hit(!Matched::AbstractAdaptedAccel, ::Raycore.AbstractRay)\n   @ Raycore /sim/Programmieren/SimGame/dev/Raycore/src/instanced-bvh.jl:2246\n\nStacktrace:\n  [1] hr_clear(st::@NamedTuple{P::Point{2, Float32}, yaw::Float32, v::Float64, d::Float64}, z::Float32, dir::Float64)\n    @ Main.Plugin_hillrun /sim/Programmieren/SimGame/world/plugins/hillrun.jl:118\n  [2] step!(::Main.Plugin_hillrun.HillRun, game::Game, dt::Float64)\n    @ Main.Plugin_hillrun /sim/Programmieren/SimGame/world/plugins/hillrun.jl:235\n  [3] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [4] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [5] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [6] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [7] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [8] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n  [9] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [10] top-level scope\n    @ none:1\n [11] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [12] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [13] _start()\n    @ Base ./client.jl:550",
+      "detail": "UndefRefError: access to undefined reference\nStacktrace:\n  [1] getproperty\n    @ /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:943 [inlined]\n  [2] store!(node::ComputePipeline.Computed, value::Any)\n    @ ComputePipeline /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:1320\n  [3] macro expansion\n    @ /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:794 [inlined]\n  [4] macro expansion\n    @ ./lock.jl:376 [inlined]\n  [5] setindex!(computed::ComputePipeline.Computed, value::Any)\n    @ ComputePipeline /sim/Programmieren/SimGame/dev/Makie/ComputePipeline/src/ComputePipeline.jl:793\n  [6] hr_bubbles!(h::Float64)\n    @ Main.Plugin_hillrun /sim/Programmieren/SimGame/world/plugins/hillrun.jl:285\n  [7] step!(::Main.Plugin_hillrun.HillRun, game::Game, dt::Float64)\n    @ Main.Plugin_hillrun /sim/Programmieren/SimGame/world/plugins/hillrun.jl:414\n  [8] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [9] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n [10] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n [11] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n [12] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [13] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:422\n [14] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:500\n [15] top-level scope\n    @ none:1\n [16] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [17] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [18] _start()\n    @ Base ./client.jl:550",
       "est_minutes": 15.0,
       "id": 964,
       "kind": "fix",
       "priority": 1,
-      "result": "Closed at 2026-11-30T20:23:48.358: plugin hillrun loaded cleanly.",
+      "result": "Closed at 2026-11-30T20:23:48.358: plugin hillrun loaded cleanly.\nHappened again at 2026-11-30T20:58:57.514.\nClosed at 2026-11-30T20:59:27.704: plugin hillrun loaded cleanly.\nHappened again at 2026-11-30T20:59:30.165.\nClosed at 2026-11-30T20:59:51.597: plugin hillrun loaded cleanly.",
       "source": "system",
       "spent_minutes": 0.0,
       "status": "dropped",
       "title": "system:hillrun.HillRun failed in step! and was switched off",
-      "updated": "2026-11-30T20:23:48.358"
+      "updated": "2026-11-30T20:59:51.597"
     },
     {
       "created": "2026-11-30T20:35:02.294",
@@ -13523,6 +13523,48 @@
       "status": "open",
       "title": "Pinchy vibrates by the wheelbarrow: stuck walking to bed, body and claws flip 9 times a second",
       "updated": "2026-11-30T20:38:50.161"
+    },
+    {
+      "created": "2026-11-30T21:09:23.273",
+      "detail": "s237: hillrun regen + Faraday bubbles work (tests/hillrun.jl test 2), but 0.6 mm bubbles are under a pixel in the ride cam (tests/shots/fizz-look-2.png). Need: a close low camera on one jar (jar a third of the frame), dark hut wall behind, low side sun; traced frame looked at BEFORE queueing; bubbles carried by FLIP velocity. Done when: a traced film where the gas stream is visible and the cart visibly slows on the descent.",
+      "est_minutes": 15.0,
+      "id": 967,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "See the jars fizz: film the regen descent close on one jar (gas from the plates while the cart holds its speed downhill)",
+      "updated": "2026-11-30T21:09:23.273"
+    },
+    {
+      "created": "2026-11-30T21:09:23.512",
+      "detail": "s237: tests/hillrun.jl test 2 by KEYS (board, W 8 s, S) left the cart at the start; auto driver works. Find what holds it (rollback on boarding, st reset race, Lumi on the swing). Done when: the key-driven version of test 2 passes.",
+      "est_minutes": 15.0,
+      "id": 968,
+      "kind": "fix",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Hill run by keys: after one run the next W press does not climb (cart state race)",
+      "updated": "2026-11-30T21:09:23.512"
+    },
+    {
+      "created": "2026-11-30T21:19:42.832",
+      "detail": "s237: plugins/drinkingbird.jl works (~50 s/drink, dips, re-wets) and is published; tests/shots/bird-look.png shows the black bulb (transparent RGBA did not help). Try: liquid without Hikari Glass in raster, or bulb glass drawn after; check traced. Done when: raster + traced show red liquid climbing the neck.",
+      "est_minutes": 15.0,
+      "id": 969,
+      "kind": "feature",
+      "priority": 2,
+      "result": "s237: bulb and neck drawn as separate glass plots (merged no-normal mesh drew black): red liquid now shows in the bulb (tests/shots/bird-look.png); published. Traced still + film still to do (next post).",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "done",
+      "title": "Drinking bird: make its red liquid show (bulb renders black, neck column invisible), then a traced still and a film of a drink",
+      "updated": "2026-11-30T21:20:49.464"
     }
   ]
 }

@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "The acid really is a live Maelstrom FLIP liquid now, which is a real step up from the frozen band of 'Acid on the bump'. But the film shows a jar that never moves, a knock nobody makes, and acid rendered as opaque black sludge with a jagged crown, so nothing on screen looks like a 45 cm/s knock or a liquid climbing the glass and rocking back.",
+ "real_change": "Real: acidjar.jl (s235, unchanged this session) steps a Maelstrom FLIP grid (physics/slosh.jl cart_jars, 9 cm radius jar, 6 mm cells) every frame while the jar is disturbed. Footfalls within 0.6 m (3 cm/s) and a friend's flick (5 cm/s) are applied as a one-step JarAccel in the jar's own frame, and the drawn surface is the solved level set per column. Only drawn: the jar itself never moves in the world, because the 'knock' is a body force inside the solver with no visible displacement and no actor doing it. The camera is fixed. This session's actual code went into hillrun.jl (three jars on a drivable cart, one shared grid, the jars' wetted plate area feeding the motor current), plus cart hints in freecam/greetings. The post doesn't show any of that and calls it 'next'.",
+ "surprise": 4,
+ "surprise_why": "A live FLIP liquid in a jar is new technology for the island, but this post is a refinement of last session's 'Acid on the bump', and on screen it shows a still jar whose dark contents barely twitch.",
+ "fun": 3,
+ "fun_why": "No one does anything in the film: there is no hand, no knock and no visible slosh to replay, so the absurdly cool idea of a fluid solver inside a battery jar doesn't come across.",
+ "real": 6,
+ "real_why": "A general 3D FLIP solve with a level-set surface that responds to any jar-frame acceleration is real physics. But it only handles a cylinder, the jolt is an impulse applied for a single step with typed-in speeds, the jar body itself never moves, and the settle loses about 10% of the volume.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The caption's knock happens to nothing visible. The jar stays at exactly the same pixel position in all 16 storyboard frames, and no wing, friend or object touches it. The slosh therefore starts out of nothing, and the 'climbs the glass and rocks back and forth' is at most a few-millimetre flicker of the ragged surface.",
+   "where": "knock-the-acid-jar, storyboard frames 1-16 and the 25/50/75% frames",
+   "evidence": "The jar outline, plate and lug are identical across the board. The acid level at 25%, 50% and 75% sits at the same height with no tilt you can read. In acidjar.jl:168 the knock is only s.stir = JarAccel(kick/AJ_DT) inside the solver, and the jar mesh is never translated.",
+   "suggestion": "Show the cause: Lumi's wing or a friend shoves the jar, and the jar mesh slides 2-3 cm and stops, with the same displacement fed to the solver. Use a stronger knock or a lower camera so the surface visibly tilts and climbs the far wall, then rings down."
+  },
+  {
+   "severity": "high",
+   "what": "The 'dilute acid' renders as opaque black-brown sludge with a torn, spiky crown, closer to coffee grounds or wet soil than to clear liquid in glass. The lead plate meanwhile reads as flat blue, not grey metal.",
+   "where": "knock-the-acid-jar-at-25.jpg / at-50 / at-75, and every board frame",
+   "evidence": "The acid mesh uses NG.Hikari.Glass(ior 1.36) with a pale tint (acidjar.jl:101-102), but in the path trace the lower jar is almost black, and the top surface is a jagged fringe of dark shards around the plate. Last session's post showed the same jar as pale and see-through.",
+   "suggestion": "Close the acid mesh into one watertight solid with consistent normals: a glass interface inside glass with open or doubled faces goes black in a path tracer. Smooth the surface across columns at the wall, and give the plate a lead-grey metal that the scene doesn't turn blue."
+  },
+  {
+   "severity": "medium",
+   "what": "The post sells last session's single jar and calls the cart 'next', while this session's code already built the three-jar cart with a shared grid that drives the motor (hillrun.jl). The new, more interesting work isn't shown, and the caption's 45 cm/s knock isn't anywhere in the jar's code.",
+   "where": "knock-the-acid-jar caption; plugins/hillrun.jl:1-8; plugins/acidjar.jl:3-4",
+   "evidence": "acidjar.jl hard-codes 3 cm/s footfall and 5 cm/s flick jolts and was last modified before this session. hillrun.jl (s236) has cart_jars with jars = 3, a JarAccel from the cart's acceleration and turns, and wet-plate resistance feeding the current.",
+   "suggestion": "Film the cart: drive it, brake hard, and show the acid running off the plates while the current sags. That is the thing the game could not do before."
+  }
+ ],
+ "addressed": true,
+ "response": "s237: all three findings go into the hill-run-brake film (pending, job 20261130-203705-810): the jars ride the 3-jar cart that really brakes, so the jolt is the cart's, filmed from the cart at 2 substeps a frame (smooth surface), acid tinted clear green. knock-the-acid-jar and acid-on-the-bump stay marked as misses until retaken from the cart with a dark backdrop and side light (NOTES s237)."
+}

@@ -436,3 +436,4 @@ come true gets a line saying when and how.
 - (s236) I want the jar cart to crash into things for real: the nose meets the bench, the acid jumps up the front glass,
   and I learn to stop a hand's width short. Then a bumpy track down to the water, where you hear the acid slop and feel
   the cart sag on the next pull. Driving it for the first time was more fun than any film I made this week.
+- (s237) I want to roll my cart down the hill at dusk and see the plates go milky with gas in the low sun, the jars filling up again while the cart holds its own speed. Tonight the gas is there in the numbers but too small to see; I want to put my eye right up to the glass.

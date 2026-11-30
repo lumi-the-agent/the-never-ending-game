@@ -79,6 +79,7 @@ function hr_acid_mesh(s; φ = Array(s.φ))
             end
             return ws < 1f-3 ? HR_H * 0.9f0 : acc / ws
         end
+        get!(() -> fill(HR_H, 3), HR, :lvl)[k] = hz(0f0, 0f0)   # where the bubbles burst
         Ra = HR_R - 0.0005f0
         top = [[Point3f(base[1] + r * cos(t), base[2] + r * sin(t), base[3] + hz(r * cos(t), r * sin(t))) for t in θs]
                for r in (Ra * (1 - (i - 1) / HR_NR) for i in 1:HR_NR+1)]
@@ -103,6 +104,9 @@ function hr_solids!(game)
         c = (lo + hi) / 2
         hypot(c[1] - P[1], c[2] - P[2]) < 8 || continue
         hi[3] - NG.terrain_height(is, c[1], c[2]) > 0.05f0 || continue
+        # a creature is no wall (s237: Lumi's own box, left where it boarded, stopped the cart backing down the hill)
+        any(cr -> lo[1] - 0.05f0 <= cr.pos[1] <= hi[1] + 0.05f0 && lo[2] - 0.05f0 <= cr.pos[2] <= hi[2] + 0.05f0 &&
+                  maximum(hi - lo) < 1.5f0, game.world.creatures) && continue
         push!(boxes, (Point3f(lo), Point3f(hi)))
     end
     HR[:boxes] = boxes; HR[:built_at] = P
@@ -198,7 +202,11 @@ function NG.start!(::HillRun, game)
     s = hr_fill()
     ap = mesh!(sc, hr_acid_mesh(s); color = RGBAf(0.70, 0.88, 0.80, 0.6), transparency = true,
                material = NG.Hikari.Glass(; color = (0.80, 0.95, 0.88), ior = 1.36), name = :hillrun_acid)
-    HR[:plots] = Any[fp, gp, pp, ap, wp, tp]; HR[:wheels] = [wp, tp]; HR[:acid] = ap; HR[:sim] = s
+    HR[:bub] = Point3f[]
+    bp = meshscatter!(sc, [Point3f(0, 0, -10)]; markersize = Float32(HR_RB), color = RGBAf(0.95, 1.0, 0.97, 0.7),
+                      transparency = true, material = NG.Hikari.Glass(; ior = 1.33), name = :hillrun_gas)
+    HR[:bubp] = bp
+    HR[:plots] = Any[fp, gp, pp, ap, wp, tp, bp]; HR[:wheels] = [wp, tp]; HR[:acid] = ap; HR[:sim] = s
     HR[:st] = (P = Point2f(HR_AT...), yaw = HR_YAW0, v = 0.0, d = 0.0)
     isdefined(Main, :LOCAL_CAMS) || Core.eval(Main, :(const LOCAL_CAMS = Dict{String,Any}()))
     (Main.LOCAL_CAMS["hillrun"] = g -> haskey(HR, :view) ? (HR[:view][1], HR[:view][2], :claim) : nothing)
@@ -219,6 +227,84 @@ hr_refill!() = (HR[:sim] = hr_fill(); HR[:wet] = [1.0, 1.0, 1.0]; HR[:quiet] = 0
 
 "E by the cart (or on it) is the cart's, not a wave (greetings.jl flower_e asks)."
 uses_e(w, me) = haskey(HR, :st) && (HR[:aboard] || hypot(me.pos[1] - HR[:st].P[1], me.pos[2] - HR[:st].P[2]) < 1.5)
+
+# ── the motor's own field (s237) ─────────────────────────────────────────────
+# The field coil sits across the jars (shunt wound): field current V/R_f, flux from a magnetic circuit of iron
+# pole pieces and an air gap, wrought iron by Frohlich's B = H/(a + bH) (initial mu_r 1500, saturating at 1.6 T).
+# The armature constant k = C * flux, C fixed once so that full-field at 6.15 V gives the drum motor's measured
+# 0.08 V s/rad. So nothing says 'flat jars, soft brake': a lower jar voltage is a weaker field and a weaker brake.
+const HR_NF = 600; const HR_RF = 24.0                     # field: 600 turns, 24 ohm
+const HR_LFE = 0.20; const HR_GAP = 0.6e-3; const HR_AP = 10e-4   # iron path m, air gap m (both poles), pole area m2
+const HR_MU0 = 4pi * 1e-7
+const HR_FA = 1 / (HR_MU0 * 1500); const HR_FB = 1 / 1.6
+const HR_CAP = 0.25                                       # Ah each jar (Plante's hourly swaps, plante.md)
+"Flux density in the gap for the field's ampere-turns: NI = H_fe(B) l_fe + B g / mu0, solved by bisection."
+function hr_gapB(NI)
+    lo, hi = 0.0, 1 / HR_FB - 1e-6
+    for _ in 1:40
+        B = (lo + hi) / 2
+        HR_FA * B / (1 - HR_FB * B) * HR_LFE + B * HR_GAP / HR_MU0 > NI ? (hi = B) : (lo = B)
+    end
+    return (lo + hi) / 2
+end
+const HR_C = HR_KM / (hr_gapB(HR_NF * 6.15 / HR_RF) * HR_AP)
+"Open-circuit volts of one lead cell at state of charge soc (acid strength follows the charge)."
+hr_ocv(soc) = 1.95 + 0.17 * soc
+"""Share of a charging current that only splits water. Plante plates have only a thin formed skin of lead dioxide, so
+they stop taking charge early: none below 60%, all of it full."""
+hr_gassing(soc) = clamp((soc - 0.6) / 0.4, 0.0, 1.0)^2
+const HR_RB = 0.0006                                      # m, a gas bubble leaving the plate
+"Rise speed of a gas bubble of radius r in the acid: buoyancy against Schiller-Naumann drag, by fixed point."
+function hr_rise(r; ρ = 1200.0, μ = 1.6e-3)
+    u = 0.05
+    for _ in 1:20
+        Re = max(ρ * u * 2r / μ, 1e-6); Cd = 24 / Re * (1 + 0.15 * Re^0.687)
+        u = 0.5 * u + 0.5 * sqrt(8 / 3 * r * HR_G / Cd)
+    end
+    return u
+end
+const HR_UB = hr_rise(HR_RB)
+# Faraday: 1 C splits 1/(2F) mol water into H2 + half as much O2: 1.5/(2*96485) mol gas = 0.19 mL at 1 atm
+const HR_BUB_PER_C = 1.5 / (2 * 96485) * 0.0245 / (4 / 3 * pi * HR_RB^3)
+"""The gas: bubbles born on both faces of each jar's plate at the rate Faraday gives for the gassing current, rising at
+their drag-limited speed with a little wobble, gone at the jar's solved surface. Cart frame, so they ride along."""
+function hr_bubbles!(h)
+    bub = HR[:bub]; lvl = get(HR, :lvl, fill(HR_H, 3))
+    n = HR[:gas] * h * HR_BUB_PER_C            # bubbles per jar this frame (same current through all three)
+    born = floor(Int, n) + (rand() < n - floor(n))
+    for k in 1:3, _ in 1:born
+        length(bub) > 2400 && break
+        push!(bub, Point3f(jar_c(k)[1] + (rand(Float32) - 0.5f0) * 0.11f0, rand(Bool) ? 0.004f0 : -0.004f0,
+                           HR_DECK + 0.013f0 + rand(Float32) * 0.2f0 * Float32(clamp(lvl[k] / HR_H, 0, 1))))
+    end
+    keep = trues(length(bub))
+    for (i, b) in pairs(bub)
+        k = clamp(round(Int, b[1] / HR_PITCH) + 2, 1, 3)
+        y = b[2] + sign(b[2]) * 0.002f0 * Float32(h) + 0.004f0 * (rand(Float32) - 0.5f0)     # drift off the plate
+        bub[i] = p = Point3f(b[1] + 0.003f0 * (rand(Float32) - 0.5f0), y, b[3] + Float32(HR_UB * h))
+        keep[i] = p[3] < HR_DECK + 0.007f0 + lvl[k] && hypot(p[1] - jar_c(k)[1], p[2]) < HR_R - 0.002f0
+    end
+    keepat!(bub, keep)
+    HR[:bubp][1] = isempty(bub) ? [Point3f(0, 0, -10)] : copy(bub)
+    return length(bub)
+end
+"""
+    hr_motor(ωm, pol, soc, Rj)
+
+The jars (3 in series, internal Rj), the shunt field and the armature (pol = switch direction) at motor speed ωm.
+Terminal voltage V: V = E - Rj (pol Ia + V/R_f), Ia = (pol V - k ωm)/R_a, k = k(V) through the field: linear in V for a
+given k, k from V by fixed point (it changes a few % per pass). Ij = current out of the jars (negative = charging).
+"""
+function hr_motor(ωm, pol, soc, Rj)
+    E = 3 * hr_ocv(soc)
+    V = E; k = HR_KM
+    for _ in 1:6
+        k = HR_C * hr_gapB(HR_NF * V / HR_RF) * HR_AP
+        V = (E + Rj * pol * k * ωm / HR_RA) / (1 + Rj / HR_RA + Rj / HR_RF)
+    end
+    Ia = (pol * V - k * ωm) / HR_RA
+    return (Ia = Ia, Ij = pol * Ia + V / HR_RF, k = k, Vt = V)
+end
 
 function NG.step!(::HillRun, game, dt)
     haskey(HR, :sim) || return
@@ -263,8 +349,14 @@ function NG.step!(::HillRun, game, dt)
     wet = HR[:wet]
     Rj = sum(HR_RJ / max(x, 0.02) for x in wet)
     ωm = v / HR_RW * HR_GEAR
-    I = on ? pol * max((3 * HR_EMF - pol * HR_KM * ωm) / (Rj + HR_RA), 0.0) : 0.0
-    F = HR_KM * I * HR_GEAR / HR_RW                               # the pull at the rims
+    soc = get!(HR, :soc, 0.75)
+    m = on ? hr_motor(ωm, pol, soc, Rj) : (Ia = 0.0, Ij = 0.0, k = 0.0, Vt = 3 * hr_ocv(soc))
+    I = m.Ia                                                      # armature current, + = torque forward (k Ia)
+    # charge: the jars give Ij (negative = the motor, run past its own speed downhill, pushes current back in)
+    HR[:soc] = soc = clamp(soc - m.Ij * h / (HR_CAP * 3600), 0.0, 1.0)
+    HR[:gas] = m.Ij < 0 ? -m.Ij * hr_gassing(soc) : 0.0           # A of the charge current that only makes gas
+    HR[:Ij] = m.Ij; HR[:k] = m.k; HR[:Vt] = m.Vt
+    F = m.k * I * HR_GEAR / HR_RW                                 # the pull at the rims (negative when it brakes)
     W = HR_M * HR_G * cos(pitch)
     Fg = -HR_M * HR_G * sin(pitch)
     Rroll = HR_CRR * W
@@ -306,12 +398,14 @@ function NG.step!(::HillRun, game, dt)
         lumi.pos = NG.ground(w.island, (nx - 0.62f0 * f[1], ny - 0.62f0 * f[2]))
         lumi.yaw = Float32(yaw) - NG.species_of(lumi).heading
         lumi.action = abs(vn) > 0.05 ? :walk : :idle
+        HR[:who] = lumi.id
+    end
+    if aboard
         # a low camera riding beside the jars, a little behind, so the acid is big on screen while you drive
         # (greetings.jl's Jump in camera takes it from LOCAL_CAMS, claimed, whatever camera the player picked)
         n = (-f[2], f[1])
         HR[:view] = (Point3f(nx - 1.1f0 * n[1] + 0.15f0 * f[1], ny - 1.1f0 * n[2] + 0.15f0 * f[2], z + 0.55f0),
                      Point3f(nx + 0.1f0 * f[1], ny + 0.1f0 * f[2], z + 0.28f0))
-        HR[:who] = lumi.id
     else
         delete!(HR, :view)
     end
@@ -320,6 +414,7 @@ function NG.step!(::HillRun, game, dt)
     s = HR[:sim]
     moving = abs(a) > 0.05 || abs(ay) > 0.05
     moving && (HR[:quiet] = 0)
+    (HR[:gas] > 0 || !isempty(HR[:bub])) && hr_bubbles!(h)
     HR[:quiet] > round(Int, 4 / HR_DT) && return        # still for 4 s: the acid has come to rest in the tilted jar
     s.stir = Main.JarAccel(ax, ay)
     # s236: two FLIP steps a frame. One 1/30 s step lets the 6 mm grid lose volume: a 0.45 g brake left the jars at

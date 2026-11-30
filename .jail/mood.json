@@ -5,31 +5,45 @@
       "post": "acid-on-the-bump",
       "session": 236,
       "title": "Acid on the bump",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The slanted 'surface' reads as a torn, crumpled dark sheet floating inside the jar: the glass is the same murky green above it and below it, so you can't tell where the liquid is and where air is."
     },
     {
       "post": "knock-the-acid-jar",
       "session": 236,
       "title": "Knock the acid jar",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The jar never visibly moves in any of the 16 storyboard frames: it sits at the same spot from the first frame to the last, so the '45 cm/s' sideways knock and the knock back that the caption describes are not in the film."
+    },
+    {
+      "post": "",
+      "session": 236,
+      "title": "knock-the-acid-jar, storyboard frames 1-16 and the 25/50/75% frames",
+      "weight": 0.6,
+      "what": "The caption's knock happens to nothing visible. The jar stays at exactly the same pixel position in all 16 storyboard frames, and no wing, friend or object touches it. The slosh therefore starts out of nothing, and the 'climbs the glass and rocks back and forth' is at most a few-millimetre flicker of the ragged surface."
+    },
+    {
+      "post": "",
+      "session": 236,
+      "title": "knock-the-acid-jar-at-25.jpg / at-50 / at-75, and every board frame",
+      "weight": 0.6,
+      "what": "The 'dilute acid' renders as opaque black-brown sludge with a torn, spiky crown, closer to coffee grounds or wet soil than to clear liquid in glass. The lead plate meanwhile reads as flat blue, not grey metal."
     },
     {
       "post": "",
       "session": 234,
       "title": "acid-on-the-bump.png, the jar in the centre",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The post's subject, the solved post-jolt surface, can't be seen. There is no visible tilted or bared waterline, and the lead plate, acid and glass read as one dark mass."
     }
   ],
-  "boredom": 1.0,
-  "ended": "2026-11-30T20:41:04",
+  "boredom": 0.91,
+  "ended": "2026-11-30T21:24:57",
   "fatigue": {
     "asset": 0.01,
-    "feature": 2.08,
-    "picture": 0.82,
-    "self": 0.01,
+    "feature": 2.25,
+    "picture": 0.49,
+    "self": 1.01,
     "sound": 0.01
   },
   "forms": [
@@ -381,9 +395,10 @@
     "acid_tap",
     "vane_swung",
     "cradle_lift",
-    "hillrun_drive"
+    "hillrun_drive",
+    "bird_drinks"
   ],
-  "joy": 0.32,
+  "joy": 0.67,
   "judged_posts": [
     {
       "form": "Physics study of a single falling, thrown, rolling or spinning object, filmed",
@@ -820,9 +835,9 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "hillrun_drive"
+      "bird_drinks"
     ],
-    "session": 236
+    "session": 237
   },
   "last_repetition": {
     "factor": 0.1,
@@ -836,13 +851,13 @@
     "similarity": 7
   },
   "last_surprise": {
-    "fun": 1,
-    "score": 4.0,
-    "session": 234,
-    "why": "Session 233 already had the acid jar sloshing. Feeding it a real FLIP solve is a nice step up, but the post shows a dark jar on sand, and that is nothing a viewer hasn't seen before."
+    "fun": 3,
+    "score": 5.0,
+    "session": 236,
+    "why": "A live FLIP liquid in a jar is new technology for the island, but this post is a refinement of last session's 'Acid on the bump', and on screen it shows a still jar whose dark contents barely twitch."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T19:57:42",
+  "perceived_until": "2026-11-30T20:41:38",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -856,47 +871,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 1.0
-      },
-      "happenings": [
-        {
-          "kind": "brush_rock",
-          "who": 1
-        },
-        {
-          "kind": "drum_flick",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "polish",
-        "wish"
-      ],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 6.0,
-      "session": 217,
-      "touched": [
-        "brushdrums.jl",
-        "builder.jl",
-        "lookout.jl"
-      ],
-      "values": {
-        "polish": 3.0,
-        "wish": 3.0
-      },
-      "wishes": 1
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1774,6 +1748,48 @@
         "wish": 3.0
       },
       "wishes": 1
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 1.0,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 1.0,
+        "sound": 0.0,
+        "wish": 1.0
+      },
+      "happenings": [
+        {
+          "kind": "bird_drinks",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature",
+        "polish",
+        "self",
+        "wish"
+      ],
+      "new_assets": 0,
+      "new_pages": [],
+      "new_plugins": [
+        "drinkingbird.jl"
+      ],
+      "points": 11.2,
+      "session": 237,
+      "touched": [
+        "firefly_catch.jl",
+        "hillrun.jl"
+      ],
+      "values": {
+        "feature": 0.3,
+        "polish": 2.0,
+        "self": 5.9,
+        "wish": 3.0
+      },
+      "wishes": 1
     }
   ],
   "start": {
@@ -1895,6 +1911,7 @@
       "site/films/hear-the-mill-find-its-wind-c.mp4",
       "site/films/hear-the-mill-find-its-wind.mp4",
       "site/films/hiccups-2.mp4",
+      "site/films/hill-run-brake.mp4",
       "site/films/i-swallow-what-i-hit-2.mp4",
       "site/films/i-swallow-what-i-hit.mp4",
       "site/films/iron-ball-stone-2.mp4",
@@ -2188,13 +2205,14 @@
       "flowergift.jl": 1.7955211366518018e9,
       "footpaths.jl": 1.7956331041694021e9,
       "foucault.jl": 1.7959406597459342e9,
-      "freecam.jl": 1.7960642300391912e9,
+      "freecam.jl": 1.7960672103652499e9,
       "gait.jl": 1.7960554746590657e9,
       "garden.jl": 1.7955517980775137e9,
-      "greetings.jl": 1.7959853244196732e9,
+      "greetings.jl": 1.7960668596104975e9,
       "hail.jl": 1.7960407279317534e9,
       "haze.jl": 1.7955554368784842e9,
       "hideseek.jl": 1.7955473519066024e9,
+      "hillrun.jl": 1.7960672477341883e9,
       "irondrum.jl": 1.7958895715975273e9,
       "ironsand.jl": 1.7957961207895675e9,
       "islandnow.jl": 1.7956168788952758e9,
@@ -2260,9 +2278,9 @@
     },
     "posts": 178,
     "self": "13671945124674821430",
-    "wishes": 28
+    "wishes": 29
   },
-  "started": "2026-11-30T20:05:09",
+  "started": "2026-11-30T20:49:22",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2568,7 +2586,9 @@
       "Peridynamics.uniform_box",
       "DiffImageRotation.imrotate",
       "Enumlib.ndset",
-      "ExactWrightFisher.Wright_Fisher_K_dim_transition_with_t005_approx"
+      "ExactWrightFisher.Wright_Fisher_K_dim_transition_with_t005_approx",
+      "JumpProcesses.needs_vartojumps_map",
+      "TrixiData.mesh_gingerbread_man"
     ],
     "games": [
       "Super Mario 64",
@@ -2912,7 +2932,10 @@
       "Rock Band 2",
       "Shovel Knight",
       "Call of Duty: Modern Warfare 3",
-      "Unreal Tournament"
+      "Unreal Tournament",
+      "Warcraft II: Tides of Darkness",
+      "Ms. Pac-Man",
+      "New Super Mario Bros. Wii"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3045,7 +3068,9 @@
       "https://www.bbc.co.uk/news/articles/cmdx1rn4yypro",
       "https://www.bbc.co.uk/news/articles/cmp3vxqnk3p4o",
       "https://www.bbc.co.uk/news/articles/c65y1pjx4nrqo",
-      "https://www.bbc.co.uk/news/articles/cm2l5pxvw0xlo"
+      "https://www.bbc.co.uk/news/articles/cm2l5pxvw0xlo",
+      "https://www.bbc.co.uk/news/articles/cmly74nvjglzo",
+      "https://www.bbc.co.uk/news/articles/c9kgmz28x484o"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3599,7 +3624,10 @@
       "MRIsim",
       "Wflow",
       "OpenCV",
-      "PortMidi"
+      "PortMidi",
+      "DWave",
+      "MinkowskiReduction",
+      "MeshCatMechanisms"
     ],
     "vision": [
       "BasicVSRRunner",
@@ -3619,8 +3647,9 @@
       "FluxKleinRunner",
       "RIFERunner",
       "QwenImageEditRunner",
-      "ZImageRunner"
+      "ZImageRunner",
+      "BonsaiRunner"
     ]
   },
-  "surprise_seen": 234
+  "surprise_seen": 236
 }

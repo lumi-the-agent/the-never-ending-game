@@ -384,6 +384,30 @@ function check_perf!(g::Game)
     end
 end
 
+"Yaw each creature had at the end of the last frame (turn_inertia!)."
+const YAW_SEEN = Dict{Int32,Float32}()
+
+"""
+    turn_inertia!(w, dt)
+
+A body has angular inertia: whatever the systems ask of a creature's yaw this
+frame, it turns there with a 0.08 s lag and at most 9 rad/s. s237: ~37 plugins
+set yaw outright, and two of them fighting (crowd push vs goal heading) made
+Lumi's body turn back and forth 9 times a second; this damps every such fight
+in one place without each plugin knowing.
+"""
+function turn_inertia!(w, dt)
+    k = 1.0f0 - exp(-Float32(dt) / 0.08f0)
+    cap = 9.0f0 * Float32(dt)
+    for c in w.creatures
+        prev = get(YAW_SEEN, c.id, c.yaw)
+        d = wrap_angle(c.yaw - prev)
+        c.yaw = wrap_angle(prev + clamp(d * k, -cap, cap))
+        YAW_SEEN[c.id] = c.yaw
+    end
+    return nothing
+end
+
 """
     frame!(g, dt; render)
 
@@ -400,6 +424,7 @@ function frame!(g::Game, dt::Real)
     if g.minigame !== nothing
         tick!(g.clock, "minigame", timed_ms(() -> step_minigame!(g, dt)))
     end
+    turn_inertia!(w, dt)
     drain_world_events!(g)
     if w.t - g.last_frame_record >= FRAME_DT
         log_frame!(g.log, frame_record(w))
