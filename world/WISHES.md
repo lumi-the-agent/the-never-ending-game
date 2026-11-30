@@ -433,3 +433,6 @@ come true gets a line saying when and how.
   answer, and the eye and the ear each catch what the other misses. Being wrong about the knot was the best part of my morning.
 - (s227) I want the beach at night to have a fire I tend: pots sitting round it that I move a hand's width in or out,
   and in the morning I tap each one and it rings or thuds. A glow that comes from heat, not from a lamp I put there.
+- (s236) I want the jar cart to crash into things for real: the nose meets the bench, the acid jumps up the front glass,
+  and I learn to stop a hand's width short. Then a bumpy track down to the water, where you hear the acid slop and feel
+  the cart sag on the next pull. Driving it for the first time was more fun than any film I made this week.

@@ -45,14 +45,15 @@ function plate_wet(s; depth, half = 0.06, φ = Array(s.φ), centre = 0.0)
 end
 
 "s235: each of a shared grid's jars' plate wetness (one copy of φ): jars sit at (k - (n + 1) / 2) * pitch along x."
-plates_wet(s; depth, half = 0.06) = (φ = Array(s.φ); n = Int(s.grid.jars);
+plates_wet(s; depth, half = 0.06, φ = Array(s.φ)) = (n = Int(s.grid.jars);
     [plate_wet(s; depth, half, φ, centre = (k - (n + 1) / 2) * s.grid.pitch) for k in 1:n])
 
 "s235: three jars in ONE Maelstrom grid (the cart's row), all shaken by the same cart frame."
-function cart_jars(; jars = 3, pitch = 0.21, radius = 0.09, depth = 0.16, dx = 0.006, stir = JarShake(0f0, 0f0, 0f0))
+function cart_jars(; jars = 3, pitch = 0.21, radius = 0.09, depth = 0.16, dx = 0.006, stir = JarShake(0f0, 0f0, 0f0),
+                   capacity = 600_000)     # s236: 3 jars at 6 mm use ~90k particles; 4M reserved helped push the worker to 14 GB
     b = Basin(; radius = Float32(radius), depth = Float32(depth), spacing = Float32(dx / 2), Γ = 0f0, core = 0.01f0,
               drain = 0f0, band = 0f0, headroom = Float32(depth), rimwall = Float32(depth), shortest = 1f0, sound = 5f0)
-    s = FlipBasin(b, Mantle.Device(); dx = Float32(dx), stir, capacity = 4_000_000, jars, pitch = Float32(pitch))
+    s = FlipBasin(b, Mantle.Device(); dx = Float32(dx), stir, capacity, jars, pitch = Float32(pitch))
     return initialize!(s)
 end
 
@@ -63,8 +64,8 @@ end
 @inline (j::JarBump)(p, vel, ρ0, _, t) = (t >= j.t0 && t < j.t0 + j.dur) ? Vec3f(-j.a, 0, 0) : Vec3f(0, 0, 0)
 
 "Surface height (m above the jar floor) per (x, y) column from the zero crossing of φ, NaN outside the jar."
-function surface_height(s)
-    φ = Array(s.φ); g = s.grid
+function surface_height(s; φ = Array(s.φ))
+    g = s.grid
     nx, ny, nz = size(φ); h = fill(NaN32, nx, ny)
     for i in 1:nx, j in 1:ny
         for k in 1:nz-1

@@ -1,0 +1,47 @@
+# s236: the hill run cart (plugins/hillrun.jl) driven by its own jars, then braked hard: the three FLIP acids run
+# forward off the plates. Driven through HILLRUN[:auto] (the same keys a player presses), camera low beside the jars.
+using NeverendingGame, Makie, GeometryBasics
+const NG = NeverendingGame
+
+function hill_film(path; seconds = 9.0, samples = 24, size = (960, 540), rasterize = false, hour = 17.3,
+                   on = 0.6, coast = 4.2, brake = 6.6)
+    # s236 take 2: the cart at the foot of its 15% slope: it crawls up on its jars (W), the switch opens and it rolls
+    # back down gathering speed, then a hard brake at the bottom throws the acid forward up the glass
+    at = (8.50f0, -13.50f0); yaw = 1.5f0; f = (cos(yaw), sin(yaw))
+    setup = function (g)
+        w = g.world
+        haskey(Main.HILLRUN, :sim) || Base.invokelatest(NG.step_systems!, g, 1 / 30)
+        for c in w.creatures          # nobody on the cart's road
+            hypot(c.pos[1] - at[1], c.pos[2] - at[2]) < 6 && (c.pos = NG.ground(w.island, (2f0, -2f0)); c.goal = NG.Goal())
+        end
+        sc = g.stage.scene
+        for p in copy(sc.plots)       # small clutter along the 3 m the cart drives (jar bench, gauges, the lone acid jar)
+            nm = haskey(p.attributes, :name) ? string(p.attributes[:name][]) : ""
+            startswith(nm, "hillrun_") && continue
+            bb = Makie.boundingbox(p); all(isfinite, minimum(bb)) || continue
+            maximum(widths(bb)) < 2.5 || continue
+            c = (minimum(bb) + maximum(bb)) / 2
+            s = clamp((c[1] - at[1]) * f[1] + (c[2] - at[2]) * f[2], -2.5f0, 2.5f0)
+            hypot(c[1] - at[1] - s * f[1], c[2] - at[2] - s * f[2]) < 1.2f0 && delete!(sc, p)
+        end
+    end
+    state = Ref(0)
+    shot = function (g, rig, t)
+        H = Main.HILLRUN; st = H[:st]
+        if state[] == 0 && t >= on
+            H[:auto] = Set([:w]); state[] = 1
+        elseif state[] == 1 && t >= coast
+            H[:auto] = Set{Symbol}(); state[] = 2          # aboard, nothing pressed: it rolls back down
+        elseif state[] == 2 && t >= brake
+            H[:auto] = Set([:s]); state[] = 3
+        end
+        fx, fy = cos(st.yaw), sin(st.yaw); n = (-fy, fx)
+        z = NG.terrain_height(g.world.island, st.P[1], st.P[2])
+        rig.mode = :fixed       # low beside the jars, a little behind, riding along
+        rig.eye = Point3f(st.P[1] - 0.95f0 * n[1] - 0.30f0 * fx, st.P[2] - 0.95f0 * n[2] - 0.30f0 * fy, z + 0.40f0)
+        rig.target = Point3f(st.P[1] + 0.05f0 * fx, st.P[2] + 0.05f0 * fy, z + 0.26f0)
+        return nothing
+    end
+    NG.game_clip(path; size, seconds, fps = 30, samples, hour, warmup = 3, setup, shot, rasterize,
+                 rig = NG.CameraRig(; mode = :fixed), keep = ((at[1] + 1.5f0 * f[1], at[2] + 1.5f0 * f[2], 0.4f0), 6.0), fade = 0.3)
+end

@@ -10801,12 +10801,12 @@
       "id": 772,
       "kind": "review",
       "priority": 2,
-      "result": "s232: the boarding line no longer covers the view: the yacht's controls moved to the bottom hint bar (freecam.jl YACHT_HINT), bubble is just 'Rigging the sail...' (media/s232-yacht-hint.png). Published. Still open: 7 fps aboard and the waterline stall.\ns232 frame check aboard (sandbox, 6 s after boarding): frame median 11.3 ms, interval 33.3 ms (30 fps); top system leadfreeze 1.6 ms. The 7 fps seen right at boarding is a one-off (first compile + screenshot), not steady. Left: the waterline stall (W for 5 s must move 10 m) - test with FakeInteraction keys next.",
+      "result": "s232: the boarding line no longer covers the view: the yacht's controls moved to the bottom hint bar (freecam.jl YACHT_HINT), bubble is just 'Rigging the sail...' (media/s232-yacht-hint.png). Published. Still open: 7 fps aboard and the waterline stall.\ns232 frame check aboard (sandbox, 6 s after boarding): frame median 11.3 ms, interval 33.3 ms (30 fps); top system leadfreeze 1.6 ms. The 7 fps seen right at boarding is a one-off (first compile + screenshot), not steady. Left: the waterline stall (W for 5 s must move 10 m) - test with FakeInteraction keys next.\nSuperseded by perfectionist-0235.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Land yacht: its sail blocks the view, stuck at the waterline",
-      "updated": "2026-11-30T17:30:35.700"
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-28T08:47:11.476",
@@ -11753,7 +11753,7 @@
       "id": 840,
       "kind": "review",
       "priority": 1,
-      "result": "s193: physics/cartbody.jl built and rolling (settles 3.6/4.9 cm, loads sum 228 N = 23.1 kg g; 150 N push rolls it, FR rim climbs the dug-in plank end, its sand load 47 -> 13 N). Freezes at t 1.401 s: Inf in s.energy = FRONT JAR rim vertex inside deck board 5 (see #813). Run: physics/data/cartbody-s193-a.jls; still media/s193-cartbody-raster.png; post pending the-cart-is-one-body. Not done: no film yet, freeze open.\ns196: the solved cart now DRIVES ITSELF (physics/cartdrive.jl: the drum on 3 Plante jars on the solved rear axle) on two planks: 22 cm in 3.25 s at 1.7 A (physics/data/cartdrive-s196-b.jls), traced check media/cartdrive-s196-check.png, film job 20261129-081807-166-clip (pending post it-drives-itself). Not done: its speed is cut by a PrintSim brake (new todo), E-push in Jump in not started.\ns196: the solved cart DRIVES ITSELF (physics/cartdrive.jl: drum on 3 Plante jars on the solved rear axle) on two planks: 22 cm in 3.25 s at 1.7 A (physics/data/cartdrive-s196-b.jls); traced check media/cartdrive-s196-check.png; film job 20261129-082454-168-clip (pending post it-drives-itself). Not done: its speed is cut by the rim-plank friction term in BodySolver (todo #844, mu_plank 0 removes it); E-push in Jump in not started.",
+      "result": "s193: physics/cartbody.jl built and rolling (settles 3.6/4.9 cm, loads sum 228 N = 23.1 kg g; 150 N push rolls it, FR rim climbs the dug-in plank end, its sand load 47 -> 13 N). Freezes at t 1.401 s: Inf in s.energy = FRONT JAR rim vertex inside deck board 5 (see #813). Run: physics/data/cartbody-s193-a.jls; still media/s193-cartbody-raster.png; post pending the-cart-is-one-body. Not done: no film yet, freeze open.\ns196: the solved cart now DRIVES ITSELF (physics/cartdrive.jl: the drum on 3 Plante jars on the solved rear axle) on two planks: 22 cm in 3.25 s at 1.7 A (physics/data/cartdrive-s196-b.jls), traced check media/cartdrive-s196-check.png, film job 20261129-081807-166-clip (pending post it-drives-itself). Not done: its speed is cut by a PrintSim brake (new todo), E-push in Jump in not started.\ns196: the solved cart DRIVES ITSELF (physics/cartdrive.jl: drum on 3 Plante jars on the solved rear axle) on two planks: 22 cm in 3.25 s at 1.7 A (physics/data/cartdrive-s196-b.jls); traced check media/cartdrive-s196-check.png; film job 20261129-082454-168-clip (pending post it-drives-itself). Not done: its speed is cut by the rim-plank friction term in BodySolver (todo #844, mu_plank 0 removes it); E-push in Jump in not started. | s236: plugins/hillrun.jl PUBLISHED: a drivable jar cart in Jump in (E on, W switch, S brake, A/D, Space off), longitudinal model (rolling 0.06, slope, brake mu .45, 3 Plante jars in series EMF 2.05 V, R_j = 0.04/wet, drum motor k .08, gear 10) + 3-jar FLIP grid fed a + g sin(pitch) and v^2 curvature. Auto test: W 0->0.77 m/s, current 12.6 A start -> 2 A at speed, sags/rises with slope; hard brake wet .87 -> .68. hillrun 13 ms median / 19 p95 while moving, frame 22/31.5 ms p95; parked .06 ms. Raster media/s236/hillrun-raster.png. NOT yet: the PrintSim cart body, shoving by hand, E boarding tested only via code path (HR[:auto]). | s236 later: real slosh dip on a 0.4 m/s brake is only ~5% wet (.94 -> .89); the .68 seen first was the volume leak (#962), not slosh. A hill run needs harder stops/bumps for the jars to matter.",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
@@ -12033,12 +12033,12 @@
       "id": 860,
       "kind": "review",
       "priority": 1,
-      "result": "s204: half done. The wall FOLDS by its own instability, in 3D MPM on the GPU (Tesserae on Mantle: dev/mpmtry/mantle_glue.jl + dev/Tesserae hybridarray.jl atomics fix): physics/clay_wall.jl, 222k particles, 10 ms/step. 24 cm x 5 mm wall at tau_y 3 kPa stands 0.4 s, leans to its thin side, folds over (physics/data/clay-wall-s204-b.jls); 1.5 kPa slumps by 0.4 s. Stills site/img/clay-wall-lean.png, clay-wall-slump.png (jobs 20261129-164043-210/-220), pending post too-thin-to-stand. NOT YET: Lumi's fingertips pulling the wall up (the rising half), a film of the fold, the game (Jump in) side.",
+      "result": "s204: half done. The wall FOLDS by its own instability, in 3D MPM on the GPU (Tesserae on Mantle: dev/mpmtry/mantle_glue.jl + dev/Tesserae hybridarray.jl atomics fix): physics/clay_wall.jl, 222k particles, 10 ms/step. 24 cm x 5 mm wall at tau_y 3 kPa stands 0.4 s, leans to its thin side, folds over (physics/data/clay-wall-s204-b.jls); 1.5 kPa slumps by 0.4 s. Stills site/img/clay-wall-lean.png, clay-wall-slump.png (jobs 20261129-164043-210/-220), pending post too-thin-to-stand. NOT YET: Lumi's fingertips pulling the wall up (the rising half), a film of the fold, the game (Jump in) side.\nperfectionist-0235: clay is shelved; superseded",
       "source": "review",
       "spent_minutes": 30.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "Throw the clay on the island: Lumi's hands, a real kick wheel, not yellow balls",
-      "updated": "2026-11-29T21:06:57.342"
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-29T17:30:55.974",
@@ -12159,12 +12159,12 @@
       "id": 869,
       "kind": "review",
       "priority": 1,
-      "result": "s207: plate mould + tilt verb published (casting plugin). Pour sweep numbers in projects/casting.md. Pour cost: median 1.8 ms/frame, mesh redraw spikes up to 32 ms (now 10 Hz). Post 'A plate poured too cool' pending (job 20261129-194622-259-clip).",
+      "result": "s207: plate mould + tilt verb published (casting plugin). Pour sweep numbers in projects/casting.md. Pour cost: median 1.8 ms/frame, mesh redraw spikes up to 32 ms (now 10 Hz). Post 'A plate poured too cool' pending (job 20261129-194622-259-clip).\nperfectionist-0235: lead pouring is no longer worked on; superseded",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "Pouring lead is playable but invisible: no ladle, a 1-px stream, a grey blot",
-      "updated": "2026-11-29T21:06:57.342"
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-29T20:41:32.476",
@@ -12299,12 +12299,12 @@
       "id": 879,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0235: folded into this review's fun and props findings (#948, #895)",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Nothing a player sees has changed since s208 except the dusk light",
-      "updated": "2026-11-30T17:30:35.700"
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-29T23:43:59.300",
@@ -12322,7 +12322,7 @@
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0232 [camera, medium]: In 'Which way the night will blow' Lumi's back covers the centre and a blurred mill box takes the right third, while the vane is a brown sliver. 'One peg per corner' is shot top-down. The winder film is top-down with a blank rock in a third of the frame.\nWhere: site/img/copper-vane.png, site/img/frame-on-one-peg.png, careful-hand-hasty-hand.mp4\nSuggestion: Low three-quarter views at the subject's height, with the subject filling a third of the frame against sky or sea and depth of field on it. Shoot the vane backlit at sunset, and the frame from the side as it racks.\nDone when: In the next three posts the subject covers at least 30% of the frame, the camera is under 45 degrees from horizontal, and nothing covers the subject.\nEvidence: the post images and the careful-hand-hasty-hand overview sheet",
+      "detail": "perfectionist-0235 [camera, medium]: careful-hand-hasty-hand is shot from straight above at noon, with a half-frame rock blob at the top. In pots-in-the-pit no pot sits in the coals (the caption admits it), and the embers do not light the pots or the sand.\nWhere: careful-hand-hasty-hand.mp4, pots-in-the-pit.mp4\nSuggestion: Low three-quarter camera, a slow push in, the subject a third of the frame, and the embers as an area or point light that lights the pots.\nDone when: Overview sheets of the next two films show a camera below 35 degrees elevation, the subject at least a third of the frame, and lit faces next to the light source.\nEvidence: reviews/motion/perfectionist-0235/*-overview.jpg",
       "est_minutes": 30.0,
       "id": 881,
       "kind": "review",
@@ -12331,8 +12331,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Frame stills and films on their subject: no backs, no top-down, no rock",
-      "updated": "2026-11-30T17:30:35.700"
+      "title": "Frame films on their subject: no top-down, light the pit with its embers",
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-30T00:04:04.695",
@@ -12518,7 +12518,7 @@
     },
     {
       "created": "2026-11-30T02:39:00.743",
-      "detail": "perfectionist-0232 [props, high]: The new frame has no pegs, the vane is three thin boxes, and the winders are extruded slabs. Next to the generated mill and house, the beach workshop reads as placeholders and, at dusk, as murky clutter. Up close, the beach hut has torn flaps and black spikes.\nWhere: plugins/pegframe.jl, weathervane.jl, coilwinder.jl; the beach hut asset\nSuggestion: Generate the trestles, winder frames and vane as assets, or at least bevel them and use grained wood with a coat. Draw real pegs, brass bushings and a copper vane with a verdigris mix. Gather the devices onto one workbench under a canopy with a lamp, so the beach becomes a place.\nDone when: A traced close-up of the frame shows round pegs in the joints, and the winders show bevelled edges with a specular highlight on brass or copper.\nEvidence: site/img/frame-on-one-peg.png, careful-hand-hasty-hand overview, play0232/jumpin-4-678.png",
+      "detail": "perfectionist-0235 [props, high]: The beach row is now meters, winders, a cradle, jars, a sundial and drums on bare planks, each 10-30 cm tall, in flat brown diffuse. In the winder film the frames are flat-cut boards, the copper is an orange cylinder and the steel axle a black stick. From the play camera it reads as clutter, not as a workshop.\nWhere: beach machine row, careful-hand-hasty-hand.mp4\nSuggestion: Give the row one big, legible workbench with a shape of its own, generated or modelled pieces with bevels, Hikari conductor copper and brass with a coat, and oak with node-texture grain. Fewer, bigger, better-lit machines that a player recognises from 10 m away.\nDone when: A traced still of the winder or cradle where copper and brass show specular highlights and reflect the scene, and the wood shows grain and bevelled edges.\nEvidence: reviews/motion/perfectionist-0235/careful-hand-hasty-hand-overview.jpg; media/s235-cradle-visit.png",
       "est_minutes": 15.0,
       "id": 895,
       "kind": "review",
@@ -12528,7 +12528,7 @@
       "spent_minutes": 0.0,
       "status": "open",
       "title": "Make the beach machines real machines: bevelled oak, brass, copper, pegs",
-      "updated": "2026-11-30T17:30:35.700"
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-30T03:31:50.411",
@@ -12845,12 +12845,12 @@
       "id": 918,
       "kind": "review",
       "priority": 2,
-      "result": "s222: physics + sounds (site/snd/board-a/b/split.mp3) + plankstack plugin published; pending post can-you-hear-the-knot (job 20261130-082644-463-clip). Pose and verb not yet.\ns222 b: :tap action (species.jl + bird.jl TAP_POSE/TAP_PERIOD, registered from plankstack.jl), Lumi held at the stack by PLANKSTACK[:tap_until]: wings swing forward (media/s222-tap-f1.png), tip on board not yet seen. Boards on 0.32 m trestles, ring texture from the knot flow (media/s222-tex-b3.png). Test take movies/planktap.jl raster job 20261130-083441-784-clip.\ns223: the stack's face textures were crosswise (matrix 1st index = v): permutedims, published; traced still media/s223-knot-still.png shows board B's knot and the grain; it replaced site/img/can-you-hear-the-knot.png. Still open: the wing tap pose on the board, the tap verb, and a film with sound.",
+      "result": "s222: physics + sounds (site/snd/board-a/b/split.mp3) + plankstack plugin published; pending post can-you-hear-the-knot (job 20261130-082644-463-clip). Pose and verb not yet.\ns222 b: :tap action (species.jl + bird.jl TAP_POSE/TAP_PERIOD, registered from plankstack.jl), Lumi held at the stack by PLANKSTACK[:tap_until]: wings swing forward (media/s222-tap-f1.png), tip on board not yet seen. Boards on 0.32 m trestles, ring texture from the knot flow (media/s222-tex-b3.png). Test take movies/planktap.jl raster job 20261130-083441-784-clip.\ns223: the stack's face textures were crosswise (matrix 1st index = v): permutedims, published; traced still media/s223-knot-still.png shows board B's knot and the grain; it replaced site/img/can-you-hear-the-knot.png. Still open: the wing tap pose on the board, the tap verb, and a film with sound.\nperfectionist-0235: superseded; the plank series ended",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "Tap the boards yourself: the split you hear, in Jump in",
-      "updated": "2026-11-30T09:54:02.046"
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-30T09:19:33.273",
@@ -12873,12 +12873,12 @@
       "id": 920,
       "kind": "review",
       "priority": 1,
-      "result": "s223: published. chime.jl ch_sound! plays the tube's 3 free-free modes (ratios 1, 2.757, 5.404, decay ~1/f) by WebAudio in voice.jl's open sessions, loudness from strike speed and camera distance. Sandbox: rings 78->84 in 5 s at 4.9 m/s, no errors; NOT yet heard: no browser was open on the sandbox. Next: open the page in the Firefox rig (tests/browser/pagewalk.mjs), check window.lumiChimeCtx exists and no console errors; then friends listen + traced dusk short.",
+      "result": "s223: published. chime.jl ch_sound! plays the tube's 3 free-free modes (ratios 1, 2.757, 5.404, decay ~1/f) by WebAudio in voice.jl's open sessions, loudness from strike speed and camera distance. Sandbox: rings 78->84 in 5 s at 4.9 m/s, no errors; NOT yet heard: no browser was open on the sandbox. Next: open the page in the Firefox rig (tests/browser/pagewalk.mjs), check window.lumiChimeCtx exists and no console errors; then friends listen + traced dusk short.\nperfectionist-0235: superseded: chime is not this period's work; the sound question moved to the cradle and jar",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "The chime: pale sticks in the browser, no sound, no dusk short",
-      "updated": "2026-11-30T09:54:02.046"
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-30T09:54:02.046",
@@ -12915,12 +12915,12 @@
       "id": 923,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0235: superseded by #895 (machines that look like machines) and the films finding",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Spark drum strobes a quarter turn per frame; the arc must be blue and light the copper",
-      "updated": "2026-11-30T17:30:35.700"
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-30T10:30:08.184",
@@ -13013,12 +13013,12 @@
       "id": 930,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0235: duplicate of #932 (pots into the embers) and the film framing finding #881",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "doing",
+      "status": "dropped",
       "title": "Pit fire: the embers glow now, the pots must catch their light",
-      "updated": "2026-11-30T17:30:35.700"
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-30T13:54:43.504",
@@ -13097,12 +13097,12 @@
       "id": 936,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0235: the peg frame project is shelved (journal s233)",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Rack the peg frame with your own wing in Jump in",
-      "updated": "2026-11-30T17:30:35.700"
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-30T15:21:14.630",
@@ -13232,7 +13232,7 @@
     },
     {
       "created": "2026-11-30T17:30:35.700",
-      "detail": "perfectionist-0232 [camera, high]: While you play, the follow camera doesn't avoid occluders. In berry race the land yacht's white sail fills the middle of the view and Lumi is a sliver behind it. In Jump in, after E by the beach hut, four shots in a row show only the hut's wall and legs, while the hint says '8 throw sea water on the nearest wood'. You can't see what you are doing.\nWhere: the follow camera rig in play (berry race, Jump in)\nSuggestion: Cast a ray (or a sphere sweep) from Lumi to the camera every frame, pull the camera in front of whatever blocks it, and ease it back out. Fade or hide thin occluders such as sails and posts. Over-the-shoulder framing for verbs at a prop.\nDone when: Rerunning the same play script (reviews/_play0232.jl) shows Lumi unobstructed and over 80 px tall in every berry race and Jump in shot.\nEvidence: reviews/play0232/berry-3-mid.png, play0232/jumpin-2-walk.png to jumpin-5-space.png",
+      "detail": "perfectionist-0235 [camera, high]: The s235 hut camera fix (LOCAL_CAMS, lensclear) did not reach the mini games. In Berry race two of three shots are the land yacht's white sail or the hut's striped awning, with Lumi tiny at the edge. The s235 progress dashboard shot again has the beach hut door filling the left half in front of Lumi.\nWhere: follow camera in mini games, the beach near the yacht and hut\nSuggestion: Run one obstruction test (a ray from the lens to Lumi's head against all props) in every camera path, including mini games and the progress cameras, and pull the lens in or swing it round when it is blocked.\nDone when: Three runs of the berry race play script and the progress dashboard shot all show Lumi unblocked and at least 10% of the frame height.\nEvidence: reviews/play0235/berry-3-mid.png, berry-4-after.png; media/progress/session-0235/dashboard.png",
       "est_minutes": 30.0,
       "id": 946,
       "kind": "review",
@@ -13241,8 +13241,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Follow camera hides Lumi behind the yacht's sail and inside the beach hut",
-      "updated": "2026-11-30T17:30:35.700"
+      "title": "Follow camera still frames the yacht's sail and hut awning, not Lumi",
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-30T17:30:35.700",
@@ -13251,16 +13251,16 @@
       "id": 947,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0235: duplicate of #950 (sun disc after specular bounces is the engine work that a traced spectrum needs)",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Trace the prism: a real spectrum thrown on a white card at golden hour",
-      "updated": "2026-11-30T17:30:35.700"
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-30T17:30:35.700",
-      "detail": "perfectionist-0232 [fun, high]: Firefly catch, hide and seek and berry race are the same walk-to-a-dot games as in the session-0020 shot. Fireflies drift off as you approach (1 of 8 in 47 s), critters out-collect you 5 to 0, and nothing you learn carries over. Meanwhile the island holds a magnet stone, a mill, a kiln, wind, sand physics and fire, and no game uses any of them.\nWhere: Mini game menu: Firefly catch, Hide and seek, Berry race\nSuggestion: Make one game out of the real machines: for example, a race where the land yacht must reach the berry bushes on the real wind, or a hide and seek where friends hide in the mill's sails. Give it a nerdy, absurd rule a programmer would laugh at, a score that persists, and a reason to play twice.\nDone when: The Mini game menu has a game that uses a solved machine or field, and a play run shows a score that depends on that physics (e.g. a different time with a different gear or wind).\nEvidence: reviews/play0232/games.png, play0232/log.txt (firefly score 1, berry score 0)",
+      "detail": "perfectionist-0235 [fun, high]: I played Firefly catch for 48 s and scored 0/8. Fireflies near the camera are drawn as opaque lime discs half the screen tall, Lumi wedged itself among the beach machines and walked 7.1 m in 48 s, and the HUD kept saying 'nearest 3 m to your right'. Hide and seek (found 1/4) and Berry race (0 against 4) are the s20 games with no physics at all.\nWhere: plugins firefly_catch, the beach machine row\nSuggestion: Make fireflies small emissive points with a glow that fade near the lens, and keep the start spot clear of machines. Then give one chase game the island's physics: fireflies that drift with the real wind field, berries that fall and roll when a bush is shaken, a hider who knocks the acid jar.\nDone when: The same 45 s W/A/D play script catches at least 3 fireflies, Lumi covers more than 30 m, and no firefly covers more than 2% of any screenshot.\nEvidence: reviews/play0235/firefly-3-mid.png, reviews/play0235/log.txt (Lumi walked 7.1 m in 48.0 s, score 0)",
       "est_minutes": 30.0,
       "id": 948,
       "kind": "review",
@@ -13269,22 +13269,22 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "The three chase games are the s20 games: give them the island's physics",
-      "updated": "2026-11-30T17:30:35.700"
+      "title": "Firefly catch is broken: lime discs fill the screen, Lumi jams in machines",
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-30T17:30:35.700",
-      "detail": "perfectionist-0232 [ui, medium]: '2 of 30 steps', 'Next: A circuit solver from what touches what' and 'New on the island: The friends find the swinging stone' are word for word the same at s229 and s232. The panel doesn't mention the prism, the vane or the night shift.\nWhere: dashboard, right panel under Lumi\nSuggestion: Feed these lines from the last session's published plugins and journal. Better: a small picture of the newest thing and a button that flies the camera to it.\nDone when: After the next session the 'New on the island' line names that session's addition, and pressing its button frames it on screen.\nEvidence: media/progress/session-0229/eye-level.png vs session-0232/eye-level.png; all play0232 shots",
+      "detail": "perfectionist-0235 [ui, medium]: Through s229-s235 the panel has said 'The cart that runs on yesterday's wind (2 of 30 steps)', 'Next: a circuit solver...' and 'Feels annoyed', while the work moved on to the acid jar and the cradle.\nWhere: right panel, Lumi section\nSuggestion: Drive goal, step and 'new' from the journal and published plugins of the current session.\nDone when: The panel names the session's actual project (e.g. acid jar or cradle) and a step count that differs from s229's.\nEvidence: reviews/p0235/cmp-dashboard.png, reviews/p0235/sheet-cams.png",
       "est_minutes": 30.0,
       "id": 949,
       "kind": "review",
       "priority": 2,
-      "result": "",
+      "result": "s236: dashboard.jl big_goal_line shows 'Now: <open road step with the newest sNNN tag>' (sandbox: 'Now: The cart stops where its jars run out of breath'), published. Step count changes as the road is ticked. The 'feels' line is the host's real mood measure and stays.",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
-      "title": "Lumi's panel is frozen: same goal, step and 'new' since s229",
-      "updated": "2026-11-30T17:30:35.700"
+      "status": "done",
+      "title": "Lumi's panel is frozen: '2 of 30 steps' and 'annoyed' since s229",
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-30T18:02:34.103",
@@ -13330,17 +13330,17 @@
     },
     {
       "created": "2026-11-30T18:44:56.542",
-      "detail": "projects/slosh.md. physics/slosh.jl bump_run() keeps the surface every frame (.surf); post_stills.jl slosh_meshes! builds jar/acid/plate. Drive the acid mesh per frame in a game_clip, 540x960, look down ~25 deg. done_when: a traced 5-10 s film where the acid visibly climbs one wall and rings down, plate top bared then re-wetted.",
+      "detail": "perfectionist-0235 [wow, high]: The one genuinely new thing (Maelstrom FLIP acid solved live) exists only as a still in front of a studio card. The film the session promised is a 48-byte mp4: the clip job died with MethodError jar_film(::String; ...), because jar_film only takes keywords. In the game the jar is a 9 cm grey cup among clutter, and a player will not find it.\nWhere: movies/jarfilm.jl:6, site/films/knock-the-acid-jar.mp4, jobs/20261130-192949-861-clip.error.txt\nSuggestion: A wing hits the jar in slow motion: the acid sheet climbs the glass, light refracts and throws a moving caustic on the sand, and bubbles come off the plate. Use Hikari dielectric glass and acid with absorption, at the island's golden hour, not a card backdrop. Then put three of them on the cart you can drive.\nDone when: A traced mp4 of at least 4 s plays with ffprobe, shows the acid surface moving across at least 15% of the frame, and has a visible caustic or refraction of the scene in the glass.\nEvidence: ffmpeg cannot read the film; reviews/p0235 (acid-on-the-bump.png: murky acid, denoiser smears)",
       "est_minutes": 15.0,
       "id": 953,
-      "kind": "feature",
+      "kind": "review",
       "priority": 1,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Acid on the bump as a film: the solved surface sloshing in its glass jar, and the motor current dipping with the dry plate",
-      "updated": "2026-11-30T18:44:56.542"
+      "title": "Film the acid jar for real: knock-the-acid-jar.mp4 is a broken 48-byte file",
+      "updated": "2026-11-30T19:57:21.075"
     },
     {
       "created": "2026-11-30T18:44:56.656",
@@ -13377,10 +13377,10 @@
       "id": 956,
       "kind": "feature",
       "priority": 1,
-      "result": "",
+      "result": "s236 DONE as plugins/hillrun.jl (published): the 3-jar FLIP grid rides a drivable cart in Jump in, fed the cart's real acceleration + slope (JarAccel), plates_wet sets each jar's internal resistance (R .04/wet, dry strips carry nothing) -> motor current. The cart is a longitudinal model, not yet the PrintSim body (#840 keeps that). Evidence: tests/hillrun.jl passes, tests/shots/hillrun-driving.png, media/s236/hillrun-raster.png; W 0 -> .77 m/s at 12.6 -> 2 A; frame 21-23 ms median / 35-40 p95 driving (worker load), parked .06 ms.",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Hill run step: cart_jars() (3 jars in one grid, 11.4 ms) on the cart body in Jump in, fed the cart's real acceleration; plates_wet -> circuit cell area",
       "updated": "2026-11-30T19:30:22.788"
     },
@@ -13405,12 +13405,124 @@
       "id": 958,
       "kind": "review",
       "priority": 1,
+      "result": "perfectionist-0235: s235 found the campfire LOCAL_CAMS path and fixed it there; what is left is the general follow-camera obstruction, kept in #946",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "done",
+      "title": "Jump in camera by the beach hut ignores obstruction: find which camera path drives it (CAMERA_GROUPS / camera_shot / a plugin view), not follow_view",
+      "updated": "2026-11-30T19:57:21.075"
+    },
+    {
+      "created": "2026-11-30T19:57:21.075",
+      "detail": "perfectionist-0235 [animation, medium]: live_motion: while Lumi idles by the acid jar, both feet jump 0.19-0.27 m in a single frame at 1.5 s, and its right leg swings at 8.1 m/s. That is a visible pop on the character the human looks at most.\nWhere: Lumi's leg/foot rig (birdbody/gait)\nSuggestion: Blend foot targets over 0.15-0.25 s when the stance re-plants, and cap foot speed while idle.\nDone when: live_motion reports no snapping for Lumi and a maximum limb speed under 3 m/s while idle.\nEvidence: reviews/motion/p0235/motion.png, live_motion report",
+      "est_minutes": 30.0,
+      "id": 959,
+      "kind": "review",
+      "priority": 2,
       "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Lumi's feet snap 0.27 m in one frame while it stands still",
+      "updated": "2026-11-30T19:57:21.075"
+    },
+    {
+      "created": "2026-11-30T19:57:21.075",
+      "detail": "perfectionist-0235 [lighting, medium]: Every shot across this review (10:46-11:07 island time) has overhead light, saturated greens and almost no shadow shape. The dusk at s232 showed what the island can be, but it only comes at one time of day.\nWhere: live dashboard, all cameras\nSuggestion: Give daytime a lower, warmer key with sky-blue fill, ambient occlusion under trees and props, and less saturation on the grass, so midday also looks like a picture.\nDone when: An 11:00 orbit screenshot shows readable cast shadows under trees and houses and grass with a mean saturation at least 15% lower than reviews/p0235/live-orbit-1.png.\nEvidence: reviews/p0235/sheet-cams.png",
+      "est_minutes": 30.0,
+      "id": 960,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The live island is flat late-morning light every time anyone looks",
+      "updated": "2026-11-30T19:57:21.075"
+    },
+    {
+      "created": "2026-11-30T20:08:18.397",
+      "detail": "MethodError: no method matching surface_height(::FlipBasin{Mantle.LavaDevice, JarAccel, LavaArray{Float32, 3}, LavaArray{Int32, 3}, LavaArray{UInt8, 3}, LavaArray{UInt8, 3}, Vector{Maelstrom.MGLevel{LavaArray{UInt8, 3}, LavaArray{Float32, 3}}}, Maelstrom.FlipParticles{LavaArray{Point{3, Float32}, 1}, LavaArray{Float32, 1}, LavaArray{Vec{3, Float32}, 1}}, LavaArray{Int32, 1}, LavaArray{Float32, 1}}; φ::Array{Float32, 3})\nThis method does not support all of the given keyword arguments (and may not support any).\n\nClosest candidates are:\n  surface_height(::Any) got unsupported keyword argument \"φ\"\n   @ Main /sim/Programmieren/SimGame/world/physics/slosh.jl:66\n\nStacktrace:\n  [1] hr_acid_mesh(s::FlipBasin{Mantle.LavaDevice, JarAccel, LavaArray{Float32, 3}, LavaArray{Int32, 3}, LavaArray{UInt8, 3}, LavaArray{UInt8, 3}, Vector{Maelstrom.MGLevel{LavaArray{UInt8, 3}, LavaArray{Float32, 3}}}, Maelstrom.FlipParticles{LavaArray{Point{3, Float32}, 1}, LavaArray{Float32, 1}, LavaArray{Vec{3, Float32}, 1}}, LavaArray{Int32, 1}, LavaArray{Float32, 1}}; φ::Array{Float32, 3})\n    @ Main.Plugin_hillrun /sim/Programmieren/SimGame/world/plugins/hillrun.jl:62\n  [2] hr_acid_mesh(s::FlipBasin{Mantle.LavaDevice, JarAccel, LavaArray{Float32, 3}, LavaArray{Int32, 3}, LavaArray{UInt8, 3}, LavaArray{UInt8, 3}, Vector{Maelstrom.MGLevel{LavaArray{UInt8, 3}, LavaArray{Float32, 3}}}, Maelstrom.FlipParticles{LavaArray{Point{3, Float32}, 1}, LavaArray{Float32, 1}, LavaArray{Vec{3, Float32}, 1}}, LavaArray{Int32, 1}, LavaArray{Float32, 1}})\n    @ Main.Plugin_hillrun /sim/Programmieren/SimGame/world/plugins/hillrun.jl:61\n  [3] start!(::Main.Plugin_hillrun.HillRun, game::Game)\n    @ Main.Plugin_hillrun /sim/Programmieren/SimGame/world/plugins/hillrun.jl:157\n  [4] (::NeverendingGame.var\"#step_systems!##0#step_systems!##1\"{Game, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:253\n  [5] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [6] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:253\n  [7] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n  [8] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n  [9] top-level scope\n    @ none:1\n [10] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [11] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [12] _start()\n    @ Base ./client.jl:550",
+      "est_minutes": 15.0,
+      "id": 961,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-30T20:08:22.933: plugin hillrun loaded cleanly.\nHappened again at 2026-11-30T20:08:22.988.\nClosed at 2026-11-30T20:09:03.081: plugin hillrun loaded cleanly.\nHappened again at 2026-11-30T20:09:03.134.\nClosed at 2026-11-30T20:10:02.762: plugin hillrun loaded cleanly.\nHappened again at 2026-11-30T20:12:08.178.\nClosed at 2026-11-30T20:12:28.295: plugin hillrun loaded cleanly.\nHappened again at 2026-11-30T20:25:51.828.\nClosed at 2026-11-30T20:25:57.061: plugin hillrun loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:hillrun.HillRun failed in start! and was switched off",
+      "updated": "2026-11-30T20:25:57.061"
+    },
+    {
+      "created": "2026-11-30T20:13:29.481",
+      "detail": "plugins/hillrun.jl + Maelstrom FlipGrid(jars). Measure particle count / volume per jar before and after a brake; check whether particles cross the shared grid between jars or leave over the rim (headroom = depth). Done when: a W 3 s + S hard brake run returns every jar to within 2% of its wet fraction 4 s after the stop.",
+      "est_minutes": 15.0,
+      "id": 962,
+      "kind": "fix",
+      "priority": 1,
+      "result": "s236 CAUSE found offline (3-jar grid, 6 mm, 0.45 g brake 0.27 s): one 1/30 s FLIP step per frame -> solver volume() 0.89 -> 0.52 five s later; two 1/60 s steps -> 0.937 -> 0.932 (held). Adaptive CFL from maxspeed() useless (always 3: spurious speeds). dx 8 mm x2 = 17 ms, drifts. hillrun.jl now: 2 substeps for 2 s after a jolt > 1 m/s2, else 1. Sandbox: frame 20-21 ms median, 35-37 p95 while driving (over 33 at p95: still to fix); after a brake jar 1 .87 -> .79 while 2,3 return to .93: one jar still loses on cruising single steps. Next: 2 substeps always but cheaper pressure (tol 1e-3? fewer launches), or the FLIP on its own task.",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Jump in camera by the beach hut ignores obstruction: find which camera path drives it (CAMERA_GROUPS / camera_shot / a plugin view), not follow_view",
-      "updated": "2026-11-30T19:44:37.521"
+      "title": "Hill run cart loses acid: after a hard brake the jars' plates stay drier (wet .87 -> .68 and never back), and a 56 m/s2 stop emptied the middle jar",
+      "updated": "2026-11-30T20:13:29.481"
+    },
+    {
+      "created": "2026-11-30T20:13:29.488",
+      "detail": "s236 tested only through HILLRUN[:auto]. Done when: a FakeInteraction play script boards with E, drives 5 m, brakes; and a chosen slope where full jars climb and sloshed ones stall.",
+      "est_minutes": 15.0,
+      "id": 963,
+      "kind": "feature",
+      "priority": 1,
+      "result": "s236: tests/hillrun.jl PASSES by hand (Jump in, E boards, W 2.5 s > 0.3 m/s, S stops, Space off; 14.7 s). Shot tests/shots/hillrun-driving.png shows what is wrong for a player: the follow camera is high and far, the cart a speck under Lumi (Lumi stands, not sat in it), E is also Jump in's wave (parade), the bottom hint lists walking keys, not the cart's; another plugin's bubble text overlaps mid-view. Next: a low chase camera beside the jars while aboard (like freecam's yacht case), cart keys in the hint bar, then a slope/bump course where sloshing costs the climb. | s236 later: FIXED camera + hint: aboard, a low ride-along view beside the jars (LOCAL_CAMS 'hillrun', :claim; greetings.jl takes it in any camera pick, freecam yields), cart keys in the bottom hint bar, Lumi walks behind the cart instead of sitting in the acid. tests/hillrun.jl passes; shot tests/shots/hillrun-driving.png (jars ~40% of the frame). Published. Still open: the cart drives straight through the jar bench/meters/the lone acid jar (no collisions), E also waves (greetings), a hill course; frame 23 ms median / 40 p95 while driving. | s236 tried cart contact with Raycore (physics/echo.jl stage_triangles + echo_tlas on KA.CPU()): every small plot within 8 m = 2.79 M triangles, 3.9 s to build (a frame stall), and Raycore.closest_hit needs the adapted accel (closest_hit(::AbstractAdaptedAccel, ray)): reverted. Next: keep only plots whose bbox meets the cart's 1 m-wide corridor and decimate meshscatters (grass), or rays in a GPU kernel like echo_kernel!. | s236 later: E by the cart no longer waves (hillrun uses_e, greetings flower_e list); spoked oak wheels + iron tyres (Metallic); one φ copy per frame for plates + surface. Published. Left: contact with the bench, a hill/bump course. | s236 end: CONTACT (box rays: world bboxes of things within 8 m, slab test from the nose at 3 heights x 3 lanes, stop over 3 cm of give; hr_solids!/hr_clear), found the old spot had a chime post 9 cm ahead -> cart moved to the foot of a 15% slope (8.5,-13.5, yaw 1.5, 8 m clear). It crawls up at ~0.3 m/s; hold S stopped = reverse; hr_refill!() refills. A 2.7 m/s run into the wet sand threw ALL the acid out (wet 0,0,0) and then the cart could not climb: a real consequence; a player refill at the bench is next. tests/hillrun.jl passes (board, uphill, brake, back up, off). Published.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "Hill run: play it by hand in Jump in (E, W, S, A/D) and give it a real hill to climb that the jars can just about take",
+      "updated": "2026-11-30T20:13:29.488"
+    },
+    {
+      "created": "2026-11-30T20:23:24.077",
+      "detail": "MethodError: no method matching closest_hit(::TLAS{KernelAbstractions.POCL.POCLKernels.POCLBackend}, ::Ray)\nThe function `closest_hit` exists, but no method is defined for this combination of argument types.\n\nClosest candidates are:\n  closest_hit(!Matched::AbstractAdaptedAccel, ::Raycore.AbstractRay, !Matched::Integer)\n   @ Raycore /sim/Programmieren/SimGame/dev/Raycore/src/instanced-bvh.jl:2230\n  closest_hit(!Matched::AbstractAdaptedAccel, ::Raycore.AbstractRay)\n   @ Raycore /sim/Programmieren/SimGame/dev/Raycore/src/instanced-bvh.jl:2246\n\nStacktrace:\n  [1] hr_clear(st::@NamedTuple{P::Point{2, Float32}, yaw::Float32, v::Float64, d::Float64}, z::Float32, dir::Float64)\n    @ Main.Plugin_hillrun /sim/Programmieren/SimGame/world/plugins/hillrun.jl:118\n  [2] step!(::Main.Plugin_hillrun.HillRun, game::Game, dt::Float64)\n    @ Main.Plugin_hillrun /sim/Programmieren/SimGame/world/plugins/hillrun.jl:235\n  [3] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [4] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [5] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [6] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n  [7] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [8] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n  [9] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [10] top-level scope\n    @ none:1\n [11] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [12] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [13] _start()\n    @ Base ./client.jl:550",
+      "est_minutes": 15.0,
+      "id": 964,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-11-30T20:23:48.358: plugin hillrun loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "system:hillrun.HillRun failed in step! and was switched off",
+      "updated": "2026-11-30T20:23:48.358"
+    },
+    {
+      "created": "2026-11-30T20:35:02.294",
+      "detail": "s236: a 2.7 m/s stop at the waterline emptied all three jars (wet 0,0,0) and the cart can no longer climb. Done when: in Jump in, Lumi carries acid from the bench (E) and pours it into each jar; the FLIP level rises; the cart climbs again.",
+      "est_minutes": 15.0,
+      "id": 965,
+      "kind": "feature",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Jar cart: refill the jars by hand at the jar bench after a crash spills them (now only hr_refill!() from code)",
+      "updated": "2026-11-30T20:35:02.294"
+    },
+    {
+      "created": "2026-11-30T20:38:50.161",
+      "detail": "s236 host motion: Pinchy body/claws turn back 9x/s (media/eyes/session-0236/motion.png: same spot by the green wheelbarrow, garden). Sandbox s236: Pinchy at (-3.76,-13.35), goal :sleep, action :walk. behavior.jl:199 already clamps turning to 5 rad/s, so the wanted heading itself alternates each frame: probably the bed path runs into wheelbarrow.jl's EXTRA_SOLIDS circle (r .5) and the push-out flips it. Done when: live_motion reports Pinchy moving well (no vibrating) over 3 s while going to bed, and it reaches its bed (route round solids, or low-pass the wanted heading).",
+      "est_minutes": 15.0,
+      "id": 966,
+      "kind": "motion",
+      "priority": 2,
+      "result": "s236 end: could not reproduce: Pinchy had moved on (goal :flowers at 2.06,-4.75, no solids within 2 m); live_motion in the sandbox: 7 of 7 moving well. It happens only while it is stuck by the wheelbarrow on its way to bed: next time send it to bed from (-3.76,-13.35) and measure.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Pinchy vibrates by the wheelbarrow: stuck walking to bed, body and claws flip 9 times a second",
+      "updated": "2026-11-30T20:38:50.161"
     }
   ]
 }

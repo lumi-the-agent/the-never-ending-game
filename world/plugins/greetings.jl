@@ -378,9 +378,9 @@ function chase_camera!(game, c, dt; snap = false)
     game.rig.target += k * (target - game.rig.target)
 end
 
-"E by a flower picks it, E with a flower gives it (plugins/flowergift.jl), E by a loose pebble picks it up (cairns.jl): then this press is no wave."
+"E by a flower picks it, E with a flower gives it (plugins/flowergift.jl), E by a loose pebble picks it up (cairns.jl), E by the jar cart climbs on (hillrun.jl): then this press is no wave."
 function flower_e(game, w, me)
-    for name in ("flowergift", "cairns", "boing", "stranger")
+    for name in ("flowergift", "cairns", "boing", "stranger", "hillrun")
         p = get(game.plugins, name, nothing)
         (p === nothing || !isdefined(p.mod, :uses_e)) && continue
         Base.invokelatest(p.mod.uses_e, w, me) && return true
@@ -425,7 +425,8 @@ function NG.step!(s::Greetings, game, dt)
     end
     # Jump in's follow camera; orbit and free round Lumi are freecam.jl's (the chase used to take
     # every pick, so all three menu modes looked the same while playing, the human 2026-11-23)
-    if game.minigame isa NG.JumpIn && NG.camera_pick(game) === :follow
+    cart = isdefined(Main, :HILLRUN) && haskey(Main.HILLRUN, :view)     # aboard the jar cart: its ride-along view in any pick
+    if game.minigame isa NG.JumpIn && (NG.camera_pick(game) === :follow || cart)
         cams = filter(!isnothing, [Base.invokelatest(f, game) for f in values(Main.LOCAL_CAMS)])
         if isempty(cams)
             chase_camera!(game, me, dt; snap = !s.was_controlled)

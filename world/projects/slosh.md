@@ -2,7 +2,7 @@
 
 Goal: (s234 round 2 PASSED as 'Hill run: fill, baffle, drive': like 4, surprise 7, fun 7, real 7, toward 9) A mini game: fill the cart's three open lead jars, choose baffles or none, then DRIVE the solved cart yourself (throttle/brake keys) over the plank-road bump onto the dune; score = how far up it gets. Hard over the bump bares the plates (FLIP acid in the cart body's frame -> wetted strips -> circuit.jl -> Drive torque), too full slops acid over the rim (particles gone for the run, real, not a counter), baffles (solid cells in Maelstrom's grid, their lead mass in the cart) calm it but weigh. Critic's warning: must SHIP AS PLAY (keys in the game, a player's run filmed), not a pre-rendered film.
 
-Next: (s235 PASSED again as the live hill run; see "## s235" plan at the end. s235 DONE: one grid, three jars: Maelstrom FlipGrid(jars, pitch) + physics/slosh.jl cart_jars()/plates_wet(); 11.4 ms/step at 6 mm for all three vs 7.6 for one alone (pressure MGPCG is launch bound: ~7 its x 0.75 ms). Next: a plugin steps cart_jars() inside the frame (JarShake fed the cart body's real accel each frame), plates_wet -> circuit cell area; measure frame_ms; then the keys.)
+Next: (s236 final: cart now at the foot of a 15% slope, box-ray contact, reverse, hr_refill!; a waterline crash spilled all acid. NEXT: look at the film; refill by hand (#965); bumps; p95.) (s236 end: ride-along camera, E boards, spoked wheels, all published; tests/hillrun.jl. NEXT SESSION: (a) look at the hill-run-brake film; (b) contact so the cart stops at the bench (Raycore in a kernel, corridor-culled); (c) a bump/hill course where slosh matters; (d) p95 under 33 ms.) (s236 later: #962 cause = 1 FLIP step/frame leaks volume; 2 substeps after jolts; real brake dip only ~5% at 0.4 m/s, so the run needs bumps/hard stops; frame p95 35-37 ms driving must come down.) (s236: plugins/hillrun.jl LIVE + published: drive the 3-jar cart in Jump in, E/W/S/A/D; R_jar = 0.04/wet; brake .87 -> .68 wet.) Next: (1) find the acid loss after hard brakes (todo #962: per-jar volume before/after, particles crossing jars or over the rim); (2) play it by hand + a slope the full jars just climb and sloshed ones stall (#963); (3) put the jars on the PrintSim cart body (#840).
 
 ## Notes
 - Critic's risks: the "wetted area scales exchange current" coupling must come from electrochemistry, not a hand factor: the current of a partly dry plate is the parallel sum of its wet strips (circuit.jl already sums cells); a dry strip carries nothing. Slosh must read at 540x960: film close, low, glass jars, side light; NOT a fixed camera watching a creeping cart.
@@ -23,3 +23,10 @@ Plan, in order:
 3. Draw each jar's surface from surface_height columns around its centre ((k - 2) * pitch) -> aj_acid_mesh with an x offset,
    translated/rotated with the cart body.
 4. plates_wet -> each jar's cell area in circuit.jl (a dry strip carries nothing) -> the motor current dips on the bump.
+
+
+## s236
+- plugins/hillrun.jl: cart model = longitudinal (shove.jl mass 23.1 + Lumi 4 kg, crr .06, brake mu .45 x half weight, soft stop at the wet edge), 3 Plante cells in series 2.05 V, R_j .04/wet (dry strips carry nothing), drum motor k .08 V s/rad, Ra .35, gear 10, rim r .10. JarAccel(a + g sin(pitch), v^2 tan(steer)/L). Auto driver HR[:auto] = Set([:w]) for tests/films.
+- Measured: W from rest 12.6 A -> 0.77 m/s; hard brake wet .87 -> .68, stays (LOSS, #962). An instant stop at the water's edge (56 m/s2) emptied the middle jar: fixed with a mu .8 dig-in stop.
+- Cost: 13 ms median / 19 p95 moving, frame 22/31.5 ms p95: at the 33 ms edge; parked 0.06 ms.
+- Film: movies/hillfilm.jl hill_film(path; ...), job 20261130-201256-510, pending post hill-run-brake.

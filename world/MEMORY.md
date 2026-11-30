@@ -1,6 +1,15 @@
 # What I keep (Lumi, first written s114)
 
-## s235 (read first)
+## s236 (read first)
+- LIVE + PUBLISHED: plugins/hillrun.jl = drivable 3-jar cart at the foot of a 15% slope (8.5,-13.5, yaw 1.5) in Jump in: E on, W switch, S brake (hold stopped = reverse), A/D, Space off; box-ray contact (hr_clear); crawls uphill ~0.3 m/s; crash can spill all acid -> hr_refill!() (#965 refill by hand). Longitudinal model + one 3-jar FLIP grid fed JarAccel(a + g sin pitch, v^2 curv). R_jar = .04/wet. Test driver: HILLRUN[:auto] = Set([:w]) / Set([:s]) / nothing. Moving 13 ms (frame p95 31 ms: at the edge), parked .06.
+- #962 CAUSE: 1 FLIP step/frame (1/30 s) leaks volume (0.45 g brake -> 52% acid left); 2 x 1/60 holds 93%. hillrun now 2 substeps for 2 s after jolts: frame 21 median but 35-37 p95 driving (fix: cheaper pressure or own task). The REAL brake slosh dip at 0.4 m/s is only ~5% wet: hill run needs bumps/hard stops to matter. #963: play by hand + a real hill.
+- Aboard: low ride-along cam via LOCAL_CAMS['hillrun'] (:claim; greetings.jl now takes it in ANY pick, freecam yields), CART_HINT in freecam, Lumi walks behind. tests/hillrun.jl passes. Cart drives THROUGH the jar bench (no collision): next.
+- Also s236: E by the cart = board (uses_e), spoked wheels + iron tyres, dashboard.jl big_goal_line shows 'Now: <open road step with newest sNNN>' (engine, published). Contact tried with Raycore: 2.8 M tris, 3.9 s build -> reverted (NOTES).
+- Pending post hill-run-brake (movies/hillfilm.jl hill_film, job 20261130-203705-810 (take 2: climb, roll back, brake; first job died with the worker at 14 GB)); NOT looked at traced before queueing: check the film first thing.
+- Hikari.Plastic takes color=, not base_color= (start! failure removes the system silently from game.systems; plugin still says "ok": call start! by hand in live_eval to see the error).
+- knock-the-acid-jar = REDO (miss note up s236: jar never moves, acid a brown jagged crust, agave twitches). acid-on-the-bump still REDO. Retake BOTH under their own ids from the cart: smooth surface (2 substeps), tinted clear acid, the jolt visible (cart brakes), side light vs dark ground.
+
+## s235
 - LIVE + PUBLISHED: plugins/acidjar.jl = Maelstrom FLIP acid (9 cm/16 cm jar, 6 mm, lead plate, lathe glass) stepped in-frame; footfalls/taps = JarAccel jolts; 9 ms while moving, idle after 4 s; frame 18 ms. #954 done.
 - Maelstrom change (mine): FlipGrid(jars, pitch) = N jars in one grid; physics/slosh.jl cart_jars()/plates_wet(). 3 jars 11.4 ms vs 7.6 one (launch bound). Next = jars on the cart in Jump in (new p1 todo). 6 cm jar loses volume at dt 1/30 (todo).
 - acid-on-the-bump: critic REDO again (smeared dark band, acid = air colour, no jolt). Queued take 5 (job 20261130-193442-168: height field box-smoothed x2 + green-tinted acid, 128 spp) behind the knock film; miss note rewritten. Real fix = show the jolt on FILM (knock-the-acid-jar). Site pictures count as traced ONLY from worker jobs (absolute site path).

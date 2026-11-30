@@ -370,9 +370,15 @@ function big_goal_line(p::GamePaths)
     title = match(r"^# (.+)$"m, text)
     steps = [(m[1] != " ", strip(m[2])) for m in eachmatch(r"^\s*[-*] \[([ xX])\] (.+)$"m, text)]
     (title === nothing || isempty(steps)) && return ""
-    next = findfirst(s -> !first(s), steps)
+    # s236 (review 0235: the panel said 'Next: a circuit solver' for weeks while the work was elsewhere): the open step
+    # worked on last, by the newest session tag (sNNN) in its line; the first open step only when none has a tag
+    tag(s) = maximum((parse(Int, m[1]) for m in eachmatch(r"\bs(\d{2,4})\b", last(s))); init = 0)
+    open_steps = filter(s -> !first(s), steps)
+    next = isempty(open_steps) ? nothing : argmax(tag, reverse(open_steps))
+    next !== nothing && tag(next) == 0 && (next = first(open_steps))
+    now_line = next === nothing ? "" : strip(first(split(last(next), r" \("; limit = 2)))
     return "Working towards: $(strip(title[1])) ($(count(first, steps)) of $(length(steps)) steps)" *
-           (next === nothing ? "" : "\nNext: " * last(steps[next]))
+           (next === nothing ? "" : (tag(next) > 0 ? "\nNow: " : "\nNext: ") * now_line)
 end
 
 "A todo's title as a player reads it: the part before the first colon or parenthesis."

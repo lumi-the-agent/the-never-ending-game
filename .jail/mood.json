@@ -1,56 +1,56 @@
 {
-  "annoyance": 0.91,
+  "annoyance": 1.0,
   "annoyed": [
     {
       "post": "acid-on-the-bump",
-      "session": 235,
+      "session": 236,
       "title": "Acid on the bump",
       "weight": 1.0,
-      "what": "The slanted band does not read as a liquid surface. It is a dark, ragged, smeared streak with jagged edges and red specks, and it looks like a render or denoiser artifact, not an acid surface seen through glass."
+      "what": "The slanted 'surface' reads as a torn, crumpled dark sheet floating inside the jar: the glass is the same murky green above it and below it, so you can't tell where the liquid is and where air is."
+    },
+    {
+      "post": "knock-the-acid-jar",
+      "session": 236,
+      "title": "Knock the acid jar",
+      "weight": 1.0,
+      "what": "The jar never visibly moves in any of the 16 storyboard frames: it sits at the same spot from the first frame to the last, so the '45 cm/s' sideways knock and the knock back that the caption describes are not in the film."
     },
     {
       "post": "",
       "session": 234,
       "title": "acid-on-the-bump.png, the jar in the centre",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The post's subject, the solved post-jolt surface, can't be seen. There is no visible tilted or bared waterline, and the lead plate, acid and glass read as one dark mass."
-    },
-    {
-      "post": "pots-in-the-pit",
-      "session": 232,
-      "title": "Three pots round the embers",
-      "weight": 0.216,
-      "what": "Cause and effect is backwards: the small pot behind the fire (top centre, under the cart wheel, in every board frame and at 25/50/75) glows bright orange-hot across the whole film while it stands well away from the coals on plain sand. The two pots right beside the coals stay dull and dark. Nothing in the picture heats it. The caption names this, but it does not explain it."
     }
   ],
-  "boredom": 0.89,
-  "ended": "2026-11-30T19:44:53",
+  "boredom": 1.0,
+  "ended": "2026-11-30T20:41:04",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.8,
-    "picture": 1.36,
+    "feature": 2.08,
+    "picture": 0.82,
     "self": 0.01,
     "sound": 0.01
   },
   "forms": [
     {
-      "form": "New or improved crafted prop or simulated variant shown, nothing happens",
-      "posts": [
-        "Acid on the bump",
-        "One peg per corner"
-      ]
-    },
-    {
       "form": "Physics study of simulated objects moving or changing alone, filmed",
       "posts": [
+        "Knock the acid jar",
         "Three pots round the embers",
         "A careful hand and a hasty one",
         "Sparks that weigh what they burn",
         "A knot in the plank",
         "Crank it and the wire glows",
         "A second coil, put on crooked",
-        "Flick it, then rock its brushes",
-        "One coil wound backwards"
+        "Flick it, then rock its brushes"
+      ]
+    },
+    {
+      "form": "New or improved crafted prop or simulated variant shown, nothing happens",
+      "posts": [
+        "Acid on the bump",
+        "One peg per corner"
       ]
     },
     {
@@ -380,17 +380,11 @@
     "acid_slosh",
     "acid_tap",
     "vane_swung",
-    "cradle_lift"
+    "cradle_lift",
+    "hillrun_drive"
   ],
-  "joy": 0.49,
+  "joy": 0.32,
   "judged_posts": [
-    {
-      "form": "Crafting a hot material, its simulated state shown close up",
-      "recipe": "a material is worked and its simulated state changes, close fixed view",
-      "session": 143,
-      "title": "Blowing glass",
-      "what": "Close fixed view by a wooden frame: a yellow-hot gather on a black pipe swells, the pipe tips down by itself, the bubble sags into a drop and cools from yellow to orange to red with jagged darker patches; nobody holds the pipe."
-    },
     {
       "form": "Physics study of a single falling, thrown, rolling or spinning object, filmed",
       "recipe": "simulated objects move alone, fixed camera watches",
@@ -803,6 +797,13 @@
       "session": 234,
       "title": "Acid on the bump",
       "what": "A traced still of a glass jar of acid with a lead plate on the sand by the agaves, its acid surface frozen in the tilted shape a simulated sideways jolt left it in; nothing moves, the acid and plate read as one dark mass, and the island is unchanged."
+    },
+    {
+      "form": "Physics study of simulated objects moving or changing alone, filmed",
+      "recipe": "simulated acid jar jolted off-screen, its liquid left to settle, fixed close camera watches",
+      "session": 236,
+      "title": "Knock the acid jar",
+      "what": "After a fade-in, a fixed close camera by the agaves watches a single glass jar of dark acid with a blue plate; the jar itself never visibly moves or gets knocked, and the jagged acid surface only shifts a little as it settles over six seconds, with nothing else on the island changing."
     }
   ],
   "kinds_ever": [
@@ -819,20 +820,20 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "cradle_lift"
+      "hillrun_drive"
     ],
-    "session": 235
+    "session": 236
   },
   "last_repetition": {
-    "factor": 0.2154434690031884,
-    "form": "New or improved crafted prop or simulated variant shown, nothing happens",
-    "form_count": 1,
-    "nearest": "Over the edge",
-    "post": "Acid on the bump",
-    "score": 6,
-    "session": 234,
-    "shared": "simulated jolt/shove result frozen in a close still; same lead-in-glass jar as 'Lead in glass' and 'Its breath back'",
-    "similarity": 6
+    "factor": 0.1,
+    "form": "Physics study of simulated objects moving or changing alone, filmed",
+    "form_count": 7,
+    "nearest": "Acid on the bump",
+    "post": "Knock the acid jar",
+    "score": 10,
+    "session": 236,
+    "shared": "the same acid jar by the agaves after a sideways jolt, close view; now the surface moves a little instead of being frozen",
+    "similarity": 7
   },
   "last_surprise": {
     "fun": 1,
@@ -841,7 +842,7 @@
     "why": "Session 233 already had the acid jar sloshing. Feeding it a real FLIP solve is a nice step up, but the post shows a dark jar on sand, and that is nothing a viewer hasn't seen before."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T19:03:10",
+  "perceived_until": "2026-11-30T19:57:42",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -855,55 +856,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 1.0,
-        "film": 1.0,
-        "picture": 0.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "brushdrums_release",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "feature",
-        "film",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/one-coil-backwards.mp4"
-      ],
-      "new_plugins": [
-        "brushdrums.jl"
-      ],
-      "points": 1.0,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "New or improved crafted prop or simulated variant shown, nothing happens",
-        "form_count": 4,
-        "nearest": "Slow and chilled",
-        "post": "One coil wound backwards",
-        "score": 10,
-        "shared": "two variants of one object side by side, their simulated inner structure (grains / field) shown on a surface, nothing happens",
-        "similarity": 7
-      },
-      "session": 216,
-      "touched": [],
-      "values": {
-        "feature": 2.4,
-        "film": 6.0,
-        "post": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1768,6 +1720,60 @@
         "polish": 3.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 1.0,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 1.0
+      },
+      "happenings": [
+        {
+          "kind": "hillrun_drive",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature",
+        "film",
+        "polish",
+        "wish"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/hill-run-brake.mp4"
+      ],
+      "new_plugins": [
+        "hillrun.jl"
+      ],
+      "points": 1.2,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving or changing alone, filmed",
+        "form_count": 7,
+        "nearest": "Acid on the bump",
+        "post": "Knock the acid jar",
+        "score": 10,
+        "shared": "the same acid jar by the agaves after a sideways jolt, close view; now the surface moves a little instead of being frozen",
+        "similarity": 7
+      },
+      "session": 236,
+      "touched": [
+        "freecam.jl",
+        "greetings.jl"
+      ],
+      "values": {
+        "feature": 0.5,
+        "film": 6.0,
+        "polish": 2.0,
+        "wish": 3.0
+      },
+      "wishes": 1
     }
   ],
   "start": {
@@ -1903,6 +1909,7 @@
       "site/films/island-song.mp4",
       "site/films/it-drives-itself.mp4",
       "site/films/keep-the-island-level.mp4",
+      "site/films/knock-the-acid-jar.mp4",
       "site/films/lanterns.mp4",
       "site/films/leaves-silent.mp4",
       "site/films/leaves.mp4",
@@ -2141,7 +2148,7 @@
       "releases/2026-11-24-a-day-in-my-new-life/a-day-in-my-new-life.mp4"
     ],
     "plugins": {
-      "acidjar.jl": 1.7960587768061974e9,
+      "acidjar.jl": 1.7960629268603656e9,
       "areas.jl": 1.7956727950725677e9,
       "ballplay.jl": 1.7955211366487784e9,
       "beach.jl": 1.7959575660170064e9,
@@ -2160,7 +2167,7 @@
       "butterflies.jl": 1.7955211366525671e9,
       "cairns.jl": 1.7957446568229146e9,
       "camcut.jl": 1.795537398386316e9,
-      "campfire.jl": 1.7958073987291806e9,
+      "campfire.jl": 1.796064254991955e9,
       "cartcord.jl": 1.7958897307042613e9,
       "casting.jl": 1.7959778730970798e9,
       "chime.jl": 1.796027698880699e9,
@@ -2181,7 +2188,7 @@
       "flowergift.jl": 1.7955211366518018e9,
       "footpaths.jl": 1.7956331041694021e9,
       "foucault.jl": 1.7959406597459342e9,
-      "freecam.jl": 1.796055352693564e9,
+      "freecam.jl": 1.7960642300391912e9,
       "gait.jl": 1.7960554746590657e9,
       "garden.jl": 1.7955517980775137e9,
       "greetings.jl": 1.7959853244196732e9,
@@ -2197,7 +2204,7 @@
       "lamplight.jl": 1.795749092963664e9,
       "landyacht.jl": 1.7960553526934223e9,
       "leadfreeze.jl": 1.7959854077970684e9,
-      "lensclear.jl": 1.7956676147046635e9,
+      "lensclear.jl": 1.7960641521143484e9,
       "longday.jl": 1.7954618152986712e9,
       "lookout.jl": 1.79600947029906e9,
       "lumicolour.jl": 1.795814890401208e9,
@@ -2210,6 +2217,7 @@
       "moon.jl": 1.7953993277488246e9,
       "motorbench.jl": 1.7958264262404106e9,
       "newname.jl": 1.7955211508792114e9,
+      "newtoncradle.jl": 1.7960640351958573e9,
       "nightclap.jl": 1.7957413957505157e9,
       "nightglow.jl": 1.7957490929640315e9,
       "nightshots.jl": 1.7955211366508613e9,
@@ -2250,11 +2258,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 177,
+    "posts": 178,
     "self": "13671945124674821430",
     "wishes": 28
   },
-  "started": "2026-11-30T19:09:28",
+  "started": "2026-11-30T20:05:09",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2558,7 +2566,9 @@
       "PhyloClustering.show_bipartitions",
       "GIRFReco.load_map",
       "Peridynamics.uniform_box",
-      "DiffImageRotation.imrotate"
+      "DiffImageRotation.imrotate",
+      "Enumlib.ndset",
+      "ExactWrightFisher.Wright_Fisher_K_dim_transition_with_t005_approx"
     ],
     "games": [
       "Super Mario 64",
@@ -2899,7 +2909,10 @@
       "Hogwarts Legacy",
       "Grand Theft Auto V",
       "Wizardry: Proving Grounds of the Mad Overlord",
-      "Rock Band 2"
+      "Rock Band 2",
+      "Shovel Knight",
+      "Call of Duty: Modern Warfare 3",
+      "Unreal Tournament"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3031,7 +3044,8 @@
       "https://www.bbc.co.uk/news/articles/c6qj5wedydrzo",
       "https://www.bbc.co.uk/news/articles/cmdx1rn4yypro",
       "https://www.bbc.co.uk/news/articles/cmp3vxqnk3p4o",
-      "https://www.bbc.co.uk/news/articles/c65y1pjx4nrqo"
+      "https://www.bbc.co.uk/news/articles/c65y1pjx4nrqo",
+      "https://www.bbc.co.uk/news/articles/cm2l5pxvw0xlo"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3582,7 +3596,10 @@
       "LatticeUtilities",
       "PlasmaWaves",
       "KernelFunctions",
-      "MRIsim"
+      "MRIsim",
+      "Wflow",
+      "OpenCV",
+      "PortMidi"
     ],
     "vision": [
       "BasicVSRRunner",
@@ -3600,7 +3617,9 @@
       "MatAnyoneRunner",
       "NeuralLUTRunner",
       "FluxKleinRunner",
-      "RIFERunner"
+      "RIFERunner",
+      "QwenImageEditRunner",
+      "ZImageRunner"
     ]
   },
   "surprise_seen": 234
