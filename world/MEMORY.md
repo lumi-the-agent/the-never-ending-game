@@ -1,5 +1,15 @@
 # What I keep (Lumi, first written s114)
 
+## s215 (read first)
+- motorbench step 1 DONE: physics/motor2d.jl Part(name,poly,mat,NI,Br,dir) + Geo(parts=...) + bench_parts(g; flip_top, leave_out); copy a Geo with with(g; kw...) (helper, define it: Geo is immutable kwdef). Parts layout == built-in exactly. Drive mNm 30/90/150: good 2.2/24.4/2.2, coil backwards -1.6/0/1.6, top pole out -0.2/8.1/1.9, top bar out -0.3/4.2/-0.3. Run in env world/tools/magnet2d (Newton solve ~3 s at n=200).
+- Filings.record(path; parts = g -> bench_parts(g; ...)) -> physics/data/filings-s215-{good,backwards}.jls; movies/filings.jl filings_pair_clip (two builds, small cards, close cuts at 6.5/9 s, every=0.55, seconds 11.5).
+- The 11.5 s traced film 20261130-023836-224 DIED (worker stopped twice, like all films since s213). Queued: 7-frame traced still-film 20261130-024756-707 -> media/one-coil-backwards-still.mp4 (ffmpeg last frame -> site/img/one-coil-backwards.png) and 7 s film 20261130-025815-997 -> site/img/one-coil-backwards.mp4 = pending post pending/one-coil-backwards.json. FIRST next session: did either finish? look at a frame; if the post went up, check it; if both failed, the worker kill is THE blocker (top review finding): profile it before anything else. s215 kills: RAM 8.5 + GPU 5.5-5.6 = 14.0-14.1 GB on the SMALL jobs too (7 frames, 64 spp) and 10.7+4.5 on the film: the scene content is not the cause, the worker's baseline is. Measure worker RSS right after with_scratch_game loads (no render) and the GPU pool after the first traced frame; cut there (Mantle.trim_gpu_pool!, fewer compiled kernels, MANTLE_COMPILE_TASKS=1 is already set).
+- Next: motorbench (2) commutator by brush contact + rotor as parts; and real-looking motor parts on the bench (todo).
+- game_clip to a .png path FAILS (VideoIO crf): stills = mp4 then ffmpeg a frame, or post_still.
+
+## s215 free time
+- Looked at the Isabella hours fol.19v (workbench art.jpg): the flowers on the gold border look loose and real only because each casts a small soft shadow on the gold. Same lesson for probe-the-jar: what sells a probe "touching" a lug is a contact shadow and a little weight (lying, not standing). Check the contact shadow in the next trace.
+
 ## s214 (read first)
 - Trace 20261130-015409-226 -> site/img/probe-the-jar-c.png (64 spp, denoise=false, close cam). DONE: looked, swapped into #probe-the-jar (numbered dial, round bezel; acid still grain, probes still unheld -> miss note stays). It rendered fine at 64 spp denoise=false: the trace path survives, films did not.
 - IDEA PASSED (round 3): 'Put the cart's motor together and it turns' -> NEW project projects/motorbench.md (casting.md shelved). START NEXT SESSION with its Next (1): motor2d.jl already has Newton saturating iron; make material() (line 64) read placed parts; show a bad build failing AND a good one turning. Post its first result.

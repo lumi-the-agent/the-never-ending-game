@@ -2130,3 +2130,9 @@ Use hour = 11.0 (sun ~64° high, nothing scheduled). Check a fresh game: `Main.S
 keep a raster RenderObject as :trace_renderobject, with nothing in the traced scene. Any plugin whose start!/rebuild deletes its
 own lines got switched off on its 2nd load (breathmeter s212 looked like "register! dropped"). Fix: `trace_parts(::RenderObject)
 = (SceneHandle[], ())` in RayMakie plots/mesh.jl. When a system "vanishes", grep sandbox/log/events-*.jsonl for "switched off" first.
+
+## Motor from placed parts (s215)
+- motor2d.jl material() reads g.parts (polygons; last part wins). Copper part k carries its NI over its own cells (cellJ, side code -100-k). Check any new layout code by rebuilding an old layout as parts: torque must match to all digits.
+- Filings data for films must hold plain NamedTuples (the film process has no Motor2D types): Filings.record does that.
+- game_clip(path.png) fails in VideoIO (crf option): it only writes mp4.
+- When waiting on a worker job, copy the id from the submit_job result, never retype it (s215 lost 10 min on a wrong id).

@@ -17,6 +17,34 @@ const MU0 = 4pi * 1e-7
 const NU0 = 1 / MU0
 
 """
+A placed part of the stator (s215, project motorbench): a polygon cross-section in the (y, z) plane, its material
+(:iron soft iron, :copper a winding side carrying NI ampere-turns along +x, :magnet magnetised with Br along `dir`) --
+whatever the player laid on the bench. Cells take the material of the LAST part their centre falls in.
+"""
+Base.@kwdef struct Part
+    name::String = ""
+    poly::Vector{NTuple{2,Float64}}
+    mat::Symbol = :iron
+    NI::Float64 = 0.0
+    Br::Float64 = 0.0
+    dir::NTuple{2,Float64} = (0.0, 1.0)
+end
+
+"Point in polygon (even-odd crossing rule)."
+function inpoly(poly, y, z)
+    inside = false; n = length(poly); j = n
+    for i in 1:n
+        (yi, zi), (yj, zj) = poly[i], poly[j]
+        if (zi > z) != (zj > z) && y < (yj - yi) * (z - zi) / (zj - zi) + yi
+            inside = !inside
+        end
+        j = i
+    end
+    inside
+end
+rect(y0, y1, z0, z1) = [(y0, z0), (y1, z0), (y1, z1), (y0, z1)]
+
+"""
 The big bench motor (motor.jl big_bench, x3): stones R 3.6 cm, 3.6 cm thick, faces at y = +-3.6 cm, ferrite Br 0.38 T
 (EM.MATERIALS[:ferrite] -- passed in); the coil's two sides at 2.7 cm from the axle, wire bundle radius rc.
 """
@@ -43,6 +71,7 @@ Base.@kwdef struct Geo
     yz::Float64 = 0.075
     arch::Bool = false           # s179: the yoke as an ARCH over the top (fits the bench): back bars behind the poles from
     ztop::Float64 = 0.05         # z = -stone_w up to ztop, one top bar ztop..ztop + 2 yoke (all the flux, so twice as thick)
+    parts::Vector{Part} = Part[] # s215: when given, the stator IS these parts (field/arch/stones are ignored)
 end
 
 """
@@ -64,7 +93,16 @@ end
 function material(g, x, θ, rotor)
     y, z = x
     top = g.pole + g.stone_t
-    if g.field
+    if !isempty(g.parts)
+        for k in length(g.parts):-1:1
+            pt = g.parts[k]
+            inpoly(pt.poly, y, z) || continue
+            pt.mat === :iron && return (NU0 / g.mur, 0, (0.0, 0.0))
+            pt.mat === :copper && return (NU0, -100 - k, (0.0, 0.0))     # -100-k: part k's winding
+            pt.mat === :magnet && return (NU0, 0, (pt.Br / MU0 * pt.dir[1], pt.Br / MU0 * pt.dir[2]))
+            error("unknown part material $(pt.mat)")
+        end
+    elseif g.field
         if abs(z) <= g.stone_w && g.pole <= abs(y) <= top
             return (NU0 / g.mur, 0, (0.0, 0.0))                 # soft-iron pole piece
         end
@@ -88,6 +126,18 @@ function material(g, x, θ, rotor)
     rotor === :drum && hypot(y, z) <= g.rd && return (NU0 / g.mur, 0, (0.0, 0.0))
     return (NU0, 0, (0.0, 0.0))
 end
+
+"""
+Current density of a cell with winding code `side`: >0 rotor coil sides, -1/-2 the built-in field flanks, <= -101 a
+placed copper part (its NI spread over its own cells; `npc[k]` = part k's cell count).
+"""
+function cellJ(g, side, sd, ncu, nfc, npc, NI, h)
+    side == 0 && return 0.0
+    side > 0 && return sd[side][2] * NI / (ncu[side] * h^2)
+    side <= -101 && return g.parts[-100 - side].NI / (npc[-100 - side] * h^2)
+    return fieldJ(g, side, nfc, h)
+end
+partcells(g, mats) = [count(m -> m[2] == -100 - k, mats) for k in eachindex(g.parts)]
 
 "The field coils' current density: each flank's copper carries both poles' NIf (2 NIf), +x on the z > 0 flank."
 fieldJ(g, side, nfc, h) = (side == -1 ? 1.0 : -1.0) * 2g.NIf / (nfc * h^2)
@@ -146,13 +196,14 @@ function solve(g::Geo; θ = pi / 2, NI = 80.0, rotor = :drum, nu = nothing)
     sd = sides(g, θ)
     ncu = [count(m -> m[2] == k, mats) for k in eachindex(sd)]
     nfc = count(m -> m[2] == -1, mats)                  # field copper cells on each flank (both poles' coils)
+    npc = partcells(g, mats)
     K = allocate_matrix(dh); f = zeros(ndofs(dh))
     asm = start_assemble(K, f)
     nb = getnbasefunctions(cv); ke = zeros(nb, nb); fe = zeros(nb)
     for cell in CellIterator(dh)
         reinit!(cv, cell)
         nu, side, M = mats[cellid(cell)]
-        J = side == 0 ? 0.0 : side < 0 ? fieldJ(g, side, nfc, h) : sd[side][2] * NI / (ncu[side] * h^2)
+        J = cellJ(g, side, sd, ncu, nfc, npc, NI, h)
         fill!(ke, 0); fill!(fe, 0)
         for q in 1:getnquadpoints(cv)
             dΩ = getdetJdV(cv, q)
@@ -203,6 +254,7 @@ function solve_newton(g::Geo; θ = pi / 2, NI = 80.0, rotor = :drum, tol = 1e-9,
     sd = sides(g, θ)
     ncu = [count(m -> m[2] == k, mats) for k in eachindex(sd)]
     nfc = count(m -> m[2] == -1, mats)
+    npc = partcells(g, mats)
     isiron = [rotor === :drum && m[2] == 0 && m[1] < NU0 / 2 for m in mats]
     # the linear solve marked iron with nu0/mur; a cell is iron by its material, keep that mask fixed
     A = copy(s.A)
@@ -216,7 +268,7 @@ function solve_newton(g::Geo; θ = pi / 2, NI = 80.0, rotor = :drum, tol = 1e-9,
             c = cellid(cell)
             reinit!(cv, cell)
             _, side, M = mats[c]
-            J = side == 0 ? 0.0 : side < 0 ? fieldJ(g, side, nfc, h) : sd[side][2] * NI / (ncu[side] * h^2)
+            J = cellJ(g, side, sd, ncu, nfc, npc, NI, h)
             ae = A[celldofs(cell)]
             fill!(ke, 0); fill!(re, 0); fill!(fe, 0)
             for q in 1:nq
@@ -311,6 +363,27 @@ function torque(g::Geo = Geo(); θ = pi / 2, NI = 80.0, rotor = :drum, r1 = 0.03
         end
     end
     return (τ = g.L * acc / (MU0 * (r2 - r1)), Bfe = Bfe)
+end
+
+"""
+The wound-field layout (field = true, arch = true) as placed parts: two pole pieces, a field coil of two copper sides on
+each pole (NIf per side, `flip_top` reverses the top pole's coil), the arch's two back bars and its top bar. `leave_out`
+drops parts by name. Same geometry as material()'s built-in branch, so the two must give the same torque.
+"""
+function bench_parts(g::Geo; flip_top = false, leave_out = String[])
+    top = g.pole + g.stone_t; w = g.stone_w
+    P = Part[]
+    for (nm, sy) in (("top", 1.0), ("bottom", -1.0))
+        ys = sy > 0 ? (g.pole, top) : (-top, -g.pole)
+        push!(P, Part(name = "pole $nm", poly = rect(ys..., -w, w), mat = :iron))
+        s = (nm == "top" && flip_top) ? -1.0 : 1.0
+        push!(P, Part(name = "coil $nm +", poly = rect(ys..., w, w + g.wc), mat = :copper, NI = s * g.NIf))
+        push!(P, Part(name = "coil $nm -", poly = rect(ys..., -w - g.wc, -w), mat = :copper, NI = -s * g.NIf))
+    end
+    push!(P, Part(name = "back bar +", poly = rect(top, top + g.yoke, -w, g.ztop + 2g.yoke), mat = :iron))
+    push!(P, Part(name = "back bar -", poly = rect(-top - g.yoke, -top, -w, g.ztop + 2g.yoke), mat = :iron))
+    push!(P, Part(name = "top bar", poly = rect(-top - g.yoke, top + g.yoke, g.ztop, g.ztop + 2g.yoke), mat = :iron))
+    filter(p -> !(p.name in leave_out), P)
 end
 
 "Drive torque per ampere-turn and cogging over a half turn: drive = (τ(+NI) - τ(-NI)) / 2, cog = τ(0)."

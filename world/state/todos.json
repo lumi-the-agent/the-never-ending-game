@@ -11426,7 +11426,7 @@
     },
     {
       "created": "2026-11-28T22:29:14.543",
-      "detail": "perfectionist-0208 [lighting, medium]: At 18:10 the sun is low and orange, but the sky under it is a uniform pink-grey band between the sea and the gradient. The clouds are flat grey blobs with no lit rims, and the sea's sun glint is a soft smear.\nWhere: orbit camera; sky/sunset plugins\nSuggestion: A sky with Rayleigh/Mie scattering (Hikari has a physical sky), and clouds lit from below in orange with dark bellies. A sharp sun path on the water.\nDone when: An orbit screenshot at 18:00-18:30 shows a continuous gradient to the horizon, orange-lit cloud undersides and a sun path on the sea.\nEvidence: reviews/p208/cam-orbit-2.png",
+      "detail": "perfectionist-0214 [lighting, medium]: At 18:07-18:17 the sky is a flat pink-grey band with smooth grey blobs for clouds. Under the trees the scene goes murky green-black with no warm light or bounce, and no lamp or window glows.\nWhere: sky / clouds / dusk ambient\nSuggestion: Light the clouds from below by sun elevation (warm rims, cool shadows), add a gradient sky with a horizon glow and haze, and turn on the hut windows and lanterns as real lights at dusk.\nDone when: A sunset dashboard screenshot shows clouds with warm undersides and a horizon gradient, and an under-tree shot keeps readable creature colours.\nEvidence: world/reviews/pf0214/a.png; world/reviews/pf0214/motion/motion.png",
       "est_minutes": 30.0,
       "id": 817,
       "kind": "review",
@@ -11435,8 +11435,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Evening sky: the horizon is a flat pink-grey band under grey blob clouds",
-      "updated": "2026-11-29T21:06:57.342"
+      "title": "Evening: grey blob clouds and a flat horizon band; dusk under trees is mud",
+      "updated": "2026-11-30T02:11:50.785"
     },
     {
       "created": "2026-11-28T22:50:44.925",
@@ -11664,7 +11664,7 @@
     },
     {
       "created": "2026-11-29T03:36:19.288",
-      "detail": "perfectionist-0211 [creatures, high]: live_motion's close-ups: Lumi is under a pine canopy for the whole 2.4 s strip, and Gloop and Cumulus are hidden under pine skirts in their views. In the firefly game Lumi walks into a log bench and stands inside it. Thought bubbles ('A present for a friend') float above trees with Lumi nowhere in view.\nWhere: pathing/steering near pines and props; plugins/separation.jl\nSuggestion: Give every tree and solid prop a footprint from its mesh (canopy for pines) and keep creatures out of it. Hide a bubble or name tag whose owner is occluded, or pin it to the screen edge with a pointer.\nDone when: live_motion's creatures sheet shows every creature unoccluded in all 3 moments, two runs in a row.\nEvidence: world/reviews/motion/p0211/creatures.png, motion-strip.png; world/reviews/p0211/live1.png; world/reviews/p0211/play/firefly-end.png",
+      "detail": "perfectionist-0214 [creatures, high]: The live motion measure found Lumi standing under a pine's lowest skirt, intersecting it. While standing still its leg and foot swing at 8 m/s, and its beak and wing snap 0.2 m in one frame. On the dashboard 'Pickles watches the sunset from the bench' while the pig stands next to the bench, not on it.\nWhere: creature placement / idle; the sunset bench\nSuggestion: Keep creatures out of tree footprints with a shared clearance (#279), and give the bench a real sit (hips on the seat, legs dangling, a lean back). The sunset is the game's best postcard.\nDone when: live_motion reports Lumi 'moving well' while idle, and a screenshot at sunset shows Pickles seated on the bench.\nEvidence: world/reviews/pf0214/motion/motion.png; world/reviews/pf0214/a.png",
       "est_minutes": 30.0,
       "id": 834,
       "kind": "review",
@@ -11673,8 +11673,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Lumi and friends stand inside pines and tree trunks",
-      "updated": "2026-11-29T23:43:59.300"
+      "title": "Lumi and friends stand inside pines; Pickles 'on the bench' stands beside it",
+      "updated": "2026-11-30T02:11:50.785"
     },
     {
       "created": "2026-11-29T03:36:19.288",
@@ -12042,7 +12042,7 @@
     },
     {
       "created": "2026-11-29T17:30:55.974",
-      "detail": "perfectionist-0211 [performance, high]: Reproduced today: live_path_tracing(true) in the sandbox, and 25 s later the host terminated it (sandbox.log: 'signal 15: Terminated', then a restart at 23:37:47). In the worker, both s211 posts failed: gears-caught 'stopped twice', and sundial.png, a plain :trace at 960x540 with 32 samples, also 'stopped twice'. 6 of the last 12 jobs failed. Nothing this cycle has a working traced picture except the jar film.\nWhere: dashboard Path tracing toggle; worker trace/clip jobs; Hikari/Mantle memory\nSuggestion: Stop starting new topics until this is fixed. Measure what the traced scene allocates (BVH over 1.4 M triangles, textures, kernel compile caches), share the BVH between frames, cap texture memory, and add a test that traces a 640x360 frame of the full island under a memory ceiling.\nDone when: In the sandbox, Path tracing on for 60 s keeps RSS under 10 GB and a screenshot shows a converging traced view; a worker :trace job at 960x540/64 spp of the cove finishes.\nEvidence: /sim/Programmieren/SimGame/.jail/logs/sandbox.log ~line 13983; jobs/20261129-231537-687-trace.json; jobs/20261129-230101-500-clip.json",
+      "detail": "perfectionist-0214 [performance, high]: Turning on 'Path tracing' in the sandbox killed the game within 40 s: the socket vanished and it restarted. The session's two films of the probe died in the worker with and without the denoiser, and its two retraces of the jar died at 15 GB. Every picture-making goal (2, 4, 6, 7) is blocked by this, and it has been the top finding for several reviews.\nWhere: live_path_tracing(true) in the sandbox; worker clip jobs 20261130-012237-217-clip and the retry\nSuggestion: Stop opening new projects until this is fixed. Bisect the scene that dies (glass acid, bezel) with the worker's memory logged, land #882 (guide kernels per material type), and make the live tracer fall back instead of crashing the process.\nDone when: live_path_tracing(true) runs for 5 minutes with live_status still answering, and a 4 s 960x540 clip of the meter scene finishes in the worker with OIDN.\nEvidence: world/reviews/pf0214/meter.png (raster); the traced screenshot attempt failed with EOF and sandbox/run was empty for about 2 min; journal 2026-11-30 01:48",
       "est_minutes": 60.0,
       "id": 861,
       "kind": "review",
@@ -12051,8 +12051,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Path tracing kills the game, and the worker can't trace a 960x540 still",
-      "updated": "2026-11-29T23:43:59.300"
+      "title": "Path tracing kills the game, and the worker can't finish a traced film",
+      "updated": "2026-11-30T02:11:50.785"
     },
     {
       "created": "2026-11-29T17:30:56.202",
@@ -12131,12 +12131,12 @@
       "id": 867,
       "kind": "feature",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0214: duplicate of #860 (Lumi's hands on a real kick wheel)",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Throw it yourself: force-driven fingertips in the clay wall, Lumi's wing in the film",
-      "updated": "2026-11-29T19:14:53.488"
+      "updated": "2026-11-30T02:11:50.785"
     },
     {
       "created": "2026-11-29T19:28:38.402",
@@ -12210,17 +12210,17 @@
     },
     {
       "created": "2026-11-29T21:06:57.342",
-      "detail": "perfectionist-0208 [animation, medium]: too-thin-to-stand has 31 jumps of 0.055-0.059 against a typical change of 0.0001. In the steps sheet the cream spokes on the wheel head and the loose strips around it jump to a new angle every frame (90 rpm at 24 fps is 22 degrees a frame, close to the spokes' symmetry), so the wheel flickers instead of turning.\nWhere: too-thin-to-stand.mp4; movies/clay_wall_film.jl\nSuggestion: Motion blur in the trace (shutter over the frame), or a wheel head with asymmetric marks (a throwing ring, clay smears, a bat pin) so the eye sees the turn. And drop the loose strips on the ground.\nDone when: motion_sheet of the next clay film reports jumps under 5, and the steps sheet shows a wheel mark moving by a steady arc.\nEvidence: reviews/motion/perfectionist-0208/too-thin-to-stand-steps.jpg",
+      "detail": "perfectionist-0214 [animation, high]: In too-thin-to-stand.mp4 the slump is lovely, but the wheel's spokes jump to a new angle on every frame: 31 jumps over 2.8 s. Half the frame is a flat green backdrop and loose light sticks lie on a brown slab. The film reads as a glitch, not a pottery wheel.\nWhere: too-thin-to-stand.mp4 / kick wheel film code\nSuggestion: Render with motion blur or at a wheel speed whose step per frame is under 15 degrees. Give the wheel a real wheel-head (cast iron or wet wood with clay slurry) and frame it on the island at a low three-quarter view against the cove instead of a green plane.\nDone when: motion_sheet of the new film shows spokes advancing smoothly frame by frame (no jumps ≥4x typical), and there is no flat backdrop in frame.\nEvidence: world/reviews/motion/perfectionist-0214/too-thin-to-stand-steps.jpg (8 consecutive frames, spokes in different places in each)",
       "est_minutes": 30.0,
       "id": 873,
       "kind": "review",
-      "priority": 2,
+      "priority": 1,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Clay film strobes: the wheel's spokes jump each frame",
-      "updated": "2026-11-29T21:06:57.342"
+      "title": "Clay film strobes: the wheel's spokes jump 60-90 degrees a frame",
+      "updated": "2026-11-30T02:11:50.785"
     },
     {
       "created": "2026-11-29T21:23:53.136",
@@ -12294,7 +12294,7 @@
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0211 [props, high]: The new sundial by the cove is a faceted beige disc on a grey cylinder, with 15 black spheres in an arc and a gold bead on a stub. At 12:00 in the raster no shadow falls on it at all, so it does not tell the time, and its traced still failed. A sundial that does not show the time is just a beige disc on a post.\nWhere: plugins/sundial.jl; cove\nSuggestion: Make it a real instrument: a carved stone or bronze dial (asset generator or lathed SDF), engraved hour lines instead of marbles, and a thin gnomon with a crisp shadow. Then use it for what the human asks for in goals 6 and 7: a traced time-lapse where its shadow walks across the hours while the island's light goes from morning to golden.\nDone when: A traced still at 09:00, 12:00 and 17:00 shows the gnomon's shadow on the matching hour line, and the dial is not faceted at 1080p.\nEvidence: world/media/s211-sundial-nodus.png; jobs/20261129-231537-687-trace.json (failed)",
+      "detail": "perfectionist-0214 [props, high]: Close up, the sundial is a faceted 15-sided disc on a smooth post with black marbles as hour studs and no carving. The new meter beside it is a flat brown box with an orange bezel, and the jar sits on bare yellow sand with nothing around it. This corner is the s213/s214 showcase and looks like placeholder art.\nWhere: the cove at (8.0..8.75, -14.7)\nSuggestion: Make it a real instrument bench: a smooth (64+ segment) stone face with carved hour lines and a bronze gnomon, a meter case with wood grain, a brass bezel with clearcoat, a glass cover, screw terminals, and a mirror strip on the scale. Set them on a slab or plank with a few pebbles, a coil of wire and a rag, so the beach becomes a workplace.\nDone when: A traced 960x540 still of the bench shows a round carved stone face, brass that reflects the sky, and a grounded bench setting. No visible polygon edge on the dial rim.\nEvidence: world/reviews/pf0214/meter.png; world/site/img/probe-the-jar-c.png",
       "est_minutes": 30.0,
       "id": 879,
       "kind": "review",
@@ -12303,8 +12303,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "The sundial is a 15-gon disc with black marbles and casts no shadow",
-      "updated": "2026-11-29T23:43:59.300"
+      "title": "Sundial and meter: a beige 15-gon disc and a plain box on bare sand",
+      "updated": "2026-11-30T02:11:50.785"
     },
     {
       "created": "2026-11-29T23:43:59.300",
@@ -12322,7 +12322,7 @@
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0211 [camera, medium]: With 'Camera: follow' chosen while watching, the view went to Gloop, then 4 s later to Truffle, and never to Lumi. Lumi is the character the human is meant to watch at work. In Jump in, the follow view sits nearly overhead, so canopies cover half the frame and the horizon is gone.\nWhere: dashboard follow camera (rig.mode :follow); Jump in chase view\nSuggestion: In watching mode, follow Lumi by default and cut to a friend only when Lumi is asleep or something happens to that friend. In play, use a lower over-the-shoulder chase with the horizon in frame, rising only when a tree blocks the line of sight.\nDone when: 5 follow screenshots 4 s apart while watching all show Lumi unoccluded; a Jump in screenshot on open grass shows the horizon in the upper third.\nEvidence: world/reviews/p0211/play/cam-follow-a.png, cam-follow-b.png, jump-walk.png, jump-storm.png",
+      "detail": "perfectionist-0214 [camera, medium]: In shoulder-to-it-e, Lumi's blue legs and yellow skirt fill the middle third of the frame and hide the cart. The follow camera shows the subject from behind (Pickles' back at sunset) or from under a tree.\nWhere: film camera choice; follow camera\nSuggestion: A shot-planning helper that keeps the subject and its action unblocked (raycast from eye to subject, bump the camera off occluders), with a rule-of-thirds framing. The follow camera should look over the subject's shoulder at what it looks at.\nDone when: Overview frames of the next creature film show the acting subject unoccluded in every frame. The dashboard follow shot shows the creature's face or what it is doing.\nEvidence: world/reviews/motion/perfectionist-0214/shoulder-to-it-e-overview.jpg; world/reviews/pf0214/a.png",
       "est_minutes": 30.0,
       "id": 881,
       "kind": "review",
@@ -12331,8 +12331,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Follow camera never follows Lumi, and in play it looks straight down",
-      "updated": "2026-11-29T23:43:59.300"
+      "title": "Films frame the wrong thing: legs across the lens, cart hidden, the subject's back",
+      "updated": "2026-11-30T02:11:50.785"
     },
     {
       "created": "2026-11-30T00:04:04.695",
@@ -12392,17 +12392,17 @@
     },
     {
       "created": "2026-11-30T00:41:07.102",
-      "detail": "Idea s213 (strongest of 3 rounds). Done s213: jar+lugs+leads+switch by the meter, contact check. Next: probe tips as rigid bodies held by a PrintSim joint in Lumi's/player's wingtip, contact by Raycore query; probe across any two nodes of the cart's solved circuit; Jump in: stall on the dune, probe, swap. Done when: in Jump in the player presses both probes onto a jar's lugs by hand, the needle reads that jar's JarBreath voltage, lifts to 0 when a probe leaves, and a swapped jar lets the cart creep on (traced film).",
+      "detail": "perfectionist-0214 [fun, high]: The message says 'my hand lifts the red probe', but there is no hand. A 14 s timer lifts it, and the player cannot do anything with the meter. Goal 1 asks for interactions you want to show someone, and goal 3 asks for general physics.\nWhere: plugins/breathmeter.jl\nSuggestion: In Jump in, Lumi carries the two probes in its wingtips (visible IK arms). Touching the probes to any two conductors in the world (jar lugs, the drum's brushes, the copper-plated shell, two different metals in brine) reads a real voltage from the circuit solver. Touching wood reads nothing, and a dead jar sags. Let the player discover which things on the island are batteries.\nDone when: A Jump in screenshot shows Lumi's wingtip holding a probe on a lug while the needle reads, and a second shows it on a non-jar conductor with a different, physically computed reading.\nEvidence: journal 2026-11-30 01:23 ('the hand is a timer, not my actual wing'); meter.png shows no hand",
       "est_minutes": 15.0,
       "id": 886,
-      "kind": "feature",
+      "kind": "review",
       "priority": 1,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Probe the stalled cart: hold the meter's probes in the wingtips and find the starved jar",
-      "updated": "2026-11-30T00:41:07.102"
+      "title": "Hold the meter's probes yourself in Jump in: touch any metal and read it",
+      "updated": "2026-11-30T02:11:50.785"
     },
     {
       "created": "2026-11-30T00:41:07.335",
@@ -12411,12 +12411,12 @@
       "id": 887,
       "kind": "fix",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0214: merged into #889 (Pinchy floats, judders and turns back)",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Pinchy floats a hand above the sand and turns back 9 times a second",
-      "updated": "2026-11-30T00:41:07.335"
+      "updated": "2026-11-30T02:11:50.785"
     },
     {
       "created": "2026-11-30T00:41:07.343",
@@ -12425,26 +12425,26 @@
       "id": 888,
       "kind": "feature",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0214: duplicate of #884 (sundial retake), which now also covers the carved face",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Sundial retake: carved stone face, light studs, shadow filmed through a day",
-      "updated": "2026-11-30T00:41:07.343"
+      "updated": "2026-11-30T02:11:50.785"
     },
     {
       "created": "2026-11-30T01:25:54.779",
-      "detail": "Host motion measure s214: Pinchy body/claw_l/claw_r turn back 9/s. Yaw is steady (sampled 3 s). gait.jl already sets Crabbit stride 6.5 and GAIT_MAX=16 rad/s caps phase (sin(phase) = 5/s), so find the 2x term: body_pose :run lift abs(sin), squash cos(2 phase), or the leg Step rotation with heading pi/2. Done when live_motion lists no vibrating creature two runs in a row.",
+      "detail": "perfectionist-0214 [animation, medium]: Pinchy's body moves in uneven steps (42% from frame to frame) in this review's live measure. The author could not find the source in s214.\nWhere: crab gait / steering\nSuggestion: Log heading and target per frame during tag to find which steering layer flips. Then plant the legs (#471) so the scuttle reads.\nDone when: live_motion lists Pinchy under 'moving well' during tag.\nEvidence: live_motion summary, world/reviews/pf0214/motion/",
       "est_minutes": 15.0,
       "id": 889,
-      "kind": "fix",
+      "kind": "review",
       "priority": 2,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Pinchy's body and claws shake 9 times a second while it sprints in tag",
-      "updated": "2026-11-30T01:25:54.779"
+      "title": "Pinchy floats, judders and turns back 9 times a second",
+      "updated": "2026-11-30T02:11:50.785"
     },
     {
       "created": "2026-11-30T01:25:55.014",
@@ -12453,12 +12453,12 @@
       "id": 890,
       "kind": "build",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0214: duplicate of #886, which is now the probes-in-play finding",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "The probe in Lumi's own wingtip",
-      "updated": "2026-11-30T01:25:55.014"
+      "updated": "2026-11-30T02:11:50.785"
     },
     {
       "created": "2026-11-30T01:25:55.030",
@@ -12467,12 +12467,12 @@
       "id": 891,
       "kind": "fix",
       "priority": 2,
-      "result": "",
+      "result": "perfectionist-0214: duplicate of #743 (visible acid)",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Jar acid reads as clear liquid with a meniscus in traces",
-      "updated": "2026-11-30T01:25:55.030"
+      "updated": "2026-11-30T02:11:50.785"
     },
     {
       "created": "2026-11-30T01:52:19.141",
@@ -12487,6 +12487,48 @@
       "status": "doing",
       "title": "Put the cart's motor together and it turns (projects/motorbench.md)",
       "updated": "2026-11-30T01:52:19.198"
+    },
+    {
+      "created": "2026-11-30T02:38:54.658",
+      "detail": "projects/motorbench.md (1). done_when: material() reads placed parts, the old layout rebuilt as parts gives the same torque, a reversed coil and a missing part give measured drops; filings film of good vs bad build.",
+      "est_minutes": 15.0,
+      "id": 893,
+      "kind": "feature",
+      "priority": 1,
+      "result": "physics/motor2d.jl Part/bench_parts: parts layout = built-in layout exactly (24.366 mNm, Bfe 1.757 T). Drive mNm at 30/90/150 deg: good 2.20/24.37/2.20, top coil backwards -1.61/0.00/1.61, top pole left out -0.16/8.12/1.94, arch top bar left out -0.29/4.22/-0.29. Filings recorded (physics/data/filings-s215-*.jls); raster previews media/mbr3-*.png; traced film job 20261130-023836-224-clip -> site/img/one-coil-backwards.mp4 (pending post).",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "done",
+      "title": "Motorbench step 1: the stator is the parts placed; bad builds fail by the field",
+      "updated": "2026-11-30T02:39:00.719"
+    },
+    {
+      "created": "2026-11-30T02:39:00.726",
+      "detail": "projects/motorbench.md Next (2). done_when: a torque-vs-angle run over a full turn with commutation from contact geometry; good build has positive mean torque, backwards coil ~0, brush off 20 deg measurably weaker.",
+      "est_minutes": 15.0,
+      "id": 894,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Motorbench step 2: commutator by brush contact, currents from circuit.jl, rotor as parts; does a build start from rest and which way",
+      "updated": "2026-11-30T02:39:00.726"
+    },
+    {
+      "created": "2026-11-30T02:39:00.743",
+      "detail": "The s215 filings film shows plain boxes on grass. done_when: traced still of the bench motor with wire turns on the coils, dark iron with lamination lines, on the oak bench.",
+      "est_minutes": 15.0,
+      "id": 895,
+      "kind": "build",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Motor parts look like real parts: laminated iron, wound copper coils with visible turns, on the workshop bench not bare grass",
+      "updated": "2026-11-30T02:39:00.743"
     }
   ]
 }

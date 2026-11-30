@@ -1,115 +1,278 @@
 {
- "verdict": "needs_work",
- "summary": "A player sees the same island as at s208. The progress shots differ only in the time of day, and the s211 dashboard shot adds a plain untextured box in the foreground. The mini games all work but are easy: a straight-line steering bot won the berry race 8 to 2/2/2 and found all four hiders in 37 s. In Jump in, most of the many verbs answer with a line of text instead of something you see. The three new things (a jar-breath film, oak gears, a sundial) are clever physics but unfinished: none of them has a working traced picture. Turning path tracing on still kills the game within 25 s.",
- "scores": {
-  "lighting": {"score": 4, "why": "Clean, soft noon raster in every camera (12:14-12:29 for the whole review). The s208 shots at 17:57 had warmer evening light, s211's are flat noon again. T (storm) in Jump in left the sky and light unchanged. Fireflies by day light nothing. I could not see a traced frame of the live game: path tracing killed the sandbox (see #861)."},
-  "materials": {"score": 4, "why": "The jar glass in jar-breath.mp4 reads as thin glass, the one good material this cycle. Around it, the plate's sulphate is single white pixels on a black slab and the sand is a flat textureless plane. The gears are uniform brown plastic with star-streak caps. The sundial is matte beige with black balls. The s211 dashboard shot has a box with a plain brown top and grey sides."},
-  "world": {"score": 4, "why": "Against s0020 the island grew up: generated trees and bushes, a flower meadow, the mill, the cottage, the pond with reeds. Against s208 nothing changed for a player except the sundial. The overview shots are almost pixel-identical apart from the light."},
-  "props": {"score": 4, "why": "Generated props (mill, cottage, hut, workbench, logs) are good and well grouped. The new props are primitives: a 15-gon disc on a cylinder, gears hanging over an oak slab, the plain box in the dashboard shot."},
-  "creatures": {"score": 4, "why": "Close-ups are intact this time: no torn or floating parts, and the hats and faces are charming. But Lumi, Gloop and Cumulus are hidden under pine canopies in the live_motion close-ups. Name tags drift away from their owners: 'Truffle' over the pond while Truffle is in the vegetable patch, 'Lumi' and 'Truffle' stacked in the firefly end shot."},
-  "animation": {"score": 4, "why": "live_motion: 7 of 7 moving well. The clay slump is the most organic motion the island has made, but its wheel spokes strobe (31 jumps). The pig in shoulder-to-it glides on still legs. In the firefly game Lumi walks straight into a log bench and stands inside it."},
-  "fun": {"score": 3, "why": "I played all four games through interact! with a simple steering bot. Firefly: 5/8 in 60 s, and the giggle and nearest-fly hints are clear. Berry race: won 8 to 2/2/2, and the end card offers level 2 and a basket by the cottage, which is a nice reward loop. Hide and seek: 4/4 in 37 s. Jump in: C, L, O, T, V, E, H and Y each gave a speech line ('I need sand for a mould', 'The breeze pushed it 21 m off'), but on screen nothing happened for storm, boomerang or pour. None of the physics work (gears, jars, clay, plating) can be played."},
-  "wow": {"score": 2, "why": "The posts are a run of 'it failed, next I...': poured too cool, too greedy a pull, caught on the first tooth, a clock that waits for its shadow. The two s211 posts have no picture: all three of their worker jobs failed. The host valued the latest post at ×0.10 as a repeat. Nothing here a stranger would forward."},
-  "camera": {"score": 3, "why": "Orbit is a pleasant wide establishing view. Follow, while watching, picks whichever creature is busy (Gloop, then Truffle 4 s later), never Lumi, and frames it closely and well. In Jump in the follow camera looks nearly straight down from above Lumi, so tree canopies fill half the frame and the action the verbs describe stays off screen. The jar film camera sits on the sand with the jar top cut off."},
-  "ui": {"score": 3, "why": "Mini game HUDs are good: big countdown, keys that light up, a clear end card. The side panel is unchanged ('Feels annoyed. It still doesn't look right' and 2 of 31 steps for days). Jump in's description is a 900-character run-on list of 30 verbs. The Path tracing button kills the game."},
-  "style": {"score": 4, "why": "The painted cozy island and the green-void, studio-lit physics films look like two different games. The new primitives (sundial, gears, box) match neither."},
-  "performance": {"score": 5, "why": "Live: frame median 7.1 ms, p95 14.9 ms; mini games 23-30 fps. Tracing is broken: live_path_tracing(true) got the sandbox SIGTERMed within 25 s, and 6 of the worker's last 12 jobs failed, including a 960x540, 32-sample :trace of the sundial ('the worker stopped twice')."}
- },
- "findings": [
-  {"severity": "high", "category": "performance",
-   "title": "Path tracing kills the game, and the worker can't trace a 960x540 still",
-   "todo": 861,
-   "what": "Reproduced today: live_path_tracing(true) in the sandbox, and 25 s later the host terminated it (sandbox.log: 'signal 15: Terminated', then a restart at 23:37:47). In the worker, both s211 posts failed: gears-caught 'stopped twice', and sundial.png, a plain :trace at 960x540 with 32 samples, also 'stopped twice'. 6 of the last 12 jobs failed. Nothing this cycle has a working traced picture except the jar film.",
-   "where": "dashboard Path tracing toggle; worker trace/clip jobs; Hikari/Mantle memory",
-   "evidence": "/sim/Programmieren/SimGame/.jail/logs/sandbox.log ~line 13983; jobs/20261129-231537-687-trace.json; jobs/20261129-230101-500-clip.json",
-   "suggestion": "Stop starting new topics until this is fixed. Measure what the traced scene allocates (BVH over 1.4 M triangles, textures, kernel compile caches), share the BVH between frames, cap texture memory, and add a test that traces a 640x360 frame of the full island under a memory ceiling.",
-   "done_when": "In the sandbox, Path tracing on for 60 s keeps RSS under 10 GB and a screenshot shows a converging traced view; a worker :trace job at 960x540/64 spp of the cove finishes."},
-  {"severity": "high", "category": "fun",
-   "title": "Jump in's verbs answer in words: storm, boomerang and pour show nothing",
-   "todo": null,
-   "what": "In Jump in I pressed C, L, O, V, T, E, H and Y. The replies were speech lines: 'The breeze pushed it 21 m off. Throw it with the wind!', 'I need sand for a mould (the beach)'. In the frames 2.5 s later no boomerang was in view, T (storm) left the sky blue and unchanged, and the camera looked straight down through tree canopies. The game's description lists 30 verbs, each tied to a place the player can't find.",
-   "where": "Jump in (dev/NeverendingGame/src/play.jl, plugins), follow camera in play",
-   "evidence": "world/reviews/p0211/play/jump-storm.png, jump-boomerang.png, jump-pour.png, jump-walk.png",
-   "suggestion": "Make fewer verbs, every one visible and physical. The camera should frame what the verb does: the boomerang's arc, the storm rolling in, the lead running. Put a little signpost at each verb's place, and let the physics work (gears to crank, the cart to shove, clay to throw) be things you do in Jump in rather than films.",
-   "done_when": "Pressing each listed verb in Jump in produces, within 2 s, a screenshot where its effect is in frame without moving the camera by hand; the key card lists only verbs that do that."},
-  {"severity": "high", "category": "props",
-   "title": "The sundial is a 15-gon disc with black marbles and casts no shadow",
-   "todo": null,
-   "what": "The new sundial by the cove is a faceted beige disc on a grey cylinder, with 15 black spheres in an arc and a gold bead on a stub. At 12:00 in the raster no shadow falls on it at all, so it does not tell the time, and its traced still failed. A sundial that does not show the time is just a beige disc on a post.",
-   "where": "plugins/sundial.jl; cove",
-   "evidence": "world/media/s211-sundial-nodus.png; jobs/20261129-231537-687-trace.json (failed)",
-   "suggestion": "Make it a real instrument: a carved stone or bronze dial (asset generator or lathed SDF), engraved hour lines instead of marbles, and a thin gnomon with a crisp shadow. Then use it for what the human asks for in goals 6 and 7: a traced time-lapse where its shadow walks across the hours while the island's light goes from morning to golden.",
-   "done_when": "A traced still at 09:00, 12:00 and 17:00 shows the gnomon's shadow on the matching hour line, and the dial is not faceted at 1080p."},
-  {"severity": "high", "category": "animation",
-   "title": "Oak gears float above their plank and lock after 0.1 rad",
-   "todo": null,
-   "what": "The gear pair at the cove hangs in the air over a plank with two grey stubs for axles: no bearing blocks, no frame, nothing holding them up. The caps shade in star streaks. In the solve they turn 0.1 rad and lock with a tooth inside its neighbour. Their still job failed first with `UndefVarError: NG not defined` (movies/gears.jl:11), then the worker stopped twice.",
-   "where": "physics/gears.jl, movies/gears.jl:11, cove",
-   "evidence": "world/media/s211-gears-raster2.png; jobs/20261129-225952-320-clip.error.txt",
-   "suggestion": "Fix the contact, then make the gears turn where they matter: in the mill's works between the windshaft and the dynamo, in an oak frame with bearing blocks, filmed close in a warm low light.",
-   "done_when": "A traced film shows the pinion turning at least 5 full turns with the wheel following at ratio 2.00 ± 1%, both gears seated on axles in a visible frame."},
-  {"severity": "high", "category": "creatures",
-   "title": "Lumi and friends stand inside pines and tree trunks",
-   "todo": 834,
-   "what": "live_motion's close-ups: Lumi is under a pine canopy for the whole 2.4 s strip, and Gloop and Cumulus are hidden under pine skirts in their views. In the firefly game Lumi walks into a log bench and stands inside it. Thought bubbles ('A present for a friend') float above trees with Lumi nowhere in view.",
-   "where": "pathing/steering near pines and props; plugins/separation.jl",
-   "evidence": "world/reviews/motion/p0211/creatures.png, motion-strip.png; world/reviews/p0211/live1.png; world/reviews/p0211/play/firefly-end.png",
-   "suggestion": "Give every tree and solid prop a footprint from its mesh (canopy for pines) and keep creatures out of it. Hide a bubble or name tag whose owner is occluded, or pin it to the screen edge with a pointer.",
-   "done_when": "live_motion's creatures sheet shows every creature unoccluded in all 3 moments, two runs in a row."},
-  {"severity": "high", "category": "materials",
-   "title": "Lead jars: visible acid with bubbles, catenary cords, wet sand under the cart",
-   "todo": 743,
-   "what": "In jar-breath.mp4 the camera sits on the sand with the jar's top cut off. The plate is a black rectangle with white one-pixel dots for lead sulphate, which looks like TV static. The acid is invisible, there are no bubbles, and the sand behind is a flat textureless plane. The glass itself is good.",
-   "where": "site/img/jar-breath.mp4, the jar-breath lean renderer",
-   "evidence": "world/reviews/p0211/jarbreath.png (frame at 2 s)",
-   "suggestion": "Frame the whole jar at eye height with the pots behind and a low sun through the acid. Give the acid a faint-yellow transmissive medium with a meniscus. Grow the sulphate as a crystalline white crust with displacement and roughness, and send bubbles up off the plates while it charges.",
-   "done_when": "A traced still shows the whole jar with a visible liquid level and meniscus, bubbles, and a sulphate crust that reads as crystals at 100% zoom, not single pixels."},
-  {"severity": "medium", "category": "fun",
-   "title": "Mini games have no challenge: a straight-line bot wins berry race 8 to 2/2/2",
-   "todo": 796,
-   "what": "A bot that only turns toward the nearest target and walks won the berry race 8 to 2/2/2 in 35 s, found all 4 hiders in 37 s, and caught 5/8 fireflies. The three critters barely contest a berry. By day the fireflies are flat lime discs with flat halo rings that light nothing.",
-   "where": "plugins/berry_race.jl, hideseek.jl, firefly_catch.jl",
-   "evidence": "world/reviews/p0211/play/log.txt, berry-end.png, hide-2.png, firefly-end.png",
-   "suggestion": "Give each game one physical twist from the island's own physics: berries that roll down the slope when bumped, fireflies that flee Lumi's footsteps (the acoustics already exist), hiders that move when they hear you. Make the rivals cut you off and steal. By day, make the fireflies glowing beetles with emissive abdomens that light the grass under them, and play the game at dusk.",
-   "done_when": "The same straight-line bot scores at most 50% of the berries and at most 5/8 fireflies; a traced firefly frame shows each fly lighting the leaves around it."},
-  {"severity": "medium", "category": "camera",
-   "title": "Follow camera never follows Lumi, and in play it looks straight down",
-   "todo": null,
-   "what": "With 'Camera: follow' chosen while watching, the view went to Gloop, then 4 s later to Truffle, and never to Lumi. Lumi is the character the human is meant to watch at work. In Jump in, the follow view sits nearly overhead, so canopies cover half the frame and the horizon is gone.",
-   "where": "dashboard follow camera (rig.mode :follow); Jump in chase view",
-   "evidence": "world/reviews/p0211/play/cam-follow-a.png, cam-follow-b.png, jump-walk.png, jump-storm.png",
-   "suggestion": "In watching mode, follow Lumi by default and cut to a friend only when Lumi is asleep or something happens to that friend. In play, use a lower over-the-shoulder chase with the horizon in frame, rising only when a tree blocks the line of sight.",
-   "done_when": "5 follow screenshots 4 s apart while watching all show Lumi unoccluded; a Jump in screenshot on open grass shows the horizon in the upper third."}
- ],
- "todos": [
-  {"id": 833, "action": "done", "why": "The Jump in key card now lists H cast lead and no dead P/X/U/B (play/jump-walk.png)"},
-  {"id": 873, "action": "keep", "why": "Clay film still strobes: 31 jumps in too-thin-to-stand.mp4"},
-  {"id": 847, "action": "keep", "why": "Pig still glides on still legs in shoulder-to-it-f"},
-  {"id": 860, "action": "keep", "why": "Clay still only in the green test scene, not at the island kick wheel"},
-  {"id": 869, "action": "keep", "why": "Pour verb only said 'I need sand' off the beach; no ladle work since s207"},
-  {"id": 872, "action": "keep", "why": "Lead still matte grey in the latest posts"},
-  {"id": 840, "action": "keep", "why": "Cart still not drivable in Jump in"},
-  {"id": 854, "action": "keep", "why": "Copper plating look not redone"},
-  {"id": 866, "action": "keep", "why": "No wet clay sheen in the clay film"},
-  {"id": 681, "action": "keep", "why": "Benches and kiln still primitives"},
-  {"id": 689, "action": "keep", "why": "No lamp work seen; fireflies are now in #796"},
-  {"id": 783, "action": "keep", "why": "Pond still pale and opaque in the raster (cam-follow-b.png)"},
-  {"id": 749, "action": "keep", "why": "Not re-checked at the yacht, not reported fixed"},
-  {"id": 816, "action": "keep", "why": "Not reported fixed"},
-  {"id": 817, "action": "keep", "why": "No evening sky work since s208"},
-  {"id": 845, "action": "drop", "why": "Duplicate of #834 (creatures inside trees)"},
-  {"id": 857, "action": "keep", "why": "Not reported fixed"},
-  {"id": 864, "action": "keep", "why": "Not reported fixed"},
-  {"id": 770, "action": "keep", "why": "Not reported fixed"},
-  {"id": 810, "action": "keep", "why": "Not reported fixed"},
-  {"id": 835, "action": "keep", "why": "Not reported fixed"},
-  {"id": 875, "action": "drop", "why": "Duplicate of #870 (filings on the motor)"},
-  {"id": 813, "action": "drop", "why": "Overlaps #877 and #850 (cart drive and braking); the solver limits belong there"}
- ],
- "engine": [
-  {"what": "Path tracing the full game scene gets the sandbox terminated within 25 s; even a 960x540, 32-sample worker :trace dies ('the worker stopped twice')", "evidence": ".jail/logs/sandbox.log line ~13983 (signal 15) after live_path_tracing(true) at 23:36; jobs/20261129-231537-687-trace.json"},
-  {"what": "Worker clip scripts don't get NG defined: movies/gears.jl:11 fails with UndefVarError in Main.ClipScript", "evidence": "jobs/20261129-225952-320-clip.error.txt"},
-  {"what": "interact! only works inside a TestRun, and a reviewer can't write world/tests, so playing the games needs a hand-made TestRun via live_eval (world/reviews/p0211/play.jl)", "evidence": "uitests.jl:143 'wait_frames only works inside a test run'"}
- ],
- "process": "The author works hard and honestly, and the physics is real: Fick diffusion through paste, involute gears by contact, MPM clay. Compared with s0020 the island is far richer: generated trees, a meadow, the mill. But since s208 a player sees no change except a beige disc on a post. Each session opens a new topic (breath, gears, sundial), stops at the first step, and posts the failure with 'Next I...'. 15+ todos sit in 'doing' and none closed this cycle. Meanwhile the one problem that blocks every picture, #861, gets workarounds instead of a fix: today it killed the sandbox again in 25 s and failed all three s211 render jobs. Goals: 1 (interactions) has not moved; the mini games are easy and Jump in's verbs mostly reply in text. 2 (a released traced video) has had no release since 2026-11-24 and can't happen while tracing dies. 3 (physics) moves, but only in films, never in play. 4/7 (rendering, materials) has only the jar glass. 5 (Lumi's garden) has had no wish for two sessions, and Lumi's mood is annoyed, bored and lonely at the maximum. 6 (animation and light) is stuck at noon. 8 (radical ideas): the sundial is not radical. Advice: the next session fixes tracing memory, full stop. The one after takes ONE existing thing, the gears in the mill's works or the cart you can shove in Jump in, to a playable, traced, shareable state."
+  "addressed": true,
+  "engine": [
+    {
+      "evidence": ".jail/logs/sandbox.log line ~13983 (signal 15) after live_path_tracing(true) at 23:36; jobs/20261129-231537-687-trace.json",
+      "what": "Path tracing the full game scene gets the sandbox terminated within 25 s; even a 960x540, 32-sample worker :trace dies ('the worker stopped twice')"
+    },
+    {
+      "evidence": "jobs/20261129-225952-320-clip.error.txt",
+      "what": "Worker clip scripts don't get NG defined: movies/gears.jl:11 fails with UndefVarError in Main.ClipScript"
+    },
+    {
+      "evidence": "uitests.jl:143 'wait_frames only works inside a test run'",
+      "what": "interact! only works inside a TestRun, and a reviewer can't write world/tests, so playing the games needs a hand-made TestRun via live_eval (world/reviews/p0211/play.jl)"
+    }
+  ],
+  "findings": [
+    {
+      "category": "performance",
+      "done_when": "In the sandbox, Path tracing on for 60 s keeps RSS under 10 GB and a screenshot shows a converging traced view; a worker :trace job at 960x540/64 spp of the cove finishes.",
+      "evidence": "/sim/Programmieren/SimGame/.jail/logs/sandbox.log ~line 13983; jobs/20261129-231537-687-trace.json; jobs/20261129-230101-500-clip.json",
+      "severity": "high",
+      "suggestion": "Stop starting new topics until this is fixed. Measure what the traced scene allocates (BVH over 1.4 M triangles, textures, kernel compile caches), share the BVH between frames, cap texture memory, and add a test that traces a 640x360 frame of the full island under a memory ceiling.",
+      "title": "Path tracing kills the game, and the worker can't trace a 960x540 still",
+      "todo": 861,
+      "what": "Reproduced today: live_path_tracing(true) in the sandbox, and 25 s later the host terminated it (sandbox.log: 'signal 15: Terminated', then a restart at 23:37:47). In the worker, both s211 posts failed: gears-caught 'stopped twice', and sundial.png, a plain :trace at 960x540 with 32 samples, also 'stopped twice'. 6 of the last 12 jobs failed. Nothing this cycle has a working traced picture except the jar film.",
+      "where": "dashboard Path tracing toggle; worker trace/clip jobs; Hikari/Mantle memory"
+    },
+    {
+      "category": "fun",
+      "done_when": "Pressing each listed verb in Jump in produces, within 2 s, a screenshot where its effect is in frame without moving the camera by hand; the key card lists only verbs that do that.",
+      "evidence": "world/reviews/p0211/play/jump-storm.png, jump-boomerang.png, jump-pour.png, jump-walk.png",
+      "severity": "high",
+      "suggestion": "Make fewer verbs, every one visible and physical. The camera should frame what the verb does: the boomerang's arc, the storm rolling in, the lead running. Put a little signpost at each verb's place, and let the physics work (gears to crank, the cart to shove, clay to throw) be things you do in Jump in rather than films.",
+      "title": "Jump in's verbs answer in words: storm, boomerang and pour show nothing",
+      "todo": null,
+      "what": "In Jump in I pressed C, L, O, V, T, E, H and Y. The replies were speech lines: 'The breeze pushed it 21 m off. Throw it with the wind!', 'I need sand for a mould (the beach)'. In the frames 2.5 s later no boomerang was in view, T (storm) left the sky blue and unchanged, and the camera looked straight down through tree canopies. The game's description lists 30 verbs, each tied to a place the player can't find.",
+      "where": "Jump in (dev/NeverendingGame/src/play.jl, plugins), follow camera in play"
+    },
+    {
+      "category": "props",
+      "done_when": "A traced still at 09:00, 12:00 and 17:00 shows the gnomon's shadow on the matching hour line, and the dial is not faceted at 1080p.",
+      "evidence": "world/media/s211-sundial-nodus.png; jobs/20261129-231537-687-trace.json (failed)",
+      "severity": "high",
+      "suggestion": "Make it a real instrument: a carved stone or bronze dial (asset generator or lathed SDF), engraved hour lines instead of marbles, and a thin gnomon with a crisp shadow. Then use it for what the human asks for in goals 6 and 7: a traced time-lapse where its shadow walks across the hours while the island's light goes from morning to golden.",
+      "title": "The sundial is a 15-gon disc with black marbles and casts no shadow",
+      "todo": null,
+      "what": "The new sundial by the cove is a faceted beige disc on a grey cylinder, with 15 black spheres in an arc and a gold bead on a stub. At 12:00 in the raster no shadow falls on it at all, so it does not tell the time, and its traced still failed. A sundial that does not show the time is just a beige disc on a post.",
+      "where": "plugins/sundial.jl; cove"
+    },
+    {
+      "category": "animation",
+      "done_when": "A traced film shows the pinion turning at least 5 full turns with the wheel following at ratio 2.00 ± 1%, both gears seated on axles in a visible frame.",
+      "evidence": "world/media/s211-gears-raster2.png; jobs/20261129-225952-320-clip.error.txt",
+      "severity": "high",
+      "suggestion": "Fix the contact, then make the gears turn where they matter: in the mill's works between the windshaft and the dynamo, in an oak frame with bearing blocks, filmed close in a warm low light.",
+      "title": "Oak gears float above their plank and lock after 0.1 rad",
+      "todo": null,
+      "what": "The gear pair at the cove hangs in the air over a plank with two grey stubs for axles: no bearing blocks, no frame, nothing holding them up. The caps shade in star streaks. In the solve they turn 0.1 rad and lock with a tooth inside its neighbour. Their still job failed first with `UndefVarError: NG not defined` (movies/gears.jl:11), then the worker stopped twice.",
+      "where": "physics/gears.jl, movies/gears.jl:11, cove"
+    },
+    {
+      "category": "creatures",
+      "done_when": "live_motion's creatures sheet shows every creature unoccluded in all 3 moments, two runs in a row.",
+      "evidence": "world/reviews/motion/p0211/creatures.png, motion-strip.png; world/reviews/p0211/live1.png; world/reviews/p0211/play/firefly-end.png",
+      "severity": "high",
+      "suggestion": "Give every tree and solid prop a footprint from its mesh (canopy for pines) and keep creatures out of it. Hide a bubble or name tag whose owner is occluded, or pin it to the screen edge with a pointer.",
+      "title": "Lumi and friends stand inside pines and tree trunks",
+      "todo": 834,
+      "what": "live_motion's close-ups: Lumi is under a pine canopy for the whole 2.4 s strip, and Gloop and Cumulus are hidden under pine skirts in their views. In the firefly game Lumi walks into a log bench and stands inside it. Thought bubbles ('A present for a friend') float above trees with Lumi nowhere in view.",
+      "where": "pathing/steering near pines and props; plugins/separation.jl"
+    },
+    {
+      "category": "materials",
+      "done_when": "A traced still shows the whole jar with a visible liquid level and meniscus, bubbles, and a sulphate crust that reads as crystals at 100% zoom, not single pixels.",
+      "evidence": "world/reviews/p0211/jarbreath.png (frame at 2 s)",
+      "severity": "high",
+      "suggestion": "Frame the whole jar at eye height with the pots behind and a low sun through the acid. Give the acid a faint-yellow transmissive medium with a meniscus. Grow the sulphate as a crystalline white crust with displacement and roughness, and send bubbles up off the plates while it charges.",
+      "title": "Lead jars: visible acid with bubbles, catenary cords, wet sand under the cart",
+      "todo": 743,
+      "what": "In jar-breath.mp4 the camera sits on the sand with the jar's top cut off. The plate is a black rectangle with white one-pixel dots for lead sulphate, which looks like TV static. The acid is invisible, there are no bubbles, and the sand behind is a flat textureless plane. The glass itself is good.",
+      "where": "site/img/jar-breath.mp4, the jar-breath lean renderer"
+    },
+    {
+      "category": "fun",
+      "done_when": "The same straight-line bot scores at most 50% of the berries and at most 5/8 fireflies; a traced firefly frame shows each fly lighting the leaves around it.",
+      "evidence": "world/reviews/p0211/play/log.txt, berry-end.png, hide-2.png, firefly-end.png",
+      "severity": "medium",
+      "suggestion": "Give each game one physical twist from the island's own physics: berries that roll down the slope when bumped, fireflies that flee Lumi's footsteps (the acoustics already exist), hiders that move when they hear you. Make the rivals cut you off and steal. By day, make the fireflies glowing beetles with emissive abdomens that light the grass under them, and play the game at dusk.",
+      "title": "Mini games have no challenge: a straight-line bot wins berry race 8 to 2/2/2",
+      "todo": 796,
+      "what": "A bot that only turns toward the nearest target and walks won the berry race 8 to 2/2/2 in 35 s, found all 4 hiders in 37 s, and caught 5/8 fireflies. The three critters barely contest a berry. By day the fireflies are flat lime discs with flat halo rings that light nothing.",
+      "where": "plugins/berry_race.jl, hideseek.jl, firefly_catch.jl"
+    },
+    {
+      "category": "camera",
+      "done_when": "5 follow screenshots 4 s apart while watching all show Lumi unoccluded; a Jump in screenshot on open grass shows the horizon in the upper third.",
+      "evidence": "world/reviews/p0211/play/cam-follow-a.png, cam-follow-b.png, jump-walk.png, jump-storm.png",
+      "severity": "medium",
+      "suggestion": "In watching mode, follow Lumi by default and cut to a friend only when Lumi is asleep or something happens to that friend. In play, use a lower over-the-shoulder chase with the horizon in frame, rising only when a tree blocks the line of sight.",
+      "title": "Follow camera never follows Lumi, and in play it looks straight down",
+      "todo": null,
+      "what": "With 'Camera: follow' chosen while watching, the view went to Gloop, then 4 s later to Truffle, and never to Lumi. Lumi is the character the human is meant to watch at work. In Jump in, the follow view sits nearly overhead, so canopies cover half the frame and the horizon is gone.",
+      "where": "dashboard follow camera (rig.mode :follow); Jump in chase view"
+    }
+  ],
+  "process": "The author works hard and honestly, and the physics is real: Fick diffusion through paste, involute gears by contact, MPM clay. Compared with s0020 the island is far richer: generated trees, a meadow, the mill. But since s208 a player sees no change except a beige disc on a post. Each session opens a new topic (breath, gears, sundial), stops at the first step, and posts the failure with 'Next I...'. 15+ todos sit in 'doing' and none closed this cycle. Meanwhile the one problem that blocks every picture, #861, gets workarounds instead of a fix: today it killed the sandbox again in 25 s and failed all three s211 render jobs. Goals: 1 (interactions) has not moved; the mini games are easy and Jump in's verbs mostly reply in text. 2 (a released traced video) has had no release since 2026-11-24 and can't happen while tracing dies. 3 (physics) moves, but only in films, never in play. 4/7 (rendering, materials) has only the jar glass. 5 (Lumi's garden) has had no wish for two sessions, and Lumi's mood is annoyed, bored and lonely at the maximum. 6 (animation and light) is stuck at noon. 8 (radical ideas): the sundial is not radical. Advice: the next session fixes tracing memory, full stop. The one after takes ONE existing thing, the gears in the mill's works or the cart you can shove in Jump in, to a playable, traced, shareable state.",
+  "scores": {
+    "animation": {
+      "score": 4,
+      "why": "live_motion: 7 of 7 moving well. The clay slump is the most organic motion the island has made, but its wheel spokes strobe (31 jumps). The pig in shoulder-to-it glides on still legs. In the firefly game Lumi walks straight into a log bench and stands inside it."
+    },
+    "camera": {
+      "score": 3,
+      "why": "Orbit is a pleasant wide establishing view. Follow, while watching, picks whichever creature is busy (Gloop, then Truffle 4 s later), never Lumi, and frames it closely and well. In Jump in the follow camera looks nearly straight down from above Lumi, so tree canopies fill half the frame and the action the verbs describe stays off screen. The jar film camera sits on the sand with the jar top cut off."
+    },
+    "creatures": {
+      "score": 4,
+      "why": "Close-ups are intact this time: no torn or floating parts, and the hats and faces are charming. But Lumi, Gloop and Cumulus are hidden under pine canopies in the live_motion close-ups. Name tags drift away from their owners: 'Truffle' over the pond while Truffle is in the vegetable patch, 'Lumi' and 'Truffle' stacked in the firefly end shot."
+    },
+    "fun": {
+      "score": 3,
+      "why": "I played all four games through interact! with a simple steering bot. Firefly: 5/8 in 60 s, and the giggle and nearest-fly hints are clear. Berry race: won 8 to 2/2/2, and the end card offers level 2 and a basket by the cottage, which is a nice reward loop. Hide and seek: 4/4 in 37 s. Jump in: C, L, O, T, V, E, H and Y each gave a speech line ('I need sand for a mould', 'The breeze pushed it 21 m off'), but on screen nothing happened for storm, boomerang or pour. None of the physics work (gears, jars, clay, plating) can be played."
+    },
+    "lighting": {
+      "score": 4,
+      "why": "Clean, soft noon raster in every camera (12:14-12:29 for the whole review). The s208 shots at 17:57 had warmer evening light, s211's are flat noon again. T (storm) in Jump in left the sky and light unchanged. Fireflies by day light nothing. I could not see a traced frame of the live game: path tracing killed the sandbox (see #861)."
+    },
+    "materials": {
+      "score": 4,
+      "why": "The jar glass in jar-breath.mp4 reads as thin glass, the one good material this cycle. Around it, the plate's sulphate is single white pixels on a black slab and the sand is a flat textureless plane. The gears are uniform brown plastic with star-streak caps. The sundial is matte beige with black balls. The s211 dashboard shot has a box with a plain brown top and grey sides."
+    },
+    "performance": {
+      "score": 5,
+      "why": "Live: frame median 7.1 ms, p95 14.9 ms; mini games 23-30 fps. Tracing is broken: live_path_tracing(true) got the sandbox SIGTERMed within 25 s, and 6 of the worker's last 12 jobs failed, including a 960x540, 32-sample :trace of the sundial ('the worker stopped twice')."
+    },
+    "props": {
+      "score": 4,
+      "why": "Generated props (mill, cottage, hut, workbench, logs) are good and well grouped. The new props are primitives: a 15-gon disc on a cylinder, gears hanging over an oak slab, the plain box in the dashboard shot."
+    },
+    "style": {
+      "score": 4,
+      "why": "The painted cozy island and the green-void, studio-lit physics films look like two different games. The new primitives (sundial, gears, box) match neither."
+    },
+    "ui": {
+      "score": 3,
+      "why": "Mini game HUDs are good: big countdown, keys that light up, a clear end card. The side panel is unchanged ('Feels annoyed. It still doesn't look right' and 2 of 31 steps for days). Jump in's description is a 900-character run-on list of 30 verbs. The Path tracing button kills the game."
+    },
+    "world": {
+      "score": 4,
+      "why": "Against s0020 the island grew up: generated trees and bushes, a flower meadow, the mill, the cottage, the pond with reeds. Against s208 nothing changed for a player except the sundial. The overview shots are almost pixel-identical apart from the light."
+    },
+    "wow": {
+      "score": 2,
+      "why": "The posts are a run of 'it failed, next I...': poured too cool, too greedy a pull, caught on the first tooth, a clock that waits for its shadow. The two s211 posts have no picture: all three of their worker jobs failed. The host valued the latest post at ×0.10 as a repeat. Nothing here a stranger would forward."
+    }
+  },
+  "summary": "A player sees the same island as at s208. The progress shots differ only in the time of day, and the s211 dashboard shot adds a plain untextured box in the foreground. The mini games all work but are easy: a straight-line steering bot won the berry race 8 to 2/2/2 and found all four hiders in 37 s. In Jump in, most of the many verbs answer with a line of text instead of something you see. The three new things (a jar-breath film, oak gears, a sundial) are clever physics but unfinished: none of them has a working traced picture. Turning path tracing on still kills the game within 25 s.",
+  "superseded_by": "perfectionist-0214.json",
+  "todos": [
+    {
+      "action": "done",
+      "id": 833,
+      "why": "The Jump in key card now lists H cast lead and no dead P/X/U/B (play/jump-walk.png)"
+    },
+    {
+      "action": "keep",
+      "id": 873,
+      "why": "Clay film still strobes: 31 jumps in too-thin-to-stand.mp4"
+    },
+    {
+      "action": "keep",
+      "id": 847,
+      "why": "Pig still glides on still legs in shoulder-to-it-f"
+    },
+    {
+      "action": "keep",
+      "id": 860,
+      "why": "Clay still only in the green test scene, not at the island kick wheel"
+    },
+    {
+      "action": "keep",
+      "id": 869,
+      "why": "Pour verb only said 'I need sand' off the beach; no ladle work since s207"
+    },
+    {
+      "action": "keep",
+      "id": 872,
+      "why": "Lead still matte grey in the latest posts"
+    },
+    {
+      "action": "keep",
+      "id": 840,
+      "why": "Cart still not drivable in Jump in"
+    },
+    {
+      "action": "keep",
+      "id": 854,
+      "why": "Copper plating look not redone"
+    },
+    {
+      "action": "keep",
+      "id": 866,
+      "why": "No wet clay sheen in the clay film"
+    },
+    {
+      "action": "keep",
+      "id": 681,
+      "why": "Benches and kiln still primitives"
+    },
+    {
+      "action": "keep",
+      "id": 689,
+      "why": "No lamp work seen; fireflies are now in #796"
+    },
+    {
+      "action": "keep",
+      "id": 783,
+      "why": "Pond still pale and opaque in the raster (cam-follow-b.png)"
+    },
+    {
+      "action": "keep",
+      "id": 749,
+      "why": "Not re-checked at the yacht, not reported fixed"
+    },
+    {
+      "action": "keep",
+      "id": 816,
+      "why": "Not reported fixed"
+    },
+    {
+      "action": "keep",
+      "id": 817,
+      "why": "No evening sky work since s208"
+    },
+    {
+      "action": "drop",
+      "id": 845,
+      "why": "Duplicate of #834 (creatures inside trees)"
+    },
+    {
+      "action": "keep",
+      "id": 857,
+      "why": "Not reported fixed"
+    },
+    {
+      "action": "keep",
+      "id": 864,
+      "why": "Not reported fixed"
+    },
+    {
+      "action": "keep",
+      "id": 770,
+      "why": "Not reported fixed"
+    },
+    {
+      "action": "keep",
+      "id": 810,
+      "why": "Not reported fixed"
+    },
+    {
+      "action": "keep",
+      "id": 835,
+      "why": "Not reported fixed"
+    },
+    {
+      "action": "drop",
+      "id": 875,
+      "why": "Duplicate of #870 (filings on the motor)"
+    },
+    {
+      "action": "drop",
+      "id": 813,
+      "why": "Overlaps #877 and #850 (cart drive and braking); the solver limits belong there"
+    }
+  ],
+  "verdict": "needs_work"
 }

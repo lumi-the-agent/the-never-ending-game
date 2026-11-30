@@ -9,7 +9,7 @@
 #   F = Filings.card(; NIf, NI, θ, N); Filings.tap!(F.sand; t) ; F.sand.pos, F.sand.dir
 module Filings
 
-using LinearAlgebra
+using LinearAlgebra, Serialization
 include(joinpath(@__DIR__, "motor2d.jl"))
 module Parent
     include(joinpath(@__DIR__, "em.jl"))
@@ -34,8 +34,8 @@ end
 A card of `N` filings scattered over a `w` wide square in the motor's field (field coils NIf A-turns per pole,
 armature NI A-turns at rotor angle θ). Returns (; sand, geo, sol, B).
 """
-function card(; NIf = 300.0, NI = 80.0, θ = pi / 2, N = 3000, w = 0.2, n = 200, seed = 1, grain = IronSand.Grain(a = 0.0005))
-    geo = Motor2D.Geo(field = true, arch = true, stone_w = 0.026, wc = 0.008, L = 0.052, NIf = NIf, n = n)
+function card(; NIf = 300.0, NI = 80.0, θ = pi / 2, N = 3000, w = 0.2, n = 200, seed = 1, grain = IronSand.Grain(a = 0.0005),
+              geo = Motor2D.Geo(field = true, arch = true, stone_w = 0.026, wc = 0.008, L = 0.052, NIf = NIf, n = n))
     sol = Motor2D.solve_newton(geo; θ, NI)
     B = field_grid(geo, sol)
     nn = n + 1
@@ -49,5 +49,26 @@ function card(; NIf = 300.0, NI = 80.0, θ = pi / 2, N = 3000, w = 0.2, n = 200,
 end
 
 tap!(F; t = 0.04, dt = 0.002) = IronSand.tap!(F.sand; t, dt)
+
+"""
+s215 (motorbench): filings over a motor built from placed parts (Motor2D.Part list `parts`, e.g. Motor2D.bench_parts
+with a coil wound backwards or a part left out), `ntaps` taps, every state saved to `path` the way movies/filings.jl
+reads them (states [(pos, dir)], geo, a).
+"""
+function record(path; parts, ntaps = 8, NIf = 300.0, kw...)
+    g0 = Motor2D.Geo(field = true, arch = true, stone_w = 0.026, wc = 0.008, L = 0.052, NIf = NIf, n = 200)
+    geo = Motor2D.Geo(; (f => (f === :parts ? parts(g0) : getfield(g0, f)) for f in fieldnames(Motor2D.Geo))...)
+    F = card(; geo, kw...)
+    states = [(copy(F.sand.pos), copy(F.sand.dir))]
+    for _ in 1:ntaps
+        tap!(F); push!(states, (copy(F.sand.pos), copy(F.sand.dir)))
+    end
+    # plain NamedTuples only: the film's process has no Motor2D types
+    G = (; (f => getfield(geo, f) for f in fieldnames(Motor2D.Geo) if f !== :parts)...,
+         parts = [(; p.name, p.poly, p.mat, p.NI) for p in geo.parts])
+    D = (; states, geo = G, a = F.sand.g.a)
+    open(io -> serialize(io, D), path, "w")
+    D
+end
 
 end

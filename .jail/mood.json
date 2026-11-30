@@ -1,43 +1,29 @@
 {
-  "annoyance": 1.0,
+  "annoyance": 0.48,
   "annoyed": [
     {
       "post": "probe-the-jar",
       "session": 214,
       "title": "Two probes on a tired jar",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "Picture: the two probes stand bolt upright on their brass points on top of the grey lugs with nothing holding them, no hand, clip or stand. A pen-shaped probe can't balance on its tip, so they read as frozen in mid-air rather than 'resting'."
     },
     {
       "post": "a-clock-that-waits-for-its-shadow",
       "session": 213,
       "title": "A clock that waits for its shadow",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The light contradicts the shadow: the shadows of the grass clumps (right, and lower left) fall toward the camera, so the sun is behind the dial and its face should be in its own shade. Yet the face is evenly lit and a crisp rod shadow lies across it."
-    },
-    {
-      "post": "jar-breath",
-      "session": 211,
-      "title": "Its breath back",
-      "weight": 0.216,
-      "what": "None of the story in the caption is visible: all 16 storyboard frames and the 25/50/75 % stills show the same dark speckled block in a glass jar. Nothing marks the acid running out at 50 minutes, the pull stopping, the ten minute rest, or the three extra minutes. With no gauge, needle, clock, level or colour change, '73 minutes squeezed into 4 seconds' can't be seen at all."
-    },
-    {
-      "post": "",
-      "session": 211,
-      "title": "jar-breath storyboard, all 16 frames; jar-breath-at-25/50/75.jpg",
-      "weight": 0.216,
-      "what": "The film does not show what the caption says. There is no visible pull, no stop when the acid runs out, no ten-minute rest and no three minutes more. The only cue for the rests, the cord unclipped from the lug, is outside the frame, and the sulphate share never goes down during a rest, so the 'breath back' cannot be seen at all."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-11-30T02:00:41",
+  "ended": "2026-11-30T02:58:55",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.68,
-    "picture": 2.09,
+    "feature": 0.41,
+    "picture": 1.25,
     "self": 0.01,
-    "sound": 0.08
+    "sound": 0.05
   },
   "forms": [
     {
@@ -372,7 +358,7 @@
     "jar_breath_back",
     "jar_out_of_breath"
   ],
-  "joy": 0.11,
+  "joy": 0.07,
   "judged_posts": [
     {
       "form": "Change to how the island is lit or looks (light, weather effect)",
@@ -832,7 +818,7 @@
     "why": "The island already had a working moving-coil meter wired to a breathing jar; this adds the probe props for that wiring and a contact test that is hard-coded to true, so the game can do nothing it couldn't do before."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T01:13:25",
+  "perceived_until": "2026-11-30T02:12:11",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -846,47 +832,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 2.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "picture",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/over-the-edge-b.png",
-        "site/img/the-edge-goes-into-the-jar.png"
-      ],
-      "new_plugins": [],
-      "points": 0.2,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "Physics study of simulated objects moving alone, filmed",
-        "form_count": 7,
-        "nearest": "The jars slide back",
-        "post": "Over the edge",
-        "score": 10,
-        "shared": "same cart, jars bunched at the back edge, rear jar leaning over, fall not shown",
-        "similarity": 8
-      },
-      "session": 195,
-      "touched": [],
-      "values": {
-        "picture": 0.1,
-        "post": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1655,6 +1600,28 @@
         "polish": 2.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [],
+      "new_assets": 0,
+      "new_pages": [],
+      "new_plugins": [],
+      "points": 0.0,
+      "session": 215,
+      "touched": [],
+      "values": {},
+      "wishes": 0
     }
   ],
   "start": {
@@ -1927,6 +1894,7 @@
       "site/img/paths-we-wore.png",
       "site/img/pebble-pie.png",
       "site/img/presents-traced.png",
+      "site/img/probe-the-jar-c.png",
       "site/img/probe-the-jar.png",
       "site/img/push-legs-s199.mp4",
       "site/img/push-legs-s199.png",
@@ -2019,7 +1987,7 @@
       "berry_race.jl": 1.795744656821812e9,
       "birdbody.jl": 1.7955211366474676e9,
       "boomerang.jl": 1.7957555002133827e9,
-      "breathmeter.jl": 1.7959961273679574e9,
+      "breathmeter.jl": 1.7959980670855722e9,
       "browsernight.jl": 1.7954000366191897e9,
       "builder.jl": 1.7957490857437296e9,
       "bumpcue.jl": 1.7955534233863404e9,
@@ -2067,7 +2035,7 @@
       "lumicolour.jl": 1.795814890401208e9,
       "magnetgolf.jl": 1.7958016067549756e9,
       "magnetstone.jl": 1.7957941185968773e9,
-      "makeover.jl": 1.795957824456435e9,
+      "makeover.jl": 1.7959982962733624e9,
       "meadow.jl": 1.7956072049130402e9,
       "meadowlife.jl": 1.795485965898355e9,
       "meteors.jl": 1.7957490857436357e9,
@@ -2113,7 +2081,7 @@
     "self": "8271952318550364617",
     "wishes": 24
   },
-  "started": "2026-11-30T01:19:16",
+  "started": "2026-11-30T02:18:02",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2375,7 +2343,9 @@
       "PhysicalParticles.datadimension",
       "DiscreteEvents.event!",
       "AstroIC.vmean",
-      "EvoDynamics.runmodel"
+      "EvoDynamics.runmodel",
+      "MicroMagnetic.hopfion",
+      "CausalTables.ape"
     ],
     "games": [
       "Super Mario 64",
@@ -2653,7 +2623,10 @@
       "Baldur's Gate III",
       "F-Zero GX",
       "Assassin's Creed: Brotherhood",
-      "Rome: Total War"
+      "Rome: Total War",
+      "The Legend of Zelda: Breath of the Wild",
+      "Mass Effect 3",
+      "Hotline Miami"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3247,7 +3220,10 @@
       "AbstractImageReconstruction",
       "ChebParticleMesh",
       "DiagrammaticEquations",
-      "MDLovoFit"
+      "MDLovoFit",
+      "SciBmad",
+      "KittyTerminalImages",
+      "Checkerboard"
     ],
     "vision": [
       "QwenImageEditRunner",
@@ -3263,7 +3239,9 @@
       "BasicVSRRunner",
       "PPDocLayoutRunner",
       "ZImageRunner",
-      "RIFERunner"
+      "RIFERunner",
+      "BonsaiRunner",
+      "DepthAnythingRunner"
     ]
   },
   "surprise_seen": 213
