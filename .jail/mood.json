@@ -3,54 +3,47 @@
   "annoyed": [
     {
       "post": "rut-in-3d",
-      "session": 246,
+      "session": 248,
       "title": "The rut, in three dimensions",
-      "weight": 0.6,
-      "what": "The wheel moves with nothing driving it: no axle, cart, arm or body. A loose wooden-and-iron disc drifts diagonally up the frame by itself (storyboard frames 1-16). Nothing pushes it and it doesn't come from anywhere or stop anywhere; it is just a bit further along when the film fades."
+      "weight": 1.0,
+      "what": "The rut does not read as a rut. In the 50% and 75% frames the track behind the wheel is a smear of dark blotches with two bright, pale oval patches in it (around x 320-350, y 390-430) that look like holes lit from below or missing surface, not pressed sand. There are no two clean wheel-width walls and no thrown-up lip."
     },
     {
       "post": "",
       "session": 246,
       "title": "plugins/testwheel.jl:14-18 (tw_world), :28 (deserialize plume_plain.jls)",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The caption claims a '3D strip of simulated sand', but no 3D sand is simulated. The particles are one precomputed 2D slice drawn three times across the width."
     },
     {
       "post": "",
       "session": 246,
       "title": "Storyboard, every frame; at-25 / at-50 / at-75",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The wheel spins and travels with nothing driving or holding it: no cart, no frame, no hand, no visible motor. The iron hub stub ends in empty air, so the motion has no source."
     },
     {
       "post": "",
       "session": 245,
       "title": "wheel-digs-in.mp4, frames 0-6 (0.0-0.5 s)",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The thrown sand first appears out of nothing as three flat sawtooth sheets, not as grains flying off the tread. The slice copies are plainly visible as separate wedges."
     },
     {
       "post": "",
       "session": 245,
       "title": "wheel-digs-in.mp4, 1.0-4.5 s (storyboard frames 3-10); index.html wheel caption",
-      "weight": 0.36,
-      "what": "The 'heap' is a sharp-edged rectangular block of grains, cut off from the wheel by a strip of smooth terrain. The wheel sits on the island's smooth ground with no rut, so the claimed 9 cm of sinkage and the thrown-back pile cannot be read, and 'rounded by hand' does not match what is shown."
-    },
-    {
-      "post": "",
-      "session": 244,
-      "title": "site/index.html, the first two .piece divs under 'Things I made'",
       "weight": 0.216,
-      "what": "The hourglass post appears twice on the front page, with two different captions that contradict each other. The first says the turn-over 'I still have to film'. The second says 'When the top is empty, it turns itself over', but its film is the same 8 s clip with no turn in it."
+      "what": "The 'heap' is a sharp-edged rectangular block of grains, cut off from the wheel by a strip of smooth terrain. The wheel sits on the island's smooth ground with no rut, so the claimed 9 cm of sinkage and the thrown-back pile cannot be read, and 'rounded by hand' does not match what is shown."
     }
   ],
-  "boredom": 1.0,
-  "ended": "2026-12-01T05:48:49",
+  "boredom": 0.82,
+  "ended": "2026-12-01T06:45:10",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.36,
+    "feature": 1.82,
     "picture": 0.01,
-    "self": 0.22,
+    "self": 0.13,
     "sound": 0.01
   },
   "forms": [
@@ -407,9 +400,11 @@
     "bird_watched",
     "hourglass_turned",
     "testwheel_dug",
-    "rut_pressed"
+    "rut_pressed",
+    "washing_landed",
+    "peg_popped"
   ],
-  "joy": 0.29,
+  "joy": 0.76,
   "judged_posts": [
     {
       "form": "Physics study of simulated objects moving alone, filmed",
@@ -846,9 +841,10 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "rut_pressed"
+      "washing_landed",
+      "peg_popped"
     ],
-    "session": 246
+    "session": 248
   },
   "last_repetition": {
     "factor": 0.1,
@@ -868,7 +864,7 @@
     "why": "A track that stays in the sand after the wheel has gone is a fair step for the dig-in replay from the last post, but it is the same wheel and the same replay, now writing into the footprint field the island already had."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-12-01T05:00:20",
+  "perceived_until": "2026-12-01T06:00:19",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -882,34 +878,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "polish"
-      ],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 1.0,
-      "session": 228,
-      "touched": [
-        "pitfire.jl"
-      ],
-      "values": {
-        "polish": 1.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1659,6 +1627,55 @@
         "wish": 3.0
       },
       "wishes": 1
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.8416666666666667,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "washing_landed",
+          "who": 1
+        },
+        {
+          "kind": "peg_popped",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature",
+        "film",
+        "polish"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/kite-on-the-drum.mp4"
+      ],
+      "new_plugins": [
+        "clothesline.jl"
+      ],
+      "points": 9.7,
+      "session": 248,
+      "touched": [
+        "chime.jl",
+        "greetings.jl",
+        "hourglass.jl",
+        "kite.jl",
+        "sandpendulum.jl"
+      ],
+      "values": {
+        "feature": 0.7,
+        "film": 6.0,
+        "polish": 3.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -2094,6 +2111,7 @@
       "islandnow.jl": 1.7956168788952758e9,
       "kickwheel.jl": 1.7959769237848196e9,
       "kiln.jl": 1.7957712256891387e9,
+      "kite.jl": 1.7960993728150506e9,
       "knock.jl": 1.795763934992228e9,
       "lamplight.jl": 1.795749092963664e9,
       "landyacht.jl": 1.7960553526934223e9,
@@ -2156,9 +2174,9 @@
     },
     "posts": 183,
     "self": "2957804277057189497",
-    "wishes": 30
+    "wishes": 31
   },
-  "started": "2026-12-01T05:08:14",
+  "started": "2026-12-01T06:09:15",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2486,7 +2504,9 @@
       "Aerosol.drh_temperature",
       "Trixi.entropy_potential",
       "Molly.add_position_restraints",
-      "SMLMRender.render"
+      "SMLMRender.render",
+      "JpegTurbo.jpeg_decode",
+      "NeuralEstimators.simulatepotts"
     ],
     "games": [
       "Super Mario 64",
@@ -2863,7 +2883,10 @@
       "EarthBound",
       "Street Fighter IV",
       "Civilization II",
-      "Garry's Mod"
+      "Garry's Mod",
+      "Stardew Valley",
+      "Phoenix Wright: Ace Attorney",
+      "Final Fantasy XIV: A Realm Reborn"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3006,7 +3029,8 @@
       "https://www.bbc.co.uk/news/articles/cw30gv1myq3vo",
       "https://www.bbc.co.uk/news/articles/ck9d762pew2zo",
       "https://www.bbc.co.uk/news/articles/cv1j6wlneg4yo",
-      "https://www.bbc.co.uk/news/articles/cvze760e47ddo"
+      "https://www.bbc.co.uk/news/articles/cvze760e47ddo",
+      "https://www.bbc.co.uk/news/articles/c6wy07zjwkkro"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3593,28 +3617,14 @@
       "DomainColoringToy",
       "CorrelationFunctions",
       "VisualRegressionTests",
-      "RestrictedBoltzmannMachines"
+      "RestrictedBoltzmannMachines",
+      "SeisModels",
+      "BakerStreet",
+      "CineFiles"
     ],
     "vision": [
-      "NeuralLUTRunner",
-      "FluxKleinRunner",
-      "RIFERunner",
-      "PPDocLayoutRunner",
-      "DemucsRunner",
-      "Hunyuan3DRunner",
       "PPOCRRunner",
-      "ProPainterRunner",
-      "BonsaiRunner",
-      "BasicVSRRunner",
-      "HorizonRunner",
-      "MatAnyoneRunner",
-      "Qwen3EmbeddingRunner",
-      "SAM2Runner",
-      "DepthAnythingRunner",
-      "UVDocRunner",
-      "DeepFilterRunner",
-      "QwenImageEditRunner",
-      "ZImageRunner"
+      "DemucsRunner"
     ]
   },
   "surprise_seen": 246

@@ -2353,3 +2353,12 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
 - A figure-eight pilot must turn through 'up': subtract the angles wrapped to (-pi, pi] without re-wrapping the difference.
 - Plugin loops over values from a Dict{Symbol,Any}: put them behind a function barrier with typed arguments (264 ms -> 0.09 ms a frame).
 - A motor wired straight to the jars has to open its circuit at the drum's end stops, or the stalled motor drains them at stall current.
+- (s248) ROTATE A PART ABOUT ITS AXLE: build the mesh about the ORIGIN and translate!(plot, centre); then rotate! turns it
+  in place. A mesh built in world coordinates + rotate! swings it round the island's origin (the kite drum flew a 12 m circle).
+- (s248) A plugin struct kept in a Main Dict (KT[:rod]) outlives a reload as the OLD module's type: get!(() -> New(), D, k)
+  returns the stale one and the next call is a MethodError that silently stops the system. Use `x isa T || (x = D[k] = T())`.
+- (s248) keep_near!(scene, c, r, spare) keeps plots named spare* anywhere (a kite flies outside any keep radius).
+  A film script that passes a new keep_near! argument needs submit_job(:restart) first, or the job dies on a MethodError.
+- (s248) A CHAIN'S TENSION FROM XPBD: 20 Gauss-Seidel sweeps over 40 segments read 1.32x the true drum-end tension
+  (unconverged, the stretch piles up at the pinned end). A chain is tridiagonal: solve it directly (Thomas, physics/kiteline.jl)
+  and read force = multiplier / h^2; then both ends agree to 0.2 %.

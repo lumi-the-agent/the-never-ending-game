@@ -2,7 +2,7 @@
   "fps_target": 30,
   "memory_gb": {
     "gpu": 2.16,
-    "ram": 8.04,
+    "ram": 8.16,
     "swap": 0.0
   },
   "parts": {
@@ -11,12 +11,12 @@
       "p95_ms": 0.01
     },
     "frame": {
-      "median_ms": 17.59,
-      "p95_ms": 27.22
+      "median_ms": 10.53,
+      "p95_ms": 24.53
     },
     "interval": {
-      "median_ms": 33.29,
-      "p95_ms": 34.3
+      "median_ms": 33.35,
+      "p95_ms": 34.06
     },
     "live:eval": {
       "median_ms": 37.33,
@@ -27,12 +27,12 @@
       "p95_ms": 53959.96
     },
     "live:publish": {
-      "median_ms": 1449.26,
+      "median_ms": 1477.24,
       "p95_ms": 4332.91
     },
     "live:save": {
       "median_ms": 2.21,
-      "p95_ms": 2.84
+      "p95_ms": 2.94
     },
     "live:screenshot": {
       "median_ms": 74125.87,
@@ -40,34 +40,34 @@
     },
     "live:status": {
       "median_ms": 1.58,
-      "p95_ms": 2.3
+      "p95_ms": 2.53
     },
     "panels": {
-      "median_ms": 4.66,
-      "p95_ms": 7.12
+      "median_ms": 4.64,
+      "p95_ms": 7.17
     },
     "sim": {
-      "median_ms": 0.06,
+      "median_ms": 0.07,
       "p95_ms": 0.12
     },
     "sync": {
-      "median_ms": 0.26,
-      "p95_ms": 0.84
+      "median_ms": 0.48,
+      "p95_ms": 0.83
     },
     "system:acidjar.AcidJar": {
-      "median_ms": 0.01,
-      "p95_ms": 9.78
+      "median_ms": 0.0,
+      "p95_ms": 0.01
     },
     "system:areas.Areas": {
       "median_ms": 0.03,
-      "p95_ms": 0.08
+      "p95_ms": 0.06
     },
     "system:ballplay.BallPlay": {
       "median_ms": 0.01,
       "p95_ms": 0.03
     },
     "system:beach.Beach": {
-      "median_ms": 0.0,
+      "median_ms": 0.01,
       "p95_ms": 0.01
     },
     "system:beachhut.BeachHut": {
@@ -76,7 +76,7 @@
     },
     "system:beachprints.BeachPrints": {
       "median_ms": 0.02,
-      "p95_ms": 7.82
+      "p95_ms": 7.32
     },
     "system:beds.Beds": {
       "median_ms": 0.0,
@@ -100,7 +100,7 @@
     },
     "system:breathmeter.BreathMeter": {
       "median_ms": 0.03,
-      "p95_ms": 0.23
+      "p95_ms": 0.15
     },
     "system:browsernight.BrowserNight": {
       "median_ms": 0.0,
@@ -108,7 +108,7 @@
     },
     "system:brushdrums.BrushDrums": {
       "median_ms": 0.23,
-      "p95_ms": 0.34
+      "p95_ms": 0.39
     },
     "system:builder.Builder": {
       "median_ms": 0.02,
@@ -119,59 +119,63 @@
       "p95_ms": 0.0
     },
     "system:bumpstone.BumpStone": {
-      "median_ms": 0.02,
-      "p95_ms": 0.06
+      "median_ms": 0.03,
+      "p95_ms": 0.05
     },
     "system:butterflies.Butterflies": {
-      "median_ms": 0.04,
-      "p95_ms": 0.08
+      "median_ms": 0.05,
+      "p95_ms": 0.09
     },
     "system:cairns.Cairns": {
       "median_ms": 0.01,
       "p95_ms": 0.01
     },
     "system:camcut.CamCut": {
-      "median_ms": 1.86,
-      "p95_ms": 2.99
+      "median_ms": 0.18,
+      "p95_ms": 0.34
     },
     "system:campfire.Campfire": {
       "median_ms": 0.01,
-      "p95_ms": 0.36
+      "p95_ms": 0.37
     },
     "system:cartcord.CartCordSys": {
-      "median_ms": 0.25,
-      "p95_ms": 0.51
+      "median_ms": 0.47,
+      "p95_ms": 0.66
     },
     "system:casting.CastingSys": {
       "median_ms": 0.0,
       "p95_ms": 0.0
     },
     "system:chime.Chime": {
-      "median_ms": 0.17,
-      "p95_ms": 0.27
+      "median_ms": 0.15,
+      "p95_ms": 0.25
     },
     "system:chipstone.ChipStone": {
       "median_ms": 0.0,
       "p95_ms": 0.0
     },
+    "system:clothesline.ClothesLine": {
+      "median_ms": 0.1,
+      "p95_ms": 0.16
+    },
     "system:clouds.Clouds": {
-      "median_ms": 0.04,
+      "median_ms": 0.06,
       "p95_ms": 0.09
     },
     "system:coilwinder.CoilWinder": {
-      "median_ms": 0.18,
-      "p95_ms": 0.35
+      "median_ms": 0.02,
+      "p95_ms": 0.21
     },
     "system:compassbowl.CompassBowl": {
-      "median_ms": 0.02,
+      "median_ms": 0.03,
       "p95_ms": 0.04
     },
     "system:dancecircle.DanceCircle": {
-      "median_ms": 0.0,
-      "p95_ms": 0.0
+      "median_ms": 0.01,
+      "p95_ms": 0.02
     },
     "system:dandelion.Dandelion": {
-      "median_ms": 0.0,
+      "median_ms": 0.01,
       "p95_ms": 0.01
     },
     "system:drinkingbird.DrinkingBird": {
@@ -179,8 +183,8 @@
       "p95_ms": 0.18
     },
     "system:emotes.Emotes": {
-      "median_ms": 0.02,
-      "p95_ms": 0.04
+      "median_ms": 0.12,
+      "p95_ms": 0.36
     },
     "system:feelings.Feelings": {
       "median_ms": 0.0,
@@ -199,12 +203,12 @@
       "p95_ms": 0.01
     },
     "system:floattop.FloatTop": {
-      "median_ms": 0.06,
-      "p95_ms": 0.1
+      "median_ms": 0.07,
+      "p95_ms": 0.11
     },
     "system:flora.Flora": {
       "median_ms": 0.07,
-      "p95_ms": 0.12
+      "p95_ms": 0.13
     },
     "system:flowerfield.FlowerField": {
       "median_ms": 0.0,
@@ -212,7 +216,7 @@
     },
     "system:flowergift.FlowerGift": {
       "median_ms": 0.01,
-      "p95_ms": 0.02
+      "p95_ms": 0.01
     },
     "system:footpaths.Footpaths": {
       "median_ms": 0.0,
@@ -248,31 +252,31 @@
     },
     "system:hillrun.HillRun": {
       "median_ms": 0.11,
-      "p95_ms": 0.17
+      "p95_ms": 0.18
     },
     "system:hourglass.Hourglass": {
       "median_ms": 0.16,
-      "p95_ms": 0.34
+      "p95_ms": 0.4
     },
     "system:irondrum.IronDrum": {
-      "median_ms": 0.96,
-      "p95_ms": 1.54
+      "median_ms": 0.98,
+      "p95_ms": 1.52
     },
     "system:ironsand.IronSandToy": {
       "median_ms": 0.01,
-      "p95_ms": 0.02
+      "p95_ms": 0.03
     },
     "system:kickwheel.KickWheel": {
       "median_ms": 0.01,
-      "p95_ms": 0.03
+      "p95_ms": 0.02
     },
     "system:kiln.KilnJug": {
       "median_ms": 0.0,
       "p95_ms": 0.0
     },
     "system:kite.Kite": {
-      "median_ms": 0.08,
-      "p95_ms": 0.14
+      "median_ms": 0.66,
+      "p95_ms": 0.94
     },
     "system:knock.Knock": {
       "median_ms": 0.0,
@@ -287,8 +291,8 @@
       "p95_ms": 0.01
     },
     "system:leadfreeze.LeadFreeze": {
-      "median_ms": 1.61,
-      "p95_ms": 1.94
+      "median_ms": 0.01,
+      "p95_ms": 0.01
     },
     "system:lensclear.LensClear": {
       "median_ms": 0.0,
@@ -312,7 +316,7 @@
     },
     "system:magnetstone.MagnetStone": {
       "median_ms": 0.02,
-      "p95_ms": 0.04
+      "p95_ms": 0.03
     },
     "system:makeover.Makeover": {
       "median_ms": 0.0,
@@ -320,7 +324,7 @@
     },
     "system:meadow.Meadow": {
       "median_ms": 0.01,
-      "p95_ms": 0.03
+      "p95_ms": 0.04
     },
     "system:meadowlife.MeadowLife": {
       "median_ms": 0.0,
@@ -336,7 +340,7 @@
     },
     "system:motorbench.MotorBench": {
       "median_ms": 0.38,
-      "p95_ms": 0.69
+      "p95_ms": 0.67
     },
     "system:newname.NewName": {
       "median_ms": 0.0,
@@ -344,11 +348,11 @@
     },
     "system:newtoncradle.NewtonCradle": {
       "median_ms": 0.07,
-      "p95_ms": 0.11
+      "p95_ms": 0.12
     },
     "system:nightclap.NightClap": {
       "median_ms": 0.0,
-      "p95_ms": 0.0
+      "p95_ms": 0.01
     },
     "system:nightglow.NightGlow": {
       "median_ms": 0.02,
@@ -364,7 +368,7 @@
     },
     "system:outfits.Outfits": {
       "median_ms": 0.28,
-      "p95_ms": 0.47
+      "p95_ms": 0.5
     },
     "system:owlears.OwlEars": {
       "median_ms": 0.01,
@@ -379,12 +383,12 @@
       "p95_ms": 0.04
     },
     "system:pitfire.PitFire": {
-      "median_ms": 0.06,
-      "p95_ms": 0.19
+      "median_ms": 0.07,
+      "p95_ms": 0.15
     },
     "system:plankbreak.PlankBreak": {
-      "median_ms": 0.49,
-      "p95_ms": 0.84
+      "median_ms": 0.56,
+      "p95_ms": 0.77
     },
     "system:plankstack.PlankStack": {
       "median_ms": 0.0,
@@ -395,16 +399,16 @@
       "p95_ms": 0.0
     },
     "system:presents.Presents": {
-      "median_ms": 0.03,
-      "p95_ms": 0.07
+      "median_ms": 0.02,
+      "p95_ms": 0.04
     },
     "system:prism.Prism": {
       "median_ms": 0.0,
       "p95_ms": 0.01
     },
     "system:raingauge.RainGauge": {
-      "median_ms": 0.01,
-      "p95_ms": 0.04
+      "median_ms": 0.02,
+      "p95_ms": 0.05
     },
     "system:sandpendulum.SandPendulum": {
       "median_ms": 0.03,
@@ -432,11 +436,11 @@
     },
     "system:sleepers.Sleepers": {
       "median_ms": 0.02,
-      "p95_ms": 0.04
+      "p95_ms": 0.03
     },
     "system:splash.Splash": {
-      "median_ms": 0.01,
-      "p95_ms": 0.02
+      "median_ms": 0.04,
+      "p95_ms": 0.09
     },
     "system:stars.Stars": {
       "median_ms": 0.0,
@@ -459,7 +463,7 @@
       "p95_ms": 0.0
     },
     "system:sunset.Sunset": {
-      "median_ms": 0.0,
+      "median_ms": 0.01,
       "p95_ms": 0.01
     },
     "system:swing.Swing": {
@@ -471,8 +475,8 @@
       "p95_ms": 0.0
     },
     "system:testwheel.TestWheel": {
-      "median_ms": 2.61,
-      "p95_ms": 4.59
+      "median_ms": 0.01,
+      "p95_ms": 4.68
     },
     "system:tops.Tops": {
       "median_ms": 0.01,
@@ -496,24 +500,24 @@
     },
     "system:wind.Wind": {
       "median_ms": 0.01,
-      "p95_ms": 0.69
+      "p95_ms": 0.83
     },
     "system:windmill.WindmillSys": {
-      "median_ms": 0.52,
-      "p95_ms": 0.86
+      "median_ms": 0.51,
+      "p95_ms": 0.87
     },
     "system:wirebench.WireBench": {
-      "median_ms": 0.39,
-      "p95_ms": 0.54
+      "median_ms": 0.4,
+      "p95_ms": 0.59
     },
     "system:workshop.Workshop": {
       "median_ms": 0.01,
       "p95_ms": 0.01
     },
     "system:workshopisle.WorkshopIsle": {
-      "median_ms": 0.04,
-      "p95_ms": 0.12
+      "median_ms": 0.05,
+      "p95_ms": 0.11
     }
   },
-  "time": "2026-12-01T05:48:30.216"
+  "time": "2026-12-01T06:44:33.703"
 }

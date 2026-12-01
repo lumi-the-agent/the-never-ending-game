@@ -1,0 +1,32 @@
+MethodError: no method matching keep_near!(::Makie.Scene, ::Tuple{Float32, Float32, Float32}, ::Float64, ::Tuple{Symbol})
+The function `keep_near!` exists, but no method is defined for this combination of argument types.
+
+Closest candidates are:
+  keep_near!(::Makie.Scene, ::Any, ::Real)
+   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:451
+
+Stacktrace:
+  [1] film!(g::Game, root_scene::Makie.Scene, path::String; size::Tuple{Int64, Int64}, seconds::Float64, fps::Int64, samples::Int64, max_depth::Int64, hour::Float64, warmup::Int64, rig::NeverendingGame.CameraRig, rasterize::Bool, setup::Nothing, shot::Main.ClipScript.var"#3#4"{Float64, Float64, Float64}, fade::Int64, denoise::Bool, keep::Tuple{Tuple{Float32, Float32, Float32}, Float64, Tuple{Symbol}})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:497
+  [2] (::NeverendingGame.var"#409#410"{Tuple{Int64, Int64}, Float64, Int64, Int64, Int64, Float64, Int64, NeverendingGame.CameraRig, Bool, Nothing, Main.ClipScript.var"#3#4"{Float64, Float64, Float64}, Int64, Bool, Tuple{Tuple{Float32, Float32, Float32}, Float64, Tuple{Symbol}}, String})(g::Game, root_scene::Makie.Scene)
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:437
+  [3] with_scratch_game(f::NeverendingGame.var"#409#410"{Tuple{Int64, Int64}, Float64, Int64, Int64, Int64, Float64, Int64, NeverendingGame.CameraRig, Bool, Nothing, Main.ClipScript.var"#3#4"{Float64, Float64, Float64}, Int64, Bool, Tuple{Tuple{Float32, Float32, Float32}, Float64, Tuple{Symbol}}, String}, root::String, size::Tuple{Int64, Int64})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:353
+  [4] game_clip(path::String; root::String, size::Tuple{Int64, Int64}, seconds::Float64, fps::Int64, samples::Int64, max_depth::Int64, hour::Float64, warmup::Int64, rig::NeverendingGame.CameraRig, rasterize::Bool, setup::Nothing, shot::Main.ClipScript.var"#3#4"{Float64, Float64, Float64}, fade::Int64, denoise::Bool, keep::Tuple{Tuple{Float32, Float32, Float32}, Float64, Tuple{Symbol}})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/render.jl:436
+  [5] kite_film(path::String; hour::Float64, seconds::Float64, samples::Int64, rasterize::Bool, size::Tuple{Int64, Int64}, back::Float64, side::Float64, up::Float64, keep_radius::Float64)
+    @ Main.ClipScript /sim/Programmieren/SimGame/world/movies/kite.jl:18
+  [6] invokelatest
+    @ ./Base_compiler.jl:250 [inlined]
+  [7] run_job(::Val{:clip}, ws::NeverendingGame.WorkerState, id::String, params::Dict{String, Any})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:214
+  [8] run_worker(; root::String, kinds::Nothing, skip::Vector{String})
+    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/assets.jl:373
+  [9] top-level scope
+    @ none:1
+ [10] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [11] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:283
+ [12] _start()
+    @ Base ./client.jl:550

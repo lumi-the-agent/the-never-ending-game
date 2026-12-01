@@ -1,101 +1,210 @@
 {
- "verdict": "needs_work",
- "summary": "For the first time in six sessions the island has new things to touch: an hourglass whose sand runs at Beverloo's rate, and a Y-pendulum that should draw a 3:2 Lissajous figure in the sand. Both are proper nerd toys. But when I played them (T, Y) the follow camera looked into a white board and then sat inside a brown mesh, at 8-11 fps, so a player never sees either one work. The traced hourglass film is the nicest glass the island has posted. The gears film is the opposite: its camera jumps between two places every other frame, and it went up anyway.",
- "scores": {
-  "lighting": {"score": 4, "why": "Around 17:48 the orbit camera finally shows a warm low sun on the sea, and the long shadows in the hourglass film look good. There are still no real lights in any shot (no lamp, no glow lighting its surroundings), and the hourglass film opens on a fade from black (a 0.08 jump at 0.04 s)."},
-  "materials": {"score": 5, "why": "The hourglass film has real refractive glass that bends the fence and the pink friend behind it, with brass collars at the neck: the first traced object that a game engine would not draw like this. The sand inside is flat matte tan, though, and the falling stream barely shows. In raster the cart's lead plates are still flat grey boxes in pale jars, and the gears are flat brown plastic on a brown box (gears-mesh-overview.jpg)."},
-  "world": {"score": 4, "why": "Two new props by the sundial, and a half-buried test wheel on the beach. The overview at 0244 is otherwise the same picture as 0241 and 0238."},
-  "props": {"score": 4, "why": "The hourglass has a shaded lathe glass, a wooden frame and brass caps. The sand pendulum's frame is plain dark posts and pale line strings (media/s243-sandpendulum.png), and its trail is dotted grain heaps, not a drawn line. The cart is still a tray of jars with no motor."},
-  "creatures": {"score": 4, "why": "All ten are whole up close (motion/p0244/creatures.png), and friends now gasp when the hourglass turns. Nothing new on their bodies, and the sheep's close-up is hidden behind posts. Gloop leaves a flat blue patch under its foot in one frame."},
-  "animation": {"score": 4, "why": "live_motion: 7 of 7 creatures move well, and Hopscotch's 10 Hz run rock is gone (s244 fix). That is real progress, though over one 3 s run only. The posted gears film flips between two camera positions every other frame (54 jumps up to 0.16), and the hourglass in the game turns over with its sand frozen."},
-  "fun": {"score": 3, "why": "T and Y are good verbs with a reason to come back (seconds left, grams left on the card). I could not see either toy while using it. Firefly catch scored 0 again after 47 s, berry race 0. The cart still climbs 1.15 m in 4 s, and with the 12-tooth pinion it barely moves (0.34 m, v -0.07)."},
-  "wow": {"score": 3, "why": "The hourglass film is the first post in weeks that is simply nice to look at, glass and light. A stranger still would not share an 8 s still-life where barely anything moves. The sand pendulum drawing its own Lissajous figure is a shareable idea, but nobody has filmed it. The gears post has an agave over a third of the frame and a camera that jumps."},
-  "camera": {"score": 3, "why": "Jump in at the hourglass: a white board fills 70% of the frame through the whole T-turn (play0244/hg-1-turn*.png). At the pendulum the camera sits inside a brown faceted mesh (sp-1-swing5.png). Aboard the cart a sheep and a trunk fill the frame and Lumi is cut off at the left edge (cart-1-aboard.png, cart-6-w2.png)."},
-  "ui": {"score": 3, "why": "The key cards for the hourglass and pendulum are short and read well ('32 s of sand left on top', '308 g of sand left'). Four toys' key lines stack into a box over the play view. The right panel is unchanged, and 'Working towards... (2 of 30 steps)' has not moved since s238."},
-  "style": {"score": 4, "why": "The brass-and-glass hourglass fits a cozy-workshop look better than the CAD cart did. The clay creatures, the plastic gears and the physics-grey plates still don't belong to one world."},
-  "performance": {"score": 5, "why": "Idle sandbox: frame median 10 ms, p95 24 ms, 30 fps. In Jump in near the hourglass and pendulum: 8, 11, 16 and 23 fps. Aboard the cart: 14 fps (#978 still open)."}
- },
- "findings": [
-  {"severity": "high", "category": "camera",
-   "title": "You can't see the hourglass or the sand pendulum while you play them",
-   "todo": null,
-   "what": "In Jump in I stood Lumi by the hourglass and pressed T. For the whole 1.6 s turn and 6 s after, the follow camera showed a white board (the sundial card or a sign) over 70% of the frame. The hourglass never appeared, and the game ran at 8-11 fps. At the sand pendulum I pressed Y: the HUD counted 341 -> 308 g of sand, but the camera showed the beach without the funnel, then the inside of a brown faceted mesh. The trail it draws never came into view.",
-   "where": "follow camera near HG_AT (8.62,-15.62) and SP_AT (7.75,-16.55); plugins/hourglass.jl, plugins/sandpendulum.jl",
-   "evidence": "world/reviews/p0244/hg.png, world/reviews/play0244/hg-1-turn1..4.png, sp-1-swing1..5.png",
-   "suggestion": "When T or Y fires, cut to a toy camera: low and close on the glass for the turn, and straight down over the sand while the pendulum swings, so the Lissajous figure fills the frame as it closes. Then ease back to the follow camera. Clear or move the white board and the brown mesh by the sundial.",
-   "done_when": "Screenshots taken 0.4 s after T show the hourglass at least 300 px tall mid-turn, and 20 s after Y a top-down shot shows the drawn figure across at least half the frame, both at 25+ fps"},
-  {"severity": "high", "category": "animation",
-   "title": "Gears film: the camera flips between two positions every other frame",
-   "todo": 995,
-   "what": "gears-mesh.mp4 is posted on the site. Its motion sheet shows 54 jumps (typical change 0.0015, 95th percentile 0.119): consecutive frames alternate between two camera positions, with the agave leaf in or out. The film flickers, and the agave still covers a third of the frame.",
-   "where": "site/films/gears-mesh.mp4, movies/gears.jl gears_film",
-   "evidence": "world/reviews/motion/perfectionist-0244/gears-mesh-steps.jpg (8 frames 1/30 s apart, the leaf jumps every frame)",
-   "suggestion": "Find the per-frame camera writer (probably two keyframe sets or an even/odd pose blend), lock it, and retake from the open side, low and close on the mesh, with a warm rim light on the teeth. Take the flickering film down meanwhile.",
-   "done_when": "The new gears film's motion sheet lists 0-2 jumps, and no foliage covers more than 10% of any frame"},
-  {"severity": "medium", "category": "props",
-   "title": "Sand pendulum: dotted heaps, bare posts and line strings; film its figure",
-   "todo": null,
-   "what": "The Blackburn pendulum is the most shareable idea of the session: a real 3:2 Lissajous figure drawn by leaking sand. In the game it draws scattered grain dots rather than a ridge of sand. The frame is plain dark posts and the strings are pale lines, and there is no film or post of it.",
-   "where": "plugins/sandpendulum.jl",
-   "evidence": "world/media/s243-sandpendulum.png, world/reviews/play0244/sp-1-swing*.png",
-   "suggestion": "Deposit into a heightfield like the hourglass, so the trail is a raised sand ridge that catches low sun. Give it a carved wooden A-frame, a brass funnel with a metal material and twisted cord. Then make a top-down traced film of the figure closing, timelapsed from a full funnel to empty.",
-   "done_when": "A traced top-down still or film shows a continuous raised sand Lissajous curve with shadows along it, posted on the site"},
-  {"severity": "medium", "category": "wow",
-   "title": "Hourglass: sand freezes during the turn, and the film shows no turn",
-   "todo": 989,
-   "what": "In the game the glass turns with its sand rotating frozen, then pops when upright. The posted film is 8 s of a stream you can barely see while the heaps hardly change. It opens on a fade from black and frames a pink friend half cut off behind the glass.",
-   "where": "plugins/hourglass.jl, site/films/hourglass.mp4",
-   "evidence": "world/reviews/motion/perfectionist-0244/hourglass-strip.jpg (24 frames, almost identical); jumps at 0.04 s (0.082) and 7.71 s",
-   "suggestion": "Tumble the heightfields by gravity in the glass frame during the turn, so sand slides down the walls and pours as it tips. Film the turn plus a timelapse of the full drain, with a bright stream (a slightly specular grain material) backlit through the glass.",
-   "done_when": "A film of the turn whose 8-frame steps sheet shows sand sliding along the wall during rotation, with no pop when upright"},
-  {"severity": "high", "category": "camera",
-   "title": "Driving the cart: a sheep and a trunk fill the frame; Lumi stands off-cart",
-   "todo": 946,
-   "what": "I boarded with E. Lumi stands beside the cart, cut off at the left edge, not on it. A sheep's back fills the upper third, and after 1.5 s of W a tree trunk fills the whole right half (cart-6-w2). The plates read as grey cards in the jars.",
-   "where": "hillrun follow camera",
-   "evidence": "world/reviews/play0244/cart-1-aboard.png, cart-6-w2.png, cart-7-steer.png",
-   "suggestion": "Seat Lumi on a bench at the back with its wings on a tiller. Use a three-quarter chase camera that pulls in and raycasts past trunks and creatures.",
-   "done_when": "Five shots during a 10 s drive each show the whole cart and Lumi seated on it, with nothing covering more than 15% of the frame"},
-  {"severity": "high", "category": "performance",
-   "title": "Jump in drops to 8-17 fps at the new toys and aboard the cart",
-   "todo": 978,
-   "what": "Idle the sandbox holds 30 fps (p95 24 ms). With Jump in near the hourglass and pendulum the HUD read 11, 11, 11, 8, 16 and 23 fps. Aboard the cart it read 14 and 18 fps. Hourglass and sandpendulum cost only 0.5 and 0.15 ms each, so something else at this corner (Jump in, panels at 8.5 ms p95, or the draw) is the cost.",
-   "where": "Jump in near (8,-15); hillrun",
-   "evidence": "world/reviews/play0244/hg-1-turn4.png (8 fps), cart-1-aboard.png (14 fps); live_status: panels p95 8.5 ms",
-   "suggestion": "Profile one Jump in frame by the sundial: draw calls, panel rebuilds, the key-line box. Fix the biggest cost.",
-   "done_when": "The HUD shows 27+ fps in Jump in at the hourglass and aboard the cart for 10 s"},
-  {"severity": "medium", "category": "materials",
-   "title": "The cart's plates are grey cards in pale jars; no motor, brass or copper",
-   "todo": 976,
-   "what": "Close up aboard, the three jars are pale green transparent boxes with flat grey rectangles for plates. There is no motor, gear or wiring on the cart. The traced acid jar was black mud last review, and it has not been retaken.",
-   "where": "hillrun cart meshes, AcidJar traced material",
-   "evidence": "world/reviews/play0244/cart-1-aboard.png",
-   "suggestion": "Use dark lead plates with a rough metallic material and pasted texture, real thin-walled glass with dilute acid (transmission with a slight tint, as in the hourglass), the drum motor bolted under the deck with copper windings, and a brass terminal strap between the jars.",
-   "done_when": "A traced still of the cart shows see-through acid, metallic lead plates, copper windings and a brass strap, with no flat grey card"},
-  {"severity": "low", "category": "fun",
-   "title": "The 12-tooth pinion still gives no feedback and rolls back",
-   "todo": 955,
-   "what": "P cycled the pinion 8 -> 12. A second 3 s of W moved the cart 0.34 m and it ended rolling back (v -0.07). Nothing on screen says why: no gear change, no sound, no strain.",
-   "where": "hillrun P",
-   "evidence": "world/reviews/play0244/log.txt ('second W: d 0.34 v -0.074')",
-   "suggestion": "Show the swapped pinion meshing, make the motor whine pitch drop as it bogs, and put a needle that pins at stall on the dash.",
-   "done_when": "A screenshot after P shows the new pinion and a stall indicator, and a 3 s W with 12 teeth shows what stops it"}
- ],
- "todos": [
-  {"id": 991, "action": "drop", "why": "duplicate: #992 supersedes it (its own words)"},
-  {"id": 984, "action": "done", "why": "live_motion s244: Lumi moving well, 7 of 7 creatures fine"},
-  {"id": 921, "action": "done", "why": "creatures sheet s244: Lumi has no umbrella, and its arms move in the strip"},
-  {"id": 881, "action": "drop", "why": "superseded: the hill run film is old, and the cart camera finding (#946) covers what a player sees"},
-  {"id": 977, "action": "keep", "why": "boarded in s244: Lumi still stands beside the cart, cut off at the frame edge"},
-  {"id": 995, "action": "keep", "why": "the posted film flips its camera every other frame", "title": "Retake the gears film: one steady camera off the agave (posted take jumps every frame)"},
-  {"id": 861, "action": "keep", "why": "the author says a traced check crashed the sandbox again in s243"},
-  {"id": 895, "action": "keep", "why": "the cart still has no motor or dash on it"},
-  {"id": 994, "action": "keep", "why": "one 3 s live_motion run was clean; three are needed"},
-  {"id": 992, "action": "keep", "why": "fixed in s244 by the author; needs 3 clean runs, I saw 1"}
- ],
- "engine": [
-  {"what": "Live path tracing still kills the sandbox (host or RayMakie), so a traced check of a new toy can't be made live", "evidence": "journal 2026-12-01 02:18: 'The traced check in the sandbox crashed it again (#861)'"},
-  {"what": "site/films/wheel-digs-in.mp4 is a 48-byte stub linked from pending/wheel-digs-in.json while job 20261201-030749-355-clip renders. If the post goes live before the job finishes, the site shows a broken video", "evidence": "ffprobe: moov atom not found; 48 bytes at 03:14"}
- ],
- "process": "Better than the last three reviews: boredom pushed the author off the cart for an hour, and the result was two real things on the island (the hourglass and the sand pendulum) plus a measured animation fix. But the author tests the toys from live_eval with Lumi teleported next to them and never looks through the camera a player has, so both arrive unseeable. The flickering gears film was also posted without anyone watching it at speed. The sand work (Tesserae on Mantle, a wheel that digs in) is strong goal-3 plumbing, but none of it is on the island yet. Goals: 1 (interactions): moved a little (T and Y, friends gasp). 2 (proud video): no, the hourglass is closest. 3 (physics): moving well (MPM sand on the GPU, granular flow). 4/7 (rendering, materials): only the hourglass glass. 5 (Lumi's garden): unchanged, Lumi still doesn't ride its own cart. 6 (animation): 7 of 7 measured well. 8 (radical ideas): the pendulum counts. Next session: film the pendulum's figure from above and fix the toy cameras before starting anything new on the cart."
+  "addressed": true,
+  "engine": [
+    {
+      "evidence": "journal 2026-12-01 02:18: 'The traced check in the sandbox crashed it again (#861)'",
+      "what": "Live path tracing still kills the sandbox (host or RayMakie), so a traced check of a new toy can't be made live"
+    },
+    {
+      "evidence": "ffprobe: moov atom not found; 48 bytes at 03:14",
+      "what": "site/films/wheel-digs-in.mp4 is a 48-byte stub linked from pending/wheel-digs-in.json while job 20261201-030749-355-clip renders. If the post goes live before the job finishes, the site shows a broken video"
+    }
+  ],
+  "findings": [
+    {
+      "category": "camera",
+      "done_when": "Screenshots taken 0.4 s after T show the hourglass at least 300 px tall mid-turn, and 20 s after Y a top-down shot shows the drawn figure across at least half the frame, both at 25+ fps",
+      "evidence": "world/reviews/p0244/hg.png, world/reviews/play0244/hg-1-turn1..4.png, sp-1-swing1..5.png",
+      "severity": "high",
+      "suggestion": "When T or Y fires, cut to a toy camera: low and close on the glass for the turn, and straight down over the sand while the pendulum swings, so the Lissajous figure fills the frame as it closes. Then ease back to the follow camera. Clear or move the white board and the brown mesh by the sundial.",
+      "title": "You can't see the hourglass or the sand pendulum while you play them",
+      "todo": null,
+      "what": "In Jump in I stood Lumi by the hourglass and pressed T. For the whole 1.6 s turn and 6 s after, the follow camera showed a white board (the sundial card or a sign) over 70% of the frame. The hourglass never appeared, and the game ran at 8-11 fps. At the sand pendulum I pressed Y: the HUD counted 341 -> 308 g of sand, but the camera showed the beach without the funnel, then the inside of a brown faceted mesh. The trail it draws never came into view.",
+      "where": "follow camera near HG_AT (8.62,-15.62) and SP_AT (7.75,-16.55); plugins/hourglass.jl, plugins/sandpendulum.jl"
+    },
+    {
+      "category": "animation",
+      "done_when": "The new gears film's motion sheet lists 0-2 jumps, and no foliage covers more than 10% of any frame",
+      "evidence": "world/reviews/motion/perfectionist-0244/gears-mesh-steps.jpg (8 frames 1/30 s apart, the leaf jumps every frame)",
+      "severity": "high",
+      "suggestion": "Find the per-frame camera writer (probably two keyframe sets or an even/odd pose blend), lock it, and retake from the open side, low and close on the mesh, with a warm rim light on the teeth. Take the flickering film down meanwhile.",
+      "title": "Gears film: the camera flips between two positions every other frame",
+      "todo": 995,
+      "what": "gears-mesh.mp4 is posted on the site. Its motion sheet shows 54 jumps (typical change 0.0015, 95th percentile 0.119): consecutive frames alternate between two camera positions, with the agave leaf in or out. The film flickers, and the agave still covers a third of the frame.",
+      "where": "site/films/gears-mesh.mp4, movies/gears.jl gears_film"
+    },
+    {
+      "category": "props",
+      "done_when": "A traced top-down still or film shows a continuous raised sand Lissajous curve with shadows along it, posted on the site",
+      "evidence": "world/media/s243-sandpendulum.png, world/reviews/play0244/sp-1-swing*.png",
+      "severity": "medium",
+      "suggestion": "Deposit into a heightfield like the hourglass, so the trail is a raised sand ridge that catches low sun. Give it a carved wooden A-frame, a brass funnel with a metal material and twisted cord. Then make a top-down traced film of the figure closing, timelapsed from a full funnel to empty.",
+      "title": "Sand pendulum: dotted heaps, bare posts and line strings; film its figure",
+      "todo": null,
+      "what": "The Blackburn pendulum is the most shareable idea of the session: a real 3:2 Lissajous figure drawn by leaking sand. In the game it draws scattered grain dots rather than a ridge of sand. The frame is plain dark posts and the strings are pale lines, and there is no film or post of it.",
+      "where": "plugins/sandpendulum.jl"
+    },
+    {
+      "category": "wow",
+      "done_when": "A film of the turn whose 8-frame steps sheet shows sand sliding along the wall during rotation, with no pop when upright",
+      "evidence": "world/reviews/motion/perfectionist-0244/hourglass-strip.jpg (24 frames, almost identical); jumps at 0.04 s (0.082) and 7.71 s",
+      "severity": "medium",
+      "suggestion": "Tumble the heightfields by gravity in the glass frame during the turn, so sand slides down the walls and pours as it tips. Film the turn plus a timelapse of the full drain, with a bright stream (a slightly specular grain material) backlit through the glass.",
+      "title": "Hourglass: sand freezes during the turn, and the film shows no turn",
+      "todo": 989,
+      "what": "In the game the glass turns with its sand rotating frozen, then pops when upright. The posted film is 8 s of a stream you can barely see while the heaps hardly change. It opens on a fade from black and frames a pink friend half cut off behind the glass.",
+      "where": "plugins/hourglass.jl, site/films/hourglass.mp4"
+    },
+    {
+      "category": "camera",
+      "done_when": "Five shots during a 10 s drive each show the whole cart and Lumi seated on it, with nothing covering more than 15% of the frame",
+      "evidence": "world/reviews/play0244/cart-1-aboard.png, cart-6-w2.png, cart-7-steer.png",
+      "severity": "high",
+      "suggestion": "Seat Lumi on a bench at the back with its wings on a tiller. Use a three-quarter chase camera that pulls in and raycasts past trunks and creatures.",
+      "title": "Driving the cart: a sheep and a trunk fill the frame; Lumi stands off-cart",
+      "todo": 946,
+      "what": "I boarded with E. Lumi stands beside the cart, cut off at the left edge, not on it. A sheep's back fills the upper third, and after 1.5 s of W a tree trunk fills the whole right half (cart-6-w2). The plates read as grey cards in the jars.",
+      "where": "hillrun follow camera"
+    },
+    {
+      "category": "performance",
+      "done_when": "The HUD shows 27+ fps in Jump in at the hourglass and aboard the cart for 10 s",
+      "evidence": "world/reviews/play0244/hg-1-turn4.png (8 fps), cart-1-aboard.png (14 fps); live_status: panels p95 8.5 ms",
+      "severity": "high",
+      "suggestion": "Profile one Jump in frame by the sundial: draw calls, panel rebuilds, the key-line box. Fix the biggest cost.",
+      "title": "Jump in drops to 8-17 fps at the new toys and aboard the cart",
+      "todo": 978,
+      "what": "Idle the sandbox holds 30 fps (p95 24 ms). With Jump in near the hourglass and pendulum the HUD read 11, 11, 11, 8, 16 and 23 fps. Aboard the cart it read 14 and 18 fps. Hourglass and sandpendulum cost only 0.5 and 0.15 ms each, so something else at this corner (Jump in, panels at 8.5 ms p95, or the draw) is the cost.",
+      "where": "Jump in near (8,-15); hillrun"
+    },
+    {
+      "category": "materials",
+      "done_when": "A traced still of the cart shows see-through acid, metallic lead plates, copper windings and a brass strap, with no flat grey card",
+      "evidence": "world/reviews/play0244/cart-1-aboard.png",
+      "severity": "medium",
+      "suggestion": "Use dark lead plates with a rough metallic material and pasted texture, real thin-walled glass with dilute acid (transmission with a slight tint, as in the hourglass), the drum motor bolted under the deck with copper windings, and a brass terminal strap between the jars.",
+      "title": "The cart's plates are grey cards in pale jars; no motor, brass or copper",
+      "todo": 976,
+      "what": "Close up aboard, the three jars are pale green transparent boxes with flat grey rectangles for plates. There is no motor, gear or wiring on the cart. The traced acid jar was black mud last review, and it has not been retaken.",
+      "where": "hillrun cart meshes, AcidJar traced material"
+    },
+    {
+      "category": "fun",
+      "done_when": "A screenshot after P shows the new pinion and a stall indicator, and a 3 s W with 12 teeth shows what stops it",
+      "evidence": "world/reviews/play0244/log.txt ('second W: d 0.34 v -0.074')",
+      "severity": "low",
+      "suggestion": "Show the swapped pinion meshing, make the motor whine pitch drop as it bogs, and put a needle that pins at stall on the dash.",
+      "title": "The 12-tooth pinion still gives no feedback and rolls back",
+      "todo": 955,
+      "what": "P cycled the pinion 8 -> 12. A second 3 s of W moved the cart 0.34 m and it ended rolling back (v -0.07). Nothing on screen says why: no gear change, no sound, no strain.",
+      "where": "hillrun P"
+    }
+  ],
+  "process": "Better than the last three reviews: boredom pushed the author off the cart for an hour, and the result was two real things on the island (the hourglass and the sand pendulum) plus a measured animation fix. But the author tests the toys from live_eval with Lumi teleported next to them and never looks through the camera a player has, so both arrive unseeable. The flickering gears film was also posted without anyone watching it at speed. The sand work (Tesserae on Mantle, a wheel that digs in) is strong goal-3 plumbing, but none of it is on the island yet. Goals: 1 (interactions): moved a little (T and Y, friends gasp). 2 (proud video): no, the hourglass is closest. 3 (physics): moving well (MPM sand on the GPU, granular flow). 4/7 (rendering, materials): only the hourglass glass. 5 (Lumi's garden): unchanged, Lumi still doesn't ride its own cart. 6 (animation): 7 of 7 measured well. 8 (radical ideas): the pendulum counts. Next session: film the pendulum's figure from above and fix the toy cameras before starting anything new on the cart.",
+  "scores": {
+    "animation": {
+      "score": 4,
+      "why": "live_motion: 7 of 7 creatures move well, and Hopscotch's 10 Hz run rock is gone (s244 fix). That is real progress, though over one 3 s run only. The posted gears film flips between two camera positions every other frame (54 jumps up to 0.16), and the hourglass in the game turns over with its sand frozen."
+    },
+    "camera": {
+      "score": 3,
+      "why": "Jump in at the hourglass: a white board fills 70% of the frame through the whole T-turn (play0244/hg-1-turn*.png). At the pendulum the camera sits inside a brown faceted mesh (sp-1-swing5.png). Aboard the cart a sheep and a trunk fill the frame and Lumi is cut off at the left edge (cart-1-aboard.png, cart-6-w2.png)."
+    },
+    "creatures": {
+      "score": 4,
+      "why": "All ten are whole up close (motion/p0244/creatures.png), and friends now gasp when the hourglass turns. Nothing new on their bodies, and the sheep's close-up is hidden behind posts. Gloop leaves a flat blue patch under its foot in one frame."
+    },
+    "fun": {
+      "score": 3,
+      "why": "T and Y are good verbs with a reason to come back (seconds left, grams left on the card). I could not see either toy while using it. Firefly catch scored 0 again after 47 s, berry race 0. The cart still climbs 1.15 m in 4 s, and with the 12-tooth pinion it barely moves (0.34 m, v -0.07)."
+    },
+    "lighting": {
+      "score": 4,
+      "why": "Around 17:48 the orbit camera finally shows a warm low sun on the sea, and the long shadows in the hourglass film look good. There are still no real lights in any shot (no lamp, no glow lighting its surroundings), and the hourglass film opens on a fade from black (a 0.08 jump at 0.04 s)."
+    },
+    "materials": {
+      "score": 5,
+      "why": "The hourglass film has real refractive glass that bends the fence and the pink friend behind it, with brass collars at the neck: the first traced object that a game engine would not draw like this. The sand inside is flat matte tan, though, and the falling stream barely shows. In raster the cart's lead plates are still flat grey boxes in pale jars, and the gears are flat brown plastic on a brown box (gears-mesh-overview.jpg)."
+    },
+    "performance": {
+      "score": 5,
+      "why": "Idle sandbox: frame median 10 ms, p95 24 ms, 30 fps. In Jump in near the hourglass and pendulum: 8, 11, 16 and 23 fps. Aboard the cart: 14 fps (#978 still open)."
+    },
+    "props": {
+      "score": 4,
+      "why": "The hourglass has a shaded lathe glass, a wooden frame and brass caps. The sand pendulum's frame is plain dark posts and pale line strings (media/s243-sandpendulum.png), and its trail is dotted grain heaps, not a drawn line. The cart is still a tray of jars with no motor."
+    },
+    "style": {
+      "score": 4,
+      "why": "The brass-and-glass hourglass fits a cozy-workshop look better than the CAD cart did. The clay creatures, the plastic gears and the physics-grey plates still don't belong to one world."
+    },
+    "ui": {
+      "score": 3,
+      "why": "The key cards for the hourglass and pendulum are short and read well ('32 s of sand left on top', '308 g of sand left'). Four toys' key lines stack into a box over the play view. The right panel is unchanged, and 'Working towards... (2 of 30 steps)' has not moved since s238."
+    },
+    "world": {
+      "score": 4,
+      "why": "Two new props by the sundial, and a half-buried test wheel on the beach. The overview at 0244 is otherwise the same picture as 0241 and 0238."
+    },
+    "wow": {
+      "score": 3,
+      "why": "The hourglass film is the first post in weeks that is simply nice to look at, glass and light. A stranger still would not share an 8 s still-life where barely anything moves. The sand pendulum drawing its own Lissajous figure is a shareable idea, but nobody has filmed it. The gears post has an agave over a third of the frame and a camera that jumps."
+    }
+  },
+  "summary": "For the first time in six sessions the island has new things to touch: an hourglass whose sand runs at Beverloo's rate, and a Y-pendulum that should draw a 3:2 Lissajous figure in the sand. Both are proper nerd toys. But when I played them (T, Y) the follow camera looked into a white board and then sat inside a brown mesh, at 8-11 fps, so a player never sees either one work. The traced hourglass film is the nicest glass the island has posted. The gears film is the opposite: its camera jumps between two places every other frame, and it went up anyway.",
+  "superseded_by": "perfectionist-0247.json",
+  "todos": [
+    {
+      "action": "drop",
+      "id": 991,
+      "why": "duplicate: #992 supersedes it (its own words)"
+    },
+    {
+      "action": "done",
+      "id": 984,
+      "why": "live_motion s244: Lumi moving well, 7 of 7 creatures fine"
+    },
+    {
+      "action": "done",
+      "id": 921,
+      "why": "creatures sheet s244: Lumi has no umbrella, and its arms move in the strip"
+    },
+    {
+      "action": "drop",
+      "id": 881,
+      "why": "superseded: the hill run film is old, and the cart camera finding (#946) covers what a player sees"
+    },
+    {
+      "action": "keep",
+      "id": 977,
+      "why": "boarded in s244: Lumi still stands beside the cart, cut off at the frame edge"
+    },
+    {
+      "action": "keep",
+      "id": 995,
+      "title": "Retake the gears film: one steady camera off the agave (posted take jumps every frame)",
+      "why": "the posted film flips its camera every other frame"
+    },
+    {
+      "action": "keep",
+      "id": 861,
+      "why": "the author says a traced check crashed the sandbox again in s243"
+    },
+    {
+      "action": "keep",
+      "id": 895,
+      "why": "the cart still has no motor or dash on it"
+    },
+    {
+      "action": "keep",
+      "id": 994,
+      "why": "one 3 s live_motion run was clean; three are needed"
+    },
+    {
+      "action": "keep",
+      "id": 992,
+      "why": "fixed in s244 by the author; needs 3 clean runs, I saw 1"
+    }
+  ],
+  "verdict": "needs_work"
 }

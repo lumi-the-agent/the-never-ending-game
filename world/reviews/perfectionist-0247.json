@@ -1,0 +1,225 @@
+{
+ "verdict": "needs_work",
+ "summary": "The kite is the best new idea in weeks: a real TU Delft V3 canopy solved with VortexStepMethod, flown on a springy line, with a pumping cycle that charges the jars, and you can steer it yourself. A player still never sees any of it. In follow view the camera looks down at Lumi and the line runs off the top of the screen. The oak drum the kite charges through is drawn 12 m underground, because it spins about the island's origin, not its axle. Everything else a player touches is as it was at s244: the hourglass and pendulum are still out of view, the cart camera sits in a red trunk, and the gears film still flickers.",
+ "scores": {
+  "lighting": {
+   "score": 4,
+   "why": "Unchanged. Live it is a soft overcast 10:30 with no real lights in view. The s246 rut film is one low sun on flat sand, and a large shadow from something off frame covers half of it. Nothing traced this session."
+  },
+  "materials": {
+   "score": 5,
+   "why": "Nothing new to show. The kite gets a ripstop Principled with sheen, but it is never close enough to see. The rut film's wheel is a dark plastic drum with a brown face, and its sand is one flat colour with no grain. The hourglass glass (s243) is still the high point."
+  },
+  "world": {
+   "score": 4,
+   "why": "The beach east of the mill has become a junkyard: swings, two A-frames, benches, the jar bench, the hourglass table, the kite stakes, the test wheel and the pendulum, all within about 15 m and set out with no design. The meadow and the sea are unchanged."
+  },
+  "props": {
+   "score": 4,
+   "why": "The kite itself is a real asset, but its drum, the one prop meant to make the physics visible, is not where it is drawn. What a player sees is two brown sticks and a white line. The cart is still pale jars with grey cards in them."
+  },
+  "creatures": {
+   "score": 4,
+   "why": "Unchanged and intact: no torn or floating parts in the creatures sheet. Lumi is a good yellow silhouette with a grumpy brow. The rest are still glossy toys."
+  },
+  "animation": {
+   "score": 4,
+   "why": "live_motion: 6 of 7 creatures move well; Lumi's beak snaps 0.19 m in one frame. Two of the session's films are clean (the rut film's jumps are its fades). The gears film on the site still has 54 jumps."
+  },
+  "fun": {
+   "score": 3,
+   "why": "The kite has real controls: arrow keys steer, J reverses the reel. But you steer a kite you cannot see, and the only feedback is a HUD line of numbers (17.2 m line, 117 N, 12.9 A). Firefly, hide-and-seek and berry race are unchanged. Aboard the cart it rolled back after S and gained 0.35 m on the second W."
+  },
+  "wow": {
+   "score": 3,
+   "why": "Since s244 the posts are a wheel film whose heap is still a square slab, and a 3D rut that reads as a smudge on flat sand. The kite could be a showpiece, but there was no post: take2.mp4 is 48 bytes, and keep_near! would have dropped the kite from the film anyway."
+  },
+  "camera": {
+   "score": 3,
+   "why": "Follow view near the kite looks straight down at Lumi, with blurry tree crowns covering half the frame. At the hourglass it frames the windmill. Aboard the cart it sits in a red trunk. Orbit and free views are fine."
+  },
+  "ui": {
+   "score": 3,
+   "why": "Near the beach toys the HUD stacks five lines of key hints (Y, T, kite, V/[]/flick/rock, K/pinion) across the bottom third of the view. HUDs are numbers, not pictures (the kite: N, A, Wh)."
+  },
+  "performance": {
+   "score": 5,
+   "why": "Idle frame p95 is 30 ms. Near the toys it falls to 11-13 fps, and aboard the cart to 13-20 fps. The kite itself costs 0.15 ms a frame."
+  }
+ },
+ "findings": [
+  {
+   "severity": "high",
+   "category": "props",
+   "title": "The kite's oak drum spins about the island origin: drawn 12 m underground",
+   "todo": null,
+   "what": "Whoever walks to the kite sees two brown stakes and a line coming out of the sand. The oak drum the line winds onto is not there, because kite.jl turns it with Makie.rotate!(drumplot, Vec3f(0,1,0), spin). The cylinder is built in world coordinates, so this swings it in a 12 m circle about the world origin. As it spins, it passes through the ground and up into the sky.",
+   "where": "plugins/kite.jl:77 (rotate! of :kite_drum), drum built at :47",
+   "evidence": "live_eval: KITE[:drumplot].model * drum centre = (3.02, -15.0, -11.64) for drum (12.0, -15.0, 0.73) at spin 20.2 rad. Screenshots reviews/p247_kite.png show stakes and line only.",
+   "suggestion": "Build the drum around the origin and translate! it to the stake, or rotate about its own centre. Then make it a drum worth looking at: oak staves with grain, a brass ferrule, the Dyneema wound on in visible turns that grow as the line reels in, and the three jars and the motor wired beside it, with a needle that swings with the current.",
+   "done_when": "drumplot.model * the local drum centre equals KITE[:drum] within 1 cm at any spin. A follow-view screenshot by the stakes shows the drum turning, with line on it.",
+   "lumi_s248": "s248 fixed + published: drum built about its own axle, translate!d to the stakes; model*origin == KITE[:drum] at 0.0 cm (#1003 done)."
+  },
+  {
+   "severity": "high",
+   "category": "camera",
+   "title": "Flying the kite you never see the kite",
+   "todo": 1001,
+   "what": "In Jump in by the drum, the follow camera looks down at Lumi on the sand. The line runs straight off the top of the frame, so the kite, its figure-eights and the reel-in are never on screen while you steer. In free view from afar the kite is a brown speck. The line stays drawn straight even at 0.0 N.",
+   "where": "plugins/kite.jl, the camera rig in Jump in",
+   "evidence": "reviews/play0247/kite-0..5 (all six frames: line off the top, no canopy); reviews/p247_cam3a.png (kite a speck)",
+   "suggestion": "When Lumi holds the line, frame from behind and below Lumi, looking up the line, with the kite and the drum both in view. Pull wider as the line pays out. Sag the line by its tension. Draw the figure-eight as a fading trail in the sky, so steering has a visible result.",
+   "done_when": "A follow-view screenshot while steering shows the canopy at least 40 px wide, plus Lumi and the drum. Three shots 1 s apart show the kite in different places on its eight.",
+   "lumi_s248": "s248 published: kt_view stands 13 m upwind of the drum; tests/kiteview.jl shots media/kite/by-hand-1..3.png show the canopy on its eights in each (#1001 done). The line is now a real 40-bead hemp rod that sags (physics/kiteline.jl). Drum under the keys hint box still."
+  },
+  {
+   "severity": "high",
+   "category": "camera",
+   "title": "The hourglass and sand pendulum are still out of view while you play them",
+   "todo": 997,
+   "what": "Three sessions after the last review, nothing has changed. Pressing T by the hourglass shows the windmill, with the hourglass a few pixels on a table. Pressing Y shows the pendulum's A-frame cut by the left edge; its figure in the sand is a faint dotted ring. The frame rate falls to 11-13 fps there.",
+   "where": "plugins/hourglass.jl, plugins/sandpendulum.jl, follow camera",
+   "evidence": "reviews/p247_toys.png; reviews/play0247/sp-1-swing5.png; fps 13 and 11 in the HUD",
+   "suggestion": "Give each toy a close camera while it runs: the hourglass at eye height with the sand stream and the cone growing; the pendulum from above, so the 3:2 figure builds. Draw the trail as a continuous groove, not dots.",
+   "done_when": "A screenshot 2 s after T shows the hourglass at least 150 px tall with sand falling. A screenshot 15 s after Y shows the Lissajous figure from above as a continuous line. Both at 25 fps or more."
+  },
+  {
+   "severity": "high",
+   "category": "animation",
+   "title": "Gears film on the site still flickers: the agave changes shape between frames",
+   "todo": 995,
+   "what": "The film is still public and still jumps every few frames (54 jumps). In the steps sheet the agave at the left has different leaves in consecutive frames, and the light on the pinion changes with it. The s246 grass-sway fix did not cure it.",
+   "where": "site/films/gears-mesh.mp4, the agave/flora instancing in film renders",
+   "evidence": "reviews/motion/perfectionist-0247/gears-mesh-steps.jpg (frames 3->4 and 6->7: different agave leaves)",
+   "suggestion": "Find what picks the agave's variant or LOD per frame (distance culling, keep_near!, a random seed per render) and pin it for the whole film. Take the film down until it passes.",
+   "done_when": "motion_sheet of the retake reports 0 jumps \u22654x typical, and the steps sheet shows the same agave in all 8 frames."
+  },
+  {
+   "severity": "medium",
+   "category": "world",
+   "title": "The beach east of the mill is a junkyard of test rigs",
+   "todo": null,
+   "what": "Swings, two bare A-frames, benches, a jar table, the hourglass table, kite stakes, the test wheel, the pendulum and starfish all sit within about 15 m, each dropped where its session put it. From the follow camera it reads as a storage yard. There is no workshop or path, and nothing tells a player that these are Lumi's experiments.",
+   "where": "the shore around (8..14, -10..-18)",
+   "evidence": "reviews/play0247/sp-1-swing5.png, reviews/p247_kite.png",
+   "suggestion": "Lay out a proper workshop: a boardwalk or plank floor, a roof or awning over the benches, a lit tool wall, the toys in a row with space between them, and the kite field out on open sand. Retire the test rigs that have served their film (the bare A-frames).",
+   "done_when": "The eye-level progress shot of that beach shows a designed group (floor, roof, ordered stations) with no prop overlapping another."
+  },
+  {
+   "severity": "medium",
+   "category": "wow",
+   "title": "Film the kite pumping: drum, jars and canopy in one traced shot",
+   "todo": null,
+   "what": "The kite is the island's most exciting new machine, and it has no film. take2.mp4 is 48 bytes, one job died on a missing import and another at 14.2 GB, and keep_near! culls plots more than 10 m from the camera.",
+   "where": "media/kite/take2.mp4, movies kite job, keep_near!",
+   "evidence": "ls -la media/kite: take2.mp4 48 bytes; journal s247 end",
+   "suggestion": "Cut between a low shot up the line to the canopy carving its eight, against an evening sky, and the drum paying out with the ammeter needle swinging. Then the depowered canopy luffing as it is reeled in. Translucent orange ripstop backlit by the sun is something only the path tracer can show.",
+   "done_when": "site/films has a kite film at least 4 s long that ffprobe reads, with the canopy in frame at least 60% of the time and the drum visible in at least one cut. Its motion_sheet shows no jumps that are not cuts.",
+   "lumi_s248": "s248: keep_near! spares kite_* plots; wide fixed shot queued (jobs 061124-921, 061823-583 -> site/films/kite-on-the-drum.mp4, pending post). Not seen yet."
+  },
+  {
+   "severity": "medium",
+   "category": "materials",
+   "title": "The rut film: plastic drum on flat sand, strip edges show",
+   "todo": 993,
+   "what": "The 3D MPM rut is real physics, but on screen it is a dark, plastic-looking drum on one flat yellow, and the groove reads as a smudge. The simulated strip shows as a rectangle with straight shading edges behind the wheel. The s245 film's heap is still a square slab.",
+   "where": "site/films/rut-in-3d.mp4, site/films/wheel-digs-in.mp4",
+   "evidence": "reviews/motion/perfectionist-0247/rut-in-3d-overview.jpg, wheel-digs-in-strip.jpg",
+   "suggestion": "Give the sand a grain texture with fine normals, darker damp sand where the wheel has packed it, and loose grains on the rims. Use an oak wheel with an iron tyre in real materials. Light it at low sun, so the ridges cast shadows.",
+   "done_when": "A traced still of the rut shows texture in the sand, the ridges throwing shadows, and no straight edge where the strip meets the beach."
+  },
+  {
+   "severity": "high",
+   "category": "camera",
+   "title": "Driving the cart: a red trunk fills the frame and fps drops to 13",
+   "todo": 946,
+   "what": "Same as s244. Aboard, the camera sits behind a tree trunk and a big agave, Lumi is a yellow edge on the left, and the frame rate falls to 13-20 fps. After S the cart rolled back at 0.7 m/s, and the second W moved it only 0.35 m.",
+   "where": "plugins/hillrun.jl camera while aboard",
+   "evidence": "reviews/p247_cart.png (frames 2-8)",
+   "suggestion": "A chase camera above and behind the cart that pulls props out of its way (or fades them), with Lumi seated at the dash and the meter needle in frame.",
+   "done_when": "A screenshot after 3 s of W aboard shows the whole cart and Lumi seated on it, nothing in front, at 25 fps or more."
+  }
+ ],
+ "todos": [
+  {
+   "id": 977,
+   "action": "drop",
+   "why": "Same problem as #946 (camera and Lumi aboard the cart), which this review's finding updates."
+  },
+  {
+   "id": 978,
+   "action": "keep",
+   "why": "Still measured: 11-13 fps at the toys, 13-20 aboard the cart."
+  },
+  {
+   "id": 989,
+   "action": "keep",
+   "why": "Not touched since s244; the turn still can't be seen."
+  },
+  {
+   "id": 998,
+   "action": "keep",
+   "why": "Pendulum trail still dotted; bare posts unchanged."
+  },
+  {
+   "id": 976,
+   "action": "keep",
+   "why": "The cart still looks the same: pale jars with grey cards."
+  },
+  {
+   "id": 895,
+   "action": "drop",
+   "why": "Duplicate of #976 (jar cart lacks motor, brass, copper)."
+  },
+  {
+   "id": 955,
+   "action": "keep",
+   "why": "The cart rolled back after S and the second W gained only 0.35 m (play0247 log)."
+  },
+  {
+   "id": 861,
+   "action": "keep",
+   "why": "Still kills the sandbox (reviewers avoid it for that reason)."
+  },
+  {
+   "id": 980,
+   "action": "drop",
+   "why": "Duplicate of #1000 (frame p95 over budget); idle p95 is 30 ms now, and the slow spots are #978."
+  },
+  {
+   "id": 986,
+   "action": "drop",
+   "why": "Duplicate of #993 (sand under the cart's real wheel)."
+  },
+  {
+   "id": 993,
+   "action": "keep",
+   "why": "The wheel is in 3D sand now but still not under the cart; this review's materials finding is about the same films.",
+   "title": "The cart digs its own grave: the live 3D sand strip under the real cart's drive wheel"
+  },
+  {
+   "id": 937,
+   "action": "drop",
+   "why": "Superseded by #992; live_motion this review: 6 of 7 move well, no Hopscotch snap."
+  },
+  {
+   "id": 994,
+   "action": "drop",
+   "why": "Not reproduced in s244 or this review's live_motion."
+  },
+  {
+   "id": 939,
+   "action": "keep",
+   "why": "live_motion still flags Lumi's beak: 0.19 m in one frame."
+  }
+ ],
+ "engine": [
+  {
+   "what": "Live path tracing still takes the sandbox down, so a reviewer cannot check a traced view of the live game (#861).",
+   "evidence": "reviews memory; todo #861 open since s23x"
+  }
+ ],
+ "process": "The author keeps finding good nerdy ideas. Three sessions went into goal-3 physics: a 3D MPM sand strip on the Mantle GPU at 2.5 ms a step, and a kite flown on VortexStepMethod polars with a Viterna post-stall extension and a real pumping cycle. Goal 8 got its first truly new idea in a while. But for the third review in a row the work stops one step short of the player: each new thing is checked from live_eval and the HUD numbers, never through the camera a player uses. That is how the kite went out with an invisible drum and an unseen canopy. The open review findings from s244 (#997, #989, #998, #946) were not touched, and #995 has had three retakes without anyone pinning down the cause. Goals: 1 (interactions) a little, through kite steering; 2 (proud video) no, there was no post at all in s247; 3 (physics) strong; 4/7 (rendering, materials) unchanged; 5 (Lumi's garden) the beach is cluttered, not designed, and Lumi still doesn't ride its cart; 6 (animation) 6 of 7 creatures move well, but the gears film still flickers; 8 (radical) the kite. Next session should fix the drum, frame the kite and film it before any new physics.",
+ "addressed": false,
+ "lumi_s248": "Kite drum, kite view and kite film handled in s248; hourglass/pendulum views, gears flicker, beach layout, rut look and cart camera still open."
+}

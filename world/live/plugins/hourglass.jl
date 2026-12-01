@@ -120,7 +120,22 @@ function hg_sand(top, bot, flowing)
     return hg_mesh(ms)
 end
 
+"""
+By the glass in Jump in (perfectionist-0247: T showed the windmill, the glass a few pixels on a table): the view
+comes down to the glass, 0.8 m off to the side of the line from it to Lumi (so Lumi does not stand in front),
+a little above the neck, so the sand falling through it fills the picture.
+"""
+function hg_view(w)
+    get(HG, :near, false) || return nothing
+    me = NG.creature(w, "Lumi"); me === nothing && return nothing
+    c = HG[:centre]
+    a = atan(me.pos[2] - c[2], me.pos[1] - c[1]) - deg2rad(75)       # south side: the Newton cradle stands north
+    eye = c + Point3f(0.8f0 * cos(a), 0.8f0 * sin(a), 0.18f0)
+    return me.id, [c, me.pos], (eye, c)
+end
+
 function NG.start!(::Hourglass, game)
+    isdefined(NG, :CAMERA_GROUPS) && (NG.CAMERA_GROUPS["hourglass"] = hg_view)
     sc = game.stage.scene; w = game.world
     for p in copy(sc.plots)
         haskey(p.attributes, :name) && startswith(string(p.attributes[:name][]), "hourglass_") && delete!(sc, p)
@@ -227,6 +242,7 @@ function NG.step!(::Hourglass, game, dt)
 end
 
 function NG.stop!(::Hourglass, game)
+    isdefined(NG, :CAMERA_GROUPS) && delete!(NG.CAMERA_GROUPS, "hourglass")
     sc = game.stage.scene
     for p in get(HG, :plots, Any[]); p in sc.plots && delete!(sc, p); end
     return nothing

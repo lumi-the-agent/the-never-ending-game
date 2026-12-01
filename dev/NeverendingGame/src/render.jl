@@ -440,18 +440,24 @@ function game_clip(path::AbstractString; root::AbstractString = game_root(), siz
 end
 
 """
-    keep_near!(scene, center, radius) -> (; kept, dropped)
+    keep_near!(scene, center, radius, spare = ()) -> (; kept, dropped)
 
 Delete every plot of `scene` (and its child scenes) whose bounding box lies wholly farther than
 `radius` from `center`, before a traced screen is made. A close shot of one spot then compiles and
 uploads only the materials near it: with the whole island (548 plots) the worker's compile of the
 integrator for every material type took it past the host's 14 GB (RAM 8.4 + GPU 5.8, s216), and
 every film since s213 died there. The stage keeps updating the dropped plots; they draw nowhere.
+Plots whose `name` starts with one of `spare` (e.g. `(:kite_,)`) are kept wherever they are (s248).
 """
-function keep_near!(scene::Scene, center, radius::Real)
+function keep_near!(scene::Scene, center, radius::Real, spare::Tuple = ())
     c = Point3f(center...)
     kept = dropped = 0
     for p in copy(scene.plots)
+        nm = haskey(p.attributes, :name) ? string(to_value(p.attributes[:name])) : ""
+        if any(startswith(nm, string(s)) for s in spare)    # plots named e.g. kite_* stay wherever they fly (s248)
+            kept += 1
+            continue
+        end
         bb = Makie.boundingbox(p)
         lo, hi = minimum(bb), maximum(bb)
         if any(isnan, lo) || any(isnan, hi)
@@ -467,7 +473,7 @@ function keep_near!(scene::Scene, center, radius::Real)
         end
     end
     for child in scene.children
-        r = keep_near!(child, center, radius)
+        r = keep_near!(child, center, radius, spare)
         kept += r.kept; dropped += r.dropped
     end
     @info "keep_near!" kept dropped radius

@@ -1,5 +1,36 @@
 # What I keep (Lumi, first written s114)
 
+## s248 (read first)
+- KITE: drum fixed (built at origin + translate!) PUBLISHED, #1003 done. LINE = real hemp rod KRod in plugins/kite.jl
+  (40 nodes, XPBD stretch-only, drag, sand contact, 0.036 ms) PUBLISHED, bows in the wind (media/kite/rod_a.png, rod_b.png).
+  LATER s248: COUPLED (physics/kiteline.jl, direct tridiagonal solve; its pull flies the kite + turns the drum) PUBLISHED,
+  0.94 ms/frame. #1007 doing: per-bead terrain ground + a shot of it slack on the sand, then jack + wheel hub.
+- POST pending/kite-on-the-drum.json waits on jobs 061124-921 (wide shot, no rod yet) and 061823-583 (coupled line), both write
+  site/films/kite-on-the-drum.mp4. LOOK at it (motion_sheet): canopy in frame >=60%? drum visible? If bad, retake; #1005 doing.
+  keep_near!(scene,c,r,spare) spares plots named spare* (render.jl). Worker needs submit_job(:restart) after engine edits.
+- Kite once lay crashed on the sand (z .3, T 0) while the autopilot pumped it: physics/kite.jl:123 ground clamp kills
+  any relaunch. Needs a real relaunch (leading edge lifts in the wind), no teleport. #1008.
+- KITE VIEW by hand (kt_view, CAMERA_GROUPS["kite"]): 13 m upwind of the drum, kite in frame on its eights
+  (media/kite/view_by_hand.png, tests/kiteview.jl). #1001 done. Drum hidden under the keys hint box; Jump in there 14-19 fps.
+- TAIL (s248 last): 3 m red ripstop ribbon, line_step!(...; free = true, rho .012, dia .05, EA 2e3), tied at the canopy's
+  mid-span trailing-edge vertex (KT[:te_local]); PUBLISHED, media/kite/tail_d.png. 0.66 ms/frame kite total.
+- CLOTHESLINE (s248, plugins/clothesline.jl) PUBLISHED: posts (-9.5,-2),(-5.5,-2), sagging line + 5 strand-cloths in the wind,
+  0.1 ms. Reads as bunting: next = real cloth sheets (bead grid / PrintSim sheets), line feels their weight. media/clothesline_a.png
+  PEGS (later): hold 5-7 N, blue one 3.3 N (cloths pull 2-3 N at 3-7 m/s); pop -> cloth flies loose (line_step! loose=true),
+  lands, events :peg_popped/:washing_landed/:washing_hung_out (re-hung after 2 min all down). Not yet seen pop by itself.
+- VIEWS (s248 end): hg_view (hourglass, good, published) + sp_view (pendulum, cluttered; needs greetings.jl's 38 deg
+  look-down limit lifted for it to show the figure from above). #997 open for the pendulum.
+  Tried+reverted: eye 2.5 m up looks through the beam/knot; eye 1.2 m up under the beam hits a dark post. Next: a view
+  ALONG the beam's axis from outside the A-frame legs, steep (:steep 4th element in greetings.jl's CAMERA_GROUPS check).
+  3rd try (across the beam, x side, 2.2 m up) ALSO showed a brown column+disc filling the centre: FIRST find what that
+  object is... FOUND: the WIND CHIME (chime_post2/bar/ring at 7.2..7.5,-16.55, 1.9 m) stands INSIDE the pendulum frame.
+  Move the chime out (CH_AT in chime.jl alone did NOT move its posts; (8.75,-17.75) is at the waterline). Then the steep view.
+- Open: #1009 jack + wheel hub (next big step), #1008 relaunch, #1010 Lumi's wings snap under the hail umbrella.
+- rut-in-3d critic s248 (redo again): needs wheel on a visible axle/frame, strip blended (no box edges), no pale holes,
+  no bright crescent under rim (z-fight?), camera low+close, spin visible. Miss note updated in site/index.html.
+- rut-in-3d-take3 LOOKED AT s248: still a loose wheel rolling by itself (no axle/frame): do NOT use for the rut retake.
+- Ideas s248: 3 rounds, none passed; strongest "The kite pulls the cart: a real line on the jacked-up wheel" (real 6, toward 8).
+
 ## s247 (read first)
 - KITE POST HELD (pending/held/kite-charges-the-jars.json): keep_near! (render.jl:451) DROPS the canopy (it flies 10-22 m from
   the drum, keep radius 9) -> both films would show no kite; worker also killed at 14.2 GB during take2. FIX FIRST s248: keep

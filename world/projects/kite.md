@@ -1,6 +1,6 @@
 # Fly the night's charge into the plates
 Goal: the evening before the dune run the player flies a kite whose line is wound on the cart's own drive drum (cart jacked up): figure-eights through the gusts pay the line out and turn the motor backwards as a dynamo, a depowered reel-in at the window's edge costs less than was gained, and the net watt-hours land in the cart's lead jars. Next morning the cart climbs the dune as far as the flying charged it. Reading gusts and timing the reel-in is the skill. (Strongest idea s247, critic: surprise 8, fun 7, real 6, toward 7.)
-Next: (s247: pumping + hand flying live and published, #1001) draw the motor and three jars at the drum with a charge gauge so the chain shows in the film; then the drum on the jacked-up cart; then the morning dune run spends what the kite stored.
+Next: (s248: line COUPLED + PUBLISHED: physics/kiteline.jl, its pull flies the kite and turns the drum) let it lie on the real terrain (per-bead ground, now a flat plane at the drum's foot) and show it slack on the sand in a shot; then the s248 passed idea: jack the cart, tie the line round its own wheel hub, gears by contact in PrintSim; then the morning dune run spends what the kite stored.
 
 ## s247 what works (physics/kite.jl, plugins/kite.jl, tools/kite/vsm_table.jl -> physics/data/kite_vsm.jls)
 - VortexStepMethod 6.1 added to the env (only additions to the Manifest). V3 with CFD polars: CL .53@5, .89@10, 1.0@15 deg, then stall; full V3 solve ~0.2 s, the table (31 alpha x 9 beta) 2 s.
@@ -31,3 +31,21 @@ Next: (s247: pumping + hand flying live and published, #1001) draw the motor and
 - s247 the daily scale: 150 s of pumping at 6 m/s nets 0.84 Wh = 3.0 kJ; at half to the wheel the empty 27 kg cart climbs
   ~27 m along a 15% sand slope (crr 0.06): about 11 m of dune per minute of good flying. Friends aboard cut it (mass).
   So one evening of 3-5 minutes = the dune: the numbers fit the big goal's loop without a fudge.
+
+## s248
+- Drum: cylinder built at the origin + translate!(drum); rotate! about local Y now turns it in place (was a 12 m circle).
+- Line: KRod in plugins/kite.jl, 40 nodes, 7 g/m, EA 6 kN, XPBD stretch-only (rope), drag across the wind (Cd 1.1, 3 mm),
+  ground contact with friction, 8 substeps x 6 iters: 0.036 ms/frame. Ends pinned to drum and bridle; DRAW ONLY so far:
+  the kite's tension still comes from kite_step!'s own springy tether. Shots media/kite/rod_a.png, rod_b.png (bows in the wind).
+- Seen once: the kite crashed onto the sand (z 0.3, T 0) and the autopilot kept cycling L 10->22 with it lying there.
+  A fresh launch flew fine at 6-7 m/s. Add a relaunch (or a real crash state the player must fix).
+- Round-3 idea (strongest, not passed: real 6, toward 8): "The kite pulls the cart: a real line on the jacked-up wheel".
+- Relaunch tried (#1008) and reverted: a kite lying on the sand with the line horizontal, pulled in powered at the zenith
+  aim, just DRAGS (107 N, 10.7 A out of the jars, z stays 0.3). kite_frame takes the orientation from the line alone,
+  so on the ground the canopy faces the wind at 90 deg: pure drag, no lift. A real relaunch needs the kite's own
+  attitude on the ground (wingtip / leading edge up, tipping about the ground contact), i.e. a rigid body, not a point.
+- COUPLED (later s248): physics/kiteline.jl KLine, direct tridiagonal (Thomas) solve of the stretch constraints, 3 Newton
+  passes with slack segments off, force = multiplier/h^2, stepped in every 2e-4 s kite substep; kite_step!(...; line = (F, T)).
+  Offline tools/kite/rodcouple.jl: drum/kite tension 1.002 (Gauss-Seidel 20 iters gave 1.32: not converged), 120 s at 6 m/s
+  0.56 Wh net (spring 0.61), sag 0.64 m on reel-in. Live: 0.94 ms median / 1.39 p95 per frame, T 256 N / 25 A on a pass,
+  11-23 N and 0.3-0.4 m sag reeling in. media/kite/line_coupled.png. Allocates arrays per substep: preallocate if it matters.

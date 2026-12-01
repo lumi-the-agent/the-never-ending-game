@@ -36,7 +36,23 @@ function sp_strings(base, ax, ay)
              sp_cyl(knot, b + Point3f(0, 0, 0.07), 0.002)])
 end
 
+"""
+By the pendulum in Jump in (perfectionist-0247: Y showed the A-frame cut by the left edge): the view stands 2 m
+off, 36 deg down onto the sand under the funnel (the steepest the chase camera takes), so the figure the sand draws
+fills the picture with the swinging funnel above it.
+"""
+function sp_view(w)
+    get(SP, :near, false) || return nothing
+    me = NG.creature(w, "Lumi"); me === nothing && return nothing
+    g = NG.ground(w.island, SP_AT)[3]
+    c = Point3f(SP_AT[1], SP_AT[2], g + 0.05f0)
+    a = atan(me.pos[2] - c[2], me.pos[1] - c[1]) + deg2rad(155)      # across from Lumi: it stands behind the figure
+    eye = c + Point3f(2.0f0 * cos(a), 2.0f0 * sin(a), 2.0f0 * tand(36))
+    return me.id, [c, me.pos], (eye, c)
+end
+
 function NG.start!(::SandPendulum, game)
+    isdefined(NG, :CAMERA_GROUPS) && (NG.CAMERA_GROUPS["sandpendulum"] = sp_view)
     sc = game.stage.scene; w = game.world
     for p in copy(sc.plots)
         haskey(p.attributes, :name) && startswith(string(p.attributes[:name][]), "sandpend_") && delete!(sc, p)
@@ -125,6 +141,7 @@ function NG.step!(::SandPendulum, game, dt)
 end
 
 function NG.stop!(::SandPendulum, game)
+    isdefined(NG, :CAMERA_GROUPS) && delete!(NG.CAMERA_GROUPS, "sandpendulum")
     sc = game.stage.scene
     for p in get(SP, :plots, Any[]); p in sc.plots && delete!(sc, p); end
     return nothing

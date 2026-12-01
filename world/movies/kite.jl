@@ -2,19 +2,23 @@
 using NeverendingGame, Makie, LinearAlgebra
 const NG = NeverendingGame
 
-function kite_film(path; hour = 17.4, seconds = 9.0, samples = 16, rasterize = false, size = (540, 960),
-                   back = 2.2, side = 0.9, up = 0.45, keep_radius = 9.0)
+function kite_film(path; hour = 17.4, seconds = 9.0, samples = 16, rasterize = false, size = (960, 540),
+                   back = 8.0, side = 3.5, up = 1.3, keep_radius = 9.0)   # s248: wide, drum and kite both in frame
     rig = NG.CameraRig(); rig.mode = :fixed
+    H = Ref{Union{Nothing, Point3f}}(nothing)        # downwind, fixed at the first frame: the camera stays put
     shot = function (g, rig, t)
         K = Main.KITE
         haskey(K, :s) || return nothing
         d = K[:drum]; p = K[:s].p
-        h = Point3f(Float32(p[1]), Float32(p[2]), 0f0); h = h / max(norm(h), 1f-3)   # downwind, flat
+        if H[] === nothing
+            h0 = Point3f(Float32(p[1]), Float32(p[2]), 0f0); H[] = h0 / max(norm(h0), 1f-3)
+        end
+        h = H[]
         sd = Point3f(-h[2], h[1], 0f0)
         rig.eye = d - back * h + side * sd + Point3f(0, 0, up)
-        rig.target = d + Point3f(Float32.(0.55 .* p)...)                           # between the drum and the kite
+        rig.target = d + 9f0 * h + Point3f(0, 0, 5)                                # the middle of the wind window
         nothing
     end
     NG.game_clip(path; size, seconds, fps = 24, samples, hour, warmup = 4, rig, rasterize, shot, fade = 0,
-                 keep = ((12.0f0, -15.0f0, 1.0f0), keep_radius))
+                 keep = ((12.0f0, -15.0f0, 1.0f0), keep_radius, (:kite_,)))   # s248: spare the flying canopy + line
 end

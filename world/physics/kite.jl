@@ -97,7 +97,8 @@ end
 One step. `wind(z)` gives the wind vector (m/s) at height z above the drum; `steer` in -1..1; `power` in 0..1
 (1 = powered trim, 0 = depowered); `brake` true holds the drum (circuit open, pawl in).
 """
-function kite_step!(s::KiteState, P::KiteParams, tab, wind, dt; steer = 0.0, power = 1.0, brake = false, pol = 1)
+function kite_step!(s::KiteState, P::KiteParams, tab, wind, dt; steer = 0.0, power = 1.0, brake = false, pol = 1,
+                    line = nothing)
     er, xk, yk = kite_frame(s)
     va = wind(max(s.p[3], 0.2)) - s.v                  # air relative to the kite
     V = norm(va); u = va / max(V, 1e-6)
@@ -115,8 +116,12 @@ function kite_step!(s::KiteState, P::KiteParams, tab, wind, dt; steer = 0.0, pow
     # line
     d = norm(s.p); vr = dot(s.v, er)
     k = P.line_EA / s.L; c = 2 * sqrt(k * P.mass)
-    T = d > s.L ? max(0.0, k * (d - s.L) + c * (vr - P.rd * s.w)) : 0.0
-    F -= T * er
+    if line === nothing                                # the line as one damped spring along e_r
+        T = d > s.L ? max(0.0, k * (d - s.L) + c * (vr - P.rd * s.w)) : 0.0
+        F -= T * er
+    else                                               # a real line (s248): (pull on the kite, tension at the drum)
+        F += line[1]; T = line[2]
+    end
     # ground
     s.v += dt * F / P.mass
     s.p += dt * s.v
