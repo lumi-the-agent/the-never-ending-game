@@ -36,5 +36,5 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
 - [ ] Gears for the dune, braking that charges the plates, friends ride along
   - [ ] Carve the pinion (gears.md; s243: mesh film rendered, agave in frame; next: onto the cart)
   - [ ] Friends push it over the top (friendpush.md; s243: torso creeps down in every run; next: joint angle vs command)
-  - [ ] The dune yields under the wheels (dunesand.md; s243: MPM collapse runs, runout 45% long; next: GPU, wheel sinkage)
+  - [ ] The dune yields under the wheels (dunesand.md; s244: driven wheel sinks/slips in MPM sand; next: fast, GPU, real cart)
   - [ ] Down the dune, switch in wing: the cart brakes on its own live field (s237: hillrun regen via shunt field, jars gas; next: see + film the fizz)

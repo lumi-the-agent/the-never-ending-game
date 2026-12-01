@@ -56,8 +56,10 @@ breath(c::PoseCtx) = 0.025f0 * sin(1.7f0 * c.t + 6.28f0 * c.seed)
 body_pose(::Val, c::PoseCtx) = BodyPose(0.0f0, breath(c), Vec3f(0, 0, 0.06f0 * sin(0.37f0 * c.t + 9c.seed)))
 body_pose(::Val{:walk}, c::PoseCtx) =
     BodyPose(0.07f0 * abs(sin(c.phase)), 0.06f0 * cos(2c.phase), Vec3f(0.06f0 * sin(c.phase), 0.06f0, 0))
+# once a stride, not once a footfall: runners sit at GAIT_MAX (2.5 strides/s), where abs(sin)/cos(2φ) hopped the
+# body 5 times a second = 10 reversals a second, read as vibrating (s243: Hopscotch the Crabbit running to the swing)
 body_pose(::Val{:run}, c::PoseCtx) =
-    BodyPose(0.16f0 * abs(sin(c.phase)), 0.12f0 * cos(2c.phase), Vec3f(0.08f0 * sin(c.phase), 0.18f0, 0))
+    BodyPose(0.08f0 * (1 - cos(c.phase)), 0.06f0 * cos(c.phase), Vec3f(0.08f0 * sin(c.phase), 0.18f0, 0))
 body_pose(::Val{:sleep}, c::PoseCtx) =
     BodyPose(-0.04f0, 0.14f0 + 0.04f0 * sin(0.9f0 * c.t), Vec3f(0.22f0, 0.05f0, 0))
 body_pose(::Val{:eat}, c::PoseCtx) =

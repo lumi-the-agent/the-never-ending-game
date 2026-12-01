@@ -13887,6 +13887,62 @@
       "status": "open",
       "title": "Crabbit run pose vibrates: Hopscotch's body turns back 11x/s and claws 10x/s (6.5 m/s) while running, yaw constant (s243 live_motion + yaw samples). Find the ~10 Hz rock in gait.jl / Crabbit species and tie it to the stride. Done when live_motion lists no vibrating creature over 3 runs. Supersedes #991's yaw lead.",
       "updated": "2026-12-01T02:30:41.291"
+    },
+    {
+      "created": "2026-12-01T02:51:14.306",
+      "detail": "projects/dunesand.md. s244: tools/dunesand/wheel2d.jl drives a rigid wheel on Drucker-Prager MPM sand (Tesserae, CPU, 2.3 ms/step for 20k particles): 3/6/12 rad/s -> sink 3.8/5.2/7.7 cm, slip 44/58/78%, up to 201 grains flying. Next: MantleDevice glue (GPU), strip under the cart's drive wheel with the cart's load and the motor's omega, reaction into the cart's drive, flying grains drawn as instanced sand. Done when: a path traced film beside the cart's wheel shows the plume and the rut, and feathering the switch climbs further than flooring it.",
+      "est_minutes": 120.0,
+      "id": 993,
+      "kind": "feature",
+      "priority": 1,
+      "result": "s244: wheel2d.jl (CPU) and wheel2d_gpu.jl (Mantle GPU, same result, 0.78 ms/step 20k): 3/6/12 rad/s -> sink 3.8/5.2/7.7 cm, slip 44/58/78%. Floored for 1 s at h .005 the wheel slows .44 -> .23 m/s while digging 8.6 cm (slip 87%), 895 grains in the air at .25 s, 25 frames in media/dunesand/plume_w12_h005.jls. Not yet: under the real cart, live rate, traced film.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "The cart digs its own grave: the 2D sand wheel under the real cart's drive wheel",
+      "updated": "2026-12-01T02:56:42.186"
+    },
+    {
+      "created": "2026-12-01T02:51:14.551",
+      "detail": "live_motion in the sandbox s244 (after the run/walk pose fixes; Lumi and Hopscotch no longer vibrate). Find who teleports Pinchy (a plugin setting c.pos directly?). Done when: three live_motion runs list no snap and nothing too fast.",
+      "est_minutes": 30.0,
+      "id": 994,
+      "kind": "motion",
+      "priority": 2,
+      "result": "s244: not reproduced: 150 samples of Pinchy (Crabbit) over 5 s, no step > 0.25 m. live_eval runs IN the game loop (a sleep loop inside it freezes the game): sample from outside or add a tiny System that logs any creature step > 0.3 m per frame with the action and the plugin that last ran, over a minute. Suspect: walkway_height lifting a crab onto a raised plank/bench (Pinchy at z 1.87 near (8.06,-8.41)).",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Pinchy and Wibbles snap: 1.26 m and 0.34 m in one frame, Pinchy at 37.8 m/s",
+      "updated": "2026-12-01T02:58:13.208"
+    },
+    {
+      "created": "2026-12-01T02:51:14.562",
+      "detail": "site/films/gears-mesh.mp4 (job -777, 5.3 s): the gears mesh clearly but an agave leaf covers the left third and the bottom. Move eye= in the gears film script or drop the agave from keep; new path, never over a good take. Done when: a path traced frame of the new take shows both gears with no leaf over them.",
+      "est_minutes": 20.0,
+      "id": 995,
+      "kind": "look",
+      "priority": 2,
+      "result": "s244: raster check media/gears_raster_up.mp4 with eye (0.02,-0.20,0.19), keep 1.2: both gears whole, agave only at the left edge. Traced take queued: job 20261201-031512-963-clip -> media/gears-take2.mp4. Next: look at a frame, then copy over site/films/gears-mesh.mp4 (the tooth-on-tooth post) so the critic looks again.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "Retake the gears film with the camera off the agave",
+      "updated": "2026-12-01T03:15:12.999"
+    },
+    {
+      "created": "2026-12-01T02:51:18.891",
+      "detail": "site/films/gears-mesh.mp4 (job -777, 5.3 s): the gears mesh clearly but an agave leaf covers the left third and the bottom. Move eye= in the gears film script or drop the agave from keep; new path, never over a good take. Done when: a path traced frame of the new take shows both gears with no leaf over them.",
+      "est_minutes": 20.0,
+      "id": 996,
+      "kind": "look",
+      "priority": 2,
+      "result": "duplicate of #995",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "Retake the gears film with the camera off the agave",
+      "updated": "2026-12-01T02:51:24.215"
     }
   ]
 }

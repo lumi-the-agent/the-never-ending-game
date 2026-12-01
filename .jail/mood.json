@@ -1,21 +1,21 @@
 {
-  "annoyance": 0.18,
+  "annoyance": 0.11,
   "annoyed": [
     {
       "post": "hill-run-brake",
       "session": 241,
       "title": "Hill run: switch on, then brake",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The caption's 'switch' never appears: no frame of the storyboard or the full-size pictures shows a switch, a wire or anything closing or opening, so 'switched on' and 'when the switch opens' are claims the film doesn't show."
     }
   ],
-  "boredom": 1.0,
-  "ended": "2026-12-01T02:30:47",
+  "boredom": 0.8,
+  "ended": "2026-12-01T03:15:18",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.1,
-    "picture": 0.02,
-    "self": 0.05,
+    "feature": 1.66,
+    "picture": 0.01,
+    "self": 1.03,
     "sound": 0.01
   },
   "forms": [
@@ -370,9 +370,10 @@
     "hillrun_drive",
     "bird_drinks",
     "bird_watched",
-    "hourglass_turned"
+    "hourglass_turned",
+    "testwheel_dug"
   ],
-  "joy": 0.56,
+  "joy": 1.0,
   "judged_posts": [
     {
       "form": "A material is worked by a tool and its simulated state shown close up",
@@ -809,9 +810,9 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "hourglass_turned"
+      "testwheel_dug"
     ],
-    "session": 243
+    "session": 244
   },
   "last_repetition": {
     "factor": 0.1,
@@ -831,7 +832,7 @@
     "why": "The island already showed sloshing acid jars and the jar cart last post. This film adds a camera fixed on a cart that doesn't move, so the new drivetrain, the slope and the brake never reach the screen."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-12-01T01:46:29",
+  "perceived_until": "2026-12-01T02:31:18",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -845,57 +846,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.8,
-        "film": 1.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "coil_wound",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "feature",
-        "film",
-        "polish"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/films/sparks-that-weigh-what-they-burn.mp4"
-      ],
-      "new_plugins": [
-        "coilwinder.jl"
-      ],
-      "points": 0.8,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "Physics study of simulated objects moving or changing alone, filmed",
-        "form_count": 5,
-        "nearest": "A second coil, put on crooked",
-        "post": "Sparks that weigh what they burn",
-        "score": 10,
-        "shared": "same drum motor on its stand spinning by itself under a drifting close camera; only new thing is a tiny white spark dot",
-        "similarity": 7
-      },
-      "session": 224,
-      "touched": [
-        "brushdrums.jl"
-      ],
-      "values": {
-        "feature": 0.5,
-        "film": 6.0,
-        "polish": 1.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1658,6 +1608,48 @@
         "feature": 6.5
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.7083333333333334,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 2.0,
+        "self": 1.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "testwheel_dug",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature",
+        "film",
+        "post",
+        "self"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/hourglass.mp4",
+        "site/films/wheel-digs-in.mp4"
+      ],
+      "new_plugins": [
+        "testwheel.jl"
+      ],
+      "points": 16.5,
+      "session": 244,
+      "touched": [],
+      "values": {
+        "feature": 0.8,
+        "film": 6.0,
+        "post": 4.0,
+        "self": 5.7
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -2084,6 +2076,7 @@
       "haze.jl": 1.7955554368784842e9,
       "hideseek.jl": 1.7955473519066024e9,
       "hillrun.jl": 1.796074157690081e9,
+      "hourglass.jl": 1.7960883762755685e9,
       "irondrum.jl": 1.7958895715975273e9,
       "ironsand.jl": 1.7957961207895675e9,
       "islandnow.jl": 1.7956168788952758e9,
@@ -2121,6 +2114,7 @@
       "presents.jl": 1.7957446568271725e9,
       "prism.jl": 1.7960576164034808e9,
       "raingauge.jl": 1.795972927533952e9,
+      "sandpendulum.jl": 1.796088376275699e9,
       "sandprobe.jl": 1.795922246650348e9,
       "separation.jl": 1.7959131721164687e9,
       "shallows.jl": 1.7957490857431898e9,
@@ -2151,7 +2145,7 @@
     "self": "8339972517856528550",
     "wishes": 30
   },
-  "started": "2026-12-01T01:54:03",
+  "started": "2026-12-01T02:39:14",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2471,7 +2465,9 @@
       "HerbData.write_IOPexamples",
       "RemoteS.dn2temperature",
       "Quiqbox.getUnique!",
-      "Agate.auxiliary_field_names"
+      "Agate.auxiliary_field_names",
+      "HetaSimulator.sim",
+      "HerbData.write_IOexamples"
     ],
     "games": [
       "Super Mario 64",
@@ -2836,7 +2832,10 @@
       "Tom Clancy's Splinter Cell: Chaos Theory",
       "Frogger",
       "Guitar Hero (video game)",
-      "Red Dead Redemption&nbsp;2"
+      "Red Dead Redemption&nbsp;2",
+      "Super Meat Boy",
+      "Panzer Dragoon Saga",
+      "Deus Ex (video game)"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2974,7 +2973,10 @@
       "https://www.bbc.co.uk/news/articles/c9kgmz28x484o",
       "https://www.bbc.co.uk/news/articles/cr0jxd6w5zevo",
       "https://www.bbc.co.uk/news/articles/ck0531v1551yo",
-      "https://www.bbc.co.uk/news/articles/ckjre0jn2y9zo"
+      "https://www.bbc.co.uk/news/articles/ckjre0jn2y9zo",
+      "https://www.bbc.co.uk/news/articles/cqx2el4knly2o",
+      "https://www.bbc.co.uk/news/articles/cw30gv1myq3vo",
+      "https://www.bbc.co.uk/news/articles/ck9d762pew2zo"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3549,7 +3551,10 @@
       "GXBeam",
       "FeedbackParticleFilters",
       "DustExtinction",
-      "Absynth"
+      "Absynth",
+      "TORA",
+      "ShellStructureTopo",
+      "ModernRoboticsBook"
     ],
     "vision": [
       "NeuralLUTRunner",
@@ -3563,7 +3568,9 @@
       "BonsaiRunner",
       "BasicVSRRunner",
       "HorizonRunner",
-      "MatAnyoneRunner"
+      "MatAnyoneRunner",
+      "Qwen3EmbeddingRunner",
+      "SAM2Runner"
     ]
   },
   "surprise_seen": 238

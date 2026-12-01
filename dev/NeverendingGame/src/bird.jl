@@ -182,7 +182,7 @@ function animate(m::Crest, c::PoseCtx)
     a = c.action
     θ = 0f0                                       # + tips it forward, - back
     if a === :walk                                # lags the head's pump
-        θ = -0.12f0 + 0.14f0 * clamp(1f0 + c.mood, 0.4f0, 1.6f0) * sin(2c.phase - 0.9f0)
+        θ = -0.12f0 + 0.14f0 * clamp(1f0 + c.mood, 0.4f0, 1.6f0) * sin(c.phase - 0.5f0)   # once a stride, like the pump (s244)
     elseif a === :run                             # swept back by the wind
         θ = -0.45f0 + 0.08f0 * sin(c.phase)       # once a stride (s92: twice made a running Lumi shiver 10 times a second)
     elseif a === :fly                             # streaming back in the wind of the flight, shaken by each beat
@@ -313,9 +313,10 @@ function bird_upper(c::PoseCtx)
     if a === :walk                        # a strut: the head pumps forward with every step
         # how it feels shows in the walk: low (bored, sad) it shuffles with its head down, happy it bounces
         g = clamp(1f0 + c.mood, 0.4f0, 1.6f0)
-        pitch = 0.06f0 + 0.09f0 * g * sin(2c.phase) + (c.mood < -0.1f0 ? 0.18f0 * (-c.mood) : 0f0)
+        # once a stride (s244: sin 2φ / abs(sin φ) at Lumi's ~14 rad/s walk turned the body back 9 times a second)
+        pitch = 0.06f0 + 0.09f0 * g * sin(c.phase) + (c.mood < -0.1f0 ? 0.18f0 * (-c.mood) : 0f0)
         roll = 0.05f0 * g * sin(c.phase)
-        lift = 0.03f0 * g * abs(sin(c.phase))
+        lift = 0.015f0 * g * (1f0 - cos(c.phase))
     elseif a === :run                     # leaning into it
         pitch = 0.16f0 + 0.06f0 * sin(c.phase)   # once a stride: at GAIT_MAX twice a stride was 10 reversals a second (s92)
     elseif a === :idle

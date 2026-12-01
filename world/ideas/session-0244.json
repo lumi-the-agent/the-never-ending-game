@@ -1,0 +1,22 @@
+{"ideas": [
+{"title": "The cart digs its own grave: wheel slip wakes real grains, and the rut decides where the climb ends",
+ "goal": "the player drives the jar cart into the dune; push too hard and the drive wheel spins, throws a plume and sinks into the hole it digs until the axle grounds; feather the switch and it grips and climbs further. Where the cart stops is the sum of the jars' sag and the sand's grip, so every run ends somewhere different and the player learns to drive soft sand",
+ "toward": "the big goal's ending is literally 'stops one plank short of the top': this makes that stop come from the sand and the jars together, not a curve; it is the dunesand project's promised step on the real cart",
+ "idea": "Tesserae MPM on the GPU (MantleDevice glue, the step dunesand needs anyway) under the drive wheel only: where the contact's slip exceeds Mohr-Coulomb grip, heightfield cells wake into particles that take the rim's tangential velocity; they fly, land and settle back into the heightfield at the repose angle. The wheel's sinkage and rolling resistance are read back from the particle contact forces into the cart's drive, so the motor torque from the jars must beat them. First fix the 45% runout error against the published column-collapse runout law before trusting it",
+ "form": "dunesand + slosh cart plugins; a slow motion path traced film beside the wheel of the plume and the rut, then the same dune with planks where it grips"},
+{"title": "Carve the pinion across or along the grain: the knife splits what it cuts wrong",
+ "goal": "the player carves the cart's pinion in Lumi's wing at the bench; cutting with the grain peels clean curls, against it the wood tears out and a tooth cut across the grain shears off on the dune climb, so carving well is a learnable craft that decides the climb",
+ "toward": "the gear the cart climbs on is one the player made: tooth count and tooth soundness both decide where it stops",
+ "idea": "an SDF oak blank with a fibre direction field; each knife stroke is a cut with force from orthotropic wood (cut force along vs across grain, splitting toughness Mode I along fibres), so a stroke at a bad angle follows the grain and splits a wedge off as a rigid chip; the finished profile is meshed and its tooth roots get a strength from the fibre angle, checked under the drive torque in the existing mesh contact",
+ "form": "a carving bench in Jump in; traced close-up film of curls and a tear-out"},
+{"title": "Lumi rides the cart: a body thrown about by the cart's own forces",
+ "goal": "the player drives the cart with Lumi aboard and Lumi's body really sits on it: it rocks back when the cart lurches, braces its feet on the climb and its wing stays on the switch because it grips it; a hard start nearly throws it off, so driving gently is part of driving",
+ "toward": "the big goal's moment is Lumi at the switch; this makes Lumi physically ride its machine",
+ "idea": "Lumi as an articulated PrintSim body (hips on the bench with friction, feet pressing the footboard, wing joint holding the switch lever) riding the cart's rigid frame; the pose comes from the frame's accelerations and joint motors trying to stay upright, not a lean curve; a spring arm camera ray casts against the Raycore BVH so trunks never fill the frame",
+ "form": "cart plugin + Lumi's body; film from beside the dune of a start, climb and stall"},
+{"title": "Sand that flows through the hourglass neck is the same sand the cart drives on",
+ "goal": "the player scoops dune sand into the hourglass and the timer runs differently for wet, fine or coarse sand, the same grain properties that make the cart sink or grip; testing a handful in the glass before driving tells you where the cart will get stuck",
+ "toward": "grounds the dune's grip in measured grain properties the player can probe",
+ "idea": "grain size and moisture per heightfield cell; Beverloo flow and repose angle from those, and the cart's Bekker sinkage from the same values; the hourglass becomes a sand meter",
+ "form": "hourglass + dunesand plugins; film of two glasses running side by side"}
+]}

@@ -2322,3 +2322,9 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
   supply to a drain lags (82->97 s); 20 passes are enough at 28x28 (0.1 ms).
 - PENDING POSTS (s243): the host reads world/pending/*.json at any moment. A Julia open(path,"w") whose do-block throws
   leaves a 0-byte file that the host moves to pending/failed/ as unparseable. Write pending JSON in one step (Write tool).
+- (s244) Before calling a film job "dead", read jobs/<id>.json status: hourglass -323 sat 'queued' for 30 min behind an interrupted-and-resumed clip (-777), not dead. Worker clips run one at a time; an interrupted job reruns in full first.
+- (s244) Runner shivering: any pose term at 2x the gait phase (abs(sin φ), cos 2φ) gives 10 reversals/s at GAIT_MAX 16 rad/s. Keep run/walk body terms once a stride (species.jl body_pose(:run) fixed; bird.jl s92 the same).
+- (s244) Tesserae/@P2G closures that capture a local REASSIGNED in the loop (wheel xc, vc) get boxed: 6.3 G allocs, 11x slower. Keep mutable state in a Ref (XC[]) captured once. tools/dunesand/wheel2d.jl.
+- (s244) MPM runout checks: measure the front where >= 3 particles share a 2h bin, and give the floor the lab's friction (tan phi), not 0.4: that took the column collapse from 42% to 21% long vs Lube 2005.
+- (s244) Tesserae on Mantle: include tools/dunesand/mantle_glue.jl, then `mantle(grid)`, `mantle(particles)`, `mantle(weights)`; @P2G runs on Mantle.Device() (Vulkan) and matches CPU. Load Adapt/KA through Tesserae (`Tesserae.Adapt`), the dunesand env has no direct Adapt dep. Scalar CPU loops over eachindex(grid) (boundary conditions) must become GPU ops.
+- (s244) A clean film spot for sand things: the beach face at (4.0,-17.4), camera on the +y (land) side looking -y: sea behind, nothing in front. The dry footprint patch (5.09,-15.90) has a bench, crate and boulder in the way. Custom plots in films go in game_clip's `setup(g)` on g.stage.scene; plot names must be unique.
