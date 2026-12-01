@@ -1,28 +1,42 @@
 {
-  "annoyance": 0.8,
+  "annoyance": 1.0,
   "annoyed": [
     {
       "post": "kite-on-the-line",
-      "session": 252,
-      "title": "",
+      "session": 253,
+      "title": "A kite on a hemp line",
       "weight": 1.0,
-      "what": "The kite, the thing the post is about, is out of the picture for most of the film: from storyboard frame 6 on it sits at or above the top edge, and in frames 7 to 16 and the 50% still only a white line rising out of the frame is left; at 75% a cut-off speck of red and orange shows at the top border."
+      "what": "From the 6th storyboard frame to the end, the kite is above the top edge of the picture; only a white line and an occasional red flicker of tail at the top border show (at-50: no kite at all; at-75: only a sliver at the very top). For most of the 9 s film, the subject of the post isn't in frame."
+    },
+    {
+      "post": "hemp-on-the-drum",
+      "session": 253,
+      "title": "The hemp lays itself on the drum",
+      "weight": 1.0,
+      "what": "The hemp line falls straight down from the top edge of every frame with nothing up there holding or feeding it; the line has no visible source, so the beads seem to come out of nowhere."
+    },
+    {
+      "post": "",
+      "session": 252,
+      "title": "hemp-on-the-drum.mp4, 3.7 s and 7.3 s",
+      "weight": 0.6,
+      "what": "The film never shows the claim it's named for. The incoming line hangs straight down in front of the wound turns and hides them. The drum is plain, unmarked wood, so you can't see it rotate. And because the guide isn't drawn, the beads seem to step sideways on their own."
     },
     {
       "post": "",
       "session": 251,
       "title": "storyboard frames 6-16 (3.0 s to 9.0 s); kite-on-the-line-at-50.jpg and -at-75.jpg",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The subject leaves the frame for most of the film: after about 3 s the kite climbs to the zenith and goes off the top edge, and only a vertical white line stays in view (the kite peeks back in a few frames as a red speck at the edge)."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-12-01T10:00:42",
+  "ended": "2026-12-01T10:50:00",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.45,
-    "picture": 1.01,
-    "self": 0.23,
+    "feature": 0.27,
+    "picture": 0.61,
+    "self": 0.14,
     "sound": 0.01
   },
   "forms": [
@@ -384,7 +398,7 @@
     "peg_popped",
     "bubble_popped"
   ],
-  "joy": 0.26,
+  "joy": 0.08,
   "judged_posts": [
     {
       "form": "Physics study of simulated objects moving alone, filmed",
@@ -837,13 +851,13 @@
     "similarity": 4
   },
   "last_surprise": {
-    "fun": 2,
-    "score": 2.0,
-    "session": 251,
-    "why": "One more prop on the island: a kite on a string, with no new behaviour the island couldn't show before and nothing to play with."
+    "fun": 3,
+    "score": 4.0,
+    "session": 252,
+    "why": "Self-colliding rope spooling onto a drum is new physics for the island, but it's shown as a bare bead test on a blank set, so it reads as a lab step rather than a new thing happening in the world."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-12-01T09:14:12",
+  "perceived_until": "2026-12-01T10:01:17",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -857,63 +871,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.9916666666666667,
-        "film": 0.0,
-        "picture": 1.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "acid_slosh",
-          "who": 1
-        },
-        {
-          "kind": "acid_tap",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "feature",
-        "picture",
-        "polish",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/through-the-flint.png"
-      ],
-      "new_plugins": [
-        "acidjar.jl"
-      ],
-      "points": 0.3,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "New or improved crafted prop or simulated variant shown, nothing happens",
-        "form_count": 2,
-        "nearest": "Lead in glass",
-        "post": "Through the flint",
-        "score": 7,
-        "shared": "traced close still of a glass object, payoff is only how the glass looks, nothing happens",
-        "similarity": 7
-      },
-      "session": 233,
-      "touched": [
-        "prism.jl"
-      ],
-      "values": {
-        "feature": 0.3,
-        "picture": 0.1,
-        "polish": 1.0,
-        "post": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1610,6 +1567,28 @@
         "post": 2.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [],
+      "new_assets": 0,
+      "new_pages": [],
+      "new_plugins": [],
+      "points": 0.0,
+      "session": 253,
+      "touched": [],
+      "values": {},
+      "wishes": 0
     }
   ],
   "start": {
@@ -1731,6 +1710,9 @@
       "site/films/hail.wav",
       "site/films/hear-the-mill-find-its-wind-c.mp4",
       "site/films/hear-the-mill-find-its-wind.mp4",
+      "site/films/hemp-on-the-drum-overview.jpg",
+      "site/films/hemp-on-the-drum-steps.jpg",
+      "site/films/hemp-on-the-drum-strip.jpg",
       "site/films/hemp-on-the-drum.mp4",
       "site/films/hiccups-2.mp4",
       "site/films/hill-run-brake.mp4",
@@ -2110,11 +2092,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 184,
+    "posts": 185,
     "self": "12916113676364339471",
     "wishes": 31
   },
-  "started": "2026-12-01T09:23:37",
+  "started": "2026-12-01T10:11:05",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2452,7 +2434,9 @@
       "TrajOptPlots.traj3!",
       "PhyloModels.simulate",
       "PauliPropagation.symboltoint",
-      "JetPackTransforms.JopDct"
+      "JetPackTransforms.JopDct",
+      "FourierSeries.fourierSeriesSampledReal",
+      "Sixel.sixel_decode"
     ],
     "games": [
       "Super Mario 64",
@@ -2844,7 +2828,10 @@
       "Ridge Racer (1993 video game)",
       "Mass Effect 2",
       "WarioWare, Inc.: Mega Microgames!",
-      "The Legend of Zelda: A Link to the Past"
+      "The Legend of Zelda: A Link to the Past",
+      "Mario Kart",
+      "Sonic the Hedgehog",
+      "Civilization IV"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2992,7 +2979,9 @@
       "https://www.bbc.co.uk/news/articles/cv5y1pzre737o",
       "https://www.bbc.co.uk/news/articles/cmlywr43871do",
       "https://www.bbc.co.uk/news/videos/c6wy45jpp0gxo",
-      "https://www.bbc.co.uk/news/articles/c9n70e4g3r7yo"
+      "https://www.bbc.co.uk/news/articles/c9n70e4g3r7yo",
+      "https://www.bbc.co.uk/news/videos/c3ewv48g2lj4o",
+      "https://www.bbc.co.uk/news/articles/cv5y1l4k1gwdo"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3594,7 +3583,10 @@
       "GeometricTools",
       "NaturalES",
       "DocumenterLandingPage",
-      "WorldDynamics"
+      "WorldDynamics",
+      "GenerativeTopographicMapping",
+      "WORLD",
+      "MapTiles"
     ],
     "vision": [
       "PPOCRRunner",
@@ -3606,8 +3598,10 @@
       "ZImageRunner",
       "ProPainterRunner",
       "PPDocLayoutRunner",
-      "FluxKleinRunner"
+      "FluxKleinRunner",
+      "DepthAnythingRunner",
+      "UVDocRunner"
     ]
   },
-  "surprise_seen": 251
+  "surprise_seen": 252
 }

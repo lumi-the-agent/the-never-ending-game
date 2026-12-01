@@ -1,0 +1,23 @@
+{
+ "id": "20261201-102607-834-clip",
+ "kind": "clip",
+ "status": "queued",
+ "created": "2026-12-01T10:26:07.834",
+ "params": {
+  "script": "movies/gears.jl",
+  "call": "gears_film",
+  "path": "site/films/gears-stall.mp4",
+  "kwargs": {
+   "run": "/sim/Programmieren/SimGame/world/physics/data/geargen_s252armijo_N15.jls",
+   "line": true,
+   "eye": [
+    0.02,
+    -0.2,
+    0.19
+   ],
+   "keep_radius": 1.2,
+   "samples": 16,
+   "seconds": 10.5
+  }
+ }
+}

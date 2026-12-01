@@ -25,7 +25,7 @@ end
 
 function gear_generator(; N1 = 10, N2 = 30, m = 0.006, w = 0.015, T0 = 10.0, U = 3.0, r_drum = 0.035,
                         k = 0.02, R = 0.5, Vb = 2.0, seconds = 0.6, dt = 2e-4, backlash = 3e-4, mu = 0.4,
-                        dev = Mantle.Device(), every = 0.005, w2 = 1.3w, guard = true)
+                        dev = Mantle.Device(), every = 0.005, w2 = 1.3w, guard = true, newton = 16)
     b = ModelBuilder(; gravity = Vec3f(0))
     a = m * (N1 + N2) / 2 + backlash
     c1 = Vec3(0.0, 0, 0); c2 = Vec3(a, 0, 0)
@@ -34,7 +34,7 @@ function gear_generator(; N1 = 10, N2 = 30, m = 0.006, w = 0.015, T0 = 10.0, U =
                    static = mu, kinetic = 0.8mu)
     add_joint!(b, p1; position = c1, axis = Vec3(0.0, 0, 1), kind = :hinge)
     add_joint!(b, p2; position = c2, axis = Vec3(0.0, 0, 1), kind = :hinge)
-    solver = BodySolver(dev, b); state = AffineState(dev, b)
+    solver = BodySolver(dev, b; newton); state = AffineState(dev, b)
     PS.prime!(solver, state)
     ang(A) = atan(A[2, 1], A[1, 1])
     unwrap(prev, x) = prev + rem2pi(x - prev, RoundNearest)

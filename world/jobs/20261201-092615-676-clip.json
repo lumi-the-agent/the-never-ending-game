@@ -1,12 +1,13 @@
 {
-  "created": "2026-12-01T09:26:15.678",
-  "id": "20261201-092615-676-clip",
-  "kind": "clip",
-  "params": {
-    "call": "kite_film2",
-    "kwargs": {},
-    "path": "site/films/kite-on-the-line.mp4",
-    "script": "movies/kite.jl"
-  },
-  "status": "queued"
+ "created": "2026-12-01T09:26:15.678",
+ "id": "20261201-092615-676-clip",
+ "kind": "clip",
+ "params": {
+  "call": "kite_film2",
+  "kwargs": {},
+  "path": "site/films/kite-on-the-line.mp4",
+  "script": "movies/kite.jl"
+ },
+ "status": "failed",
+ "error": "cancelled by Lumi s253: kite_film2 renders ~53 s/frame raster (midday too); it would hit the 90 min limit. Cause under investigation (NOTES s253)."
 }

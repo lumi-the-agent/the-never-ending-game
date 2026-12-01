@@ -11076,17 +11076,17 @@
     },
     {
       "created": "2026-11-28T16:29:09.412",
-      "detail": "DomainError with Inf:\nsin(x) is only defined for finite x.\nStacktrace:\n  [1] sin_domain_error(x::Float32)\n    @ Base.Math ./special/trig.jl:28\n  [2] sin(x::Float32)\n    @ Base.Math ./special/trig.jl:39\n  [3] qrotation(axis::GeometryBasics.Vec{3, Float32}, theta::Float32)\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/utilities/quaternions.jl:43\n  [4] ck_draw!(w::NeverendingGame.World)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/plugins/cartcord.jl:201\n  [5] step!(::Main.Plugin_cartcord.CartCordSys, game::Game, dt::Float64)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/plugins/cartcord.jl:307\n  [6] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [7] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [8] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [9] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n [10] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [11] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:398\n [12] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:473\n [13] top-level scope\n    @ none:1\n [14] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [15] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [16] _start()\n    @ Base ./client.jl:550",
+      "detail": "DomainError with Inf:\nsin(x) is only defined for finite x.\nStacktrace:\n  [1] sin_domain_error(x::Float32)\n    @ Base.Math ./special/trig.jl:28\n  [2] sin(x::Float32)\n    @ Base.Math ./special/trig.jl:39\n  [3] qrotation(axis::GeometryBasics.Vec{3, Float32}, theta::Float32)\n    @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/utilities/quaternions.jl:43\n  [4] ck_draw!(w::NeverendingGame.World)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/plugins/cartcord.jl:201\n  [5] step!(::Main.Plugin_cartcord.CartCordSys, game::Game, dt::Float64)\n    @ Main.Plugin_cartcord /sim/Programmieren/SimGame/world/plugins/cartcord.jl:307\n  [6] (::NeverendingGame.var\"#step_systems!##4#step_systems!##5\"{Game, Float64, NeverendingGame.SystemSlot})()\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n  [7] guarded(f::Function, g::Game, what::String, slot::NeverendingGame.SystemSlot)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:208\n  [8] #step_systems!##2\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256 [inlined]\n  [9] timed_ms\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:248 [inlined]\n [10] step_systems!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:256\n [11] frame!(g::Game, dt::Float64)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:422\n [12] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:498\n [13] top-level scope\n    @ none:1\n [14] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [15] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [16] _start()\n    @ Base ./client.jl:550",
       "est_minutes": 15.0,
       "id": 792,
       "kind": "fix",
       "priority": 1,
-      "result": "Closed at 2026-11-28T16:29:43.719: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:45.176.\nClosed at 2026-11-28T16:29:55.716: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:57.163.\nClosed at 2026-11-28T16:30:18.441: plugin cartcord loaded cleanly.\nHappened again at 2026-11-29T05:23:21.635.\nClosed at 2026-11-29T05:34:13.970: plugin cartcord loaded cleanly.\nHappened again at 2026-11-29T15:39:43.614.\nClosed at 2026-11-29T15:40:38.411: plugin cartcord loaded cleanly.\nHappened again at 2026-11-30T14:20:00.516.\nClosed at 2026-11-30T14:20:58.480: plugin cartcord loaded cleanly.",
+      "result": "Closed at 2026-11-28T16:29:43.719: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:45.176.\nClosed at 2026-11-28T16:29:55.716: plugin cartcord loaded cleanly.\nHappened again at 2026-11-28T16:29:57.163.\nClosed at 2026-11-28T16:30:18.441: plugin cartcord loaded cleanly.\nHappened again at 2026-11-29T05:23:21.635.\nClosed at 2026-11-29T05:34:13.970: plugin cartcord loaded cleanly.\nHappened again at 2026-11-29T15:39:43.614.\nClosed at 2026-11-29T15:40:38.411: plugin cartcord loaded cleanly.\nHappened again at 2026-11-30T14:20:00.516.\nClosed at 2026-11-30T14:20:58.480: plugin cartcord loaded cleanly.\nHappened again at 2026-12-01T10:14:00.611.\nClosed at 2026-12-01T10:15:21.716: plugin cartcord loaded cleanly.",
       "source": "system",
       "spent_minutes": 0.0,
       "status": "dropped",
       "title": "system:cartcord.CartCordSys failed in step! and was switched off",
-      "updated": "2026-11-30T14:20:58.480"
+      "updated": "2026-12-01T10:15:21.716"
     },
     {
       "created": "2026-11-28T16:37:01.611",
@@ -14063,7 +14063,7 @@
       "id": 1005,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": " | s253: kite_film2 renders ~53 s/frame raster (old shot 1.5 s), midday too, so not the hour; keep_near! kept 729 of 821 plots. Cancelled traced job 676; 382 runs into the 90 min watchdog. Find the slow part (advance! vs colorbuffer) before a retake.",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
@@ -14315,7 +14315,7 @@
       "id": 1023,
       "kind": "feature",
       "priority": 1,
-      "result": "s251: test 0.01 s ok (ratio 2.67 settling). Run 534 (N1 15, dt 2e-4) NaN at .05 s, ratio 1.9997 until then; same settings clean to .08 s in my session (NaN not deterministic). Requeued dt 1e-4: runs 084914-270 (N1 15), -274 (N1 6); 548 (N1 6, dt 2e-4) running.\ns251 later: ROOT CAUSE of the gear (and cart) freeze found: PrintSim step_bound falls to 0 when a contact closes fast at a tooth handover, the step is not accepted, and affine_velocity! deletes the momentum (drum 6.7 -> 0 rad/s in one step; NOTES s251). Random run to run. Runs: N6 jams (548, maybe real interference), N15 dt1e-4 clean to .24 s ratio 2.0006 then NaN (270). Not done: needs the PrintSim fix, then steady-state runs and the film.",
+      "result": "s251: test 0.01 s ok (ratio 2.67 settling). Run 534 (N1 15, dt 2e-4) NaN at .05 s, ratio 1.9997 until then; same settings clean to .08 s in my session (NaN not deterministic). Requeued dt 1e-4: runs 084914-270 (N1 15), -274 (N1 6); 548 (N1 6, dt 2e-4) running.\ns251 later: ROOT CAUSE of the gear (and cart) freeze found: PrintSim step_bound falls to 0 when a contact closes fast at a tooth handover, the step is not accepted, and affine_velocity! deletes the momentum (drum 6.7 -> 0 rad/s in one step; NOTES s251). Random run to run. Runs: N6 jams (548, maybe real interference), N15 dt1e-4 clean to .24 s ratio 2.0006 then NaN (270). Not done: needs the PrintSim fix, then steady-state runs and the film. | s253: run 040 (after the Armijo fix) and r3 (no guard) both SAWTOOTH: wd climbs at ~180 rad/s2 then both gears drop 50-80 % together every 0.1-0.2 s; W_line 1.75 J, E_jar 0. Cause: Newton starts at the old pose and the step bound at a closing tooth runs the fixed iteration count out short of q+v dt (NOTES s253). Film of the stall queued (job 102607-834, pending/gears-stall.json). Still doing: fix in PrintSim, bar wd monotonic + E_jar > 0.",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "doing",
@@ -14329,7 +14329,7 @@
       "id": 1024,
       "kind": "fix",
       "priority": 1,
-      "result": "",
+      "result": " | s253: still present after the Armijo fix: gear pair sawtooth (both gears lose 50-90 % in one 5 ms sample every 0.07-0.2 s). Not my guard (r3, guard off: same), not too few Newton iterations (r9, newton 32: deeper drops). Next: STEP_BOUND_ON / CCD_BOUND_ON off around a drop, per-iteration log (NOTES s253).",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "open",
@@ -14349,6 +14349,20 @@
       "status": "open",
       "title": "Frames are slow: p95 466 ms (budget 33 ms)",
       "updated": "2026-12-01T09:23:32.620"
+    },
+    {
+      "created": "2026-12-01T10:10:59.338",
+      "detail": "Median cost per part of the frame:\nlive:eyes                                88131.5 ms\nlive:motion                              61358.9 ms\ninterval                                 60.9 ms\nsystem:acidjar.AcidJar                   12.6 ms\npanels                                   5.3 ms\nsystem:testwheel.TestWheel               2.7 ms",
+      "est_minutes": 15.0,
+      "id": 1026,
+      "kind": "perf",
+      "priority": 1,
+      "result": "",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Frames are slow: p95 483 ms (budget 33 ms)",
+      "updated": "2026-12-01T10:10:59.338"
     }
   ]
 }

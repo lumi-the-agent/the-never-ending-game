@@ -2495,3 +2495,56 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
 - s252 newton 64 (gear_probe steps 1350, 635 s): the drop moves (now at steps 767-768, two steps in a row), so it is
   not plain under-iteration. Next: at the drop step dump per-Newton-iteration bound/accepted/energy (e1,e2,e3) for
   the island; look for a line search accepting a tiny alpha in the LAST iterations (bound reported is only the last).
+
+## s253 (free part)
+- Guard runs s251guard (BEFORE the Armijo fix, dt 1e-4, 0.8 s): no NaN, ratio N15 2.0001 / N10 2.9991, but E_jar 0 both.
+  E_jar 0 is expected only if spin was lost: jar threshold k w1 > Vb -> w1 > 100 rad/s. N15: line put in 1.76 J, drum ends
+  12.6 rad/s = ~0.11 J kinetic (I_drum ~1.4e-3 kg m2, my estimate: oak N30 m6 w19.5 mm) -> ~94 % of the work vanished.
+  Lossless, 0.35 N m on that drum reaches the 86 rad/s cap in ~0.3-0.4 s, so charging would start inside 0.8 s.
+  => TEST for the Armijo fix: run 094147-040 (same setup after the fix) must show E_jar > 0 and KE ~ W_line - E_jar - friction.
+- Kite preview 092615-382 (raster!) has been 'running' since 09:38 (heartbeat alive at 10:11): >30 min for a raster
+  preview is wrong; the traced 676 is still queued behind it. Find what in kite_film2 is slow (kite sim per frame?).
+- Kite preview 382 MEASURED: beats (one per frame) ~53 s apart at 10:12 -> 216 frames would take ~3 h. Old kite_film
+  raster (083917) took 5.4 min total (~1.5 s/frame). The watchdog's 90 min limit kills 382 at ~11:08; the traced 676
+  (same shot) will hit the same wall. There is NO cancel for a running job (only the watchdog / .stopped file).
+  Differences kite_film2 vs kite_film: hour 18.2 (dusk plugins: fireflysync, nightglow, lamplight, stars, ...; the old
+  take was midday), size 540x960, Lumi moved + me.goal = NG.Goal() every frame, eye riding the kite. plugins/kite.jl is
+  cheap (10 substeps behind a function barrier), not it. BISECT in my own session: time advance!/shot per frame at
+  hour 13 vs 18.2, with and without the Lumi lines, BEFORE 676 runs (edit its queued json: hour/kwargs).
+- GEAR RUN 040 (s252armijo N15, dt 1e-4, guarded) READ: NO better. W_line 1.75 J, end wd 0.63 rad/s, E_jar 0, 161 retries.
+  wd is a SAWTOOTH: spins up at ~180 rad/s2 to 14-18 rad/s, then in ONE sample both gears drop 50-80 % TOGETHER (ratio
+  kept) every 0.1-0.2 s. Not a tooth impact (that would trade speed between gears): momentum deleted.
+  SUSPECT my guard safe_step! (geargen.jl:17): it reads solver.accepted after step!, but `accepted` is zeroed and set in
+  EVERY Newton iteration's island_line_search! (affine.jl step! ~790): it reports only the LAST iteration, which can fail
+  near convergence (Float32) -> I roll back good steps; at depth 4 I keep an unaccepted step (= deletion). The s252 unguarded
+  probe was smooth except one drop. Test: run r3 in s253 (guard=false, 0.3 s). Fix idea: PrintSim keeps an 'any iteration
+  accepted' flag, or the guard checks energy/velocity instead.
+- Kite bisect s253 (my session): midday ALSO slow (12 raster frames > 3 min, then segfault on interrupt): not the hour.
+  keep_near! kept 729 plots / dropped 92 at radius 30 around (12,-15): almost the whole island stays. Old kite_film: check
+  its keep radius. Next: time advance! vs colorbuffer per frame.
+- Cancelled 676 (traced kite take): would hit the 90 min wall. Queued 20261201-102607-834 gears-stall film (run 040
+  poses, line=true, 10.5 s) -> pending/gears-stall.json.
+- r3 MEASURED (guard=false, N15 dt 1e-4, 0.3 s): SAME sawtooth (wd 16.9 -> 9.8 at .12-.14, 12.9 -> 4.4 at .16-.18, 11.3 -> 3.8,
+  7.5 -> 3.0). The guard is NOT the cause (cleared). The deletion is inside PrintSim step!. Next: around t .12-.14 log
+  per Newton iteration: step_bound, accepted, island_energy (base vs trial), and |q - anchor|/dt per body. If the line
+  search keeps the base pose in iteration 1 (base = predicted? or = old pose?), check what affine_predict! puts in state.q:
+  if q starts at the OLD pose, a failed line search = v 0 (deleted). Then fall back to the predicted pose, not the old one.
+- MECHANISM (s253, read affine.jl:197 + body_islands.jl:201): affine_predict! starts Newton at the OLD pose (state.q = p,
+  only `inertia` holds q + v dt). velocity = (q_final - anchor)/dt. Each of s.newton iterations moves at most step_bound
+  (CCD/contact bound, halved by the line search). At a closing tooth contact the bound shrinks, the fixed Newton count
+  runs out short of the inertial target, and the shortfall IS the lost speed: partial drops (50-80 %) = the sawtooth.
+  Fixes to try (PrintSim, minimal): (a) keep iterating Newton while the island moved < x % of |inertia - q| and the
+  energy still falls (cap 4x newton); (b) start at the CCD-clamped predicted pose instead of the old one. Measure with
+  gear_generator N15 dt 1e-4 0.3 s: wd must stay monotonic under constant torque.
+- r9 MEASURED (newton 32 instead of 16, guard off, N15 dt 1e-4, 0.15 s): STILL sawtooth, even deeper (12.5 -> 1.45 rad/s
+  at .07-.08, 12.0 -> 2.25 at .15). Fix (a) 'more Newton iterations' is RULED OUT; the 'runs out of iterations' story is
+  wrong or incomplete. Next: log per Newton iteration in the ONE step of a drop (step_bound per island, accepted, e1/e2,
+  |q - anchor|): is the bound clamped to ~0 by body_step_bound!/body_ccd_bound! (CCD_BOUND_ON / STEP_BOUND_ON toggles
+  exist: try each off for that window), or does the pose reach the target and something after (contact forces, joints)
+  takes the speed? geargen.jl now has a `newton` kwarg.
+- r12 MEASURED (0.1 s, guard off): STEP_BOUND_ON=false -> small dip .06-.07 (10.9 -> 9.6) then 12.8 -> 0.44 at .10;
+  CCD_BOUND_ON=false -> 12.5 -> 0.59 at .08 (same as baseline). Neither bound ALONE is it. Remaining suspects: both bounds
+  together, the line search's finalize (bound 0 when nothing accepted -> island keeps base), or something after the pose
+  (affine_velocity! is just (q - anchor)/dt). An elastic tooth impact cannot be it: drum (big I) hitting the pinion would
+  SPEED UP the pinion, here both lose together. Next: both off at once; then dump accepted/step_bound per Newton iteration
+  in the single step of the drop (save state just before, replay one step with logging).

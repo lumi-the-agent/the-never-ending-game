@@ -14,7 +14,7 @@ The moment people share: Dawn after a gusty evening of flying: the switch closes
   - [x] A real hemp line between kite and drum: its pull flies the kite and turns the motor (s248)
   - [x] Jack the cart and tie the line round its own wheel hub: PrintSim cart on a jack pad, spins + charges (s249)
   - [ ] Will it walk off the jack? 12 s run, then a film of the cart and the kite together
-  - [ ] Motor reaction on the frame (PrintSim frame-torque bug), gears by contact (#1009; s252 momentum loss FIXED in PrintSim)
+  - [ ] Motor reaction on the frame (PrintSim frame-torque bug), gears by contact (#1009)
   - [ ] Fast enough to fly live
   - [ ] Film the kite big with Lumi at the reel (s252: the swings are real eights; kite_film2 shoots from downwind looking back)
   - [ ] The hemp winds onto the drum by contact (CPU proto s250, physics/drumwind.jl); kite on its end, net Wh per pumping cycle
@@ -23,5 +23,5 @@ The moment people share: Dawn after a gusty evening of flying: the switch closes
 - [ ] The dune yields under the wheels and keeps the ruts
 - [ ] Friends ride (their mass counts) and push when it stalls
 - [ ] Each part built by hand: clay-pot cells, wound stator, Plante plates, carved pinion
-  - [ ] The carved gear pair as the kite drum's generator, by contact (s251 physics/geargen.jl): N15 meshes 2:1 but loses spin at handovers, N6 jams (s252); fix the handover in PrintSim
+  - [ ] Carved pair as the drum's generator (geargen.jl): meshes 2:1, but PrintSim's Newton falls short at tooth contacts and deletes spin (s253); fix, then E_jar > 0
   - [ ] The same carved pair at dawn: drives the cart up the dune

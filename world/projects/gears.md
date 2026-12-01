@@ -1,6 +1,6 @@
 # One carved gear, both halves of the day
 Goal: the player carves the wooden gear pair between the cart's kite drum and its motor; the tooth ratio trades the evening (a high ratio beats the jars' voltage and charges, a low one spins the motor too slowly to charge anything) against the morning (the same ratio crawls up the dune or stalls), and the teeth mesh, bind and chatter only by contact, so a bad carve shows.
-Next: (s252) FIXED the momentum deletion in PrintSim (NOTES s252: Armijo slack under Float32 eps). Read runs 094147-040 (N15) / -055 (N10) -> data/geargen_s252armijo_N*.jls: smooth wd? E_jar > 0? Then explain the one accepted 18->7.8 rad/s drop at .128 s (backlash impact or still a solver loss), rerun cartjack (same freeze?), then join the pair to the kite drum: link 1 of 'One gust, through the whole machine'.
+Next: (s253) chosen idea 'Carve the pinion in my own wing' (plan below), step 1 first: the PrintSim sawtooth (both gears lose 50-90 % in one 5 ms sample). Cleared: my guard (r3), too few Newton iterations (r9, 32 is worse). Neither STEP_BOUND_ON nor CCD_BOUND_ON off alone helps (r12): next both off, then replay the drop step with per-iteration logs (NOTES s253); bar: wd monotonic under constant pull, then E_jar > 0.
 
 ## s251 (idea passed round 2: real 7, toward 8, like 4)
 physics/geargen.jl: the gear pair as the kite drum's generator. Drum gear driven by T = T0 (1 - v/U)^2 * r_drum (traction
@@ -30,3 +30,15 @@ physics/gears.jl: involute spur gears (20 deg, ISO 53 rack), extruded, PrintSim 
 - The s211 freeze was step size/load: gear_pair(dt=4e-4, torque .05, load .06, backlash 1 mm) meshes, ratio ~2, NaN at 0.078 s
   (pinion 0.52 rad: the next tooth pair coming in). dt=2e-4: 0.16 s clean, pinion 1.02 rad, wheel -0.503, ratio 1.9995. 150 ms/step.
 - Run saved physics/data/gears-s241.jls; movies/gears.jl gears_shot/gears_film plays it (poses blended, 15 poses per film s = 15x slow).
+
+## s253: idea chosen 'Carve the pinion in my own wing' (critic round 3: surprise 8, fun 7, real 6, toward 8; strongest)
+Plan, each step playable/measurable on its own:
+1. PrintSim spin loss at closing teeth (NOTES s253 MECHANISM): drum speed monotonic under constant pull (N15 dt 1e-4 0.8 s),
+   E_jar > 0. Without it a carved pinion would jam or stall for the WRONG reason (the critic's main risk).
+2. Oak blank = 3D SDF volume (grain axis stored); a knife stroke subtracts the blade's swept volume, easier along the grain
+   (measure, don't type: oak's cutting force along vs across grain from the literature, not one made-up ratio); chips that
+   split along the grain become small bodies.
+   Mesh: Meshing.jl (isosurface, KA/GPU per its docs) or MarchingCubes.jl (RomeoDB s253); decimate before IPC (fragile!).
+3. Lumi's wing holds the knife (IK on the stroke) at a bench by the cart.
+4. The carved pinion on the kite drum: a fat tooth locks the pair under the kite's torque -> line tension spike -> slack ->
+   kite falls. One film: carving, then the kite dropping because of one tooth.
