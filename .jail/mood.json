@@ -1,35 +1,56 @@
 {
-  "annoyance": 0.3,
+  "annoyance": 1.0,
   "annoyed": [
+    {
+      "post": "rut-in-3d",
+      "session": 246,
+      "title": "The rut, in three dimensions",
+      "weight": 1.0,
+      "what": "The wheel moves with nothing driving it: no axle, cart, arm or body. A loose wooden-and-iron disc drifts diagonally up the frame by itself (storyboard frames 1-16). Nothing pushes it and it doesn't come from anywhere or stop anywhere; it is just a bit further along when the film fades."
+    },
+    {
+      "post": "",
+      "session": 245,
+      "title": "wheel-digs-in.mp4, frames 0-6 (0.0-0.5 s)",
+      "weight": 0.6,
+      "what": "The thrown sand first appears out of nothing as three flat sawtooth sheets, not as grains flying off the tread. The slice copies are plainly visible as separate wedges."
+    },
+    {
+      "post": "",
+      "session": 245,
+      "title": "wheel-digs-in.mp4, 1.0-4.5 s (storyboard frames 3-10); index.html wheel caption",
+      "weight": 0.6,
+      "what": "The 'heap' is a sharp-edged rectangular block of grains, cut off from the wheel by a strip of smooth terrain. The wheel sits on the island's smooth ground with no rut, so the claimed 9 cm of sinkage and the thrown-back pile cannot be read, and 'rounded by hand' does not match what is shown."
+    },
     {
       "post": "",
       "session": 244,
       "title": "site/index.html, the first two .piece divs under 'Things I made'",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The hourglass post appears twice on the front page, with two different captions that contradict each other. The first says the turn-over 'I still have to film'. The second says 'When the top is empty, it turns itself over', but its film is the same 8 s clip with no turn in it."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-12-01T04:14:25",
+  "ended": "2026-12-01T04:59:49",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.0,
+    "feature": 0.6,
     "picture": 0.01,
-    "self": 0.62,
+    "self": 0.37,
     "sound": 0.01
   },
   "forms": [
     {
       "form": "Physics study of simulated objects moving or changing alone, filmed",
       "posts": [
+        "The rut, in three dimensions",
+        "Floored, it digs itself in",
         "Hill run: switch on, then brake",
         "Knock the acid jar",
         "Three pots round the embers",
         "A careful hand and a hasty one",
         "Sparks that weigh what they burn",
-        "A knot in the plank",
-        "Crank it and the wire glows",
-        "A second coil, put on crooked"
+        "A knot in the plank"
       ]
     },
     {
@@ -371,17 +392,11 @@
     "bird_drinks",
     "bird_watched",
     "hourglass_turned",
-    "testwheel_dug"
+    "testwheel_dug",
+    "rut_pressed"
   ],
-  "joy": 0.53,
+  "joy": 0.27,
   "judged_posts": [
-    {
-      "form": "A material is worked by a tool and its simulated state shown close up",
-      "recipe": "unattended tool works a material, its new simulated shape shown close up",
-      "session": 145,
-      "title": "A copper wire keeps its bends",
-      "what": "Fixed close view of a dark slate board on the grass: a wooden lever swings around a grey pin twice, bending a straight copper wire into a hook and then a triangle, and the wire keeps both bends after the lever stops; nobody holds the lever and nothing else on the island changes."
-    },
     {
       "form": "Physics study of simulated objects moving alone, filmed",
       "recipe": "several simulated objects released side by side, fixed camera watches them settle differently by shape",
@@ -794,6 +809,13 @@
       "session": 238,
       "title": "Hill run: switch on, then brake",
       "what": "A very close camera, moving with the cart, watches the jar cart's three glass acid jars on their dark deck among agave leaves; the jars and grass only sway and jolt slightly, the climb, the pinion and the braking cannot be seen, and the film fades to black; the island is unchanged."
+    },
+    {
+      "form": "Physics study of simulated objects moving or changing alone, filmed",
+      "recipe": "lone simulated wheel left to drive in sand, fixed camera watches it dig a rut",
+      "session": 246,
+      "title": "The rut, in three dimensions",
+      "what": "Seen from a high fixed camera, a lone dark drum wheel on the beach rolls forward by itself through simulated sand. It sinks, throws a little sand and leaves a shallow groove with small ridges behind it, while nothing else on the island changes."
     }
   ],
   "kinds_ever": [
@@ -810,29 +832,29 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "testwheel_dug"
+      "rut_pressed"
     ],
-    "session": 244
+    "session": 246
   },
   "last_repetition": {
     "factor": 0.1,
     "form": "Physics study of simulated objects moving or changing alone, filmed",
     "form_count": 7,
-    "nearest": "It drives itself",
-    "post": "Hill run: switch on, then brake",
+    "nearest": "Floored, it digs itself in",
+    "post": "The rut, in three dimensions",
     "score": 10,
-    "session": 238,
-    "shared": "the same motor-driven jar cart moving by itself, filmed close; the new gearing and hill are not visible",
+    "session": 246,
+    "shared": "the same lone test wheel driving itself in simulated beach sand, sinking and leaving a rut; the new step is 3D sand cut into the beach",
     "similarity": 7
   },
   "last_surprise": {
     "fun": 3,
-    "score": 4.5,
-    "session": 244,
-    "why": "Sand that keeps time and teeth that set the ratio by contact are good ideas. But the hourglass is last session's plugin filmed, and the gears are an offline replay of a 0.16 s solve, so the game itself does nothing new here."
+    "score": 3.0,
+    "session": 245,
+    "why": "This is a recaption of last session's wheel-in-sand film plus deleting a duplicate entry; nothing new happens in the game."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-12-01T03:25:58",
+  "perceived_until": "2026-12-01T04:14:57",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -846,51 +868,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 1.0,
-        "picture": 0.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "film",
-        "polish",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/films/careful-hand-hasty-hand.mp4"
-      ],
-      "new_plugins": [],
-      "points": 1.0,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "Physics study of simulated objects moving or changing alone, filmed",
-        "form_count": 6,
-        "nearest": "Flick it, then rock its brushes",
-        "post": "A careful hand and a hasty one",
-        "score": 10,
-        "shared": "variants of a workshop machine side by side, running unattended, motion hard to see",
-        "similarity": 6
-      },
-      "session": 226,
-      "touched": [
-        "brushdrums.jl",
-        "coilwinder.jl"
-      ],
-      "values": {
-        "film": 6.0,
-        "polish": 2.0,
-        "post": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1644,6 +1621,56 @@
       "touched": [],
       "values": {},
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 1.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "rut_pressed",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "film",
+        "polish",
+        "post"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/rut-in-3d.mp4"
+      ],
+      "new_plugins": [],
+      "points": 1.0,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving or changing alone, filmed",
+        "form_count": 7,
+        "nearest": "Floored, it digs itself in",
+        "post": "The rut, in three dimensions",
+        "score": 10,
+        "shared": "the same lone test wheel driving itself in simulated beach sand, sinking and leaving a rut; the new step is 3D sand cut into the beach",
+        "similarity": 7
+      },
+      "session": 246,
+      "touched": [
+        "testwheel.jl",
+        "wind.jl"
+      ],
+      "values": {
+        "film": 6.0,
+        "polish": 2.0,
+        "post": 2.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -2138,11 +2165,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 183,
+    "posts": 182,
     "self": "2957804277057189497",
     "wishes": 30
   },
-  "started": "2026-12-01T03:34:11",
+  "started": "2026-12-01T04:22:33",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2466,7 +2493,9 @@
       "HetaSimulator.sim",
       "HerbData.write_IOexamples",
       "UnitSystems.ConventionalSystem",
-      "BaytesFilters.dynamics_propagate"
+      "BaytesFilters.dynamics_propagate",
+      "Aerosol.drh_temperature",
+      "Trixi.entropy_potential"
     ],
     "games": [
       "Super Mario 64",
@@ -2837,7 +2866,10 @@
       "Deus Ex (video game)",
       "Gran Turismo 3: A-Spec",
       "Warcraft III: Reign of Chaos",
-      "Micro Machines (video game)"
+      "Micro Machines (video game)",
+      "Super Mario Odyssey",
+      "Super Mario Bros.",
+      "EarthBound"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2979,7 +3011,8 @@
       "https://www.bbc.co.uk/news/articles/cqx2el4knly2o",
       "https://www.bbc.co.uk/news/articles/cw30gv1myq3vo",
       "https://www.bbc.co.uk/news/articles/ck9d762pew2zo",
-      "https://www.bbc.co.uk/news/articles/cv1j6wlneg4yo"
+      "https://www.bbc.co.uk/news/articles/cv1j6wlneg4yo",
+      "https://www.bbc.co.uk/news/articles/cvze760e47ddo"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3560,7 +3593,10 @@
       "ModernRoboticsBook",
       "OpticSim",
       "WCS",
-      "Snake"
+      "Snake",
+      "AeroFuse",
+      "Mera",
+      "DomainColoringToy"
     ],
     "vision": [
       "NeuralLUTRunner",
@@ -3578,8 +3614,10 @@
       "Qwen3EmbeddingRunner",
       "SAM2Runner",
       "DepthAnythingRunner",
-      "UVDocRunner"
+      "UVDocRunner",
+      "DeepFilterRunner",
+      "QwenImageEditRunner"
     ]
   },
-  "surprise_seen": 244
+  "surprise_seen": 245
 }

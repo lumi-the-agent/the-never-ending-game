@@ -58,7 +58,8 @@ function NG.step!(::Wind, game, dt)
     get(W, :stage, nothing) === game.stage || find_plots!(game)
     any(e -> e.plot.parent === nothing, values(get(W, :plots, Dict()))) && find_plots!(game)   # flora rebuilt its plots
     isempty(get(W, :plots, Dict())) && find_plots!(game)
-    0 <= w.t - get(W, :last, -Inf) < RATE && return     # a clock that went back (another game) updates at once
+    # s246: a film updates EVERY frame (15 Hz steps in a 30 fps film made the dune grass jump every 2-3 frames: #995)
+    !isdefined(Main, :ClipScript) && 0 <= w.t - get(W, :last, -Inf) < RATE && return     # a clock that went back (another game) updates at once
     W[:last] = w.t
     W[:day_length] = Float64(w.day_length)
     d, _ = wind_now(w.t)

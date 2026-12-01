@@ -2336,3 +2336,13 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
 - A cylinder wheel whose oak disc is shorter than the iron tyre shows a BLACK cap on one face: the disc must reach both faces.
 - 12 rad/s plume is in the first 0.25 s of sim = first 1.25 s at 5x slow: film from BEHIND-above to see it fly.
 - Flicker check without the host tool: ffmpeg signalstats YDIF per frame (median ~0.2, a jump is >5).
+
+## Filming a sim surface below the island's ground (s246, movies/wheelsand3d.jl)
+- The terrain is ONE coarse mesh (220^2 over 2.2 radius: ~0.48 m cells). To show a rut BELOW ground: sink the terrain plot's
+  vertices inside the strip (tp[1][] = new Mesh), lay your own 1 cm grid patch on top with an apron of >= one terrain cell,
+  lift it 1 cm (else the coarse triangles poke through), and sink the apron's outer rim 2 cm under the beach so the edge is
+  the terrain's own irregular line, not a rectangle.
+- Terrain vertex colours read in a game_clip setup came back GREEN on the sand cove: use meadow.jl's SAND (0.86,.75,.56 look).
+- Serialize sim snapshots as plain Float32 tuples: Tensorial Vecs can't be read in the game env (KeyError Tensorial).
+- MPM contact penalty k scales with particle mass: a 2D k (per metre depth) is ~100x too stiff for 3D particles.
+- Site posts need <div class="piece" id="name">: the host's PIECE regex skips pieces without an id (s246: a pending piece went up without one and the session counted as unposted). Write the id into every pending piece.

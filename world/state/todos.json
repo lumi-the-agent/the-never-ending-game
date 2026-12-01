@@ -13971,6 +13971,20 @@
       "status": "open",
       "title": "Sand pendulum: dotted heaps, bare posts and line strings; film its figure",
       "updated": "2026-12-01T03:25:37.179"
+    },
+    {
+      "created": "2026-12-01T04:55:02.310",
+      "detail": "LoadError: ParseError:\n# Error @ /sim/Programmieren/SimGame/world/plugins/testwheel.jl:56:8\n        Makie.rotate!(p, Vec3f(0, 1, 0), 12f0 * fr.t); Makie.translate!(p, c)\n    end    tw_rut!(game, TW[:x0] + fr.xc[1], fr.xc[2] - 0.25f0 - 0.15f0)\n#      └ ── Expected `end`\nStacktrace:\n  [1] top-level scope\n    @ /sim/Programmieren/SimGame/world/plugins/testwheel.jl:56\n  [2] include(mod::Module, _path::String)\n    @ Base ./Base.jl:306\n  [3] #load_plugin##0\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/plugins.jl:87 [inlined]\n  [4] with(::NeverendingGame.var\"#load_plugin##0#load_plugin##1\"{String, Module}, ::Pair{Base.ScopedValues.ScopedValue{Union{Nothing, NeverendingGame.Plugin}}, NeverendingGame.Plugin})\n    @ Base.ScopedValues ./scopedvalues.jl:269\n  [5] load_plugin(name::String, path::String)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/plugins.jl:86\n  [6] load!\n    @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:125 [inlined]\n  [7] check_plugins!(g::Game)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:191\n  [8] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:486\n  [9] top-level scope\n    @ none:1\n [10] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [11] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:283\n [12] _start()\n    @ Base ./client.jl:550\nin expression starting at /sim/Programmieren/SimGame/world/plugins/testwheel.jl:56",
+      "est_minutes": 15.0,
+      "id": 999,
+      "kind": "fix",
+      "priority": 1,
+      "result": "Closed at 2026-12-01T04:56:11.578: plugin testwheel loaded cleanly.",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "Plugin testwheel does not load",
+      "updated": "2026-12-01T04:56:11.578"
     }
   ]
 }

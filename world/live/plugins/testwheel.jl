@@ -7,7 +7,7 @@ const NG = NeverendingGame
 
 struct TestWheel <: System end
 const TW = Dict{Symbol,Any}()
-const TW_SPOT = (4.0f0, -17.4f0)
+const TW_SPOT = (4.0f0, -17.15f0)   # s246: 25 cm in, so the wheel's whole width lies on beachprints' sand field
 const TW_SLOW = 5f0
 const TW_REST = 6f0
 
@@ -54,6 +54,31 @@ function tw_place!(game)
     for p in TW[:wheel]
         Makie.rotate!(p, Vec3f(0, 1, 0), 12f0 * fr.t); Makie.translate!(p, c)
     end
+    tw_rut!(game, TW[:x0] + fr.xc[1], fr.xc[2] - 0.25f0 - 0.15f0)
+end
+
+# s246: the rut remembers. The rim's lowest point (from the solved run) is pressed into the beach's own sand field
+# (beachprints.jl: the field the friends' feet sink into), so the groove stays after the wheel has gone, slumps at
+# its sides, and the next run's sand is drawn over it. Only where the rim is below the bed.
+function tw_rut!(game, cx, sink)
+    isdefined(Main, :BEACHPRINTS) || return
+    bp = Main.BEACHPRINTS
+    (haskey(bp, :f) && haskey(bp, :o)) || return
+    sink < -0.005f0 || return
+    get(TW, :last_rut, -Inf32) + 0.02f0 > cx && return       # one press every 2 cm of travel
+    TW[:last_rut] = cx
+    f = bp[:f]; o = bp[:o]; nx, ny = size(f.h); dx = Float32(f.dx)
+    U = fill(Inf32, nx, ny); pressed = false
+    for j in 1:ny, i in 1:nx
+        x = o[1] + (i - 0.5f0) * dx; y = o[2] + (j - 0.5f0) * dx
+        (abs(x - cx) < 0.07f0 && abs(y - TW_SPOT[2]) < 0.06f0) || continue
+        U[i, j] = sink; pressed = true
+    end
+    pressed || return
+    parentmodule(typeof(f)).press!(f, U; bulb = 0.12)     # beachprints.jl's own SandField module
+    fill!(f.under, Inf32)
+    bp[:settle] = 6
+    NG.emit!(game.world, :rut_pressed; at_cm = round(Int, 100 * (cx - TW[:x0])), depth_mm = round(Int, -1000 * sink))
 end
 
 function NG.step!(::TestWheel, game, dt)
@@ -70,7 +95,7 @@ function NG.step!(::TestWheel, game, dt)
         NG.emit!(game.world, :testwheel_dug; sink_cm = round(100 * (0.25f0 + 0.15f0 - fr.xc[2]); digits = 1),
                  rolled_cm = round(Int, 100 * (fr.xc[1] - TW[:frames][1].xc[1])))
     end
-    TW[:t] > run_end + TW_REST && (TW[:t] = 0f0)
+    TW[:t] > run_end + TW_REST && (TW[:t] = 0f0; TW[:last_rut] = -Inf32)
     TW[:t] ≤ TW_SLOW * TW[:frames][end].t + 1f0/30 && tw_place!(game)
 end
 

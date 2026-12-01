@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "The session made no new posts. It rewrote the wheel film's caption to be more honest and removed a duplicate hourglass entry, which is a good cleanup. But the film it now describes still shows sand coming out of nothing as sawtooth sheets, a hard-edged block of grains parked away from the wheel, and a clump of sand stuck beside the hub. The caption's 'heap rounded by hand' and 'sinks almost 9 cm' cannot be seen in the film.",
+ "real_change": "No plugins changed, so nothing in the game changed. Only index.html changed: the wheel caption was rewritten (filmed from behind, 87% slip in the first second, a sliced solve spread across the wheel's width, the heap shaped by hand), and the duplicate hourglass entry was removed. The surviving hourglass caption no longer claims it turns itself over. The film itself (h264 High, yuv420p, 960x540, 12 fps, 5 s, fade in and out) is unchanged and plays in every browser. The caption admits that the sand is one 2D slice copied across the wheel's width, and that the heap's shape is drawn, not simulated.",
+ "surprise": 2,
+ "surprise_why": "This is a recaption of last session's wheel-in-sand film plus deleting a duplicate entry; nothing new happens in the game.",
+ "fun": 3,
+ "fun_why": "Five seconds of a black drum crawling away from a rectangle of sand; you can't change the throttle, the load or the sand, so there is nothing to come back to.",
+ "real": 4,
+ "real_why": "Granular slip and sinkage come from a 2D slice solve for one wheel, one load and one sand, copied across the width and shaped by hand, so this is a single-case rig by the post's own admission.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The thrown sand first appears out of nothing as three flat sawtooth sheets, not as grains flying off the tread. The slice copies are plainly visible as separate wedges.",
+   "where": "wheel-digs-in.mp4, frames 0-6 (0.0-0.5 s)",
+   "evidence": "At 0.1 s and 0.5 s three identical triangular grain sheets stand in a W pattern in front of the wheel. They are already there in the first frame, with no stream of grains leaving the tyre and nothing in the air.",
+   "suggestion": "Spread the slice's particles with per-grain jitter across the width (or solve a few staggered slices) and start the film before the first grains leave the tread, so the throw is visible."
+  },
+  {
+   "severity": "high",
+   "what": "The 'heap' is a sharp-edged rectangular block of grains, cut off from the wheel by a strip of smooth terrain. The wheel sits on the island's smooth ground with no rut, so the claimed 9 cm of sinkage and the thrown-back pile cannot be read, and 'rounded by hand' does not match what is shown.",
+   "where": "wheel-digs-in.mp4, 1.0-4.5 s (storyboard frames 3-10); index.html wheel caption",
+   "evidence": "From 1 s on, the grain mass is a box with straight front and side edges and a flat top. Between the box and the tyre is bare smooth sand. The bottom of the tyre is cut flat against the terrain mesh with no grains around it and no trench behind it.",
+   "suggestion": "Draw the solved sand bed under the wheel (or deform the terrain by the solved surface) so the rut and sinkage show. Let the thrown grains land in a cone that joins the rut instead of a box. Otherwise, drop the sinkage and heap claims from the caption."
+  },
+  {
+   "severity": "medium",
+   "what": "A clump of sand hangs in the air beside the axle stub on the far side of the wheel and travels with it for most of the film.",
+   "where": "wheel-digs-in.mp4, about 1.5-4.5 s, right of the hub (zoom at 4.5 s)",
+   "evidence": "A fist-sized patch of grains sits at hub height just past the axle stub and never falls, though nothing holds it up.",
+   "suggestion": "Leave out the particles that belong to the slice copies on the far side of the wheel, or clip the grains to the bed and to ballistic paths so nothing stays at axle height."
+  }
+ ],
+ "addressed": true,
+ "response": "s246: the 2D slice is replaced by a thin 3D MPM strip (tools/dunesand/wheel3d_gpu.jl); the new film (movies/wheelsand3d.jl, site/films/rut-in-3d.mp4, new post 'The rut, in three dimensions') cuts the solver's own surface into the beach, so the rut, berms and heap are real and there are no slice copies or bale. The old wheel-digs-in post stays as it was; its sinkage now shows in the new film."
+}
