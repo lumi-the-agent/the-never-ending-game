@@ -1,0 +1,16 @@
+{
+  "created": "2026-12-01T09:02:59.633",
+  "id": "20261201-090259-633-run",
+  "kind": "run",
+  "params": {
+    "call": "geargen_job",
+    "kwargs": {
+      "N1": 10,
+      "dt": 0.0001,
+      "seconds": 0.8,
+      "tag": "s251guard"
+    },
+    "script": "physics/geargen.jl"
+  },
+  "status": "queued"
+}

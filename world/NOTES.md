@@ -2399,3 +2399,50 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
   the freeze was probably the solver refusing a step. Next: log PrintSim's per-step residual / line search / CCD
   step size from t 1.7, try dt 5e-4, and check the line force: 500 N applied at one hub node of an affine body.
   run_cartjack now breaks on NaN as well (frozen = t).
+
+## The carved gear pair as the kite drum's generator (s251, physics/geargen.jl)
+- The IPC gear-mesh NaN is NOT deterministic: the same gear_generator(N1 15, dt 2e-4) went NaN at t .05 s in a :run
+  worker (job 084536-534, the first tooth handover) and ran CLEAN to .08 s in my MCP session. dt 1e-4 also clean (136
+  ms/step). Same pattern as the cart (s249 freeze at 1.98 s vs s250 NaN at 1.81 s). Suspect GPU reduction/atomic order
+  in PrintSim's contact or line search, which makes a marginal step pass or fail. Next: run the same seed twice in one
+  session and diff the angle series; log the CCD step fraction and Newton residual at the step before the NaN.
+- Up to the NaN the ratio from contact alone was 1.9997 for 15:30 (expected 2).
+- Analytic steady state with these numbers (T0 10 N, U 3 m/s, r .035, k .02, Vb 2, R .5): 1:1 charges nothing (the
+  drum's top speed 86 rad/s is under the jar threshold 100), 2:1 ~1.6 W, 3:1 ~2.7 W, 5:1 ~3.2 W.
+- s251 SAME-INPUT TWIN RUNS (gear_generator N1 15, dt 2e-4, two calls in one session): angles agree to 3e-10 at 5 ms
+  (GPU float order differs), stay together to .03 s, then at the first tooth HANDOVER (~.035 s, pinion ~0.24 rad,
+  half its 0.42 rad pitch) run b's drum speed drops 6.74 -> 0.23 rad/s in 5 ms (a kick, not wood) and run a goes NaN at
+  .049. So the handover itself is violent and the rounding only decides HOW it fails. dt 1e-4 got past it once (.08 s).
+  PrintSim affine contacts are vertex vs closed-mesh SDF only (affine.jl ~400-430, at most 2 near triangles per vertex,
+  no edge-edge). Suspects: the incoming tooth's tip vertex finds the wrong 'closest' face across the root (see the s-gear
+  root comment there), or the new contact enters already deep because the CCD reach misses its sweep. Next: log per
+  contact gap/lambda at the step before the kick (affine.jl body_contact), tooth tip vs flank.
+- s251 dt 1e-4, sampled every 1 ms: no NaN to .07 s, average ratio 1.994, but the drum still loses 23 % of its speed in
+  1 ms at t .067 (11.96 -> 9.25 rad/s) with the pinion unloaded: an impact at a handover that a contact ratio > 1 pair
+  under one-way torque should not have. Smaller dt shrinks the kick, does not remove it: the contact model is the cause.
+- s251 DECISIVE: same pair with the pinion LOADED from the start (Vb 0, generator I = k w / R), dt 1e-4: at t .036 the drum
+  goes 6.67 -> -0.34 rad/s in 1 ms, i.e. it is thrown BACKWARD against the kite's forward torque. No real tooth does
+  that: a contact at the handover pushes the wrong way (incoming tooth tip vertex taking the back flank or the root
+  as its closest face and getting a wrong-signed normal?). Reproducer: gear_generator(N1 = 15, seconds = .04, dt = 1e-4,
+  every = 1e-3, Vb = 0.0) in physics/geargen.jl; dump every active contact's (vertex, triangle, gap, normal, lambda) at
+  steps 340-370.
+- s251 ROOT CAUSE (handover_probe2 in my session, gear pair N1 15, dt 1e-4, pinion loaded): it is NOT a wrong push.
+  solver.step_bound (Float32 bits per island) goes 1.0 -> 0.125 (step 363) -> 0.0 (step 364), accepted = 0 at 364:
+  the step bound (CCD / contact) clamps the step to NOTHING, the positions stay, and affine_velocity! then turns
+  "moved 0" into velocity 0: the gears' momentum is DELETED (drum 6.7 -> 0 rad/s in one step), then they speed up
+  again from rest. The incoming tooth closes ~60 um per step (drum .09 m x 6.7 rad/s x 1e-4 s), faster than the barrier
+  (RANGE * sigma) can push it back in one step, so it is caught at the bound. Same mechanism very likely behind the
+  cart's s249 'every body frozen at t 1.98' (bound 0 forever) and the NaN variants.
+  FIX DIRECTION (PrintSim affine.jl step!, ~l.780): a bound < 1 must not lose time or velocity: substep the remainder
+  (split dt and re-solve from the bounded state), or widen the contact search/activation by the per-step travel so
+  the barrier acts before the CCD has to stop the step. Test: handover_probe2 shows bound >= .5 and wd smooth.
+- s251 later: the same probe WITHOUT reading solver arrays (twice, with and without a host sync before each step) ran
+  to step 380 with no kick (max speed change .066 rad/s). Two probes that read contacts/step_bound froze at 364-366.
+  So the freeze is marginal and run-to-run random (GPU float order), not sync-dependent. The mechanism (bound 0 ->
+  momentum deleted) stands; the fix belongs in PrintSim's step!, a wrapper retry (restore q,v + 4 substeps on
+  accepted == 0) is the cheap guard to try first: safe_step! pattern, put it into physics/geargen.jl next session.
+- s251 runs: N1 6 (dt 2e-4, job 548): JAMMED for 0.8 s (both speeds 0, ratio -.6, W_line .009 J). A 6-tooth 20 deg
+  involute without undercut interferes with a 30-tooth wheel (min ~17 teeth): may be REAL binding (good: a badly carved
+  pinion jams) or the bound-0 freeze; tell them apart by the contact gaps (real interference = negative gap at mesh).
+  N1 15 dt 1e-4 (job 270): clean to .24 s, ratio 2.0006, drum 12.6 rad/s, NaN at .242; no charge yet (EMF threshold at
+  drum 50 rad/s not reached).

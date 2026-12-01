@@ -1,17 +1,33 @@
 {
+  "created": "2026-12-01T08:04:31.396",
+  "finished": "2026-12-01T08:24:20.081",
   "id": "20261201-080431-396-clip",
   "kind": "clip",
-  "status": "queued",
   "params": {
-    "path": "/sim/Programmieren/SimGame/world/media/drumwind_prev.mp4",
-    "script": "movies/drumwind.jl",
     "call": "drumwind_clip",
     "kwargs": {
+      "fps": 12,
       "rasterize": true,
       "seconds": 2.5,
-      "sim_s": 2.0,
-      "fps": 12
-    }
+      "sim_s": 2.0
+    },
+    "path": "/sim/Programmieren/SimGame/world/media/drumwind_prev.mp4",
+    "script": "movies/drumwind.jl"
   },
-  "created": "2026-12-01T08:04:31.396"
+  "result": {
+    "frames": 30,
+    "hour": 17.404912734838,
+    "path": "/sim/Programmieren/SimGame/world/media/drumwind_prev.mp4",
+    "reff": 0.03917358138852886,
+    "seconds_per_frame": 2.203775175412496,
+    "sun_dim": [
+      1.0,
+      1.0
+    ],
+    "turns": 1.9100503030347604,
+    "wound_m": 0.316
+  },
+  "seconds": 163.7,
+  "started": "2026-12-01T08:21:36.391",
+  "status": "done"
 }

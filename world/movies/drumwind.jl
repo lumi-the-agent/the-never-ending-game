@@ -10,7 +10,7 @@ const DW_SPOT = (13.2f0, -16.0f0)
 const DW_AXZ = 0.32f0                       # drum axle above the sand
 
 function drumwind_clip(path; rasterize = false, samples = 24, width = 540, height = 960, fps = 24, seconds = 8.0,
-                       hold = 0.6, hour = 17.4, sim_s = 7.0, omega = 6.0, T = 15.0, eye_off = (0.10f0, -0.26f0, 0.12f0))
+                       hold = 0.6, hour = 17.4, sim_s = 7.0, omega = 6.0, T = 15.0, eye_off = (0.19f0, 0.09f0, 0.14f0), look = (0.0f0, -0.03f0, 0.015f0))
     run = run_wind(; seconds = sim_s, omega, T, L = 2.2, every = 1 / fps)
     s = run.d.s
     S = Dict{Symbol,Any}()
@@ -53,7 +53,7 @@ function drumwind_clip(path; rasterize = false, samples = 24, width = 540, heigh
         S[:E] = E
         # the hemp, bead by bead
         S[:pts] = Observable([O + Point3f(p...) for p in run.snaps[1].x])
-        S[:rope] = meshscatter!(sc, S[:pts]; markersize = Float32(0.62 * s.dia), color = RGBf(0.72, 0.6, 0.38),
+        S[:rope] = meshscatter!(sc, S[:pts]; markersize = Float32(0.7 * s.dia), color = RGBf(0.72, 0.6, 0.38),
                                 name = :dw_rope, material = NG.Hikari.Diffuse(color = (0.72, 0.6, 0.38), roughness = 0.9f0))
         for c in w.creatures
             hypot(c.pos[1] - DW_SPOT[1], c.pos[2] - DW_SPOT[2]) < 3 && (c.pos = NG.ground(w.island, (DW_SPOT[1] + 9f0, DW_SPOT[2] + 6f0)); c.goal = NG.Goal())
@@ -67,7 +67,9 @@ function drumwind_clip(path; rasterize = false, samples = 24, width = 540, heigh
         foreach(p -> Makie.rotate!(p, q), S[:drum])
         Makie.translate!(S[:eye], S[:E] + Point3f(0, sn.eyey, 0))
         rig.mode = :fixed
-        T = O + Point3f(0.0f0, -0.01f0, 0.07f0)
+        # s251: look ACROSS the axle (from +x, a little above), at the barrel: s250's view along the axle put the 15 cm
+        # flange in front of the 7 cm barrel and only the falling rope showed
+        T = O + Point3f(look...)
         rig.target = T
         rig.eye = T + Point3f(eye_off...)
         return nothing

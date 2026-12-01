@@ -67,8 +67,10 @@ gear_angle(A) = atan(A[2, 1], A[1, 1])                      # solve rotation in 
 gear_q(A) = Makie.qrotation(Vec3f(0, 1, 0), Float32(-gear_angle(A)))  # world (x, z, y): solve +theta = world -theta about y
 
 function gears_shot(; run = joinpath(@__DIR__, "..", "physics", "data", "gears-s241.jls"), spot = (7.6, -14.8),
-                    eye = (-0.03, -0.26, 0.09), target = (0.0, 0.0, 0.0), fps = 15)
-    R = deserialize(run)
+                    eye = (-0.03, -0.26, 0.09), target = (0.0, 0.0, 0.0), fps = 15, line = false)
+    R0 = deserialize(run)
+    # s251: geargen runs (physics/geargen.jl) before s251 did not save m, w, w2: their defaults
+    R = merge((; m = 0.006, w = 0.015, w2 = 0.0195, r_drum = 0.035), R0)
     made = Ref(false); base = Ref(Vec3(0.0)); plots = Any[]
     rig = NG.CameraRig(); rig.mode = :fixed
     sw(x) = Vec3f(x[1], x[3], x[2])                         # solve (x, y, z) -> world axes
@@ -99,6 +101,15 @@ function gears_shot(; run = joinpath(@__DIR__, "..", "physics", "data", "gears-s
                 ax = Point3f(base[] + Vec3(-R.a / 2, 0, 0)) + sw(centres[body])
                 mesh!(sc, GeometryBasics.normal_mesh(Cylinder(ax - Point3f(0, 0.035, 0), ax + Point3f(0, 0.035, 0), 0.005f0));
                       color = RGBf(0.3, 0.3, 0.32), material = NG.Hikari.Principled(base_color = (0.3, 0.3, 0.32), metallic = 1.0, roughness = 0.4))
+            end
+            if line    # s251: the kite's hemp leaves the drum gear's hub, taut, up toward the kite out of frame
+                hub = Point3f(base[] + Vec3(-R.a / 2, 0, 0)) + sw(centres[2])
+                r = Float32(R.r_drum)
+                mesh!(sc, GeometryBasics.normal_mesh(Cylinder(hub - Point3f(0, 0.03, 0), hub + Point3f(0, 0.03, 0), r));
+                      color = RGBf(0.42, 0.27, 0.15), material = NG.Hikari.Principled(base_color = (0.42, 0.27, 0.15), roughness = 0.6))
+                a0 = hub + Point3f(r, 0, 0)
+                mesh!(sc, GeometryBasics.normal_mesh(Cylinder(a0, a0 + Point3f(1.2, 0.4, 3.0), 0.002f0));
+                      color = RGBf(0.72, 0.6, 0.38), material = NG.Hikari.Principled(base_color = (0.72, 0.6, 0.38), roughness = 0.9))
             end
             b = base[]
             mesh!(sc, GeometryBasics.normal_mesh(Rect3f(Point3f(b[1] - 0.17, b[2] + 0.015, gz), Vec3f(0.34, 0.03, 0.17)));

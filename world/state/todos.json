@@ -13241,8 +13241,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Driving the cart: a red trunk fills the frame and fps drops to 13",
-      "updated": "2026-12-01T05:59:58.164"
+      "title": "Aboard the cart: a dark trunk fills a third of the frame and fps drops to 10-18",
+      "updated": "2026-12-01T08:27:54.953"
     },
     {
       "created": "2026-11-30T17:30:35.700",
@@ -13680,7 +13680,7 @@
     },
     {
       "created": "2026-11-30T22:18:31.230",
-      "detail": "perfectionist-0244 [performance, high]: Idle the sandbox holds 30 fps (p95 24 ms). With Jump in near the hourglass and pendulum the HUD read 11, 11, 11, 8, 16 and 23 fps. Aboard the cart it read 14 and 18 fps. Hourglass and sandpendulum cost only 0.5 and 0.15 ms each, so something else at this corner (Jump in, panels at 8.5 ms p95, or the draw) is the cost.\nWhere: Jump in near (8,-15); hillrun\nSuggestion: Profile one Jump in frame by the sundial: draw calls, panel rebuilds, the key-line box. Fix the biggest cost.\nDone when: The HUD shows 27+ fps in Jump in at the hourglass and aboard the cart for 10 s\nEvidence: world/reviews/play0244/hg-1-turn4.png (8 fps), cart-1-aboard.png (14 fps); live_status: panels p95 8.5 ms",
+      "detail": "perfectionist-0250 [performance, high]: Idle p95 is 32.6 ms, but every place a player goes drops it: Firefly start 9 fps, kite 11, hourglass/mill 10-12, aboard the cart 10-18, Berry race start 11.\nWhere: HUD fps in reviews/play0250/*.png\nSuggestion: Profile a frame at each of these spots (plot count, shadow casters, what is rebuilt per frame on a camera cut), and make 30 fps at the toys a test.\nDone when: The play script's screenshots at firefly start, kite, hourglass and aboard the cart all show 27 fps or more.\nEvidence: reviews/play0250/firefly-1-start.png (9 fps), kite-0-beside.png (11), hg-1-turn3.png (10), cart-*.png (10-18)",
       "est_minutes": 30.0,
       "id": 978,
       "kind": "review",
@@ -13689,8 +13689,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Jump in drops to 8-17 fps at the new toys and aboard the cart",
-      "updated": "2026-12-01T03:25:37.179"
+      "title": "Play still drops to 9-14 fps at mini game starts, the kite, the mill and the cart",
+      "updated": "2026-12-01T08:27:54.953"
     },
     {
       "created": "2026-11-30T22:18:31.230",
@@ -13946,7 +13946,7 @@
     },
     {
       "created": "2026-12-01T03:25:37.179",
-      "detail": "perfectionist-0247 [camera, high]: Three sessions after the last review, nothing has changed. Pressing T by the hourglass shows the windmill, with the hourglass a few pixels on a table. Pressing Y shows the pendulum's A-frame cut by the left edge; its figure in the sand is a faint dotted ring. The frame rate falls to 11-13 fps there.\nWhere: plugins/hourglass.jl, plugins/sandpendulum.jl, follow camera\nSuggestion: Give each toy a close camera while it runs: the hourglass at eye height with the sand stream and the cone growing; the pendulum from above, so the 3:2 figure builds. Draw the trail as a continuous groove, not dots.\nDone when: A screenshot 2 s after T shows the hourglass at least 150 px tall with sand falling. A screenshot 15 s after Y shows the Lissajous figure from above as a continuous line. Both at 25 fps or more.\nEvidence: reviews/p247_toys.png; reviews/play0247/sp-1-swing5.png; fps 13 and 11 in the HUD",
+      "detail": "perfectionist-0250 [camera, high]: Lumi stood 1 m west of the hourglass and T turned it ('59 s of sand left on top'), but the view stayed on the windmill, with the glass off screen to the right, for 6 s. The fix in s248 works from the author's south-side test spot only. The pendulum (Y) is now framed from above, but the posts cut through the middle and the figure is a dotted ring.\nWhere: plugins/hourglass.jl hg_view / CAMERA_GROUPS\nSuggestion: Trigger the view on the hourglass event, not on where Lumi stands. Bring the camera to the glass from whichever side is clear, and hold it there until the first heap forms.\nDone when: Pressing T from the north, south, east and west each gives a screenshot within 2 s where the glass is at least 250 px tall.\nEvidence: reviews/play0250/hg-1-turn1..4.png, hg-2-after6s.png",
       "est_minutes": 30.0,
       "id": 997,
       "kind": "review",
@@ -13955,12 +13955,12 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "The hourglass and sand pendulum are still out of view while you play them",
-      "updated": "2026-12-01T06:41:06.726"
+      "title": "Pressing T by the hourglass still shows the windmill",
+      "updated": "2026-12-01T08:27:54.953"
     },
     {
       "created": "2026-12-01T03:25:37.179",
-      "detail": "perfectionist-0244 [props, medium]: The Blackburn pendulum is the most shareable idea of the session: a real 3:2 Lissajous figure drawn by leaking sand. In the game it draws scattered grain dots rather than a ridge of sand. The frame is plain dark posts and the strings are pale lines, and there is no film or post of it.\nWhere: plugins/sandpendulum.jl\nSuggestion: Deposit into a heightfield like the hourglass, so the trail is a raised sand ridge that catches low sun. Give it a carved wooden A-frame, a brass funnel with a metal material and twisted cord. Then make a top-down traced film of the figure closing, timelapsed from a full funnel to empty.\nDone when: A traced top-down still or film shows a continuous raised sand Lissajous curve with shadows along it, posted on the site\nEvidence: world/media/s243-sandpendulum.png, world/reviews/play0244/sp-1-swing*.png",
+      "detail": "perfectionist-0250 [props, medium]: After Y, the pendulum drew 15-35 g of sand as a ring of separate dots, not a ridge or a Lissajous figure. The frame is four plain black posts, the bob is a white cube on a pale line, and a big red starfish sits in the middle of the shot.\nWhere: plugins/sandpendulum.jl\nSuggestion: Deposit into a heightfield so the trail becomes a continuous raised ridge with a shadow side. Make the frame a lashed driftwood tripod and the bob a funnel of glass or copper. Pick a 3:2 setting so the figure closes into a Lissajous within a minute, then film it from above, traced.\nDone when: A screenshot after 60 s shows a continuous ridge tracing at least one full Lissajous loop, and the frame is not four black cylinders.\nEvidence: reviews/play0250/sp-1-swing1..5.png",
       "est_minutes": 30.0,
       "id": 998,
       "kind": "review",
@@ -13969,8 +13969,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Sand pendulum: dotted heaps, bare posts and line strings; film its figure",
-      "updated": "2026-12-01T03:25:37.179"
+      "title": "Sand pendulum: four black posts over a dotted ring of sand",
+      "updated": "2026-12-01T08:27:54.953"
     },
     {
       "created": "2026-12-01T04:55:02.310",
@@ -13993,12 +13993,12 @@
       "id": 1000,
       "kind": "perf",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0250: duplicate of #1016 (same p95 frame-time alarm)",
       "source": "system",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Frames are slow: p95 49 ms (budget 33 ms)",
-      "updated": "2026-12-01T05:08:18.466"
+      "updated": "2026-12-01T08:27:54.953"
     },
     {
       "created": "2026-12-01T05:24:17.890",
@@ -14044,7 +14044,7 @@
     },
     {
       "created": "2026-12-01T05:59:58.164",
-      "detail": "perfectionist-0247 [world, medium]: Swings, two bare A-frames, benches, a jar table, the hourglass table, kite stakes, the test wheel, the pendulum and starfish all sit within about 15 m, each dropped where its session put it. From the follow camera it reads as a storage yard. There is no workshop or path, and nothing tells a player that these are Lumi's experiments.\nWhere: the shore around (8..14, -10..-18)\nSuggestion: Lay out a proper workshop: a boardwalk or plank floor, a roof or awning over the benches, a lit tool wall, the toys in a row with space between them, and the kite field out on open sand. Retire the test rigs that have served their film (the bare A-frames).\nDone when: The eye-level progress shot of that beach shows a designed group (floor, roof, ordered stations) with no prop overlapping another.\nEvidence: reviews/play0247/sp-1-swing5.png, reviews/p247_kite.png",
+      "detail": "perfectionist-0250 [world, medium]: At the hourglass, the bottom HUD box stacks the keys for the sand pendulum, the hourglass, the kite, the second coil and the mill sails all at once. On screen are two swing A-frames, a pendulum frame, the hourglass table, the kite stake and starfish, spread across one patch of sand.\nWhere: the beach around (8..14, -18..-10)\nSuggestion: Give the machines a place: a workshop yard with a fence, a roofed bench for the small toys, a kite field by the shore with its drum on a proper winch post. Show one machine's keys at a time, for the one Lumi faces.\nDone when: A screenshot anywhere on that beach shows at most one machine's key line, and the overview shot shows the rigs grouped in a fenced yard.\nEvidence: reviews/play0250/hg-2-after6s.png",
       "est_minutes": 30.0,
       "id": 1004,
       "kind": "review",
@@ -14053,22 +14053,22 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "The beach east of the mill is a junkyard of test rigs",
-      "updated": "2026-12-01T05:59:58.164"
+      "title": "The beach east of the mill is a junkyard of test rigs; one HUD lists five machines",
+      "updated": "2026-12-01T08:27:54.953"
     },
     {
       "created": "2026-12-01T05:59:58.164",
-      "detail": "perfectionist-0247 [wow, medium]: The kite is the island's most exciting new machine, and it has no film. take2.mp4 is 48 bytes, one job died on a missing import and another at 14.2 GB, and keep_near! culls plots more than 10 m from the camera.\nWhere: media/kite/take2.mp4, movies kite job, keep_near!\nSuggestion: Cut between a low shot up the line to the canopy carving its eight, against an evening sky, and the drum paying out with the ammeter needle swinging. Then the depowered canopy luffing as it is reeled in. Translucent orange ripstop backlit by the sun is something only the path tracer can show.\nDone when: site/films has a kite film at least 4 s long that ffprobe reads, with the canopy in frame at least 60% of the time and the drum visible in at least one cut. Its motion_sheet shows no jumps that are not cuts.\nEvidence: ls -la media/kite: take2.mp4 48 bytes; journal s247 end",
+      "detail": "perfectionist-0250 [wow, high]: 'A kite on a hemp line' (posted 08:21) says the line's pull 'turns the motor and fills the jars' and that the jacked cart 'starts creeping downwind off its jack'. The film is 9 s of sky from behind the mill. The kite is about 20 px and leaves the top of the frame after 3 s, the drum is a stub at the bottom edge, and there are no jars, cart or Lumi. The journal itself says the cart did NOT walk off: it lifts by a corner and PrintSim goes NaN at 1.81 s.\nWhere: site/index.html #kite-on-the-line, site/films/kite-on-the-line.mp4\nSuggestion: Rewrite the caption to say only what the film shows, now. Then shoot the machine: a low camera by the drum looking up the bowing line to a kite that fills a fifth of the frame, the hemp laying onto the oak barrel in the foreground, the jars glassy with bubbles rising during the power stroke. Cut to the corner of the jacked cart lifting. Use real materials: brass fairlead, wet hemp, glass jars.\nDone when: A traced film on the site where the kite is at least 120 px in every frame for 4 s and the drum winding the rope is in the same shot. Every claim in the caption is visible in the film.\nEvidence: reviews/motion/kite250/overview.png, reviews/motion/kite250/f15.png; journal 2026-12-01 08:05/08:16",
       "est_minutes": 30.0,
       "id": 1005,
       "kind": "review",
-      "priority": 2,
+      "priority": 1,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Film the kite pumping: drum, jars and canopy in one traced shot",
-      "updated": "2026-12-01T06:19:01.389"
+      "title": "The kite post promises drum, jars and a creeping cart; the film shows a speck",
+      "updated": "2026-12-01T08:27:54.953"
     },
     {
       "created": "2026-12-01T06:09:14.970",
@@ -14077,12 +14077,12 @@
       "id": 1006,
       "kind": "perf",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0250: duplicate of #1016",
       "source": "system",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Frames are slow: p95 56 ms (budget 33 ms)",
-      "updated": "2026-12-01T06:09:14.970"
+      "updated": "2026-12-01T08:27:54.953"
     },
     {
       "created": "2026-12-01T06:19:01.475",
@@ -14161,12 +14161,12 @@
       "id": 1012,
       "kind": "perf",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0250: duplicate of #1016",
       "source": "system",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Frames are slow: p95 54 ms (budget 33 ms)",
-      "updated": "2026-12-01T06:54:44.949"
+      "updated": "2026-12-01T08:27:54.953"
     },
     {
       "created": "2026-12-01T07:12:47.471",
@@ -14198,17 +14198,17 @@
     },
     {
       "created": "2026-12-01T07:30:26.136",
-      "detail": "plugins/bubblehoop.jl; bubbles are alpha .18 in raster, thin_film_thickness 450 in Hikari. done_when: a 64-sample traced still in site/img shows visible iridescent bubbles beside the hoop.",
+      "detail": "perfectionist-0250 [materials, medium]: In 10 s next to the hoop (E/T/B pressed, light afternoon wind) no bubble or soap film is visible. The hoop is a thin magenta ring on a brown stick, nothing tells you it is a toy, and there is no verb. In the raster the thin-film bubbles are alpha 0.18, so they don't exist for a player, and nobody has seen them traced.\nWhere: plugins/bubblehoop.jl\nSuggestion: Make the bubbles readable in the raster: a rim highlight plus a hue-shifted Fresnel rim faking the interference. Let Lumi blow through the hoop (a verb), let friends chase and pop them, and shoot the traced close-up with the sun behind the bubbles, where thin film is at its best.\nDone when: A live screenshot by the hoop shows at least 5 clearly visible bubbles, and a 64+ sample traced still in site/img shows iridescent bands on them.\nEvidence: reviews/play0250/hoop-0-beside.png .. hoop-2-later.png (montage m-hoop.png)",
       "est_minutes": 15.0,
       "id": 1015,
-      "kind": "look",
+      "kind": "review",
       "priority": 2,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Traced close-up of the bubble hoop: thin-film colours on the bubbles, a friend leaping at one",
-      "updated": "2026-12-01T07:30:26.136"
+      "title": "The bubble hoop shows no bubbles: a bare ring on a stick",
+      "updated": "2026-12-01T08:27:54.953"
     },
     {
       "created": "2026-12-01T07:40:01.836",
@@ -14265,6 +14265,76 @@
       "status": "done",
       "title": "Sheep's blue hat floats detached above its head",
       "updated": "2026-12-01T08:08:28.818"
+    },
+    {
+      "created": "2026-12-01T08:27:54.953",
+      "detail": "perfectionist-0250 [fun, high]: Placed by the drum in Jump in, follow view: the camera tilts up into 2/3 empty sky and Lumi is a name tag at the bottom edge. Steering left/right for 3.5 s and pressing J twice put the kite into the sand within 6 s, and then it is gone from the frame. Over the minute the HUD's net went 10.19 -> 10.17 Wh. The pumping cycle you are supposed to play loses energy, and nothing tells you why or how to do better.\nWhere: plugins/kite.jl, Jump in by KT_AT (12,-15)\nSuggestion: Frame it as a skill game: a camera beside Lumi that keeps Lumi, the drum and the kite in one shot. An on-world gauge (a needle on the drum, not a text line) that swings positive in the power stroke. The Wh of each cycle written in chalk on a board, so a good eight-loop beats the last one. When the kite crashes, a friend runs to relaunch it.\nDone when: A screenshot while flying shows Lumi, the drum and the canopy together. A 60 s scripted play of 3 J cycles ends with net Wh higher than at the start, and the kite is airborne at the end.\nEvidence: reviews/play0250/kite-0-beside.png .. kite-5-J2.png (montage reviews/play0250/m-kite.png), fps 11 at start",
+      "est_minutes": 30.0,
+      "id": 1020,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Flying the kite: Lumi off screen, the kite crashes and stays down, net Wh falls",
+      "updated": "2026-12-01T08:27:54.953"
+    },
+    {
+      "created": "2026-12-01T08:27:54.953",
+      "detail": "perfectionist-0250 [animation, medium]: live_motion reports '7 of 7 move well'. But the Lumi steps sheet and the strip are 24 frames of solid green foliage. Hopscotch's close-up is under a tree crown, and Sir Sniffsalot's is inside a hut wall, with a crumpled orange shape in front. The motion measure that goal 6 relies on is measuring occluders.\nWhere: live_motion close-up camera (reviews/motion/live0250)\nSuggestion: Before the close-up, raycast from the camera to the creature and move the camera round the creature until it has a clear line, or hide occluding props for the capture. Report 'occluded' instead of 'moving well' when the creature covers less than 10% of the frame.\nDone when: live_motion's motion-strip.png shows Lumi in all 24 frames, and every tile of creatures.png shows its creature unobstructed.\nEvidence: reviews/motion/live0250/motion-strip.png, creatures.png",
+      "est_minutes": 30.0,
+      "id": 1021,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "live_motion's close-ups look at a tree crown: 'moving well' is unproven",
+      "updated": "2026-12-01T08:27:54.953"
+    },
+    {
+      "created": "2026-12-01T08:37:19.107",
+      "detail": "Median cost per part of the frame:\nlive:eyes                                82539.7 ms\nlive:motion                              56367.3 ms\ninterval                                 40.5 ms\npanels                                   5.1 ms\nsystem:leadfreeze.LeadFreeze             1.6 ms\nsystem:wirebench.WireBench               0.8 ms",
+      "est_minutes": 15.0,
+      "id": 1022,
+      "kind": "perf",
+      "priority": 1,
+      "result": "",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Frames are slow: p95 97 ms (budget 33 ms)",
+      "updated": "2026-12-01T08:37:19.107"
+    },
+    {
+      "created": "2026-12-01T08:50:00.929",
+      "detail": "physics/geargen.jl. Done when: runs for two carved pinions (15 and 6 teeth on a 30-tooth drum gear) reach steady state with no NaN, the jar energy differs as the analytic steady state predicts, and a traced film shows the teeth meshing with the hemp line taut off the drum gear.",
+      "est_minutes": 120.0,
+      "id": 1023,
+      "kind": "feature",
+      "priority": 1,
+      "result": "s251: test 0.01 s ok (ratio 2.67 settling). Run 534 (N1 15, dt 2e-4) NaN at .05 s, ratio 1.9997 until then; same settings clean to .08 s in my session (NaN not deterministic). Requeued dt 1e-4: runs 084914-270 (N1 15), -274 (N1 6); 548 (N1 6, dt 2e-4) running.\ns251 later: ROOT CAUSE of the gear (and cart) freeze found: PrintSim step_bound falls to 0 when a contact closes fast at a tooth handover, the step is not accepted, and affine_velocity! deletes the momentum (drum 6.7 -> 0 rad/s in one step; NOTES s251). Random run to run. Runs: N6 jams (548, maybe real interference), N15 dt1e-4 clean to .24 s ratio 2.0006 then NaN (270). Not done: needs the PrintSim fix, then steady-state runs and the film.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "One carved gear, both halves of the day: the gear pair as the kite drum's generator, by contact (projects/gears.md)",
+      "updated": "2026-12-01T09:02:35.151"
+    },
+    {
+      "created": "2026-12-01T09:02:35.159",
+      "detail": "NOTES s251 ROOT CAUSE. dev/PrintSim/src/dynamics/affine.jl step!: when island accepted == 0 / step_bound 0, substep the remainder or activate contacts by per-step travel. Reproducer: handover probe (gear_generator N1 15, dt 1e-4, pinion loaded) in NOTES. Done when: 20 repeated runs of 0.1 s show no one-step speed drop > 5 % and no NaN, and the cartjack 2.6 s run passes t 2 s.",
+      "est_minutes": 90.0,
+      "id": 1024,
+      "kind": "fix",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "PrintSim: a step clamped to 0 by the step bound must not delete momentum (gear handover, cart freeze)",
+      "updated": "2026-12-01T09:02:35.159"
     }
   ]
 }

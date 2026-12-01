@@ -1,6 +1,11 @@
-# Carve the pinion: tooth count is the dune
-Goal: the player carves the cart's wooden pinion and wheel gear (tooth count, grain direction); few pinion teeth crawl up the dune, many race on the flat and stall on the slope, a tooth cut across the grain snaps under the climb's torque. One number carved by hand decides whether the friends reach the top.
-Next: (s242: film retaken with fixed meshes moved by rotate!/translate! (per-frame meshes OOMed the worker); check clip also OOMed: the whole island was traced, now keep = 6 m around the bench; job 20261201-012239-777 -> site/films/gears-mesh.mp4, pending post tooth-on-tooth) (1) LOOK at the film; (2) why dt 0.4 ms goes NaN at the 2nd tooth handover; (3) gears at cart torque, onto the cart axle.
+# One carved gear, both halves of the day
+Goal: the player carves the wooden gear pair between the cart's kite drum and its motor; the tooth ratio trades the evening (a high ratio beats the jars' voltage and charges, a low one spins the motor too slowly to charge anything) against the morning (the same ratio crawls up the dune or stalls), and the teeth mesh, bind and chatter only by contact, so a bad carve shows.
+Next: (s251) ROOT CAUSE FOUND (NOTES s251 'ROOT CAUSE'): at a tooth handover PrintSim's step_bound falls to 0, the step is not accepted and affine_velocity! deletes the gears' momentum (the same freeze as the cart). Guarded runs queued (safe_step! retry in geargen.jl: jobs 090259-630 N15, -633 N10, 0.8 s dt 1e-4): read them first. Then fix it in dev/PrintSim affine.jl step! (substep the remainder after a bounded step, or activate contacts by the per-step travel), test with the reproducer, then the 0.8 s runs N1 15/6 vs the analytic steady state, then film gears_film(path; run, line = true).
+
+## s251 (idea passed round 2: real 7, toward 8, like 4)
+physics/geargen.jl: the gear pair as the kite drum's generator. Drum gear driven by T = T0 (1 - v/U)^2 * r_drum (traction
+phase, T0 10 N, U 3 m/s, r .035); pinion loaded by a generator into the jar: I = max(0,(k w - Vb)/R), k .02, Vb 2, R .5.
+Test 0.01 s (N1 10, N2 30): ratio 2.67 already (expected 3), 350 ms/step incl. compile.
 
 ## s211 (idea passed after 3 rounds: real 6, toward 8)
 physics/gears.jl: involute spur gears (20 deg, ISO 53 rack), extruded, PrintSim affine bodies on hinges, IPC contact, no ratio.

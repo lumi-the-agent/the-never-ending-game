@@ -22,3 +22,5 @@ The moment people share: Dawn after a gusty evening of flying: the switch closes
 - [ ] The dune yields under the wheels and keeps the ruts
 - [ ] Friends ride (their mass counts) and push when it stalls
 - [ ] Each part built by hand: clay-pot cells, wound stator, Plante plates, carved pinion
+  - [ ] The carved gear pair as the kite drum's generator, by contact (s251 physics/geargen.jl, runs 534/548): which ratio charges
+  - [ ] The same carved pair at dawn: drives the cart up the dune

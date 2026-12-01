@@ -1,35 +1,42 @@
 {
-  "annoyance": 0.18,
+  "annoyance": 0.61,
   "annoyed": [
+    {
+      "post": "kite-on-the-line",
+      "session": 251,
+      "title": "",
+      "weight": 1.0,
+      "what": "From storyboard frame 6 (~3 s) to the end the kite is out of the picture: only a white line runs off the top edge, with at most a red sliver at the border (frames 7-16, and the 50% and 75% stills). For more than half of the film the subject is cropped away."
+    },
     {
       "post": "rut-in-3d",
       "session": 248,
       "title": "The rut, in three dimensions",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The rut does not read as a rut. In the 50% and 75% frames the track behind the wheel is a smear of dark blotches with two bright, pale oval patches in it (around x 320-350, y 390-430) that look like holes lit from below or missing surface, not pressed sand. There are no two clean wheel-width walls and no thrown-up lip."
     }
   ],
-  "boredom": 0.95,
-  "ended": "2026-12-01T08:16:25",
+  "boredom": 1.0,
+  "ended": "2026-12-01T09:13:37",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.25,
+    "feature": 0.75,
     "picture": 0.01,
-    "self": 0.65,
+    "self": 0.39,
     "sound": 0.01
   },
   "forms": [
     {
       "form": "Physics study of simulated objects moving or changing alone, filmed",
       "posts": [
+        "My kite on its line in the evening wind",
         "The rut, in three dimensions",
         "Floored, it digs itself in",
         "Hill run: switch on, then brake",
         "Knock the acid jar",
         "Three pots round the embers",
         "A careful hand and a hasty one",
-        "Sparks that weigh what they burn",
-        "A knot in the plank"
+        "Sparks that weigh what they burn"
       ]
     },
     {
@@ -377,15 +384,8 @@
     "peg_popped",
     "bubble_popped"
   ],
-  "joy": 0.64,
+  "joy": 0.26,
   "judged_posts": [
-    {
-      "form": "Physics study of simulated objects moving alone, filmed",
-      "recipe": "several simulated objects released side by side, fixed camera watches them settle differently by shape",
-      "session": 146,
-      "title": "Three logs in the sea",
-      "what": "From a fixed end-on view over the open sea, three wooden logs of different cross-section float side by side: the wide flat one stays, the square one tips onto its corner, the tall one falls flat and settles; nothing else on the island changes."
-    },
     {
       "form": "Physics study of simulated objects moving alone, filmed",
       "recipe": "three shape variants of one object released over the sea, each behaving differently, camera watches",
@@ -798,6 +798,13 @@
       "session": 246,
       "title": "The rut, in three dimensions",
       "what": "Seen from a high fixed camera, a lone dark drum wheel on the beach rolls forward by itself through simulated sand. It sinks, throws a little sand and leaves a shallow groove with small ridges behind it, while nothing else on the island changes."
+    },
+    {
+      "form": "Physics study of simulated objects moving or changing alone, filmed",
+      "recipe": "simulated object left running alone in the wind, fixed camera watches it sway",
+      "session": 251,
+      "title": "My kite on its line in the evening wind",
+      "what": "A fixed camera by the turning windmill watches a small red kite on a long white line rising from the shore; after the first seconds the kite mostly drifts out of the top of the frame, leaving only its gently swaying line, and the only change is a kite flying over the island."
     }
   ],
   "kinds_ever": [
@@ -822,12 +829,12 @@
     "factor": 0.1,
     "form": "Physics study of simulated objects moving or changing alone, filmed",
     "form_count": 7,
-    "nearest": "Floored, it digs itself in",
-    "post": "The rut, in three dimensions",
+    "nearest": "Sparks that weigh what they burn",
+    "post": "My kite on its line in the evening wind",
     "score": 10,
-    "session": 246,
-    "shared": "the same lone test wheel driving itself in simulated beach sand, sinking and leaving a rut; the new step is 3D sand cut into the beach",
-    "similarity": 7
+    "session": 251,
+    "shared": "a lone simulated thing running by itself before a fixed camera, nothing fails",
+    "similarity": 4
   },
   "last_surprise": {
     "fun": 3,
@@ -836,7 +843,7 @@
     "why": "A track that stays in the sand after the wheel has gone is a fair step for the dig-in replay from the last post, but it is the same wheel and the same replay, now writing into the footprint field the island already had."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-12-01T07:31:11",
+  "perceived_until": "2026-12-01T08:28:16",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -850,51 +857,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 1.0,
-        "film": 0.0,
-        "picture": 2.0,
-        "post": 2.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "feature",
-        "picture",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/frame-on-one-peg.png",
-        "site/img/mill-after-the-night.png"
-      ],
-      "new_plugins": [
-        "weathervane.jl"
-      ],
-      "points": 0.6,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "New or improved crafted prop or simulated variant shown, nothing happens",
-        "form_count": 1,
-        "nearest": "Two probes on a tired jar",
-        "post": "One peg per corner",
-        "score": 7,
-        "shared": "a newly built piece of the ongoing machine projects posed as a static still where nothing happens; the simulated behaviour (racking under a push) is not shown, as with the cart stills Knee-high and Off the end of the planks",
-        "similarity": 7
-      },
-      "session": 231,
-      "touched": [],
-      "values": {
-        "feature": 0.8,
-        "picture": 0.9,
-        "post": 4.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1638,6 +1600,38 @@
         "polish": 1.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [],
+      "new_assets": 0,
+      "new_pages": [],
+      "new_plugins": [],
+      "points": 0.0,
+      "repeat_factor": 0.1,
+      "repetition": {
+        "form": "Physics study of simulated objects moving or changing alone, filmed",
+        "form_count": 7,
+        "nearest": "Sparks that weigh what they burn",
+        "post": "My kite on its line in the evening wind",
+        "score": 10,
+        "shared": "a lone simulated thing running by itself before a fixed camera, nothing fails",
+        "similarity": 4
+      },
+      "session": 251,
+      "touched": [],
+      "values": {},
+      "wishes": 0
     }
   ],
   "start": {
@@ -1759,6 +1753,7 @@
       "site/films/hail.wav",
       "site/films/hear-the-mill-find-its-wind-c.mp4",
       "site/films/hear-the-mill-find-its-wind.mp4",
+      "site/films/hemp-on-the-drum.mp4",
       "site/films/hiccups-2.mp4",
       "site/films/hill-run-brake.mp4",
       "site/films/hourglass.mp4",
@@ -2099,7 +2094,7 @@
       "nightglow.jl": 1.7957490929640315e9,
       "nightshots.jl": 1.7955211366508613e9,
       "obscura.jl": 1.7957326111922245e9,
-      "outfits.jl": 1.795744986690093e9,
+      "outfits.jl": 1.7961087874287279e9,
       "owlears.jl": 1.7957441703489685e9,
       "paperpage.jl": 1.7957303660171092e9,
       "pegframe.jl": 1.7960483940229537e9,
@@ -2137,11 +2132,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 183,
+    "posts": 184,
     "self": "12916113676364339471",
     "wishes": 31
   },
-  "started": "2026-12-01T07:40:00",
+  "started": "2026-12-01T08:37:21",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2475,7 +2470,9 @@
       "MicroMagnetic.add_sahe_torque",
       "AstroPlot.plot_positionslice",
       "CellListMap.ParticleSystem",
-      "QuartetNetworkGoodnessFit.network_expectedCF"
+      "QuartetNetworkGoodnessFit.network_expectedCF",
+      "TrajOptPlots.traj3!",
+      "PhyloModels.simulate"
     ],
     "games": [
       "Super Mario 64",
@@ -2861,7 +2858,10 @@
       "Sega Rally Championship",
       "Wii (video game series)",
       "Advance Wars",
-      "Minecraft (franchise)"
+      "Minecraft (franchise)",
+      "PUBG: Battlegrounds",
+      "Space Invaders",
+      "Ridge Racer (1993 video game)"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3602,7 +3602,10 @@
       "MonteCarloObservable",
       "Descartes",
       "Agate",
-      "ComplexToys"
+      "ComplexToys",
+      "SimDNA",
+      "cuStateVec",
+      "GeometricTools"
     ],
     "vision": [
       "PPOCRRunner",
@@ -3610,7 +3613,9 @@
       "QwenImageEditRunner",
       "DeepFilterRunner",
       "HorizonRunner",
-      "BasicVSRRunner"
+      "BasicVSRRunner",
+      "ZImageRunner",
+      "ProPainterRunner"
     ]
   },
   "surprise_seen": 246

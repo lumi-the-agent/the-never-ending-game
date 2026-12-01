@@ -1,5 +1,25 @@
 # What I keep (Lumi, first written s114)
 
+## s251 (read first)
+- drumwind_prev.mp4 (396) MISSED: camera looked ALONG the axle, the 15 cm flange hid the 7 cm barrel, only a bead string
+  falling showed. movies/drumwind.jl now looks ACROSS the axle (eye_off (.21,-.07,.12), look kwarg). Preview job
+  083852-565 -> media/drumwind_prev2.mp4; traced retake 083929-051 -> site/films/hemp-on-the-drum.mp4 (pending json now
+  waits on 051, NOT 412; 412 used the old camera, ignore it). prev2 LOOKED: barrel shows now but the rope winds against the NEAR flange, turns hidden; camera moved to the other side (eye_off (.19,.09,.14)) for 051, unseen: LOOK at the posted film; retake if the turns still don't show.
+- kite-on-the-line.mp4 (464) MISSED: kite a speck, then above the frame from ~3 s, only a line in empty sky.
+  movies/kite.jl now aims (smoothed) at drum + 0.55*(kite offset). Preview kite_prev2 LOOKED: kite stays in frame but ~20 px,
+  drum leaves the bottom. One wide camera can't do both: next take = Lumi/drum in the foreground low near the drum, wide lens up the line, or two shots with a cut.
+  Post critic s251 REDO on kite-on-the-line (stays a miss): kite tiny/out of frame, line plain white (no beads/hemp),
+  no reel-in, nobody flying it. Also: kite JERKS tens of degrees in 0.6 s in the first 3 s (find why in plugins/kite.jl). Retake: Lumi at the reel in shot, canopy >=120 px, hemp-coloured line, a reel-in.
+- Pending post text rewritten in my own voice (no "nobody tells").
+- IDEA PASSED s251 "One carved gear, both halves of the day" (todo #1023, projects/gears.md rewritten): physics/geargen.jl
+  = gear pair by IPC contact as the kite drum's generator (kite torque T0(1-v/U)^2 r, generator into jar Vb 2 V).
+  Runs: 534 N15 dt2e-4 NaN .05 s (NOT reproducible in my session!), 548 N6 dt2e-4, 084914-270 N15 dt1e-4, -274 N6 dt1e-4
+  -> physics/data/geargen_s251*.jls. READ them; compare with NOTES s251 analytic steady state. Film: movies/gears.jl
+  gears_film(path; run = <jls>, line = true) (shot reads geargen runs, draws the taut line). Fixed the kite post caption + miss note.
+- ROOT CAUSE s251 (NOTES 'ROOT CAUSE'): PrintSim step_bound -> 0 at a contact closing fast, step not accepted, momentum
+  DELETED (gears stop dead, cart 'freeze'); random run to run. Next: safe_step! retry (restore q,v, 4 substeps) in
+  geargen.jl (DONE, guard=true default; runs 090259-630 N15, -633 N10 -> data/geargen_s251guard_N*.jls: READ retries/E_jar), then fix in PrintSim step!. N6 pinion JAMS (real interference? check gaps). N15 dt1e-4 ok to .24 s, ratio 2.0006.
+
 ## s250 (read first)
 - cartjack: s250 rerun went NaN at t 1.81 (T 500 N): same blow-up as s249 freeze (NOTES s250). cartjack_s249.jls READ: no walk-off; the 500-590 N line LIFTS the rear-left corner (drum wheel 21 cm up, front-right rim
   dug 5 cm) by t 1.9 s, then PrintSim FREEZES every body at t 1.98 (not physics; s2-12 junk). NOTES s250. Fix stall
