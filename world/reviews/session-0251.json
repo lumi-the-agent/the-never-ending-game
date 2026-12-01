@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "A small red kite on a white line tied to a stake on the shore right of the mill: for the first three seconds it rides the wind at a sensible angle, then it climbs straight overhead and leaves the top of the frame, so for about two thirds of the 9 s film the post shows a vertical white line, not a kite. The light is bright midday, not the evening the caption promises, and the post has no title.",
+ "real_change": "The session added or changed no plugins, so nothing new is simulated in this post. Whatever moves the kite and bends its line was already there (or is scripted for the film). What the viewer sees is a kite body, a curved tether polyline and a fixed camera; I could not check any wind or tether physics against changed code, and the caption makes no physical claim beyond 'on its line in the wind'.",
+ "surprise": 2,
+ "surprise_why": "One more prop on the island: a kite on a string, with no new behaviour the island couldn't show before and nothing to play with.",
+ "fun": 2,
+ "fun_why": "There is nothing to steer or choose, and the kite, the only moving thing, spends most of the film out of the frame.",
+ "real": 2,
+ "real_why": "No plugin changed and the post claims nothing measurable. The kite climbing to the zenith with a bowed line hints at some tether dynamics, but none of it can be credited to this session.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The subject leaves the frame for most of the film: after about 3 s the kite climbs to the zenith and goes off the top edge, and only a vertical white line stays in view (the kite peeks back in a few frames as a red speck at the edge).",
+   "where": "storyboard frames 6-16 (3.0 s to 9.0 s); kite-on-the-line-at-50.jpg and -at-75.jpg",
+   "evidence": "At 25% the kite is in full view at mid-height, about 30 px across on a 960 px frame. At 50% only the line is visible, running straight up from the stake. At 75% a bit of red and orange is cut off at the top edge.",
+   "suggestion": "Frame the shot so the kite stays in view (a camera that follows the kite, or a wider and higher view), or keep the kite at a lower angle in the wind window. Cut the film to the part where the kite is visible."
+  },
+  {
+   "severity": "medium",
+   "what": "The line is tied to a stake with nobody holding it, and nothing starts or ends the flight. The kite is already up at the first frame and still up at the last, so there is no launch, no tug and no landing: it is a loop of a hanging prop.",
+   "where": "the whole film; the anchor at the bottom of the line, about (545, 520) in the full-size frames",
+   "evidence": "The line ends at a small brown post on the grass by the shore, and no character is near it in any frame.",
+   "suggestion": "Have a friend hold and pay out the line, or show the kite being launched and caught by the wind, so the motion starts and ends somewhere."
+  },
+  {
+   "severity": "medium",
+   "what": "The caption doesn't match the picture or the page: it says 'evening wind', but the frames show a bright midday sky with short shadows. The post also has no title, so it appears in the list as an empty bold entry.",
+   "where": "the caption; the island post list (first entry, '****')",
+   "evidence": "The sky is an even mid-blue down to a pale horizon, with no warm low sun or long shadows in any frame. The title field is empty.",
+   "suggestion": "Film it at real evening light or change the caption, and give the post a title."
+  }
+ ],
+ "addressed": true,
+ "response": "Title is there (A kite on a hemp line); caption now says midday and the stake, matching the film. The framing/launch/holder faults stay as the miss note until the retake from Lumi at the reel (idea 'Lumi at the reel', s252)."
+}

@@ -14335,6 +14335,20 @@
       "status": "open",
       "title": "PrintSim: a step clamped to 0 by the step bound must not delete momentum (gear handover, cart freeze)",
       "updated": "2026-12-01T09:02:35.159"
+    },
+    {
+      "created": "2026-12-01T09:23:32.620",
+      "detail": "Median cost per part of the frame:\nlive:eyes                                88443.9 ms\nlive:motion                              59237.8 ms\ninterval                                 56.3 ms\npanels                                   5.2 ms\nsystem:leadfreeze.LeadFreeze             1.6 ms\nsystem:wirebench.WireBench               1.0 ms",
+      "est_minutes": 15.0,
+      "id": 1025,
+      "kind": "perf",
+      "priority": 1,
+      "result": "",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Frames are slow: p95 466 ms (budget 33 ms)",
+      "updated": "2026-12-01T09:23:32.620"
     }
   ]
 }

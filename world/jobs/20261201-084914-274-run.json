@@ -1,5 +1,6 @@
 {
   "created": "2026-12-01T08:49:14.274",
+  "finished": "2026-12-01T09:14:14.841",
   "id": "20261201-084914-274-run",
   "kind": "run",
   "params": {
@@ -12,6 +13,22 @@
     },
     "script": "physics/geargen.jl"
   },
+  "result": {
+    "E_jar_J": 0.0,
+    "N1": 6,
+    "W_line_J": 0.00786244048535572,
+    "end_I": 0.0,
+    "end_T": 9.999999999077628,
+    "end_w1": -2.9101721032986916e-9,
+    "end_wd": 3.478814458723889e-9,
+    "expected": 5.0,
+    "ms_per_step": 105.8994354903698,
+    "nan_at": null,
+    "path": "/sim/Programmieren/SimGame/world/physics/data/geargen_s251dt1_N6.jls",
+    "ratio": 3.3306641538037285,
+    "t_end": 0.7999999999999282
+  },
+  "seconds": 847.7,
   "started": "2026-12-01T09:00:07.185",
-  "status": "running"
+  "status": "done"
 }

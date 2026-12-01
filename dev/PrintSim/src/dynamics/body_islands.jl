@@ -195,6 +195,8 @@ function island_trial_step!(q, base, trial, bound, island, one)
     return nothing
 end
 
+const ARMIJO_SLACK = 1.0f-6   # relative energy slack, a few Float32 eps
+
 "Armijo test per island (slot 1: energy at base, 2: at the trial, 3: the work of the base force along the step)."
 function island_accept_step!(bound, accepted, sums, island, n::Int32)
     k = KI.get_global_id(Int32).x
@@ -205,7 +207,10 @@ function island_accept_step!(bound, accepted, sums, island, n::Int32)
             α = reinterpret(Float32, bound[k])
             o = Int32(3) * (k - Int32(1))
             e1, e2, e3 = sums[o + Int32(1)], sums[o + Int32(2)], sums[o + Int32(3)]
-            limit = e1 - 1.0f-4 * α * max(e3, 0.0f0) + 1.0f-7 * max(abs(e1), 1.0f-20)
+            # s252 (Lumi): the slack was 1e-7 |e1|, under Float32's eps (1.2e-7): an island whose energy is a big
+            # barrier sum (a gear pair in mesh) could not show its small real decrease, failed all 12 halvings and
+            # was finalized at bound 0 -> no motion -> affine_velocity! deleted its momentum (drum 11.4 -> 0 rad/s).
+            limit = e1 - 1.0f-4 * α * max(e3, 0.0f0) + ARMIJO_SLACK * max(abs(e1), 1.0f-20)
             if isfinite(e2) && e2 <= limit
                 accepted[k] = 1
             else

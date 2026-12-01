@@ -1,5 +1,6 @@
 {
   "created": "2026-12-01T09:02:59.630",
+  "finished": "2026-12-01T09:30:54.053",
   "id": "20261201-090259-630-run",
   "kind": "run",
   "params": {
@@ -12,5 +13,23 @@
     },
     "script": "physics/geargen.jl"
   },
-  "status": "queued"
+  "result": {
+    "E_jar_J": 0.0,
+    "N1": 15,
+    "W_line_J": 1.7570635051607433,
+    "end_I": 0.0,
+    "end_T": 7.26924772198287,
+    "end_w1": 25.011095850668852,
+    "end_wd": 12.634072149353415,
+    "expected": 2.0,
+    "ms_per_step": 124.76115274429321,
+    "nan_at": null,
+    "path": "/sim/Programmieren/SimGame/world/physics/data/geargen_s251guard_N15.jls",
+    "ratio": 2.0000634445863645,
+    "retries": 245,
+    "t_end": 0.7999999999999282
+  },
+  "seconds": 998.8,
+  "started": "2026-12-01T09:14:15.222",
+  "status": "done"
 }

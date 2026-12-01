@@ -2446,3 +2446,52 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
   pinion jams) or the bound-0 freeze; tell them apart by the contact gaps (real interference = negative gap at mesh).
   N1 15 dt 1e-4 (job 270): clean to .24 s, ratio 2.0006, drum 12.6 rad/s, NaN at .242; no charge yet (EMF threshold at
   drum 50 rad/s not reached).
+
+## s252 kite + gears
+- Kite (physics/kite.jl, offline ksim at U 5/8/11 m/s, 10 m start line): at 5 m/s the 1.75 m kite falls from el 45 to the
+  sand in 3.4 s (underpowered). At 8-11 m/s the autopilot's eights swing az +-30-40 deg with ~1.6 s period on 10-15 m: the
+  'jerk' in the film is real flight, not a bug. After reel-out to 22 m it parks depowered at el ~65 and reels in SLOWLY
+  (22 -> 20.6 m in 4 s): that is the 'climbs out of the frame'. Film it from downwind looking back (movies/kite.jl kite_film2).
+- Lesson (2nd camera miss on the kite): before queueing a film of a moving thing, SIMULATE its path offline and check
+  the camera's frustum covers az/el range over the whole clip.
+- geargen N6:N30 jams from t 0: a 6-tooth involute pinion at 20 deg pressure angle is below the ~17-tooth interference
+  limit; with standard addenda the tips collide. Real; a carved 6-tooth pinion needs a profile shift or short teeth.
+- Worker: traced clips ~35 min each, ONE at a time; a preview queued behind one waits for it.
+- s252 guard run 630 (N15, dt 1e-4, 0.8 s, safe_step! retry when accepted==0): no NaN, ratio 2.00006, 245 retries,
+  BUT the drum still loses speed in jumps (15.4 -> 5.8 -> 10.8 -> 3.2 rad/s), E_jar 0, 125 ms/step. So retrying only
+  accepted==0 is not enough: an ACCEPTED step with bound < 1 (e.g. .125) also keeps only the bounded fraction of the
+  last Newton increment, and affine_velocity! (affine.jl:219) divides the shortened displacement by the full dt.
+  The real fix is in PrintSim step! (affine.jl:742): the per-island bound in body_ccd_bound!/body_step_bound! must
+  never fall to 0 or a tiny fraction for a tangentially sliding contact (conservative advancement to a FRACTION of the
+  current gap, as in IPC's ACCD, s = 0.9 of distance minus thickness), and/or substep the remaining time. Check what
+  body_ccd_bound! returns when gap <= thickness (my guess: 0 for ANY approach, even 1 um while sliding).
+- s252 READ the bounds: body_step_bound!'s contact_step_bound only caps friction-spring reversal; body_pair_ccd caps a
+  point that starts OUTSIDE the band (g0 >= band) and would end inside target (.5 band): alpha = (g0-target)/(g0-g1),
+  halved up to 10x if the swept gap dips below .25 target (-> alpha down to ~1e-3). The cap is per ISLAND (both gears).
+  Mid-loop that is fine (the next Newton iteration continues), but a cap in the LAST Newton iteration is final: the
+  truncated displacement / full dt = lost velocity. PLAN: in step! (affine.jl:751) after `for _ in 1:s.newton`, while
+  min(step_bound) < .999 and extra < 4: run one more Newton iteration (refactor the loop body into a function).
+- s252 FIXED (dev/PrintSim/src/dynamics/body_islands.jl, island_accept_step!): the Armijo slack was 1e-7*|e1|, below
+  Float32 eps (1.2e-7). A gear pair's island energy (big barrier sum) could not show its small real decrease, all 12
+  halvings failed, island_finalize_step! set bound 0, the bodies stayed at the anchor and affine_velocity! deleted the
+  momentum. Now const ARMIJO_SLACK = 1f-6. Probe (N15:N30, dt 1e-4, 1500 steps, no guard): before, drum 11.4 -> 0 at
+  .1146 s; after, it speeds up smoothly 2 -> 18 rad/s, one 18 -> 7.8 drop at .128 s with the step accepted (a tooth
+  impact across the backlash? check), 10 unaccepted steps left (no deletions seen). Jobs 094147-040 (N15) / -055 (N10)
+  tag s252armijo. Likely also the cart's s249 freeze: rerun cartjack.
+- s252 the remaining drop: probe step 1283 (t .1283) drum 18.01 -> 7.79 rad/s in ONE accepted step (bound 1), smooth
+  before and after (+.02 rad/s per step). A plastic impact of the drum on a resting pinion can cost at most ~16% (pinion
+  reflected inertia ~.19 I_drum at 2:1, N15 w vs N30 1.3w), so 57% is NOT physics: next suspect = friction (mu .4)
+  sticking at the new tooth (the lagged friction spring) or the barrier's stiffness at first touch. Probe: log contact
+  count + tangential force at that step, rerun with mu 0. Cartjack rerun with the fix: job 094228-917 (tag s252armijo).
+- s252 mu 0 probe: drops REMAIN (step 763 12.6 -> 2.8, step 1321 7.3 -> 3.1 rad/s), so not friction. Next: log the
+  PINION speed too (a pinion rattling backwards across the backlash could take more than the 16% plastic bound), and
+  try backlash 0 / a smaller dt at that step. Probe code: physics/gearprobe.jl gear_probe() (logs pinion too;
+  log (t, wd, min step_bound, accepted) per step).
+- s252 gear_probe at the drop (step 1283): drum 18.01 -> 7.79 AND pinion 36.5 -> 15.77 in the same step, ratio kept
+  exactly 2.02: the meshed pair lost 57% together, no relative impact. So a SOLVER loss with bound 1 / accepted:
+  suspect Newton not converged in s.newton = 16 iterations when the contact set changes at a handover (the iterate
+  stops short of the solution, short displacement / dt = lost speed). Test: newton = 32/64 or a convergence check
+  (residual norm) logged at that step.
+- s252 newton 64 (gear_probe steps 1350, 635 s): the drop moves (now at steps 767-768, two steps in a row), so it is
+  not plain under-iteration. Next: at the drop step dump per-Newton-iteration bound/accepted/energy (e1,e2,e3) for
+  the island; look for a line search accepting a tiny alpha in the LAST iterations (bound reported is only the last).
