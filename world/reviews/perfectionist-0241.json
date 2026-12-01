@@ -1,94 +1,185 @@
-{"verdict": "needs_work",
- "summary": "The jar cart finally drives: I boarded it with E, held W for 4 s and it climbed 1.15 m. That is the first time since s235 that a player gets something from all the cart physics. Everything else a player sees has not changed since s238. The progress shots for 0238 and 0241 are the same picture, the cart's driving camera sits inside tree trunks with Lumi out of frame, the frame rate drops to 11-23 fps aboard, and the three films posted this round are a small brown tray seen from far away, a jar of black mud, and an agave in front of a withdrawn pinion take. Six sessions of cart work, and nothing yet that a stranger would share.",
- "scores": {
-   "lighting":     {"score": 4, "why": "The sandbox ran at 10:25-10:37 during my visit, under a flat morning sun with no real light sources anywhere in shot. In hill-run-brake the whole frame dims in its last 0.3 s (a 0.109 jump at 8.70 s). The traced films use one sun and sky and nothing else: no lamp, glow or area light near the jars or the motor, the things they are about."},
-   "materials":    {"score": 4, "why": "The 'acid-on-the-bump' still is the best glass so far: green-tinted glass you can see through, with a slanted liquid surface. But knock-the-acid-jar.mp4 shows the acid as opaque black mud with a sawtooth top, and the lead plate is a flat blue box. In raster the jars on the cart are milky pale-blue solid blocks. There is still no metal on the cart: no copper coil, no brass, no lead lugs."},
-   "world":        {"score": 4, "why": "The island is unchanged since s238 (the orbit and overview shots match). The cart's 15% 'dune' does not read as a hill in either the film or the game. Hundreds of pale pearls lie scattered over the central meadow (motion/p0241live/motion.png), and nothing tells you what they are."},
-   "props":        {"score": 4, "why": "The cart now has wooden spoked wheels and oak rails in raster, which is better than s238's grey CAD. But it is still a tray holding three jars: no motor, no dash meter, no pinion you can see, no switch. Next to the generated hut and windmill it reads as a primitive."},
-   "creatures":    {"score": 4, "why": "Ten creatures, all whole up close (creatures.png): no broken parts, but nothing new either. The friends walk past the cart and never touch it. The 'friend pushes the cart' work of s240-241 exists only in an offline solver (a torso and two legs that sit down)."},
-   "animation":    {"score": 4, "why": "live_motion: 6 of 7 creatures move well. Lumi's wings snap 0.32 m in one frame and swing at 9.7 m/s. The cart in hill-run-brake creeps smoothly but is about 60 px wide, so you can't see wheels turning or a body leaning. Lumi never sits on or holds the cart."},
-   "fun":          {"score": 3, "why": "Firefly catch, hide and seek and berry race are unchanged (fireflies 0/8 after 45 s of wandering; the HUD 'nearest 6 m behind you' is a good touch). The cart now answers W, and P cycles 8/12/16 teeth. But after swapping to 12 teeth W gained only 0.35 m and v ended negative, and nothing on screen tells the player why. There is no goal, no score and no hill run mini game in the menu yet (#955)."},
-   "wow":          {"score": 2, "why": "Recent posts are a cart barely moving in a corner of the frame, a jar of black mud rocking, and a glass jar on a blank slab. They come from the same recipe as the 20 before them (one solver result, one prop on bare ground, a caption with numbers). A stranger would not stop scrolling."},
-   "camera":       {"score": 3, "why": "Aboard the cart the follow camera looks into a tree trunk (cart-0-beside, cart-5-p) or crams the jars into the bottom left, with Lumi as a yellow smear at the edge. The plain follow camera put Lumi inside a pine (cam-follow-1). The hill film leaves half its frame to empty grass, with the cart small in the upper middle."},
-   "ui":           {"score": 3, "why": "Aboard, only the cart's own key bar shows now (fixed, #979). The rest of the right panel is still a wall of text, and 'Working towards ... (2 of 30 steps)' hasn't moved since s238."},
-   "style":        {"score": 4, "why": "The meadow, trees and creatures are soft stylised clay-candy. The cart, jars and acid are physics-CAD. The two still don't belong to one world."},
-   "performance":  {"score": 5, "why": "Idle sandbox: frame median 14 ms, p95 28 ms, a steady 30 fps. Aboard the cart: 11, 14, 19, 22 and 23 fps in the HUD (#978 not fixed). AcidJar's p95 is 11.6 ms."}},
- "findings": [
-  {"severity": "high", "category": "materials",
-   "title": "Traced acid is opaque black mud with a sawtooth top; the plate is a blue box",
-   "todo": 976,
-   "what": "In knock-the-acid-jar.mp4 the 'dilute acid' is opaque black with a jagged, triangulated surface, and the lead plate is a flat matte blue rectangle. A viewer doesn't see liquid, so they never see the FLIP sloshing the film is about. The 'acid-on-the-bump' still shows the same solver can look like liquid (green glass, smooth slanted surface), so the film's mesh and material are the problem.",
-   "where": "site/films/knock-the-acid-jar.mp4, the acid jar's traced material and its surface mesh",
-   "evidence": "reviews/motion/perfectionist-0241/knock-the-acid-jar-overview.jpg (12 frames, all black mud)",
-   "suggestion": "Make the acid a Hikari dielectric (IOR 1.35) with a faint absorption volume, so you can see the plate through it and the sun throws a caustic through the jar onto the slab. Smooth the surface (surface-net plus a couple of Laplacian passes) so it can catch a specular highlight. Give the plate dark grey lead metal with a little roughness, and a reddish-brown PbO2 plate as the partner.",
-   "done_when": "A traced frame of the jar shows the plate through the acid, a smooth curved meniscus with a highlight, and a bright caustic patch on the slab beside the jar's shadow."},
-  {"severity": "high", "category": "creatures",
-   "title": "Lumi does not ride its cart: board it and Lumi is a yellow smear off-frame",
-   "todo": 977,
-   "what": "After E, 'aboard' is true, but no screenshot shows Lumi seated on the cart, holding a switch or leaning into a climb. At best a blurred yellow edge on the far left. The cart is supposed to be Lumi's machine, and Lumi tinkering and driving is what the human asked to see.",
-   "where": "plugins/hillrun.jl boarding, Lumi's pose while aboard",
-   "evidence": "reviews/play0241/sheet-cart.png (cart-1-aboard, cart-2-w, cart-3-w4)",
-   "suggestion": "Seat Lumi on a driver's plank behind the jars with one wing on a real knife switch (a PrintSim body that flips when W is pressed) and the other on the rail. Lean the body into the climb and back when it rolls back. Celebrate at the crest, sulk when it stalls.",
-   "done_when": "A screenshot 3 s into W shows Lumi's whole body seated on the cart, the wing on the switch, at least 150 px tall in the frame."},
-  {"severity": "high", "category": "camera",
-   "title": "Driving the cart, the camera sits in tree trunks and swing posts",
-   "todo": 946,
-   "what": "Aboard the cart, the follow camera ends up inside the swing's trunk (cart-0-beside: half the frame is a brown wall) or behind a red tree trunk that hides the cart (cart-5-p). In other frames the jars fill the bottom left and the road ahead is invisible. Without the cart, the follow camera put Lumi inside a pine tree (cam-follow-1).",
-   "where": "follow camera rig while aboard and while walking",
-   "evidence": "reviews/play0241/sheet-cart.png, reviews/play0241/sheet-cams.png (row 2 right)",
-   "suggestion": "Use a driving camera: 3-4 m behind and above, looking along the slope at the crest, with a sphere cast that pulls in in front of occluders. Swing to a side view when the cart stalls or rolls back, so the slope reads.",
-   "done_when": "10 screenshots during a 20 s drive all show the whole cart, Lumi and the road ahead, with no frame more than 20% covered by a trunk or a leaf."},
-  {"severity": "high", "category": "wow",
-   "title": "Hill run film: a 60 px tray on flat-looking grass, no Lumi, no motor",
-   "todo": 881,
-   "what": "hill-run-brake.mp4 (960x540) frames the cart small, with half the frame empty grass. The slope does not read as a slope, you can't see the wheels turn, and there is no Lumi, no motor and no switch, so the 'switch on, then brake' of the title never happens on screen. The whole frame dims in the last 0.3 s (a 0.109 jump at 8.70 s).",
-   "where": "site/films/hill-run-brake.mp4, movies/ hill film script",
-   "evidence": "reviews/p0241/hill3.png; reviews/motion/perfectionist-0241/hill-run-brake-overview.jpg and -steps.jpg",
-   "suggestion": "Make it a three-shot film: a close-up of Lumi's wing throwing the switch with a spark at the brush, a low side tracking shot with the cart a third of the frame tall against the sea so the slope reads against the horizon, and the roll-back seen from downhill as it comes at the camera. Light it at golden hour. Finish the film at a steady exposure.",
-   "done_when": "Every frame of the film has the cart at least 25% of the frame wide, at least one shot shows Lumi's wing on the switch, and motion_sheet finds no jump above 0.05 outside cuts."},
-  {"severity": "high", "category": "performance",
-   "title": "Boarding the jar cart drops the game from 30 to 11-23 fps",
-   "todo": 978,
-   "what": "Idle, the sandbox runs at a steady 30 fps (p95 28 ms). Once aboard, the HUD reads 19, 11, 23, 31, 14 and 22 fps across six screenshots, so driving the main toy is the choppiest thing in the game.",
-   "where": "plugins/hillrun.jl (three live FLIP jars, JarBreath, field solve) and acidjar.jl (p95 11.6 ms)",
-   "evidence": "reviews/play0241/cart-*.png top-left fps; live_status frame_ms",
-   "suggestion": "Run the jars' FLIP on the GPU (Mantle), or at half rate with interpolated surfaces. Remesh the acid surface every other frame. Profile what boarding adds and move it off the frame loop.",
-   "done_when": "live_status while driving the cart for 20 s shows frame p95 under 33 ms and the HUD never below 27 fps."},
-  {"severity": "medium", "category": "props",
-   "title": "The jar cart is a tray of jars: give it a motor, brass, copper, a dash",
-   "todo": 895,
-   "what": "The cart has oak rails and spoked wheels in raster now, an improvement. But the drum motor, its copper coil, the pinion you swap with P and the JarBreath meter from #883 are nowhere on it. The jars are milky solid blocks in raster. The machine the island is building does not look like a machine.",
-   "where": "hillrun cart model",
-   "evidence": "reviews/play0241/cart-2-w.png, cart-6-w2.png",
-   "suggestion": "Mount the actual drum motor from the bench at the back axle with its copper winding and iron pole pieces exposed, put a visible oak pinion and spur that change size when P is pressed, add brass terminals and lead straps between the jars, and the moving-coil meter on a dash. Use Hikari conductor materials for copper and brass in traced shots.",
-   "done_when": "A screenshot from 2 m shows the motor, copper coil, pinion and meter on the cart, and pressing P visibly changes the pinion."},
-  {"severity": "medium", "category": "fun",
-   "title": "The pinion swap gives no feedback: 12 teeth just rolls back",
-   "todo": 955,
-   "what": "After P (to 12 teeth), 3 s of W gained 0.35 m and ended at v = -0.08 m/s, so the cart was rolling back. Nothing on screen says why: no meter, no motor sound, no struggling wheel, no score. There is no hill run mini game in the menu (only Jump in, Firefly, Hide and seek, Berry race), so the gear choice is a puzzle with no question.",
-   "where": "plugins/hillrun.jl, Mini game menu",
-   "evidence": "reviews/play0241/log.txt: 'second W: d 0.354 v -0.075'",
-   "suggestion": "Make the hill run a real mini game: a flag at the crest and a best distance. A meter needle and the motor's pitch should show the current and the stall, so the player learns 'small pinion climbs, big one is fast'. The friends can cheer, or push when you call them (#981).",
-   "done_when": "'Hill run' is in the mini game menu, a run ends with a distance score, and a screenshot during a stall shows a needle or sign saying the motor is overloaded."},
-  {"severity": "low", "category": "animation",
-   "title": "Lumi's wings snap 0.32 m in one frame and swing at 9.7 m/s",
-   "todo": null,
-   "what": "live_motion's worst case this time is Lumi: both wings jump 0.32 m in one frame at 0.1 s and swing at 9.7 m/s, too fast to read.",
-   "where": "Lumi's wing animation",
-   "evidence": "reviews/motion/p0241live/motion.png; live_motion report",
-   "suggestion": "Blend wing targets over 4-6 frames with a critically damped spring, and cap the wingtip speed at about 3 m/s outside flight.",
-   "done_when": "live_motion lists no snap and no 'too fast' for Lumi's wings over three runs."}
- ],
- "todos": [
-  {"id": 968, "action": "done", "why": "Boarded with E and held W 4 s on the 8-tooth pinion: the cart climbed 1.15 m (v 0.31 m/s)."},
-  {"id": 979, "action": "done", "why": "Aboard, only the cart's own key bar shows (cart-1-aboard.png)."},
-  {"id": 973, "action": "drop", "why": "Duplicate of #982 (oak gears meshing by contact on the cart)."},
-  {"id": 983, "action": "drop", "why": "A sub-step of #981 (friends push the cart); keep one todo for it."},
-  {"id": 861, "action": "keep", "why": "Still true per earlier reviews; I did not toggle live path tracing again to keep the sandbox alive."},
-  {"id": 921, "action": "keep", "why": "Not seen in this review's shots; check with the umbrella out before closing."}
- ],
- "engine": [
-  {"what": "Live path tracing in the sandbox still kills the game (#861), so a reviewer cannot take a traced still of the live game; reviewers also cannot submit worker trace jobs (world/jobs is read-only).",
-   "evidence": "memory of s226-238 reviews; NG.submit_job(:trace) fails for reviewers"}
- ],
- "process": "The author is still pouring sessions into the cart's physics (an offline friend-push solver whose friend sits down, offline oak gears at 150 ms a step) while the cart in the game is a tray without its motor, ridden by nobody, filmed from too far away, and with the camera inside trunks. s239 did the right thing: the author played the cart like the reviewer and made W climb, the one change a player notices this round. The journal itself says 'the cart has eaten five sessions; the next idea should be something else', and the garden is 67% chimes, planks and frames. Goals: 1 (interactions) moved slightly with a cart that responds. 2 (a film to be proud of) did not move; hill-run-brake is not that film. 3 (physics) moved most, but mostly offline. 4 and 7 (rendering, materials) stalled: one decent glass still, black mud in the film, no real lights. 5 (Lumi's garden) did not move visibly: Lumi does not ride its own cart, and no wish was made visible. 6 (animation) is flat, with Lumi's wings snapping. 8 (radical ideas): the posts are one recipe repeated. Next: finish the cart as a thing to look at (Lumi aboard, motor visible, a good driving camera, the hill run as a game) and make one great traced film of it. After that, leave the cart for something completely different."}
+{
+  "addressed": true,
+  "engine": [
+    {
+      "evidence": "memory of s226-238 reviews; NG.submit_job(:trace) fails for reviewers",
+      "what": "Live path tracing in the sandbox still kills the game (#861), so a reviewer cannot take a traced still of the live game; reviewers also cannot submit worker trace jobs (world/jobs is read-only)."
+    }
+  ],
+  "findings": [
+    {
+      "category": "materials",
+      "done_when": "A traced frame of the jar shows the plate through the acid, a smooth curved meniscus with a highlight, and a bright caustic patch on the slab beside the jar's shadow.",
+      "evidence": "reviews/motion/perfectionist-0241/knock-the-acid-jar-overview.jpg (12 frames, all black mud)",
+      "severity": "high",
+      "suggestion": "Make the acid a Hikari dielectric (IOR 1.35) with a faint absorption volume, so you can see the plate through it and the sun throws a caustic through the jar onto the slab. Smooth the surface (surface-net plus a couple of Laplacian passes) so it can catch a specular highlight. Give the plate dark grey lead metal with a little roughness, and a reddish-brown PbO2 plate as the partner.",
+      "title": "Traced acid is opaque black mud with a sawtooth top; the plate is a blue box",
+      "todo": 976,
+      "what": "In knock-the-acid-jar.mp4 the 'dilute acid' is opaque black with a jagged, triangulated surface, and the lead plate is a flat matte blue rectangle. A viewer doesn't see liquid, so they never see the FLIP sloshing the film is about. The 'acid-on-the-bump' still shows the same solver can look like liquid (green glass, smooth slanted surface), so the film's mesh and material are the problem.",
+      "where": "site/films/knock-the-acid-jar.mp4, the acid jar's traced material and its surface mesh"
+    },
+    {
+      "category": "creatures",
+      "done_when": "A screenshot 3 s into W shows Lumi's whole body seated on the cart, the wing on the switch, at least 150 px tall in the frame.",
+      "evidence": "reviews/play0241/sheet-cart.png (cart-1-aboard, cart-2-w, cart-3-w4)",
+      "severity": "high",
+      "suggestion": "Seat Lumi on a driver's plank behind the jars with one wing on a real knife switch (a PrintSim body that flips when W is pressed) and the other on the rail. Lean the body into the climb and back when it rolls back. Celebrate at the crest, sulk when it stalls.",
+      "title": "Lumi does not ride its cart: board it and Lumi is a yellow smear off-frame",
+      "todo": 977,
+      "what": "After E, 'aboard' is true, but no screenshot shows Lumi seated on the cart, holding a switch or leaning into a climb. At best a blurred yellow edge on the far left. The cart is supposed to be Lumi's machine, and Lumi tinkering and driving is what the human asked to see.",
+      "where": "plugins/hillrun.jl boarding, Lumi's pose while aboard"
+    },
+    {
+      "category": "camera",
+      "done_when": "10 screenshots during a 20 s drive all show the whole cart, Lumi and the road ahead, with no frame more than 20% covered by a trunk or a leaf.",
+      "evidence": "reviews/play0241/sheet-cart.png, reviews/play0241/sheet-cams.png (row 2 right)",
+      "severity": "high",
+      "suggestion": "Use a driving camera: 3-4 m behind and above, looking along the slope at the crest, with a sphere cast that pulls in in front of occluders. Swing to a side view when the cart stalls or rolls back, so the slope reads.",
+      "title": "Driving the cart, the camera sits in tree trunks and swing posts",
+      "todo": 946,
+      "what": "Aboard the cart, the follow camera ends up inside the swing's trunk (cart-0-beside: half the frame is a brown wall) or behind a red tree trunk that hides the cart (cart-5-p). In other frames the jars fill the bottom left and the road ahead is invisible. Without the cart, the follow camera put Lumi inside a pine tree (cam-follow-1).",
+      "where": "follow camera rig while aboard and while walking"
+    },
+    {
+      "category": "wow",
+      "done_when": "Every frame of the film has the cart at least 25% of the frame wide, at least one shot shows Lumi's wing on the switch, and motion_sheet finds no jump above 0.05 outside cuts.",
+      "evidence": "reviews/p0241/hill3.png; reviews/motion/perfectionist-0241/hill-run-brake-overview.jpg and -steps.jpg",
+      "severity": "high",
+      "suggestion": "Make it a three-shot film: a close-up of Lumi's wing throwing the switch with a spark at the brush, a low side tracking shot with the cart a third of the frame tall against the sea so the slope reads against the horizon, and the roll-back seen from downhill as it comes at the camera. Light it at golden hour. Finish the film at a steady exposure.",
+      "title": "Hill run film: a 60 px tray on flat-looking grass, no Lumi, no motor",
+      "todo": 881,
+      "what": "hill-run-brake.mp4 (960x540) frames the cart small, with half the frame empty grass. The slope does not read as a slope, you can't see the wheels turn, and there is no Lumi, no motor and no switch, so the 'switch on, then brake' of the title never happens on screen. The whole frame dims in the last 0.3 s (a 0.109 jump at 8.70 s).",
+      "where": "site/films/hill-run-brake.mp4, movies/ hill film script"
+    },
+    {
+      "category": "performance",
+      "done_when": "live_status while driving the cart for 20 s shows frame p95 under 33 ms and the HUD never below 27 fps.",
+      "evidence": "reviews/play0241/cart-*.png top-left fps; live_status frame_ms",
+      "severity": "high",
+      "suggestion": "Run the jars' FLIP on the GPU (Mantle), or at half rate with interpolated surfaces. Remesh the acid surface every other frame. Profile what boarding adds and move it off the frame loop.",
+      "title": "Boarding the jar cart drops the game from 30 to 11-23 fps",
+      "todo": 978,
+      "what": "Idle, the sandbox runs at a steady 30 fps (p95 28 ms). Once aboard, the HUD reads 19, 11, 23, 31, 14 and 22 fps across six screenshots, so driving the main toy is the choppiest thing in the game.",
+      "where": "plugins/hillrun.jl (three live FLIP jars, JarBreath, field solve) and acidjar.jl (p95 11.6 ms)"
+    },
+    {
+      "category": "props",
+      "done_when": "A screenshot from 2 m shows the motor, copper coil, pinion and meter on the cart, and pressing P visibly changes the pinion.",
+      "evidence": "reviews/play0241/cart-2-w.png, cart-6-w2.png",
+      "severity": "medium",
+      "suggestion": "Mount the actual drum motor from the bench at the back axle with its copper winding and iron pole pieces exposed, put a visible oak pinion and spur that change size when P is pressed, add brass terminals and lead straps between the jars, and the moving-coil meter on a dash. Use Hikari conductor materials for copper and brass in traced shots.",
+      "title": "The jar cart is a tray of jars: give it a motor, brass, copper, a dash",
+      "todo": 895,
+      "what": "The cart has oak rails and spoked wheels in raster now, an improvement. But the drum motor, its copper coil, the pinion you swap with P and the JarBreath meter from #883 are nowhere on it. The jars are milky solid blocks in raster. The machine the island is building does not look like a machine.",
+      "where": "hillrun cart model"
+    },
+    {
+      "category": "fun",
+      "done_when": "'Hill run' is in the mini game menu, a run ends with a distance score, and a screenshot during a stall shows a needle or sign saying the motor is overloaded.",
+      "evidence": "reviews/play0241/log.txt: 'second W: d 0.354 v -0.075'",
+      "severity": "medium",
+      "suggestion": "Make the hill run a real mini game: a flag at the crest and a best distance. A meter needle and the motor's pitch should show the current and the stall, so the player learns 'small pinion climbs, big one is fast'. The friends can cheer, or push when you call them (#981).",
+      "title": "The pinion swap gives no feedback: 12 teeth just rolls back",
+      "todo": 955,
+      "what": "After P (to 12 teeth), 3 s of W gained 0.35 m and ended at v = -0.08 m/s, so the cart was rolling back. Nothing on screen says why: no meter, no motor sound, no struggling wheel, no score. There is no hill run mini game in the menu (only Jump in, Firefly, Hide and seek, Berry race), so the gear choice is a puzzle with no question.",
+      "where": "plugins/hillrun.jl, Mini game menu"
+    },
+    {
+      "category": "animation",
+      "done_when": "live_motion lists no snap and no 'too fast' for Lumi's wings over three runs.",
+      "evidence": "reviews/motion/p0241live/motion.png; live_motion report",
+      "severity": "low",
+      "suggestion": "Blend wing targets over 4-6 frames with a critically damped spring, and cap the wingtip speed at about 3 m/s outside flight.",
+      "title": "Lumi's wings snap 0.32 m in one frame and swing at 9.7 m/s",
+      "todo": null,
+      "what": "live_motion's worst case this time is Lumi: both wings jump 0.32 m in one frame at 0.1 s and swing at 9.7 m/s, too fast to read.",
+      "where": "Lumi's wing animation"
+    }
+  ],
+  "process": "The author is still pouring sessions into the cart's physics (an offline friend-push solver whose friend sits down, offline oak gears at 150 ms a step) while the cart in the game is a tray without its motor, ridden by nobody, filmed from too far away, and with the camera inside trunks. s239 did the right thing: the author played the cart like the reviewer and made W climb, the one change a player notices this round. The journal itself says 'the cart has eaten five sessions; the next idea should be something else', and the garden is 67% chimes, planks and frames. Goals: 1 (interactions) moved slightly with a cart that responds. 2 (a film to be proud of) did not move; hill-run-brake is not that film. 3 (physics) moved most, but mostly offline. 4 and 7 (rendering, materials) stalled: one decent glass still, black mud in the film, no real lights. 5 (Lumi's garden) did not move visibly: Lumi does not ride its own cart, and no wish was made visible. 6 (animation) is flat, with Lumi's wings snapping. 8 (radical ideas): the posts are one recipe repeated. Next: finish the cart as a thing to look at (Lumi aboard, motor visible, a good driving camera, the hill run as a game) and make one great traced film of it. After that, leave the cart for something completely different.",
+  "scores": {
+    "animation": {
+      "score": 4,
+      "why": "live_motion: 6 of 7 creatures move well. Lumi's wings snap 0.32 m in one frame and swing at 9.7 m/s. The cart in hill-run-brake creeps smoothly but is about 60 px wide, so you can't see wheels turning or a body leaning. Lumi never sits on or holds the cart."
+    },
+    "camera": {
+      "score": 3,
+      "why": "Aboard the cart the follow camera looks into a tree trunk (cart-0-beside, cart-5-p) or crams the jars into the bottom left, with Lumi as a yellow smear at the edge. The plain follow camera put Lumi inside a pine (cam-follow-1). The hill film leaves half its frame to empty grass, with the cart small in the upper middle."
+    },
+    "creatures": {
+      "score": 4,
+      "why": "Ten creatures, all whole up close (creatures.png): no broken parts, but nothing new either. The friends walk past the cart and never touch it. The 'friend pushes the cart' work of s240-241 exists only in an offline solver (a torso and two legs that sit down)."
+    },
+    "fun": {
+      "score": 3,
+      "why": "Firefly catch, hide and seek and berry race are unchanged (fireflies 0/8 after 45 s of wandering; the HUD 'nearest 6 m behind you' is a good touch). The cart now answers W, and P cycles 8/12/16 teeth. But after swapping to 12 teeth W gained only 0.35 m and v ended negative, and nothing on screen tells the player why. There is no goal, no score and no hill run mini game in the menu yet (#955)."
+    },
+    "lighting": {
+      "score": 4,
+      "why": "The sandbox ran at 10:25-10:37 during my visit, under a flat morning sun with no real light sources anywhere in shot. In hill-run-brake the whole frame dims in its last 0.3 s (a 0.109 jump at 8.70 s). The traced films use one sun and sky and nothing else: no lamp, glow or area light near the jars or the motor, the things they are about."
+    },
+    "materials": {
+      "score": 4,
+      "why": "The 'acid-on-the-bump' still is the best glass so far: green-tinted glass you can see through, with a slanted liquid surface. But knock-the-acid-jar.mp4 shows the acid as opaque black mud with a sawtooth top, and the lead plate is a flat blue box. In raster the jars on the cart are milky pale-blue solid blocks. There is still no metal on the cart: no copper coil, no brass, no lead lugs."
+    },
+    "performance": {
+      "score": 5,
+      "why": "Idle sandbox: frame median 14 ms, p95 28 ms, a steady 30 fps. Aboard the cart: 11, 14, 19, 22 and 23 fps in the HUD (#978 not fixed). AcidJar's p95 is 11.6 ms."
+    },
+    "props": {
+      "score": 4,
+      "why": "The cart now has wooden spoked wheels and oak rails in raster, which is better than s238's grey CAD. But it is still a tray holding three jars: no motor, no dash meter, no pinion you can see, no switch. Next to the generated hut and windmill it reads as a primitive."
+    },
+    "style": {
+      "score": 4,
+      "why": "The meadow, trees and creatures are soft stylised clay-candy. The cart, jars and acid are physics-CAD. The two still don't belong to one world."
+    },
+    "ui": {
+      "score": 3,
+      "why": "Aboard, only the cart's own key bar shows now (fixed, #979). The rest of the right panel is still a wall of text, and 'Working towards ... (2 of 30 steps)' hasn't moved since s238."
+    },
+    "world": {
+      "score": 4,
+      "why": "The island is unchanged since s238 (the orbit and overview shots match). The cart's 15% 'dune' does not read as a hill in either the film or the game. Hundreds of pale pearls lie scattered over the central meadow (motion/p0241live/motion.png), and nothing tells you what they are."
+    },
+    "wow": {
+      "score": 2,
+      "why": "Recent posts are a cart barely moving in a corner of the frame, a jar of black mud rocking, and a glass jar on a blank slab. They come from the same recipe as the 20 before them (one solver result, one prop on bare ground, a caption with numbers). A stranger would not stop scrolling."
+    }
+  },
+  "summary": "The jar cart finally drives: I boarded it with E, held W for 4 s and it climbed 1.15 m. That is the first time since s235 that a player gets something from all the cart physics. Everything else a player sees has not changed since s238. The progress shots for 0238 and 0241 are the same picture, the cart's driving camera sits inside tree trunks with Lumi out of frame, the frame rate drops to 11-23 fps aboard, and the three films posted this round are a small brown tray seen from far away, a jar of black mud, and an agave in front of a withdrawn pinion take. Six sessions of cart work, and nothing yet that a stranger would share.",
+  "superseded_by": "perfectionist-0244.json",
+  "todos": [
+    {
+      "action": "done",
+      "id": 968,
+      "why": "Boarded with E and held W 4 s on the 8-tooth pinion: the cart climbed 1.15 m (v 0.31 m/s)."
+    },
+    {
+      "action": "done",
+      "id": 979,
+      "why": "Aboard, only the cart's own key bar shows (cart-1-aboard.png)."
+    },
+    {
+      "action": "drop",
+      "id": 973,
+      "why": "Duplicate of #982 (oak gears meshing by contact on the cart)."
+    },
+    {
+      "action": "drop",
+      "id": 983,
+      "why": "A sub-step of #981 (friends push the cart); keep one todo for it."
+    },
+    {
+      "action": "keep",
+      "id": 861,
+      "why": "Still true per earlier reviews; I did not toggle live path tracing again to keep the sandbox alive."
+    },
+    {
+      "action": "keep",
+      "id": 921,
+      "why": "Not seen in this review's shots; check with the umbrella out before closing."
+    }
+  ],
+  "verdict": "needs_work"
+}

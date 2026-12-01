@@ -1,21 +1,21 @@
 {
-  "annoyance": 0.11,
+  "annoyance": 0.3,
   "annoyed": [
     {
-      "post": "hill-run-brake",
-      "session": 241,
-      "title": "Hill run: switch on, then brake",
-      "weight": 0.216,
-      "what": "The caption's 'switch' never appears: no frame of the storyboard or the full-size pictures shows a switch, a wire or anything closing or opening, so 'switched on' and 'when the switch opens' are claims the film doesn't show."
+      "post": "",
+      "session": 244,
+      "title": "site/index.html, the first two .piece divs under 'Things I made'",
+      "weight": 0.6,
+      "what": "The hourglass post appears twice on the front page, with two different captions that contradict each other. The first says the turn-over 'I still have to film'. The second says 'When the top is empty, it turns itself over', but its film is the same 8 s clip with no turn in it."
     }
   ],
-  "boredom": 0.8,
-  "ended": "2026-12-01T03:15:18",
+  "boredom": 1.0,
+  "ended": "2026-12-01T04:14:25",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.66,
+    "feature": 1.0,
     "picture": 0.01,
-    "self": 1.03,
+    "self": 0.62,
     "sound": 0.01
   },
   "forms": [
@@ -373,7 +373,7 @@
     "hourglass_turned",
     "testwheel_dug"
   ],
-  "joy": 1.0,
+  "joy": 0.53,
   "judged_posts": [
     {
       "form": "A material is worked by a tool and its simulated state shown close up",
@@ -826,13 +826,13 @@
     "similarity": 7
   },
   "last_surprise": {
-    "fun": 1,
-    "score": 4.0,
-    "session": 238,
-    "why": "The island already showed sloshing acid jars and the jar cart last post. This film adds a camera fixed on a cart that doesn't move, so the new drivetrain, the slope and the brake never reach the screen."
+    "fun": 3,
+    "score": 4.5,
+    "session": 244,
+    "why": "Sand that keeps time and teeth that set the ratio by contact are good ideas. But the hourglass is last session's plugin filmed, and the gears are an offline replay of a 0.16 s solve, so the game itself does nothing new here."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-12-01T02:31:18",
+  "perceived_until": "2026-12-01T03:25:58",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -846,34 +846,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "polish"
-      ],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [],
-      "points": 1.0,
-      "session": 225,
-      "touched": [
-        "brushdrums.jl"
-      ],
-      "values": {
-        "polish": 1.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1650,6 +1622,28 @@
         "self": 5.7
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [],
+      "new_assets": 0,
+      "new_pages": [],
+      "new_plugins": [],
+      "points": 0.0,
+      "session": 245,
+      "touched": [],
+      "values": {},
+      "wishes": 0
     }
   ],
   "start": {
@@ -1773,6 +1767,7 @@
       "site/films/hear-the-mill-find-its-wind.mp4",
       "site/films/hiccups-2.mp4",
       "site/films/hill-run-brake.mp4",
+      "site/films/hourglass.mp4",
       "site/films/i-swallow-what-i-hit-2.mp4",
       "site/films/i-swallow-what-i-hit.mp4",
       "site/films/iron-ball-stone-2.mp4",
@@ -1864,6 +1859,7 @@
       "site/films/waterfight-silent.mp4",
       "site/films/waterfight.mp4",
       "site/films/waterfight.wav",
+      "site/films/wheel-digs-in.mp4",
       "site/films/winch-first-haul.mp4",
       "site/films/wire-spins-itself.mp4",
       "site/films/word-goes-round.mp4",
@@ -2130,6 +2126,7 @@
       "sunset.jl": 1.7954781267170784e9,
       "swing.jl": 1.7959160030964365e9,
       "tag.jl": 1.7955616074062378e9,
+      "testwheel.jl": 1.7960910856807473e9,
       "tops.jl": 1.7959158329136493e9,
       "voice.jl": 1.7959140864778378e9,
       "watering.jl": 1.7955211366530466e9,
@@ -2141,11 +2138,11 @@
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 179,
-    "self": "8339972517856528550",
+    "posts": 183,
+    "self": "2957804277057189497",
     "wishes": 30
   },
-  "started": "2026-12-01T02:39:14",
+  "started": "2026-12-01T03:34:11",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2467,7 +2464,9 @@
       "Quiqbox.getUnique!",
       "Agate.auxiliary_field_names",
       "HetaSimulator.sim",
-      "HerbData.write_IOexamples"
+      "HerbData.write_IOexamples",
+      "UnitSystems.ConventionalSystem",
+      "BaytesFilters.dynamics_propagate"
     ],
     "games": [
       "Super Mario 64",
@@ -2835,7 +2834,10 @@
       "Red Dead Redemption&nbsp;2",
       "Super Meat Boy",
       "Panzer Dragoon Saga",
-      "Deus Ex (video game)"
+      "Deus Ex (video game)",
+      "Gran Turismo 3: A-Spec",
+      "Warcraft III: Reign of Chaos",
+      "Micro Machines (video game)"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -2976,7 +2978,8 @@
       "https://www.bbc.co.uk/news/articles/ckjre0jn2y9zo",
       "https://www.bbc.co.uk/news/articles/cqx2el4knly2o",
       "https://www.bbc.co.uk/news/articles/cw30gv1myq3vo",
-      "https://www.bbc.co.uk/news/articles/ck9d762pew2zo"
+      "https://www.bbc.co.uk/news/articles/ck9d762pew2zo",
+      "https://www.bbc.co.uk/news/articles/cv1j6wlneg4yo"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3554,7 +3557,10 @@
       "Absynth",
       "TORA",
       "ShellStructureTopo",
-      "ModernRoboticsBook"
+      "ModernRoboticsBook",
+      "OpticSim",
+      "WCS",
+      "Snake"
     ],
     "vision": [
       "NeuralLUTRunner",
@@ -3570,8 +3576,10 @@
       "HorizonRunner",
       "MatAnyoneRunner",
       "Qwen3EmbeddingRunner",
-      "SAM2Runner"
+      "SAM2Runner",
+      "DepthAnythingRunner",
+      "UVDocRunner"
     ]
   },
-  "surprise_seen": 238
+  "surprise_seen": 244
 }

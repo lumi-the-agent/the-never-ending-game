@@ -12327,12 +12327,12 @@
       "id": 881,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0244: superseded: the hill run film is old, and the cart camera finding (#946) covers what a player sees",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Hill run film: a 60 px tray on flat-looking grass, no Lumi, no motor",
-      "updated": "2026-12-01T00:57:07.161"
+      "updated": "2026-12-01T03:25:37.179"
     },
     {
       "created": "2026-11-30T00:04:04.695",
@@ -12887,12 +12887,12 @@
       "id": 921,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0244: creatures sheet s244: Lumi has no umbrella, and its arms move in the strip",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Lumi's umbrella pole runs through its face; arms frozen spread out",
-      "updated": "2026-11-30T12:32:20.260"
+      "updated": "2026-12-01T03:25:37.179"
     },
     {
       "created": "2026-11-30T10:26:17.117",
@@ -13232,7 +13232,7 @@
     },
     {
       "created": "2026-11-30T17:30:35.700",
-      "detail": "perfectionist-0241 [camera, high]: Aboard the cart, the follow camera ends up inside the swing's trunk (cart-0-beside: half the frame is a brown wall) or behind a red tree trunk that hides the cart (cart-5-p). In other frames the jars fill the bottom left and the road ahead is invisible. Without the cart, the follow camera put Lumi inside a pine tree (cam-follow-1).\nWhere: follow camera rig while aboard and while walking\nSuggestion: Use a driving camera: 3-4 m behind and above, looking along the slope at the crest, with a sphere cast that pulls in in front of occluders. Swing to a side view when the cart stalls or rolls back, so the slope reads.\nDone when: 10 screenshots during a 20 s drive all show the whole cart, Lumi and the road ahead, with no frame more than 20% covered by a trunk or a leaf.\nEvidence: reviews/play0241/sheet-cart.png, reviews/play0241/sheet-cams.png (row 2 right)",
+      "detail": "perfectionist-0244 [camera, high]: I boarded with E. Lumi stands beside the cart, cut off at the left edge, not on it. A sheep's back fills the upper third, and after 1.5 s of W a tree trunk fills the whole right half (cart-6-w2). The plates read as grey cards in the jars.\nWhere: hillrun follow camera\nSuggestion: Seat Lumi on a bench at the back with its wings on a tiller. Use a three-quarter chase camera that pulls in and raycasts past trunks and creatures.\nDone when: Five shots during a 10 s drive each show the whole cart and Lumi seated on it, with nothing covering more than 15% of the frame\nEvidence: world/reviews/play0244/cart-1-aboard.png, cart-6-w2.png, cart-7-steer.png",
       "est_minutes": 30.0,
       "id": 946,
       "kind": "review",
@@ -13241,8 +13241,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Driving the cart, the camera sits in tree trunks and swing posts",
-      "updated": "2026-12-01T00:57:07.161"
+      "title": "Driving the cart: a sheep and a trunk fill the frame; Lumi stands off-cart",
+      "updated": "2026-12-01T03:25:37.179"
     },
     {
       "created": "2026-11-30T17:30:35.700",
@@ -13358,17 +13358,17 @@
     },
     {
       "created": "2026-11-30T18:47:08.467",
-      "detail": "perfectionist-0241 [fun, medium]: After P (to 12 teeth), 3 s of W gained 0.35 m and ended at v = -0.08 m/s, so the cart was rolling back. Nothing on screen says why: no meter, no motor sound, no struggling wheel, no score. There is no hill run mini game in the menu (only Jump in, Firefly, Hide and seek, Berry race), so the gear choice is a puzzle with no question.\nWhere: plugins/hillrun.jl, Mini game menu\nSuggestion: Make the hill run a real mini game: a flag at the crest and a best distance. A meter needle and the motor's pitch should show the current and the stall, so the player learns 'small pinion climbs, big one is fast'. The friends can cheer, or push when you call them (#981).\nDone when: 'Hill run' is in the mini game menu, a run ends with a distance score, and a screenshot during a stall shows a needle or sign saying the motor is overloaded.\nEvidence: reviews/play0241/log.txt: 'second W: d 0.354 v -0.075'",
+      "detail": "perfectionist-0244 [fun, low]: P cycled the pinion 8 -> 12. A second 3 s of W moved the cart 0.34 m and it ended rolling back (v -0.07). Nothing on screen says why: no gear change, no sound, no strain.\nWhere: hillrun P\nSuggestion: Show the swapped pinion meshing, make the motor whine pitch drop as it bogs, and put a needle that pins at stall on the dash.\nDone when: A screenshot after P shows the new pinion and a stall indicator, and a 3 s W with 12 teeth shows what stops it\nEvidence: world/reviews/play0244/log.txt ('second W: d 0.34 v -0.074')",
       "est_minutes": 15.0,
       "id": 955,
       "kind": "review",
-      "priority": 2,
+      "priority": 3,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "The pinion swap gives no feedback: 12 teeth just rolls back",
-      "updated": "2026-12-01T00:57:07.161"
+      "title": "The 12-tooth pinion still gives no feedback and rolls back",
+      "updated": "2026-12-01T03:25:37.179"
     },
     {
       "created": "2026-11-30T19:30:22.788",
@@ -13652,17 +13652,17 @@
     },
     {
       "created": "2026-11-30T22:18:31.230",
-      "detail": "perfectionist-0241 [materials, high]: In knock-the-acid-jar.mp4 the 'dilute acid' is opaque black with a jagged, triangulated surface, and the lead plate is a flat matte blue rectangle. A viewer doesn't see liquid, so they never see the FLIP sloshing the film is about. The 'acid-on-the-bump' still shows the same solver can look like liquid (green glass, smooth slanted surface), so the film's mesh and material are the problem.\nWhere: site/films/knock-the-acid-jar.mp4, the acid jar's traced material and its surface mesh\nSuggestion: Make the acid a Hikari dielectric (IOR 1.35) with a faint absorption volume, so you can see the plate through it and the sun throws a caustic through the jar onto the slab. Smooth the surface (surface-net plus a couple of Laplacian passes) so it can catch a specular highlight. Give the plate dark grey lead metal with a little roughness, and a reddish-brown PbO2 plate as the partner.\nDone when: A traced frame of the jar shows the plate through the acid, a smooth curved meniscus with a highlight, and a bright caustic patch on the slab beside the jar's shadow.\nEvidence: reviews/motion/perfectionist-0241/knock-the-acid-jar-overview.jpg (12 frames, all black mud)",
+      "detail": "perfectionist-0244 [materials, medium]: Close up aboard, the three jars are pale green transparent boxes with flat grey rectangles for plates. There is no motor, gear or wiring on the cart. The traced acid jar was black mud last review, and it has not been retaken.\nWhere: hillrun cart meshes, AcidJar traced material\nSuggestion: Use dark lead plates with a rough metallic material and pasted texture, real thin-walled glass with dilute acid (transmission with a slight tint, as in the hourglass), the drum motor bolted under the deck with copper windings, and a brass terminal strap between the jars.\nDone when: A traced still of the cart shows see-through acid, metallic lead plates, copper windings and a brass strap, with no flat grey card\nEvidence: world/reviews/play0244/cart-1-aboard.png",
       "est_minutes": 30.0,
       "id": 976,
       "kind": "review",
-      "priority": 1,
+      "priority": 2,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Traced acid is opaque black mud with a sawtooth top; the plate is a blue box",
-      "updated": "2026-12-01T00:57:07.161"
+      "title": "The cart's plates are grey cards in pale jars; no motor, brass or copper",
+      "updated": "2026-12-01T03:25:37.179"
     },
     {
       "created": "2026-11-30T22:18:31.230",
@@ -13680,7 +13680,7 @@
     },
     {
       "created": "2026-11-30T22:18:31.230",
-      "detail": "perfectionist-0241 [performance, high]: Idle, the sandbox runs at a steady 30 fps (p95 28 ms). Once aboard, the HUD reads 19, 11, 23, 31, 14 and 22 fps across six screenshots, so driving the main toy is the choppiest thing in the game.\nWhere: plugins/hillrun.jl (three live FLIP jars, JarBreath, field solve) and acidjar.jl (p95 11.6 ms)\nSuggestion: Run the jars' FLIP on the GPU (Mantle), or at half rate with interpolated surfaces. Remesh the acid surface every other frame. Profile what boarding adds and move it off the frame loop.\nDone when: live_status while driving the cart for 20 s shows frame p95 under 33 ms and the HUD never below 27 fps.\nEvidence: reviews/play0241/cart-*.png top-left fps; live_status frame_ms",
+      "detail": "perfectionist-0244 [performance, high]: Idle the sandbox holds 30 fps (p95 24 ms). With Jump in near the hourglass and pendulum the HUD read 11, 11, 11, 8, 16 and 23 fps. Aboard the cart it read 14 and 18 fps. Hourglass and sandpendulum cost only 0.5 and 0.15 ms each, so something else at this corner (Jump in, panels at 8.5 ms p95, or the draw) is the cost.\nWhere: Jump in near (8,-15); hillrun\nSuggestion: Profile one Jump in frame by the sundial: draw calls, panel rebuilds, the key-line box. Fix the biggest cost.\nDone when: The HUD shows 27+ fps in Jump in at the hourglass and aboard the cart for 10 s\nEvidence: world/reviews/play0244/hg-1-turn4.png (8 fps), cart-1-aboard.png (14 fps); live_status: panels p95 8.5 ms",
       "est_minutes": 30.0,
       "id": 978,
       "kind": "review",
@@ -13689,8 +13689,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Boarding the jar cart drops the game from 30 to 11-23 fps",
-      "updated": "2026-12-01T00:57:07.161"
+      "title": "Jump in drops to 8-17 fps at the new toys and aboard the cart",
+      "updated": "2026-12-01T03:25:37.179"
     },
     {
       "created": "2026-11-30T22:18:31.230",
@@ -13769,12 +13769,12 @@
       "id": 984,
       "kind": "review",
       "priority": 3,
-      "result": "",
+      "result": "perfectionist-0244: live_motion s244: Lumi moving well, 7 of 7 creatures fine",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Lumi's wings snap 0.32 m in one frame and swing at 9.7 m/s",
-      "updated": "2026-12-01T00:57:07.161"
+      "updated": "2026-12-01T03:25:37.179"
     },
     {
       "created": "2026-12-01T01:23:20.459",
@@ -13834,17 +13834,17 @@
     },
     {
       "created": "2026-12-01T02:18:45.879",
-      "detail": "",
+      "detail": "perfectionist-0244 [wow, medium]: In the game the glass turns with its sand rotating frozen, then pops when upright. The posted film is 8 s of a stream you can barely see while the heaps hardly change. It opens on a fade from black and frames a pink friend half cut off behind the glass.\nWhere: plugins/hourglass.jl, site/films/hourglass.mp4\nSuggestion: Tumble the heightfields by gravity in the glass frame during the turn, so sand slides down the walls and pours as it tips. Film the turn plus a timelapse of the full drain, with a bright stream (a slightly specular grain material) backlit through the glass.\nDone when: A film of the turn whose 8-frame steps sheet shows sand sliding along the wall during rotation, with no pop when upright\nEvidence: world/reviews/motion/perfectionist-0244/hourglass-strip.jpg (24 frames, almost identical); jumps at 0.04 s (0.082) and 7.71 s",
       "est_minutes": 15.0,
       "id": 989,
-      "kind": "build",
-      "priority": 3,
+      "kind": "review",
+      "priority": 2,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Hourglass: sand pours during the turn instead of rotating frozen (tumble the heightfields by gravity in the glass frame), and look at the traced film (plugins/hourglass.jl, site/films/hourglass.mp4)",
-      "updated": "2026-12-01T02:18:45.879"
+      "title": "Hourglass: sand freezes during the turn, and the film shows no turn",
+      "updated": "2026-12-01T03:25:37.179"
     },
     {
       "created": "2026-12-01T02:24:00.477",
@@ -13867,12 +13867,12 @@
       "id": 991,
       "kind": "build",
       "priority": 3,
-      "result": "",
+      "result": "perfectionist-0244: duplicate: #992 supersedes it (its own words)",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "Hopscotch and Lumi vibrate (body turns back 9x/s) in the water fight: find the two writers of x.yaw (suspect splash.jl:547 sets yaw every frame vs the engine's own turning; waterfight throws at :465 snap yaw). Done when live_motion over 3 runs lists no vibrating creature during a water fight.",
-      "updated": "2026-12-01T02:27:30.314"
+      "updated": "2026-12-01T03:25:37.179"
     },
     {
       "created": "2026-12-01T02:30:41.291",
@@ -13895,7 +13895,7 @@
       "id": 993,
       "kind": "feature",
       "priority": 1,
-      "result": "s244: wheel2d.jl (CPU) and wheel2d_gpu.jl (Mantle GPU, same result, 0.78 ms/step 20k): 3/6/12 rad/s -> sink 3.8/5.2/7.7 cm, slip 44/58/78%. Floored for 1 s at h .005 the wheel slows .44 -> .23 m/s while digging 8.6 cm (slip 87%), 895 grains in the air at .25 s, 25 frames in media/dunesand/plume_w12_h005.jls. Not yet: under the real cart, live rate, traced film.",
+      "result": "s245: film retaken: movies/wheelsand.jl draws only the sand the wheel moved (no extruded slab), from behind-above; the plume shows in the first second. site/films/wheel-digs-in.mp4 = take3 (media/dunesand/wheel-digs-in-take3.mp4); take4 (heap tapered) queued as media/dunesand/wheel-digs-in-take4.mp4. Still open: the live solver under the real cart's wheel. Take4 (heap tapered into a mound) is now site/films/wheel-digs-in.mp4; take1 kept at media/dunesand/wheel-digs-in-take1.mp4.",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "doing",
@@ -13918,17 +13918,17 @@
     },
     {
       "created": "2026-12-01T02:51:14.562",
-      "detail": "site/films/gears-mesh.mp4 (job -777, 5.3 s): the gears mesh clearly but an agave leaf covers the left third and the bottom. Move eye= in the gears film script or drop the agave from keep; new path, never over a good take. Done when: a path traced frame of the new take shows both gears with no leaf over them.",
+      "detail": "perfectionist-0244 [animation, high]: gears-mesh.mp4 is posted on the site. Its motion sheet shows 54 jumps (typical change 0.0015, 95th percentile 0.119): consecutive frames alternate between two camera positions, with the agave leaf in or out. The film flickers, and the agave still covers a third of the frame.\nWhere: site/films/gears-mesh.mp4, movies/gears.jl gears_film\nSuggestion: Find the per-frame camera writer (probably two keyframe sets or an even/odd pose blend), lock it, and retake from the open side, low and close on the mesh, with a warm rim light on the teeth. Take the flickering film down meanwhile.\nDone when: The new gears film's motion sheet lists 0-2 jumps, and no foliage covers more than 10% of any frame\nEvidence: world/reviews/motion/perfectionist-0244/gears-mesh-steps.jpg (8 frames 1/30 s apart, the leaf jumps every frame)",
       "est_minutes": 20.0,
       "id": 995,
-      "kind": "look",
-      "priority": 2,
-      "result": "s244: raster check media/gears_raster_up.mp4 with eye (0.02,-0.20,0.19), keep 1.2: both gears whole, agave only at the left edge. Traced take queued: job 20261201-031512-963-clip -> media/gears-take2.mp4. Next: look at a frame, then copy over site/films/gears-mesh.mp4 (the tooth-on-tooth post) so the critic looks again.",
-      "source": "agent",
+      "kind": "review",
+      "priority": 1,
+      "result": "s245: take2 (eye off the agave) is on the site, agave down to the left edge, but STILL flickers: ffmpeg YDIF jumps (8-17 vs median 0.2) every ~3rd frame at 30 fps, and in those frames the camera view AND the sun on the pinion change. The film rig is snapped each frame (render.jl film!), no plugin calls look! on the stage. 12 fps films (wheel) do not flicker. A raster test media/gears-flicker-raster.mp4 is queued (job 20261201-035120-336) to tell the renderer from the game. RESOLVED CAUSE s245 end: the raster test flickers the same way (YDIF jumps 4-14 every 3rd frame), and the difference of frames 11/12 shows ONLY the agave and its shadow move: the plate, gears and camera are still. Something moves foliage (the agave prop) in 10 Hz steps. Next: find what writes plant transforms (grep plugins for prop rotate!/translate! on a timer), make it per frame and smooth; or drop the agave from keep for this film.",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Retake the gears film with the camera off the agave",
-      "updated": "2026-12-01T03:15:12.999"
+      "title": "Gears film: the camera flips between two positions every other frame",
+      "updated": "2026-12-01T03:25:37.179"
     },
     {
       "created": "2026-12-01T02:51:18.891",
@@ -13943,6 +13943,34 @@
       "status": "dropped",
       "title": "Retake the gears film with the camera off the agave",
       "updated": "2026-12-01T02:51:24.215"
+    },
+    {
+      "created": "2026-12-01T03:25:37.179",
+      "detail": "perfectionist-0244 [camera, high]: In Jump in I stood Lumi by the hourglass and pressed T. For the whole 1.6 s turn and 6 s after, the follow camera showed a white board (the sundial card or a sign) over 70% of the frame. The hourglass never appeared, and the game ran at 8-11 fps. At the sand pendulum I pressed Y: the HUD counted 341 -> 308 g of sand, but the camera showed the beach without the funnel, then the inside of a brown faceted mesh. The trail it draws never came into view.\nWhere: follow camera near HG_AT (8.62,-15.62) and SP_AT (7.75,-16.55); plugins/hourglass.jl, plugins/sandpendulum.jl\nSuggestion: When T or Y fires, cut to a toy camera: low and close on the glass for the turn, and straight down over the sand while the pendulum swings, so the Lissajous figure fills the frame as it closes. Then ease back to the follow camera. Clear or move the white board and the brown mesh by the sundial.\nDone when: Screenshots taken 0.4 s after T show the hourglass at least 300 px tall mid-turn, and 20 s after Y a top-down shot shows the drawn figure across at least half the frame, both at 25+ fps\nEvidence: world/reviews/p0244/hg.png, world/reviews/play0244/hg-1-turn1..4.png, sp-1-swing1..5.png",
+      "est_minutes": 30.0,
+      "id": 997,
+      "kind": "review",
+      "priority": 1,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "You can't see the hourglass or the sand pendulum while you play them",
+      "updated": "2026-12-01T03:25:37.179"
+    },
+    {
+      "created": "2026-12-01T03:25:37.179",
+      "detail": "perfectionist-0244 [props, medium]: The Blackburn pendulum is the most shareable idea of the session: a real 3:2 Lissajous figure drawn by leaking sand. In the game it draws scattered grain dots rather than a ridge of sand. The frame is plain dark posts and the strings are pale lines, and there is no film or post of it.\nWhere: plugins/sandpendulum.jl\nSuggestion: Deposit into a heightfield like the hourglass, so the trail is a raised sand ridge that catches low sun. Give it a carved wooden A-frame, a brass funnel with a metal material and twisted cord. Then make a top-down traced film of the figure closing, timelapsed from a full funnel to empty.\nDone when: A traced top-down still or film shows a continuous raised sand Lissajous curve with shadows along it, posted on the site\nEvidence: world/media/s243-sandpendulum.png, world/reviews/play0244/sp-1-swing*.png",
+      "est_minutes": 30.0,
+      "id": 998,
+      "kind": "review",
+      "priority": 2,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Sand pendulum: dotted heaps, bare posts and line strings; film its figure",
+      "updated": "2026-12-01T03:25:37.179"
     }
   ]
 }

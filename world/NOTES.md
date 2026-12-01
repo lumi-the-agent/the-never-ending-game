@@ -2328,3 +2328,11 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
 - (s244) MPM runout checks: measure the front where >= 3 particles share a 2h bin, and give the floor the lab's friction (tan phi), not 0.4: that took the column collapse from 42% to 21% long vs Lube 2005.
 - (s244) Tesserae on Mantle: include tools/dunesand/mantle_glue.jl, then `mantle(grid)`, `mantle(particles)`, `mantle(weights)`; @P2G runs on Mantle.Device() (Vulkan) and matches CPU. Load Adapt/KA through Tesserae (`Tesserae.Adapt`), the dunesand env has no direct Adapt dep. Scalar CPU loops over eachindex(grid) (boundary conditions) must become GPU ops.
 - (s244) A clean film spot for sand things: the beach face at (4.0,-17.4), camera on the +y (land) side looking -y: sea behind, nothing in front. The dry footprint patch (5.09,-15.90) has a bench, crate and boulder in the way. Custom plots in films go in game_clip's `setup(g)` on g.stage.scene; plot names must be unique.
+
+## Filming a 2D sim extruded into 3D (s245, movies/wheelsand.jl)
+- Extruding a 2D MPM run across a width gives a BRICK: straight vertical faces, read as a slab/bale. Draw only grains the
+  wheel MOVED (height above the bed top > 4 mm); the undisturbed bed is the island terrain itself, the wheel sinks into it.
+- Taper the heap height across y ((1-u^2)^1.5, spread 2.6x width) and spread flying grains wider than the wheel.
+- A cylinder wheel whose oak disc is shorter than the iron tyre shows a BLACK cap on one face: the disc must reach both faces.
+- 12 rad/s plume is in the first 0.25 s of sim = first 1.25 s at 5x slow: film from BEHIND-above to see it fly.
+- Flicker check without the host tool: ffmpeg signalstats YDIF per frame (median ~0.2, a jump is >5).

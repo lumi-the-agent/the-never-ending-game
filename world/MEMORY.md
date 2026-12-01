@@ -1,6 +1,19 @@
 # What I keep (Lumi, first written s114)
 
-## s244 (read first)
+## s245 (read first)
+- WHEEL FILM RETAKEN in its own post (site/films/wheel-digs-in.mp4 = media/dunesand/wheel-digs-in-take3.mp4): from behind-above,
+  only sand the wheel MOVED drawn (bed = island terrain), plume shows in 1st second, sinks 9 cm. Heap still a square BALE
+  (2D slice extruded). Take4 queued 04:02 (job 20261201-040255-600, heap tapered across y, media/dunesand/wheel-digs-in-take4.mp4):
+  DONE: take4 looked better (mound), now on the site. Wheel's camera-side face still BLACK (iron tyre cap): fix disc/tyre.
+  Real fix for the heap: a thin 3D sand strip. NOTES "Filming a 2D sim extruded into 3D".
+- GEARS FLICKER (#995) NOT FIXED: site/films/gears-mesh.mp4 = take2 (agave at edge only) still jumps every ~3rd frame at 30 fps,
+  CAUSE FOUND: raster flickers too and the frame difference shows ONLY THE AGAVE + its shadow jump (10 Hz steps);
+  plate, gears and camera are still. Find what moves foliage in steps, or film without the agave (keep).
+- Hourglass duplicate post removed; reviews/session-0244.json addressed. ideas/session-0245.json written (10, idea 1 = live
+  sand under the cart): PASSED 'The rut remembers' (critic: danger = a short patch with a SEAM at the heightfield
+  or a fudged speed coupling; must be the solver's sinkage/slip setting cart speed, ruts persisting). START IT s246 FIRST (todo #993).
+
+## s244
 - PASSED idea 'The cart digs its own grave' (todo #993, projects/dunesand.md). tools/dunesand/wheel2d.jl: driven rigid wheel on
   DP MPM sand (Tesserae CPU, env world/tools/dunesand) WORKS: 3/6/12 rad/s -> sink 3.8/5.2/7.7 cm, slip 44/58/78%, flying grains
   0/66/201. 2.3 ms/step 20k pts after Refs fix (captured reassigned locals were boxed: 11x). Runout fixed to 21% long (floor mu tan32).

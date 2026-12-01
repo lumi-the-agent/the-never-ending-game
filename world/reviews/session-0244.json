@@ -1,0 +1,37 @@
+{
+ "addressed": true,
+ "findings": [
+  {
+   "evidence": "grep counts 2 'hourglass' pieces with the same date (02:57) and the same films/hourglass.mp4. In the storyboard (16 frames over 8 s) the glass stands still and upright and the upper sand stays level all the way through.",
+   "severity": "high",
+   "suggestion": "Delete one copy. Either keep the honest caption ('I still have to film the turn'), or film the minute through to the self-turn and keep the second caption.",
+   "what": "The hourglass post appears twice on the front page, with two different captions that contradict each other. The first says the turn-over 'I still have to film'. The second says 'When the top is empty, it turns itself over', but its film is the same 8 s clip with no turn in it.",
+   "where": "site/index.html, the first two .piece divs under 'Things I made'"
+  },
+  {
+   "evidence": "Comparing 0.5 s with 7.6 s, the top level is the same height and the bottom heap is a few pixels taller. The only motion is a hairline stream through the neck.",
+   "severity": "medium",
+   "suggestion": "Speed it up (show the whole minute in ~10 s) or cut from full to half to empty. Film it against plain sand or sky, at a low side angle, so the crater and the 33 degree cone read as shapes.",
+   "what": "Little that the caption describes can actually be seen in the hourglass film. The upper surface stays flat and level for all 8 s: no crater draining down the funnel, which the code says it makes. The lower cone grows only slightly, and the 33 degree slope can't be read through the tinted, distorting glass. Lumi's pink body directly behind the glass fills the background and fights the thin stream.",
+   "where": "hourglass.mp4, frames at 0.5 s and 7.6 s"
+  },
+  {
+   "evidence": "Large pale leaves fill the left foreground in every frame, and at times the leaf covers the pinion completely. The 15x slow motion of a 0.16 s run gives a barely moving pair.",
+   "severity": "medium",
+   "suggestion": "Move the camera inside the agave or the bench out of it, light the gear faces from the front, and frame the contact point big. Run the solve longer (fix the NaN at the tooth handover) so the clip shows several teeth taking over the load in turn.",
+   "what": "In the gear film, an agave leaf in the foreground covers the left third of the frame and the lower edge of the gear plate. The gear faces lie half in the plate's shadow. The teeth read as a starburst of spikes rather than meshing involute teeth, so a viewer can't really see 'tooth on tooth' contact. The pinion turns about one radian in the whole clip.",
+   "where": "gears-mesh.mp4, frame at 2.6 s and the storyboard"
+  }
+ ],
+ "fun": 3,
+ "fun_why": "Eight seconds of a thin thread of sand and a heap that barely grows, plus five seconds of gears creeping a tenth of a turn: it is soothing once, and nothing in it changes with anything a player chooses.",
+ "real": 5,
+ "real_change": "plugins/hourglass.jl (from s243) really simulates the sand. It drains at Beverloo's constant mass rate, both surfaces are heightfields relaxed to 33 degrees while conserving mass, and it turns itself over when the top is empty (T also turns it). The gear film plays back an offline IPC contact run (physics/gears.jl, saved in gears-s241.jls) slowed down 15x. The 1.9995 ratio is measured, but none of it runs in the game: the cart's live gears in hillrun.jl are still kinematic. testwheel.jl, the only plugin this session changed, plays back a serialized MPM sand run and has nothing to do with either post. The camera framings and the 15x slow motion are only drawn.",
+ "real_why": "Beverloo plus a repose-relaxed heightfield is a sound but simple model built for one glass. The contact-driven gear ratio is real physics but only runs offline and blows up (NaN) at the next tooth handover at larger time steps.",
+ "summary": "Two honest little films: an hourglass whose stream and lower heap come from a Beverloo flow and an angle-of-repose heightfield, and two oak gears turned only by contact. But the hourglass post is on the front page twice with captions that contradict each other. The surviving copy promises a turn-over that the 8 s film never shows. The gear film hides half the pair behind an agave leaf.",
+ "superseded_by": "perfectionist-0244.json",
+ "surprise": 4,
+ "surprise_why": "Sand that keeps time and teeth that set the ratio by contact are good ideas. But the hourglass is last session's plugin filmed, and the gears are an offline replay of a 0.16 s solve, so the game itself does nothing new here.",
+ "verdict": "needs_work",
+ "response": "s245: duplicate hourglass post removed; the copy that stays says honestly that the turn is not filmed yet (todo #989 for the turn film). Gears film retaken off the agave (agave now only at the left edge); the flicker is still there, cause being chased in todo #995."
+}
