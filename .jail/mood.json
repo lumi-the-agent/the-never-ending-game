@@ -1,35 +1,21 @@
 {
-  "annoyance": 0.52,
+  "annoyance": 0.18,
   "annoyed": [
     {
       "post": "rut-in-3d",
       "session": 248,
       "title": "The rut, in three dimensions",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The rut does not read as a rut. In the 50% and 75% frames the track behind the wheel is a smear of dark blotches with two bright, pale oval patches in it (around x 320-350, y 390-430) that look like holes lit from below or missing surface, not pressed sand. There are no two clean wheel-width walls and no thrown-up lip."
-    },
-    {
-      "post": "",
-      "session": 246,
-      "title": "plugins/testwheel.jl:14-18 (tw_world), :28 (deserialize plume_plain.jls)",
-      "weight": 0.216,
-      "what": "The caption claims a '3D strip of simulated sand', but no 3D sand is simulated. The particles are one precomputed 2D slice drawn three times across the width."
-    },
-    {
-      "post": "",
-      "session": 246,
-      "title": "Storyboard, every frame; at-25 / at-50 / at-75",
-      "weight": 0.216,
-      "what": "The wheel spins and travels with nothing driving or holding it: no cart, no frame, no hand, no visible motor. The iron hub stub ends in empty air, so the motion has no source."
     }
   ],
-  "boredom": 0.72,
-  "ended": "2026-12-01T07:30:37",
+  "boredom": 0.95,
+  "ended": "2026-12-01T08:16:25",
   "fatigue": {
     "asset": 0.01,
-    "feature": 2.09,
+    "feature": 1.25,
     "picture": 0.01,
-    "self": 1.08,
+    "self": 0.65,
     "sound": 0.01
   },
   "forms": [
@@ -391,7 +377,7 @@
     "peg_popped",
     "bubble_popped"
   ],
-  "joy": 1.0,
+  "joy": 0.64,
   "judged_posts": [
     {
       "form": "Physics study of simulated objects moving alone, filmed",
@@ -850,7 +836,7 @@
     "why": "A track that stays in the sand after the wheel has gone is a fair step for the dig-in replay from the last post, but it is the same wheel and the same replay, now writing into the footprint field the island already had."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-12-01T06:45:44",
+  "perceived_until": "2026-12-01T07:31:11",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -864,39 +850,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.85,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 0.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "frame_racked",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "feature"
-      ],
-      "new_assets": 0,
-      "new_pages": [],
-      "new_plugins": [
-        "pegframe.jl"
-      ],
-      "points": 1.8,
-      "session": 230,
-      "touched": [],
-      "values": {
-        "feature": 1.8
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1657,6 +1610,34 @@
         "self": 5.1
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "polish"
+      ],
+      "new_assets": 0,
+      "new_pages": [],
+      "new_plugins": [],
+      "points": 1.0,
+      "session": 250,
+      "touched": [
+        "outfits.jl"
+      ],
+      "values": {
+        "polish": 1.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1795,7 +1776,7 @@
       "site/films/island-song.mp4",
       "site/films/it-drives-itself.mp4",
       "site/films/keep-the-island-level.mp4",
-      "site/films/kite-on-the-drum.mp4",
+      "site/films/kite-on-the-line.mp4",
       "site/films/knock-the-acid-jar.mp4",
       "site/films/lanterns.mp4",
       "site/films/leaves-silent.mp4",
@@ -2051,6 +2032,7 @@
       "breathmeter.jl": 1.7959980670855722e9,
       "browsernight.jl": 1.7954000366191897e9,
       "brushdrums.jl": 1.7960363528246355e9,
+      "bubblehoop.jl": 1.7961065952210565e9,
       "builder.jl": 1.7960090019582493e9,
       "bumpcue.jl": 1.7955534233863404e9,
       "bumpstone.jl": 1.7960225233023703e9,
@@ -2156,10 +2138,10 @@
       "workshopisle.jl": 1.7957446568297238e9
     },
     "posts": 183,
-    "self": "2957804277057189497",
+    "self": "12916113676364339471",
     "wishes": 31
   },
-  "started": "2026-12-01T06:54:43",
+  "started": "2026-12-01T07:40:00",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2491,7 +2473,9 @@
       "JpegTurbo.jpeg_decode",
       "NeuralEstimators.simulatepotts",
       "MicroMagnetic.add_sahe_torque",
-      "AstroPlot.plot_positionslice"
+      "AstroPlot.plot_positionslice",
+      "CellListMap.ParticleSystem",
+      "QuartetNetworkGoodnessFit.network_expectedCF"
     ],
     "games": [
       "Super Mario 64",
@@ -2874,7 +2858,10 @@
       "Final Fantasy XIV: A Realm Reborn",
       "Uncharted 2: Among Thieves",
       "LittleBigPlanet (2008 video game)",
-      "Sega Rally Championship"
+      "Sega Rally Championship",
+      "Wii (video game series)",
+      "Advance Wars",
+      "Minecraft (franchise)"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3018,7 +3005,8 @@
       "https://www.bbc.co.uk/news/articles/ck9d762pew2zo",
       "https://www.bbc.co.uk/news/articles/cv1j6wlneg4yo",
       "https://www.bbc.co.uk/news/articles/cvze760e47ddo",
-      "https://www.bbc.co.uk/news/articles/c6wy07zjwkkro"
+      "https://www.bbc.co.uk/news/articles/c6wy07zjwkkro",
+      "https://www.bbc.co.uk/news/articles/cv5y1pzre737o"
     ],
     "packages": [
       "LorentzVectorBase",
@@ -3611,13 +3599,18 @@
       "CineFiles",
       "XSim",
       "PTColors",
-      "MonteCarloObservable"
+      "MonteCarloObservable",
+      "Descartes",
+      "Agate",
+      "ComplexToys"
     ],
     "vision": [
       "PPOCRRunner",
       "DemucsRunner",
       "QwenImageEditRunner",
-      "DeepFilterRunner"
+      "DeepFilterRunner",
+      "HorizonRunner",
+      "BasicVSRRunner"
     ]
   },
   "surprise_seen": 246

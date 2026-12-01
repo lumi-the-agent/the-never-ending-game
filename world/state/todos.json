@@ -14209,6 +14209,62 @@
       "status": "open",
       "title": "Traced close-up of the bubble hoop: thin-film colours on the bubbles, a friend leaping at one",
       "updated": "2026-12-01T07:30:26.136"
+    },
+    {
+      "created": "2026-12-01T07:40:01.836",
+      "detail": "Median cost per part of the frame:\nlive:eyes                                83742.7 ms\nlive:motion                              51217.9 ms\ninterval                                 33.4 ms\npanels                                   5.2 ms\nsystem:testwheel.TestWheel               2.7 ms\nsystem:leadfreeze.LeadFreeze             1.6 ms",
+      "est_minutes": 15.0,
+      "id": 1016,
+      "kind": "perf",
+      "priority": 1,
+      "result": "",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Frames are slow: p95 58 ms (budget 33 ms)",
+      "updated": "2026-12-01T07:40:01.836"
+    },
+    {
+      "created": "2026-12-01T08:05:23.936",
+      "detail": "projects/kite.md. physics/drumwind.jl winds rope by contact (CPU proto s250). Done when: kite on the free end pays out on eights and is reeled in at the zenith in the sandbox, net Wh per cycle logged, crossed turns from a slack reel-in measurably cost on the next pull-out, contact loop on a Mantle kernel, and a traced short with drum and kite both big in frame is posted.",
+      "est_minutes": 15.0,
+      "id": 1017,
+      "kind": "feature",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "The hemp lays itself on the drum: kite on the line, a full pumping cycle with net Wh",
+      "updated": "2026-12-01T08:05:23.936"
+    },
+    {
+      "created": "2026-12-01T08:05:24.180",
+      "detail": "NOTES s250. data/cartjack_s249.jls: all bodies stop at t 1.98. Done when a 6 s run keeps moving (or stops itself with the solver state logged), and the lift is filmed.",
+      "est_minutes": 15.0,
+      "id": 1018,
+      "kind": "fix",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Cartjack: catch PrintSim's freeze at t 1.98 and film the corner lift",
+      "updated": "2026-12-01T08:05:24.180"
+    },
+    {
+      "created": "2026-12-01T08:05:24.202",
+      "detail": "media/eyes/session-0250/motion-strip.png last row: the hat hovers clear of the sheep. Done when the hat stays on the head in a motion_sheet.",
+      "est_minutes": 15.0,
+      "id": 1019,
+      "kind": "motion",
+      "priority": 2,
+      "result": "plugins/outfits.jl hat_tip: only creatures that can hold a hat (Pinchy's claws, HOLDS_HAT) lift it 16 cm; the rest tip it with a nod (max 2.5 cm, 0.35 rad). Cumulus forced to :wave in the sandbox: media/motion_s250/creatures.png row 3 right, beanie stays on the head over 3 moments; live_motion 7 of 7 moving well. Published.",
+      "source": "agent",
+      "spent_minutes": 8.0,
+      "status": "done",
+      "title": "Sheep's blue hat floats detached above its head",
+      "updated": "2026-12-01T08:08:28.818"
     }
   ]
 }

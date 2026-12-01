@@ -16,6 +16,8 @@ The moment people share: Dawn after a gusty evening of flying: the switch closes
   - [ ] Will it walk off the jack? 12 s run, then a film of the cart and the kite together
   - [ ] Motor reaction on the frame (PrintSim frame-torque bug), gears by contact (#1009)
   - [ ] Fast enough to fly live
+  - [ ] The hemp winds onto the drum by contact (CPU proto s250, physics/drumwind.jl); kite on its end, net Wh per pumping cycle
+  - [ ] The cart's line lifts its corner at 500 N (s250): stake it or ballast it
 - [ ] The morning run spends the stored charge on the dune
 - [ ] The dune yields under the wheels and keeps the ruts
 - [ ] Friends ride (their mass counts) and push when it stalls

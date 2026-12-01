@@ -1,6 +1,6 @@
 # Fly the night's charge into the plates
 Goal: the evening before the dune run the player flies a kite whose line is wound on the cart's own drive drum (cart jacked up): figure-eights through the gusts pay the line out and turn the motor backwards as a dynamo, a depowered reel-in at the window's edge costs less than was gained, and the net watt-hours land in the cart's lead jars. Next morning the cart climbs the dune as far as the flying charged it. Reading gusts and timing the reel-in is the skill. (Strongest idea s247, critic: surprise 8, fun 7, real 6, toward 7.)
-Next: (s249) read data/cartjack_s249.jls: does the cart walk off its jack? then render it (cartbody_still.jl poses + kite path), put the motor reaction back once PrintSim's frame-torque bug is found, and make it fast enough to play
+Next: (s250) look at media/drumwind_prev.mp4 (job 080431-396) and the traced film site/films/hemp-on-the-drum.mp4 (job 080431-412, pending post); then put the kite on the free end of physics/drumwind.jl (pumping cycle: pay out on eights, reel in at zenith, net Wh per cycle), port the bead contact loop to a Mantle kernel, and use the measured effective radius in the drum torque. Cartjack: catch PrintSim's t 1.98 freeze (NOTES s250).
 
 ## s247 what works (physics/kite.jl, plugins/kite.jl, tools/kite/vsm_table.jl -> physics/data/kite_vsm.jls)
 - VortexStepMethod 6.1 added to the env (only additions to the Manifest). V3 with CFD polars: CL .53@5, .89@10, 1.0@15 deg, then stall; full V3 solve ~0.2 s, the table (31 alpha x 9 beta) 2 s.

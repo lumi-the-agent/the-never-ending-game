@@ -151,6 +151,7 @@ const EXTRAS = Dict(
 key(p::Piece) = (p.shape, p.color)
 
 # hats come off for a hello: a waving (greeted) critter lifts its hat and tilts it back, then it settles again
+const HOLDS_HAT = Set(["Pinchy"])   # claws
 const TIPS = Set(["Sir Sniffsalot", "Truffle", "Cumulus", "Pinchy", "Hopscotch", "Gloop"])
 "How far `c` lifts its hat now (metres) and how much it tilts it back (radians)."
 function hat_tip(c, t)
@@ -160,6 +161,9 @@ function hat_tip(c, t)
     end
     (c.action === :wave && c.name in TIPS) || return (0f0, 0f0)
     k = abs(sin(4.5f0 * t + 6c.seed))
+    # s250: only a creature with something to hold it lifts its hat clear; the others (Cumulus' hoofs) tip it with a
+    # nod, the brim rising off the head on one side: a 16 cm lift with nothing under it read as a floating hat
+    c.name in HOLDS_HAT || return (0.025f0 * k, 0.35f0 * k)
     return (0.16f0 * k, 0.45f0 * k)
 end
 """

@@ -2374,3 +2374,28 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
 - Probe numbers (30 steps, wheel +1 Nm about y): frame torque 0 -> wheel 9.1 rad/s (= free, I .0033); frame +1 y -> 7.87;
   frame -1 y -> 0.00; frame +1 about z -> 9.1. So only frame torque about the HINGE AXIS leaks into the wheel, and not
   linearly. The torque->column map itself is right (sum a_j x (tau x a_j)/(2|a|^2) = tau). Suspect the hinge rows.
+- s250 READ data/cartjack_s249.jls (U 9, 12 s): the cart does NOT walk off its jack, the line LIFTS its corner. T rises
+  to 500-590 N by t 1.9 s, wheel 11 rad/s, I +15.8 A charging; frame crept (-2.9, +5.4) cm and rose 2.9 cm; rim heights
+  (z = sand - rim bottom): FL -.138, FR +.051 (dug 5 cm in), RL drum wheel -.21 (21 cm in the air), RR -.022.
+  At t = 1.98 EVERY body freezes exactly (frame, hub, wrel = 0 -> I = -Vb/R = -13.09 A, E drains linearly to -715 J).
+  PrintSim stopped advancing (IPC step fails / zero step?), not physics. Seconds 2-12 are worthless.
+  Next: (1) catch the stall in run_cartjack (positions unchanged over 5 steps -> stop + log solver state), (2) 500 N is
+  far too much for this cart: check kite area / brake = true (drum held, line can't pay out fast enough?) and line
+  angle: the line pulls UP at the rear-left hub, so a light cart gets lifted, which is a real answer worth filming
+  (tie-down stake / friends sit on it = their mass counts).
+
+## The hemp winding onto the drum by contact (s250, physics/drumwind.jl, movies/drumwind.jl)
+- Beads one rope diameter (4 mm) apart, stretch-only links in Gauss-Seidel, sphere contact against barrel, flanges and
+  every non-neighbour bead (hash grid, rebuilt twice per step), PBD Coulomb friction (mu .45) against the turning
+  surface. Tie bead turns with the barrel; fairlead eye = bore clamp in the eye's z band; level-wind lead = 1 dia/turn.
+- CPU: 6 s at h 2e-4, 550 beads = 14.5 s wall (2.4x slower than real time). 5.7 turns: 226 beads on the barrel, y spans
+  -0.041..-0.020 (= 5.7 x 4 mm: the turns lie side by side), rr up to .048 is only the span leaving the barrel for the eye (checked: the last 3-4 beads): ONE clean layer, no pile-up yet.
+- A raster preview game_clip in the MCP session ran 16 min without finishing, then segfaulted on interrupt (session lost).
+  Render drumwind via worker jobs only.
+- s250: run_cartjack now stops when the frame pose is bit-identical for 20 steps (@warn, returns `frozen` = t) and
+  keeps the poses up to there. Test run: cartjack_job(seconds = 2.6, tag = "s250") -> data/cartjack_s250.jls.
+- s250 RERUN (2.6 s, same U 9): no freeze this time, PrintSim went NaN at t 1.81 s (T 499 N, wheel 10.8 rad/s, frame
+  (-.021,.034,.197)). So s249's freeze at 1.98 and this NaN are the SAME blow-up near 500 N while the corner lifts;
+  the freeze was probably the solver refusing a step. Next: log PrintSim's per-step residual / line search / CCD
+  step size from t 1.7, try dt 5e-4, and check the line force: 500 N applied at one hub node of an affine body.
+  run_cartjack now breaks on NaN as well (frozen = t).

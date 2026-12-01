@@ -45,6 +45,7 @@ function run_cartjack(; seconds = 3.0, dt = 1e-3, U = 7.0, wdir = pi / 2, elev =
     rec = NamedTuple[]; kite = Tuple{Float64,Vector{Float64}}[]
     t = 0.0; next = 0.0; E = 0.0; hubprev = hub0
     Vb = P.njars * P.emf_jar
+    frozen = Ref(NaN); stall = Ref(0); lastp = Ref(ms0[cart.frame].p)
     while t < seconds - 1e-9
         ms = body_motions(state, cart.b)
         hub = ms[hw].p
@@ -76,8 +77,17 @@ function run_cartjack(; seconds = 3.0, dt = 1e-3, U = 7.0, wdir = pi / 2, elev =
             next += every
         end
         PS.step!(solver, state, dt); t += dt
+        # s250: the s249 run froze every body at t 1.98 (PrintSim stopped advancing, the log then drained the jars
+        # for 10 s). A real cart under a 500 N line never holds every coordinate bit-for-bit still: stop and say so.
+        pf = body_motions(state, cart.b)[cart.frame].p
+        stall[] = pf == lastp[] ? stall[] + 1 : 0; lastp[] = pf
+        all(isfinite, pf) || (@warn "cartjack: PrintSim state went NaN" t T; frozen[] = t; break)   # s250 rerun: NaN at t 1.81, T 500 N
+        if stall[] >= 20       # keep what ran (the lift is real) and say where it stopped, loudly
+            @warn "cartjack: PrintSim stopped advancing (frame pose identical for 20 steps)" t T
+            frozen[] = t; break
+        end
     end
-    (; poses, log = rec, kite, cart)
+    (; poses, log = rec, kite, cart, frozen = frozen[])
 end
 
 "Worker entry (:run job): a run saved to data/cartjack_<tag>.jls (log + kite path + frame and hub-wheel poses)."
@@ -86,5 +96,5 @@ function cartjack_job(; seconds = 12.0, U = 9.0, tag = "s249")
     out = joinpath(@__DIR__, "..", "data", "cartjack_$(tag).jls")
     serialize(out, (; log = [(; l.t, l.T, l.L, l.I, l.E, l.wrel, frame = Vector(l.frame), hub = Vector(l.hub), z = l.z) for l in r.log],
                      kite = r.kite, poses = r.poses, frame = r.poses[r.cart.frame], wheel = r.poses[r.cart.wheels[3]]))   # poses: every body (cartbody_still.jl)
-    return (; file = out, last = r.log[end].frame, E = r.log[end].E)
+    return (; file = out, last = r.log[end].frame, E = r.log[end].E, frozen = r.frozen)
 end

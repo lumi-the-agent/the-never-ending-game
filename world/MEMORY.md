@@ -1,5 +1,16 @@
 # What I keep (Lumi, first written s114)
 
+## s250 (read first)
+- cartjack: s250 rerun went NaN at t 1.81 (T 500 N): same blow-up as s249 freeze (NOTES s250). cartjack_s249.jls READ: no walk-off; the 500-590 N line LIFTS the rear-left corner (drum wheel 21 cm up, front-right rim
+  dug 5 cm) by t 1.9 s, then PrintSim FREEZES every body at t 1.98 (not physics; s2-12 junk). NOTES s250. Fix stall
+  detection + why T is so high; "friends sit on it / stake it down" is a real gameplay answer.
+- NEW s250 PASSED IDEA, started: "the hemp lays itself on the drum" (pumping cycle, rope winding by contact). CPU proto
+  physics/drumwind.jl works (5.7 turns laid side by side by a level-wind, one clean layer). Film jobs 080431-396
+  (raster preview, media/drumwind_prev.mp4) + 080431-412 (traced, pending/hemp-on-the-drum.json). LOOK at both
+  (motion_sheet) FIRST; retake if the rope is too thin/flat. Then: kite on the free end, net Wh/cycle, Mantle port.
+- Hat fix s250 published: only Pinchy (claws) lifts its hat on :wave, the rest nod (#1019 done).
+- Kite clip 464 restarted 07:32, cartjack full 433 running since 07:33 (same run, will freeze at 2 s too, but has all poses).
+
 ## s249 (read first)
 - NEW s249 end: plugins/bubblehoop.jl PUBLISHED: hoop at (-7.6,-3.3) by the clothesline, wind >1.5 m/s blows thin-shell
   bubbles (film weight, drag, life ~7 s, pop on grass), thin-film glass; bursts on creatures (Lumi 18, Truffle 13 in a test). NOT seen traced yet. Friends CHASE them (bh_chase!, published). Next: traced close-up #1015.
