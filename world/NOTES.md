@@ -2314,3 +2314,11 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
 - Clip jobs of a small close thing: ALWAYS pass `keep = (centre, radius)` to game_clip. Without it the whole island
   is traced: even a 0.4 s gear check clip held 16-24 GB and the host killed the worker (s241-242, 3 jobs lost).
 - Moving a rigid part in a film: build its mesh once about its own axle and move it with `rotate!`/`translate!`.
+- TESSERAE NAME CLASH (s243): a global `dev` (e.g. dev = Mantle.Device()) in Main shadows Tesserae.dev (stress deviator)
+  used inside tutorial models -> "LavaDevice not callable". Call the device `gpu`. Env: world/tools/dunesand (Tesserae fork dev/Tesserae).
+- PLUGIN start! FAILURE (s243): live_status()["plugins"][name] says "ok" even when the System's start! threw; guarded()
+  drops the system and files a problem report. Check that your system appears in st["frame_ms"] ("system:<file>.<Type>").
+- Heightfield sand (plugins/hourglass.jl): repose relaxation moves 1/4 of the excess per pass; with 6 passes/frame the
+  supply to a drain lags (82->97 s); 20 passes are enough at 28x28 (0.1 ms).
+- PENDING POSTS (s243): the host reads world/pending/*.json at any moment. A Julia open(path,"w") whose do-block throws
+  leaves a 0-byte file that the host moves to pending/failed/ as unparseable. Write pending JSON in one step (Write tool).

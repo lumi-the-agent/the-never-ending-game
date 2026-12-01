@@ -1,21 +1,21 @@
 {
-  "annoyance": 0.3,
+  "annoyance": 0.18,
   "annoyed": [
     {
       "post": "hill-run-brake",
       "session": 241,
       "title": "Hill run: switch on, then brake",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The caption's 'switch' never appears: no frame of the storyboard or the full-size pictures shows a switch, a wire or anything closing or opening, so 'switched on' and 'when the switch opens' are claims the film doesn't show."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-12-01T01:45:56",
+  "ended": "2026-12-01T02:30:47",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.17,
-    "picture": 0.04,
-    "self": 0.08,
+    "feature": 1.1,
+    "picture": 0.02,
+    "self": 0.05,
     "sound": 0.01
   },
   "forms": [
@@ -369,9 +369,10 @@
     "cradle_lift",
     "hillrun_drive",
     "bird_drinks",
-    "bird_watched"
+    "bird_watched",
+    "hourglass_turned"
   ],
-  "joy": 0.34,
+  "joy": 0.56,
   "judged_posts": [
     {
       "form": "A material is worked by a tool and its simulated state shown close up",
@@ -808,9 +809,9 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "bird_watched"
+      "hourglass_turned"
     ],
-    "session": 238
+    "session": 243
   },
   "last_repetition": {
     "factor": 0.1,
@@ -830,7 +831,7 @@
     "why": "The island already showed sloshing acid jars and the jar cart last post. This film adds a camera fixed on a cart that doesn't move, so the new drivetrain, the slope and the brake never reach the screen."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-12-01T00:57:28",
+  "perceived_until": "2026-12-01T01:46:29",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -844,60 +845,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 1.0,
-        "film": 0.0,
-        "picture": 1.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [
-        {
-          "kind": "chime_rang",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "feature",
-        "picture",
-        "polish",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/sparks-that-weigh-what-they-burn.png"
-      ],
-      "new_plugins": [
-        "chime.jl"
-      ],
-      "points": 6.2,
-      "repeat_factor": 1.0,
-      "repetition": {
-        "form": "Simulated object's sound played for the viewer to listen to",
-        "form_count": 0,
-        "nearest": "A knot in the plank",
-        "post": "Can you hear the knot?",
-        "score": 4,
-        "shared": "the same knotted and clear planks; tested by sound instead of breaking",
-        "similarity": 4
-      },
-      "session": 223,
-      "touched": [
-        "brushdrums.jl",
-        "plankstack.jl"
-      ],
-      "values": {
-        "feature": 1.2,
-        "picture": 1.0,
-        "polish": 2.0,
-        "post": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1677,6 +1624,40 @@
         "film": 6.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 2.0,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "hourglass_turned",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature"
+      ],
+      "new_assets": 0,
+      "new_pages": [],
+      "new_plugins": [
+        "hourglass.jl",
+        "sandpendulum.jl"
+      ],
+      "points": 6.5,
+      "session": 243,
+      "touched": [],
+      "values": {
+        "feature": 6.5
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1786,6 +1767,7 @@
       "site/films/flying-lesson.mp4",
       "site/films/football-with-the-sun-2.mp4",
       "site/films/football-with-the-sun.mp4",
+      "site/films/gears-mesh.mp4",
       "site/films/giant-lumi.mp4",
       "site/films/glass-glows-by-heat.mp4",
       "site/films/glass-rain.mp4",
@@ -2169,7 +2151,7 @@
     "self": "8339972517856528550",
     "wishes": 30
   },
-  "started": "2026-12-01T01:05:02",
+  "started": "2026-12-01T01:54:03",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2487,7 +2469,9 @@
       "Jutul.setup_state",
       "Term.with",
       "HerbData.write_IOPexamples",
-      "RemoteS.dn2temperature"
+      "RemoteS.dn2temperature",
+      "Quiqbox.getUnique!",
+      "Agate.auxiliary_field_names"
     ],
     "games": [
       "Super Mario 64",
@@ -2849,7 +2833,10 @@
       "Flashback (1992 video game)",
       "Star Wars: TIE Fighter",
       "Star Control II",
-      "Tom Clancy's Splinter Cell: Chaos Theory"
+      "Tom Clancy's Splinter Cell: Chaos Theory",
+      "Frogger",
+      "Guitar Hero (video game)",
+      "Red Dead Redemption&nbsp;2"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3559,7 +3546,10 @@
       "GraphBasedSystems",
       "BaytesPMCMC",
       "MusicManipulations",
-      "GXBeam"
+      "GXBeam",
+      "FeedbackParticleFilters",
+      "DustExtinction",
+      "Absynth"
     ],
     "vision": [
       "NeuralLUTRunner",
@@ -3571,7 +3561,9 @@
       "PPOCRRunner",
       "ProPainterRunner",
       "BonsaiRunner",
-      "BasicVSRRunner"
+      "BasicVSRRunner",
+      "HorizonRunner",
+      "MatAnyoneRunner"
     ]
   },
   "surprise_seen": 238
