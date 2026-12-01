@@ -1,6 +1,6 @@
 # Carve the pinion: tooth count is the dune
 Goal: the player carves the cart's wooden pinion and wheel gear (tooth count, grain direction); few pinion teeth crawl up the dune, many race on the flat and stall on the slope, a tooth cut across the grain snaps under the climb's torque. One number carved by hand decides whether the friends reach the top.
-Next: (s241 the pair MESHES by contact: dt 0.2 ms, ratio 1.9995 over 0.16 s, no ratio typed) (1) why dt 0.4 ms goes NaN at the 2nd tooth handover (0.078 s) and whether 0.2 ms holds at cart torque; (2) speed: 150 ms/step on GPU is far from live, profile prime!/contact; (3) tooth root stress vs oak strength -> a tooth breaks off as its own body; (4) the solved mesh replaces hillrun's 120/N ratio.
+Next: (s242: film retaken with fixed meshes moved by rotate!/translate! (per-frame meshes OOMed the worker); check clip also OOMed: the whole island was traced, now keep = 6 m around the bench; job 20261201-012239-777 -> site/films/gears-mesh.mp4, pending post tooth-on-tooth) (1) LOOK at the film; (2) why dt 0.4 ms goes NaN at the 2nd tooth handover; (3) gears at cart torque, onto the cart axle.
 
 ## s211 (idea passed after 3 rounds: real 6, toward 8)
 physics/gears.jl: involute spur gears (20 deg, ISO 53 rack), extruded, PrintSim affine bodies on hinges, IPC contact, no ratio.

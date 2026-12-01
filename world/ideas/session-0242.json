@@ -1,0 +1,12 @@
+{"ideas": [
+{"title": "Where the cart really stops",
+ "goal": "The player drives the jar cart up the dune and the spot where it stops is decided by the sand itself: the drive wheel bulldozes a bow wave, spins, digs, and the player learns to ease the throttle, pick a firmer line or lay a plank under the wheel before it buries itself. Fun because the same dune plays differently every run, since the ruts from the last run are still there.",
+ "toward": "The big goal's 'stops one plank short of the top' made true: the stopping point comes from the jars' charge through the motor and pinion into wheels in yielding sand, with no resistance number anywhere.",
+ "idea": "Drucker-Prager MPM dune sand on the GPU (friction angle, cohesion-free, density of dry beach sand from the literature), two-way coupled to the PrintSim cart's jointed wheels. The sand domain is a fixed strip laid along the climb line, not a moving window, so there are no seams. Before any film it gets checked against a published wheel-sinkage test (sinkage vs load for a rigid wheel). Watchers see grains pile in front of the wheel, rut walls slump behind it, and a spinning wheel throw sand and sink.",
+ "form": "A new engine system (MPM on Mantle, Julia MPM packages checked first) put into the playable hill run in Jump in, and one continuous traced take from low beside the drive wheel as the cart slows and digs in. No side-by-side, no variants: one climb, one stop where the sand decides."},
+{"title": "The friends dig it out",
+ "goal": "When the drive wheel has buried itself, the player sends friends to scrape the sand away from in front of it with their hooves and wedge a plank under it; how deep the wheel went and where they dig decides if the next pull frees it. Fun because getting unstuck is a hands-on puzzle in the sand you made.",
+ "toward": "The big goal's friends who get off and help, now working the real sand around the real cart.",
+ "idea": "The same MPM sand strip: the friends' jointed legs (held steppers, IPC hooves) move grains by contact, a plank is a rigid body pushed under the wheel. Watchers see hooves throw sand, the hole open and the wheel climb onto the plank.",
+ "form": "A step after 'Where the cart really stops': a stuck state in the hill run where E on a friend sends it to dig. Filmed as one take of a dig and the wheel rolling out."}
+]}

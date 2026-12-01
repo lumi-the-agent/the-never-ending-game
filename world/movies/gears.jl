@@ -58,33 +58,45 @@ function gears_still(path; run = joinpath(@__DIR__, "..", "physics", "data", "ge
     end
 end
 
-# s241: the solved pair MOVING. physics/data/gears-s241.jls (gear_pair, dt 0.4 ms, torque 0.05 N m, load 0.06: no freeze,
-# measured ratio ~2). Poses every 2 ms over 0.3 s; the film plays them 1 pose a frame at 30 fps (15x slow motion).
+# s241: the solved pair MOVING. physics/data/gears-s241.jls (gear_pair, dt 0.2 ms, torque 0.05 N m, load 0.06: no freeze,
+# measured ratio ~2). Poses every 2 ms; the film plays them at `fps` poses a second (blended between neighbours).
+# s242: each gear is ONE fixed mesh moved by its plot transform (rotate!/translate!), not a new mesh every frame:
+# rebuilding both meshes per frame took the worker to 18 GB (11 GB GPU) and the host killed it twice.
+# The solve's z (axles) is world y, so a turn in the solve's xy plane is a turn about world y.
+gear_angle(A) = atan(A[2, 1], A[1, 1])                      # solve rotation in its xy plane (affine A ~ rotation)
+gear_q(A) = Makie.qrotation(Vec3f(0, 1, 0), Float32(-gear_angle(A)))  # world (x, z, y): solve +theta = world -theta about y
+
 function gears_shot(; run = joinpath(@__DIR__, "..", "physics", "data", "gears-s241.jls"), spot = (7.6, -14.8),
                     eye = (-0.03, -0.26, 0.09), target = (0.0, 0.0, 0.0), fps = 15)
     R = deserialize(run)
-    made = Ref(false); base = Ref(Vec3(0.0)); obs = Observable[]; m0 = Any[]
+    made = Ref(false); base = Ref(Vec3(0.0)); plots = Any[]
     rig = NG.CameraRig(); rig.mode = :fixed
-    toworld(x) = Point3f(base[] + Vec3(x[1] - R.a / 2, x[3], x[2]))
+    sw(x) = Vec3f(x[1], x[3], x[2])                         # solve (x, y, z) -> world axes
     centres = (Vec3(0.0, 0, 0), Vec3(R.a, 0, 0))
-    posed(body, k) = begin       # k fractional: blend the two neighbouring solve poses (2 ms apart) so no frame repeats
+    pose(body, k) = begin       # k fractional: blend the two neighbouring solve poses (2 ms apart) so no frame repeats
         k0 = clamp(floor(Int, k), 1, length(R.poses)); k1 = min(k0 + 1, length(R.poses)); f = clamp(k - k0, 0, 1)
         p = (1 - f) .* R.poses[k0][body][1] .+ f .* R.poses[k1][body][1]
         A = (1 - f) .* R.poses[k0][body][2] .+ f .* R.poses[k1][body][2]
-        pts = [toworld(p .+ A * (Vec3{Float64}(v) - centres[body])) for v in coordinates(m0[body])]
-        GeometryBasics.normal_mesh(GeometryBasics.Mesh(pts, faces(m0[body])))
+        (p, A)
+    end
+    place!(pl, body, k) = begin
+        p, A = pose(body, k)
+        Makie.rotate!(pl, gear_q(A))
+        Makie.translate!(pl, Vec3f(base[] + Vec3(-R.a / 2, 0, 0)) + sw(p))
     end
     shot = function (g, rig, t)
         sc = g.stage.scene
         if !made[]
             gz = NG.ground(g.world.island, (Float32(spot[1]), Float32(spot[2])))[3]
             base[] = Vec3(spot[1], spot[2], gz + 0.12)
-            push!(m0, Gears.extrude(centres[1], Gears.profile(R.N1, R.m), R.w))
-            push!(m0, Gears.extrude(centres[2], Gears.profile(R.N2, R.m; phase = pi / R.N2 + pi), R.w2))
-            for (body, col) in ((1, (0.60, 0.43, 0.26)), (2, (0.50, 0.36, 0.22)))
-                o = Observable(posed(body, 1)); push!(obs, o)
-                mesh!(sc, o; color = RGBf(col...), material = NG.Hikari.Principled(base_color = col, roughness = 0.55))
-                ax = toworld(centres[body])
+            m1 = Gears.extrude(centres[1], Gears.profile(R.N1, R.m), R.w)
+            m2 = Gears.extrude(centres[2], Gears.profile(R.N2, R.m; phase = pi / R.N2 + pi), R.w2)
+            for (body, m, col) in ((1, m1, (0.60, 0.43, 0.26)), (2, m2, (0.50, 0.36, 0.22)))
+                local_pts = [Point3f(sw(Vec3{Float64}(v) - centres[body])) for v in coordinates(m)]   # about its own axle
+                lm = GeometryBasics.normal_mesh(GeometryBasics.Mesh(local_pts, faces(m)))
+                pl = mesh!(sc, lm; color = RGBf(col...), material = NG.Hikari.Principled(base_color = col, roughness = 0.55))
+                push!(plots, pl)
+                ax = Point3f(base[] + Vec3(-R.a / 2, 0, 0)) + sw(centres[body])
                 mesh!(sc, GeometryBasics.normal_mesh(Cylinder(ax - Point3f(0, 0.035, 0), ax + Point3f(0, 0.035, 0), 0.005f0));
                       color = RGBf(0.3, 0.3, 0.32), material = NG.Hikari.Principled(base_color = (0.3, 0.3, 0.32), metallic = 1.0, roughness = 0.4))
             end
@@ -94,12 +106,17 @@ function gears_shot(; run = joinpath(@__DIR__, "..", "physics", "data", "gears-s
             made[] = true
         end
         k = clamp(1 + t * fps, 1.0, Float64(length(R.poses)))
-        obs[1][] = posed(1, k); obs[2][] = posed(2, k)
+        place!(plots[1], 1, k); place!(plots[2], 2, k)
         rig.eye = Point3f(base[] + Vec3(eye...)); rig.target = Point3f(base[] + Vec3(target...))
         nothing
     end
     (shot, rig)
 end
 
-gears_film(path; hour = 16.8, seconds = 5.3, samples = 16, rasterize = false, size = (960, 540), kw...) =
-    ((shot, rig) = gears_shot(; kw...); NG.game_clip(path; size, seconds, fps = 30, samples, hour, warmup = 3, rig, rasterize, shot, fade = 0.3))
+# s242: keep = only plots within 6 m of the bench are traced. Without it the whole island (and every plugin's plots)
+# went to the GPU: even a 0.4 s check clip held 16-24 GB and the host killed it (twice per job, s241-s242).
+gears_film(path; hour = 16.8, seconds = 5.3, samples = 16, rasterize = false, size = (960, 540), spot = (7.6, -14.8),
+           keep_radius = 6.0, kw...) =
+    ((shot, rig) = gears_shot(; spot, kw...);
+     NG.game_clip(path; size, seconds, fps = 30, samples, hour, warmup = 3, rig, rasterize, shot, fade = 0.3,
+                  keep = ((spot[1], spot[2], 1.0f0), keep_radius)))

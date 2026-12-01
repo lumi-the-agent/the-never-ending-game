@@ -2304,3 +2304,13 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
 ## PrintSim gears (s241)
 - IPC gear mesh "freeze"/NaN is step size vs load, not the tooth geometry: gear_pair at dt 1e-3 freezes at once, 4e-4 NaNs at the 2nd tooth handover, 2e-4 runs clean (ratio 1.9995). Halve dt before blaming contact.
 - The raster preview of a game_clip film in my own session took >28 min for 160 frames (s241): queue the traced job early, preview in parallel.
+
+## PrintSim steppers hold only while energised (s242)
+- `motors.jl`: `on = remaining > 0`; a stepper with no pending command gives ZERO torque (no holding torque).
+  A body standing on uncommanded steppers folds whatever `torque` is set (friendpush s240-241 chased hip/knee signs and gains for this).
+- Hold = `command!(solver, m; rpm = 0.0, steps = 1)`: one step pending forever, coils on, rotor kept in its well.
+  After a real move command finishes, the motor goes limp again: re-issue the rpm-0 hold.
+## Gear film (s242)
+- Clip jobs of a small close thing: ALWAYS pass `keep = (centre, radius)` to game_clip. Without it the whole island
+  is traced: even a 0.4 s gear check clip held 16-24 GB and the host killed the worker (s241-242, 3 jobs lost).
+- Moving a rigid part in a film: build its mesh once about its own axle and move it with `rotate!`/`translate!`.

@@ -34,7 +34,7 @@ The moment people share: Dusk after a gale: Lumi pulls the switch, the commutato
   - [ ] The cart drives itself on a long cord (projects/cartcord.md; s180: pale thick cord, retake renders; next: drawn pots = real pots)
   - [ ] The cart stops where its jars run out of breath (slosh.md s236: drive the 3-jar cart in Jump in, brake sloshes; next: acid loss, a real hill)
 - [ ] Gears for the dune, braking that charges the plates, friends ride along
-  - [ ] Carve the pinion (gears.md; s241: oak pair meshes by contact, ratio 1.9995; next: tooth breaks, onto the cart)
-  - [ ] Friends push it over the top (friendpush.md; s241: both footings fold, knee motor broken; next: fix knee)
+  - [ ] Carve the pinion (gears.md; s242: mesh film re-queued, culled; next: tooth breaks, onto the cart)
+  - [ ] Friends push it over the top (friendpush.md; s242: stands once motors hold; next: push signs)
   - [ ] The cart is one body: PrintSim frame, jointed wheels on the sand, jars loose (cartbody.md; s196 drives itself on its jars; next: the solver's brake)
   - [ ] Down the dune, switch in wing: the cart brakes on its own live field (s237: hillrun regen via shunt field, jars gas; next: see + film the fizz)

@@ -1,35 +1,21 @@
 {
-  "annoyance": 0.72,
+  "annoyance": 0.3,
   "annoyed": [
     {
       "post": "hill-run-brake",
       "session": 241,
       "title": "Hill run: switch on, then brake",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The caption's 'switch' never appears: no frame of the storyboard or the full-size pictures shows a switch, a wire or anything closing or opening, so 'switched on' and 'when the switch opens' are claims the film doesn't show."
-    },
-    {
-      "post": "",
-      "session": 238,
-      "title": "hill-run-brake.mp4, the whole storyboard (frames 1-16) and the frames at 25/50/75%",
-      "weight": 0.216,
-      "what": "The caption says the cart 'drove up the slope and braked', but the film shows no motion at all: the cart stays at the same screen position against a background that never shifts, no slope is visible, and nothing shows when the switch goes on or the brake comes in."
-    },
-    {
-      "post": "",
-      "session": 238,
-      "title": "hill-run-brake-at-50.jpg and -at-75.jpg, middle jars; every board frame",
-      "weight": 0.216,
-      "what": "Agave and grass leaves pass straight through the glass jars and the cart's deck, so the jars look planted inside the plants. In the dark, cloudy acid you can't see a surface, so the slosh the post is about can't be read."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-12-01T00:48:05",
+  "ended": "2026-12-01T01:45:56",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.29,
-    "picture": 0.06,
-    "self": 0.13,
+    "feature": 0.17,
+    "picture": 0.04,
+    "self": 0.08,
     "sound": 0.01
   },
   "forms": [
@@ -385,7 +371,7 @@
     "bird_drinks",
     "bird_watched"
   ],
-  "joy": 0.17,
+  "joy": 0.34,
   "judged_posts": [
     {
       "form": "A material is worked by a tool and its simulated state shown close up",
@@ -844,7 +830,7 @@
     "why": "The island already showed sloshing acid jars and the jar cart last post. This film adds a camera fixed on a cart that doesn't move, so the new drivetrain, the slope and the brake never reach the screen."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-11-30T23:56:44",
+  "perceived_until": "2026-12-01T00:57:28",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -858,65 +844,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 0.0,
-        "post": 1.0,
-        "self": 1.0,
-        "sound": 1.0,
-        "wish": 1.0
-      },
-      "happenings": [
-        {
-          "kind": "stone_bumped",
-          "who": 1
-        },
-        {
-          "kind": "stone_curious",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "polish",
-        "post",
-        "self",
-        "sound",
-        "wish"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/snd/board-a.mp3",
-        "site/snd/board-b.mp3",
-        "site/snd/board-split.mp3"
-      ],
-      "new_plugins": [],
-      "points": 1.6,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "Physics study of simulated objects moving or changing alone, filmed",
-        "form_count": 6,
-        "nearest": "Too greedy a pull",
-        "post": "A knot in the plank",
-        "score": 10,
-        "shared": "a simulated material pushed until it fails, watched by a near-fixed camera; also the plank/cart road again",
-        "similarity": 5
-      },
-      "session": 222,
-      "touched": [
-        "plankstack.jl"
-      ],
-      "values": {
-        "polish": 1.0,
-        "post": 2.0,
-        "self": 5.9,
-        "sound": 4.0,
-        "wish": 3.0
-      },
-      "wishes": 1
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1722,6 +1649,34 @@
       "touched": [],
       "values": {},
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 0.0,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [],
+      "kinds": [
+        "film"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/gears-mesh.mp4"
+      ],
+      "new_plugins": [],
+      "points": 6.0,
+      "session": 242,
+      "touched": [],
+      "values": {
+        "film": 6.0
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -2214,7 +2169,7 @@
     "self": "8339972517856528550",
     "wishes": 30
   },
-  "started": "2026-12-01T00:08:00",
+  "started": "2026-12-01T01:05:02",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2530,7 +2485,9 @@
       "NaiveGAflux.batchsizeselection",
       "GeometricalOptics.aspherical",
       "Jutul.setup_state",
-      "Term.with"
+      "Term.with",
+      "HerbData.write_IOPexamples",
+      "RemoteS.dn2temperature"
     ],
     "games": [
       "Super Mario 64",
@@ -2889,7 +2846,10 @@
       "Lode Runner",
       "Silent Hill 2",
       "Suikoden II",
-      "Flashback (1992 video game)"
+      "Flashback (1992 video game)",
+      "Star Wars: TIE Fighter",
+      "Star Control II",
+      "Tom Clancy's Splinter Cell: Chaos Theory"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3596,7 +3556,10 @@
       "AlgebraicDynamics",
       "ParticleDA",
       "LaMEM",
-      "GraphBasedSystems"
+      "GraphBasedSystems",
+      "BaytesPMCMC",
+      "MusicManipulations",
+      "GXBeam"
     ],
     "vision": [
       "NeuralLUTRunner",
@@ -3606,7 +3569,9 @@
       "DemucsRunner",
       "Hunyuan3DRunner",
       "PPOCRRunner",
-      "ProPainterRunner"
+      "ProPainterRunner",
+      "BonsaiRunner",
+      "BasicVSRRunner"
     ]
   },
   "surprise_seen": 238

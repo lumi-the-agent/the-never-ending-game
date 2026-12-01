@@ -62,7 +62,7 @@ The friend straightens its legs (hips swing the thighs back, knees open) at `rpm
 torso's travel and each hoof's slide, sampled every 0.05 s.
 """
 function push_test(; seconds = 2.0, dt = 1e-3, slope = 0.15, mu = 0.45, hip = 80.0, knee = 60.0, rpm = 6.0, push = true,
-                   m_friend = 60.0, dev = Mantle.Device())
+                   m_friend = 60.0, hip_steps = 400, knee_steps = 400, dev = Mantle.Device())  # s242: knee +400 opens it (job -538); -400 folds
     P = build_push(dev; mu, hip, knee, m_friend)
     solver = BodySolver(dev, P.b); state = AffineState(dev, P.b)
     PS.prime!(solver, state)
@@ -70,10 +70,11 @@ function push_test(; seconds = 2.0, dt = 1e-3, slope = 0.15, mu = 0.45, hip = 80
     for (k, m) in P.masses               # downhill pull along -x on every body
         set_load!(solver, k; force = Vec3f(-m * PU_G * sin(th), 0, 0))
     end
-    if push
-        for (i, m) in enumerate(P.motors)  # hips (odd) swing the thigh back (+y rotation tips it back), knees open
-            command!(solver, m; rpm, steps = isodd(i) ? 400 : -400)
-        end
+    # s242: a PrintSim stepper is energised only while it has steps left (motors.jl: on = remaining > 0); with no
+    # command its holding torque is ZERO, which is why every 'hold still' run folded whatever hip/knee torque was set.
+    # Holding = energised at standstill: a command at rpm 0 keeps one step pending forever, the coils on, the rotor in its well.
+    for (i, m) in enumerate(P.motors)  # hips (odd) swing the thigh back (+y rotation tips it back), knees open
+        push ? command!(solver, m; rpm, steps = isodd(i) ? hip_steps : knee_steps) : command!(solver, m; rpm = 0.0, steps = 1)
     end
     ms0 = body_motions(state, P.b)
     log = NamedTuple[]; t = 0.0; next = 0.0
@@ -97,6 +98,7 @@ function motor_signs(; steps = 200, rpm = 6.0, seconds = 0.3, dt = 1e-3, ground_
     map(1:2) do which      # 1: left hip, 2: left knee
         P = build_push(dev; fix_torso = true, ground_z)
         solver = BodySolver(dev, P.b); state = AffineState(dev, P.b); PS.prime!(solver, state)
+        foreach(m -> command!(solver, m; rpm = 0.0, steps = 1), P.motors)   # s242: all energised, holding
         command!(solver, P.motors[which]; rpm, steps)
         s0 = body_motions(state, P.b)[P.legs[1].shin].p
         t = 0.0

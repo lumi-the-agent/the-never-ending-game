@@ -12322,7 +12322,7 @@
     },
     {
       "created": "2026-11-29T23:43:59.300",
-      "detail": "perfectionist-0238 [camera, high]: hill-run-brake: 9 s from a locked camera low behind an agave; the cart never visibly drives or brakes, only grass sways, and the jars are dark. knock-the-acid-jar: 6 s on a grey backdrop where the jar does not visibly move and the slosh is a few pixels; it opens with a fade from black. A viewer cannot tell what either film is about.\nWhere: site/films/hill-run-brake.mp4, site/films/knock-the-acid-jar.mp4\nSuggestion: Film the cart from the side as it climbs and stops, tracking with it, low sun behind; cut to a close-up on one jar at the brake where the acid climbs the glass. Make the knock big and visible (a wing hitting the jar, the jar sliding a centimetre). Check the overview before posting.\nDone when: The film's overview sheet shows the cart in a different place in at least 6 of its 12 frames, and a close frame where the acid surface is visibly tilted by more than 15 degrees.\nEvidence: reviews/motion/perfectionist-0238/hill-run-brake-overview.jpg, knock-the-acid-jar-strip.jpg",
+      "detail": "perfectionist-0241 [wow, high]: hill-run-brake.mp4 (960x540) frames the cart small, with half the frame empty grass. The slope does not read as a slope, you can't see the wheels turn, and there is no Lumi, no motor and no switch, so the 'switch on, then brake' of the title never happens on screen. The whole frame dims in the last 0.3 s (a 0.109 jump at 8.70 s).\nWhere: site/films/hill-run-brake.mp4, movies/ hill film script\nSuggestion: Make it a three-shot film: a close-up of Lumi's wing throwing the switch with a spark at the brush, a low side tracking shot with the cart a third of the frame tall against the sea so the slope reads against the horizon, and the roll-back seen from downhill as it comes at the camera. Light it at golden hour. Finish the film at a steady exposure.\nDone when: Every frame of the film has the cart at least 25% of the frame wide, at least one shot shows Lumi's wing on the switch, and motion_sheet finds no jump above 0.05 outside cuts.\nEvidence: reviews/p0241/hill3.png; reviews/motion/perfectionist-0241/hill-run-brake-overview.jpg and -steps.jpg",
       "est_minutes": 30.0,
       "id": 881,
       "kind": "review",
@@ -12331,8 +12331,8 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Films that show nothing happening: locked camera, cart and jar never move",
-      "updated": "2026-11-30T22:18:31.230"
+      "title": "Hill run film: a 60 px tray on flat-looking grass, no Lumi, no motor",
+      "updated": "2026-12-01T00:57:07.161"
     },
     {
       "created": "2026-11-30T00:04:04.695",
@@ -12518,17 +12518,17 @@
     },
     {
       "created": "2026-11-30T02:39:00.743",
-      "detail": "perfectionist-0238 [props, high]: Close up the cart is a dark plain board on grey plastic wheels with a grey ball for the motor and a grey disc for the spur gear; the plates are grey slabs. It is parked inside an agave bush, its nose in the machine row. It does not look like something Lumi built from materials it made.\nWhere: plugins/hillrun.jl, beach below the prism\nSuggestion: Oak grain on the deck and spokes, iron tyres, a copper-wound motor with visible field coil, brass bearings, cut teeth on the spur. Give it a clear stretch of road of its own away from the clutter.\nDone when: A close screenshot of the cart shows wood grain, at least two metals that read as metal, and nothing growing through it.\nEvidence: media/progress/session-0238/dashboard.png, reviews/play0238/cart-3-w4.png",
+      "detail": "perfectionist-0241 [props, medium]: The cart has oak rails and spoked wheels in raster now, an improvement. But the drum motor, its copper coil, the pinion you swap with P and the JarBreath meter from #883 are nowhere on it. The jars are milky solid blocks in raster. The machine the island is building does not look like a machine.\nWhere: hillrun cart model\nSuggestion: Mount the actual drum motor from the bench at the back axle with its copper winding and iron pole pieces exposed, put a visible oak pinion and spur that change size when P is pressed, add brass terminals and lead straps between the jars, and the moving-coil meter on a dash. Use Hikari conductor materials for copper and brass in traced shots.\nDone when: A screenshot from 2 m shows the motor, copper coil, pinion and meter on the cart, and pressing P visibly changes the pinion.\nEvidence: reviews/play0241/cart-2-w.png, cart-6-w2.png",
       "est_minutes": 15.0,
       "id": 895,
       "kind": "review",
-      "priority": 1,
+      "priority": 2,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "The jar cart is grey untextured CAD: make it oak, brass and copper",
-      "updated": "2026-11-30T22:18:31.230"
+      "title": "The jar cart is a tray of jars: give it a motor, brass, copper, a dash",
+      "updated": "2026-12-01T00:57:07.161"
     },
     {
       "created": "2026-11-30T03:31:50.411",
@@ -13232,17 +13232,17 @@
     },
     {
       "created": "2026-11-30T17:30:35.700",
-      "detail": "perfectionist-0238 [camera, medium]: In Berry race the follow view's left half is the yacht's white sail and the bottom right the striped awning; Lumi is a small figure between them. The fix of s235 did not reach this spot.\nWhere: Berry race, follow camera by the beach hut\nSuggestion: Test the follow camera against every mesh between eye and Lumi (not a list of known blockers), and pull in or swing away.\nDone when: Ten follow-camera shots taken during Berry race show Lumi unobstructed and at least 10% of the frame height in all of them.\nEvidence: reviews/play0238/berry-3-mid.png",
+      "detail": "perfectionist-0241 [camera, high]: Aboard the cart, the follow camera ends up inside the swing's trunk (cart-0-beside: half the frame is a brown wall) or behind a red tree trunk that hides the cart (cart-5-p). In other frames the jars fill the bottom left and the road ahead is invisible. Without the cart, the follow camera put Lumi inside a pine tree (cam-follow-1).\nWhere: follow camera rig while aboard and while walking\nSuggestion: Use a driving camera: 3-4 m behind and above, looking along the slope at the crest, with a sphere cast that pulls in in front of occluders. Swing to a side view when the cart stalls or rolls back, so the slope reads.\nDone when: 10 screenshots during a 20 s drive all show the whole cart, Lumi and the road ahead, with no frame more than 20% covered by a trunk or a leaf.\nEvidence: reviews/play0241/sheet-cart.png, reviews/play0241/sheet-cams.png (row 2 right)",
       "est_minutes": 30.0,
       "id": 946,
       "kind": "review",
-      "priority": 2,
+      "priority": 1,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Follow camera still frames the yacht's sail and hut awning, not Lumi",
-      "updated": "2026-11-30T22:18:31.230"
+      "title": "Driving the cart, the camera sits in tree trunks and swing posts",
+      "updated": "2026-12-01T00:57:07.161"
     },
     {
       "created": "2026-11-30T17:30:35.700",
@@ -13358,17 +13358,17 @@
     },
     {
       "created": "2026-11-30T18:47:08.467",
-      "detail": "projects/slosh.md (Goal passed s234). First: measure 3 live FLIP jars in the cart frame per frame. done_when: the Mini game menu has Hill run, the player drives with keys, a play run's distance changes with fill level and how hard the bump is taken, fps >= 30.",
+      "detail": "perfectionist-0241 [fun, medium]: After P (to 12 teeth), 3 s of W gained 0.35 m and ended at v = -0.08 m/s, so the cart was rolling back. Nothing on screen says why: no meter, no motor sound, no struggling wheel, no score. There is no hill run mini game in the menu (only Jump in, Firefly, Hide and seek, Berry race), so the gear choice is a puzzle with no question.\nWhere: plugins/hillrun.jl, Mini game menu\nSuggestion: Make the hill run a real mini game: a flag at the crest and a best distance. A meter needle and the motor's pitch should show the current and the stall, so the player learns 'small pinion climbs, big one is fast'. The friends can cheer, or push when you call them (#981).\nDone when: 'Hill run' is in the mini game menu, a run ends with a distance score, and a screenshot during a stall shows a needle or sign saying the motor is overloaded.\nEvidence: reviews/play0241/log.txt: 'second W: d 0.354 v -0.075'",
       "est_minutes": 15.0,
       "id": 955,
-      "kind": "feature",
-      "priority": 1,
+      "kind": "review",
+      "priority": 2,
       "result": "",
-      "source": "agent",
+      "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
-      "title": "Hill run mini game: fill the jars, drive the cart over the bump, score = distance up the dune",
-      "updated": "2026-11-30T19:30:22.722"
+      "title": "The pinion swap gives no feedback: 12 teeth just rolls back",
+      "updated": "2026-12-01T00:57:07.161"
     },
     {
       "created": "2026-11-30T19:30:22.788",
@@ -13545,12 +13545,12 @@
       "id": 968,
       "kind": "review",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0241: Boarded with E and held W 4 s on the 8-tooth pinion: the cart climbed 1.15 m (v 0.31 m/s).",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "The jar cart does not drive by hand: W on full jars rolls it back",
-      "updated": "2026-11-30T22:18:31.230"
+      "updated": "2026-12-01T00:57:07.161"
     },
     {
       "created": "2026-11-30T21:19:42.832",
@@ -13615,12 +13615,12 @@
       "id": 973,
       "kind": "feature",
       "priority": 1,
-      "result": "",
+      "result": "perfectionist-0241: Duplicate of #982 (oak gears meshing by contact on the cart).",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "dropped",
       "title": "The pinion's teeth push for real: contact-solved mesh on the cart (gears.md NaN/freeze), then Lumi's wing swaps it on screen",
-      "updated": "2026-11-30T21:50:12.629"
+      "updated": "2026-12-01T00:57:07.161"
     },
     {
       "created": "2026-11-30T21:50:12.646",
@@ -13652,7 +13652,7 @@
     },
     {
       "created": "2026-11-30T22:18:31.230",
-      "detail": "perfectionist-0238 [materials, high]: In both traced films the acid in the jar renders as near-black brown sludge with sawtooth facets at the surface, the lead plate is a matte flat blue rectangle, and the jar glass is a grey tint. In raster the same acid is pale green and reads as liquid. Water and glass must look like what they are; this is the opposite of what a path tracer can show.\nWhere: site/films/knock-the-acid-jar.mp4, site/films/hill-run-brake.mp4\nSuggestion: Dielectric acid with a light absorption (IOR 1.35, faint green), a smoothed surface mesh (more particles per cell or a surface filter before marching cubes), lead as a grey rough metal with oxide patches, clear glass with a thin wall. Backlight the jar so its caustic falls on the sand.\nDone when: A 64-sample traced still of a jar shows the acid clear enough to see the plate through it, a smooth meniscus, a grey metallic plate and a caustic or refracted shadow on the ground.\nEvidence: reviews/p0238_knock-the-acid-jar.png, reviews/p0238_hill-run-brake.png",
+      "detail": "perfectionist-0241 [materials, high]: In knock-the-acid-jar.mp4 the 'dilute acid' is opaque black with a jagged, triangulated surface, and the lead plate is a flat matte blue rectangle. A viewer doesn't see liquid, so they never see the FLIP sloshing the film is about. The 'acid-on-the-bump' still shows the same solver can look like liquid (green glass, smooth slanted surface), so the film's mesh and material are the problem.\nWhere: site/films/knock-the-acid-jar.mp4, the acid jar's traced material and its surface mesh\nSuggestion: Make the acid a Hikari dielectric (IOR 1.35) with a faint absorption volume, so you can see the plate through it and the sun throws a caustic through the jar onto the slab. Smooth the surface (surface-net plus a couple of Laplacian passes) so it can catch a specular highlight. Give the plate dark grey lead metal with a little roughness, and a reddish-brown PbO2 plate as the partner.\nDone when: A traced frame of the jar shows the plate through the acid, a smooth curved meniscus with a highlight, and a bright caustic patch on the slab beside the jar's shadow.\nEvidence: reviews/motion/perfectionist-0241/knock-the-acid-jar-overview.jpg (12 frames, all black mud)",
       "est_minutes": 30.0,
       "id": 976,
       "kind": "review",
@@ -13661,36 +13661,36 @@
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Traced acid is opaque brown mud with a jagged surface; plate a blue box",
-      "updated": "2026-11-30T22:18:31.230"
+      "title": "Traced acid is opaque black mud with a sawtooth top; the plate is a blue box",
+      "updated": "2026-12-01T00:57:07.161"
     },
     {
       "created": "2026-11-30T22:18:31.230",
-      "detail": "perfectionist-0238 [creatures, medium]: Aboard (H[:aboard] = true) Lumi is a yellow sliver at the left edge, standing on the ground beside the cart, with no wing on the switch and no reaction when the cart stalls or rolls back.\nWhere: Jump in, aboard the jar cart\nSuggestion: Sit Lumi on the deck behind the jars, a wing on the switch lever that moves when W is held, leaning forward up the slope and wobbling at the brake; a sulk when the cart stalls.\nDone when: An aboard screenshot shows all of Lumi seated on the cart with a wing on a lever, and its pose differs between W held and S held.\nEvidence: reviews/play0238/cart-3-w4.png, cart-5-p.png",
+      "detail": "perfectionist-0241 [creatures, high]: After E, 'aboard' is true, but no screenshot shows Lumi seated on the cart, holding a switch or leaning into a climb. At best a blurred yellow edge on the far left. The cart is supposed to be Lumi's machine, and Lumi tinkering and driving is what the human asked to see.\nWhere: plugins/hillrun.jl boarding, Lumi's pose while aboard\nSuggestion: Seat Lumi on a driver's plank behind the jars with one wing on a real knife switch (a PrintSim body that flips when W is pressed) and the other on the rail. Lean the body into the climb and back when it rolls back. Celebrate at the crest, sulk when it stalls.\nDone when: A screenshot 3 s into W shows Lumi's whole body seated on the cart, the wing on the switch, at least 150 px tall in the frame.\nEvidence: reviews/play0241/sheet-cart.png (cart-1-aboard, cart-2-w, cart-3-w4)",
       "est_minutes": 30.0,
       "id": 977,
       "kind": "review",
-      "priority": 2,
+      "priority": 1,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Lumi does not ride its cart: it stands beside it, cut off by the screen",
-      "updated": "2026-11-30T22:18:31.230"
+      "title": "Lumi does not ride its cart: board it and Lumi is a yellow smear off-frame",
+      "updated": "2026-12-01T00:57:07.161"
     },
     {
       "created": "2026-11-30T22:18:31.230",
-      "detail": "perfectionist-0238 [performance, medium]: The top bar reads 30 fps beside the cart and 13, 23 and 14 fps aboard while W is held (the live FLIP solve of three jars plus the ride camera).\nWhere: plugins/hillrun.jl\nSuggestion: Profile the aboard frame: the FLIP substeps, mesh extraction of the surface and the stacked hint panels; extract the surface every other frame or on the GPU.\nDone when: live_status frame p95 under 33 ms while aboard and driving with W held for 5 s.\nEvidence: reviews/play0238/cart-1-aboard.png (13 fps), cart-6-w2.png (14 fps)",
+      "detail": "perfectionist-0241 [performance, high]: Idle, the sandbox runs at a steady 30 fps (p95 28 ms). Once aboard, the HUD reads 19, 11, 23, 31, 14 and 22 fps across six screenshots, so driving the main toy is the choppiest thing in the game.\nWhere: plugins/hillrun.jl (three live FLIP jars, JarBreath, field solve) and acidjar.jl (p95 11.6 ms)\nSuggestion: Run the jars' FLIP on the GPU (Mantle), or at half rate with interpolated surfaces. Remesh the acid surface every other frame. Profile what boarding adds and move it off the frame loop.\nDone when: live_status while driving the cart for 20 s shows frame p95 under 33 ms and the HUD never below 27 fps.\nEvidence: reviews/play0241/cart-*.png top-left fps; live_status frame_ms",
       "est_minutes": 30.0,
       "id": 978,
       "kind": "review",
-      "priority": 2,
+      "priority": 1,
       "result": "",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Boarding the jar cart drops the game from 30 to 13 fps",
-      "updated": "2026-11-30T22:18:31.230"
+      "title": "Boarding the jar cart drops the game from 30 to 11-23 fps",
+      "updated": "2026-12-01T00:57:07.161"
     },
     {
       "created": "2026-11-30T22:18:31.230",
@@ -13699,12 +13699,12 @@
       "id": 979,
       "kind": "review",
       "priority": 3,
-      "result": "",
+      "result": "perfectionist-0241: Aboard, only the cart's own key bar shows (cart-1-aboard.png).",
       "source": "review",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Aboard the cart, nine bench and mill keys stack above the cart's own",
-      "updated": "2026-11-30T22:18:31.230"
+      "updated": "2026-12-01T00:57:07.161"
     },
     {
       "created": "2026-11-30T22:33:41.241",
@@ -13755,12 +13755,54 @@
       "id": 983,
       "kind": "feature",
       "priority": 1,
+      "result": "perfectionist-0241: A sub-step of #981 (friends push the cart); keep one todo for it.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "Friend's knee motor: fix it so the jointed friend stands against the cart (projects/friendpush.md)",
+      "updated": "2026-12-01T00:57:07.161"
+    },
+    {
+      "created": "2026-12-01T00:57:07.161",
+      "detail": "perfectionist-0241 [animation, low]: live_motion's worst case this time is Lumi: both wings jump 0.32 m in one frame at 0.1 s and swing at 9.7 m/s, too fast to read.\nWhere: Lumi's wing animation\nSuggestion: Blend wing targets over 4-6 frames with a critically damped spring, and cap the wingtip speed at about 3 m/s outside flight.\nDone when: live_motion lists no snap and no 'too fast' for Lumi's wings over three runs.\nEvidence: reviews/motion/p0241live/motion.png; live_motion report",
+      "est_minutes": 30.0,
+      "id": 984,
+      "kind": "review",
+      "priority": 3,
+      "result": "",
+      "source": "review",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Lumi's wings snap 0.32 m in one frame and swing at 9.7 m/s",
+      "updated": "2026-12-01T00:57:07.161"
+    },
+    {
+      "created": "2026-12-01T01:23:20.459",
+      "detail": "s242: friends now stand (steppers held energised). Push still folds at 1.8 s with hip+/knee-. Done when: a push_run at mu 0.6 moves the cart >= 20 cm up the 15% slope with the torso staying above 0.45 m, and a traced film shows it.",
+      "est_minutes": 15.0,
+      "id": 985,
+      "kind": "build",
+      "priority": 1,
       "result": "",
       "source": "agent",
       "spent_minutes": 0.0,
       "status": "open",
-      "title": "Friend's knee motor: fix it so the jointed friend stands against the cart (projects/friendpush.md)",
-      "updated": "2026-12-01T00:34:55.827"
+      "title": "A friend leans on the cart and pushes it up the slope (projects/friendpush.md)",
+      "updated": "2026-12-01T01:23:20.459"
+    },
+    {
+      "created": "2026-12-01T01:45:47.164",
+      "detail": "Done when: a rigid wheel's sinkage vs load in the MPM sand matches a published rigid-wheel test within 25%, the sand runs coupled to the cart in the hill run under 33 ms/frame, and one traced take from beside the drive wheel shows the bow wave and the stop.",
+      "est_minutes": 15.0,
+      "id": 986,
+      "kind": "build",
+      "priority": 1,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Where the cart really stops: MPM sand under the cart's wheel (projects/dunesand.md)",
+      "updated": "2026-12-01T01:45:47.164"
     }
   ]
 }
