@@ -32,11 +32,11 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
                         origin = DH_O, head = DH_HEAD, eye_off = (0.95, -0.05, 0.26), look = (-0.30, 0.0, 0.04),
                         film = nothing, fps = 30, pusher = false, push_z = 0.40f0, follow = false, push_part = :body,
                         watch = true, watch_off = (1.3f0, 0.2f0), extra = nothing,
-                        lineup = false, lineup_gap = 0.72, lineup_back = 0.75)
+                        lineup = false, lineup_gap = 0.72, lineup_back = 0.75, sink = 0.035)   # s249: cartjack runs start lifted (sink -0.02)
     R = deserialize(run)
     K = Ref(argmin([abs(p[1] - t) for p in R.poses[1]]))
     k = K[]
-    C0 = [0.0, 0.0, 0.10 - 0.035]                           # the cart's axle middle at rest in the solve (sink 0.035)
+    C0 = [0.0, 0.0, 0.10 - sink]                           # the cart's axle middle at rest in the solve (sink 0.035)
     g = NG.Game(NG.game_root(); quiet = true)
     w = g.world
     NG.skip_to_hour!(w, hour)
@@ -54,7 +54,7 @@ function cartbody_still(path; t = 1.40, run = joinpath(@__DIR__, "..", "physics"
         (qg * cb_quat(A), cg + qg * Vec3f(p + A * (C0 - p0) - C0))
     end
     solved(qg, cg) = (G[] = (qg, cg); world(qg, cg, 1))
-    _, _ = Base.invokelatest(pose_jar_cart!, g; side, s0, origin = Tuple(origin), head, sink = 0.035, solved)
+    _, _ = Base.invokelatest(pose_jar_cart!, g; side, s0, origin = Tuple(origin), head, sink, solved)
     qg, cg = G[]
     sc = scene; CK = Main.CARTCORD
     for p in copy(sc.plots)

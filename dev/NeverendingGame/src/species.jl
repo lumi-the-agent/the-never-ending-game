@@ -280,6 +280,31 @@ struct Species
     sounds::Vector{String} # what it says when it has nothing to say
 end
 
+# s249: a part whose pose is a pure function of the action jumps when the action changes (idle -> talk -> gasp swung
+# Lumi's wings 0.31 m in one frame, host motion measure s248/s249). Parts that say `smoothed` follow their target with
+# a time constant SMOOTH_TAU instead, per creature (its seed), part and side. A step back or a jump in time (a film
+# replay seeking) starts fresh, so replays stay a function of the frame. Feet (Step) are never smoothed: they plant.
+smoothed(m) = false
+const SMOOTH_TAU = Ref(0.08f0)
+const POSE_MEM = Dict{Tuple{Float32,Int,Float32},Tuple{Float32,Vec3f,Quaternionf}}()
+function smooth_pose(seed::Float32, j::Int, side::Float32, t::Float32, o::Vec3f, q)
+    q = Quaternionf(q.data...); k = (seed, j, side)
+    m = get(POSE_MEM, k, nothing)
+    if m !== nothing
+        t0, o0, q0 = m
+        t == t0 && return o0, q0                         # asked twice in one frame (outfits): the same pose
+        if 0f0 < t - t0 < 0.25f0
+            a = 1f0 - exp(-(t - t0) / SMOOTH_TAU[])
+            d0, d1 = q0.data, q.data
+            sg = sum(d0 .* d1) < 0 ? -1f0 : 1f0
+            v = ntuple(i -> (1 - a) * d0[i] + a * sg * d1[i], 4); n = sqrt(sum(v .^ 2))
+            o, q = o0 + a * (o - o0), Quaternionf((v ./ n)...)
+        end
+    end
+    POSE_MEM[k] = (t, o, q)
+    return o, q
+end
+
 "Radius of the body footprint: how far apart two creatures stand to talk."
 body_radius(sp::Species) = maximum(norm(Vec2f(p.offset[1], p.offset[2])) + maximum(p.scale) * shape_radius(p.shape) for p in sp.parts)
 
@@ -331,6 +356,7 @@ function pose_parts!(out, sp::Species, pos::Point3f, yaw::Float32, action::Symbo
             cs = PoseCtx(action, phase, mood, extra, seed, t, side)
             paints(p.motion) && push_uv!(out[j], face_uv(p.motion, cs))
             Δo, Δq, Δs = animate(p.motion, cs)
+            smoothed(p.motion) && ((Δo, Δq) = smooth_pose(seed, j, side, t, Vec3f(Δo), Δq))
             off = p.offset + Δo
             q = euler(p.tilt) * Δq
             if side < 0

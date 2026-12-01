@@ -291,6 +291,7 @@ struct Birdy{M<:Motion} <: Motion
     leg::Int8
 end
 paints(m::Birdy) = paints(m.inner)
+smoothed(m::Birdy) = m.inner isa Wing          # s249: wings blend between actions (species.jl smooth_pose)
 face_uv(m::Birdy, c::PoseCtx) = face_uv(m.inner, c)
 
 "Which idle fidget runs at `c.t` (0: none, 1 preen, 2 peek at the sky, 3 foot tap, 4 feather shake) and its envelope."

@@ -2362,3 +2362,15 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
 - (s248) A CHAIN'S TENSION FROM XPBD: 20 Gauss-Seidel sweeps over 40 segments read 1.32x the true drum-end tension
   (unconverged, the stretch piles up at the pinned end). A chain is tridiagonal: solve it directly (Thomas, physics/kiteline.jl)
   and read force = multiplier / h^2; then both ends agree to 0.2 %.
+
+## The cart on a jack, flying the kite (s249, physics/cartjack.jl)
+- PrintSim BodySolver: a torque set_load! on the FRAME body cancels the spin of a wheel hinged to it. +1 Nm on the wheel
+  and -1 Nm on the frame leave the wheel at w = 0.0 exactly, and the frame barely falls (probe in cartjack session).
+  With 0.1 Nm on the frame the wheel spins normally. Find out why in PrintSim (body_load_rhs!: torque mapped through
+  cross(torque, column)/(2 scale^2) on the affine columns; the hinge joint?) before the motor's reaction goes back in.
+- Jack pads under the axle blocks overlap the rims (blocks end at y .147, rims start at .145): contact locks the wheel.
+  The jack head goes under the deck's centre.
+- Cost: 0.12 s per 1 ms step with the jack contact (plain cart ~0.2 s / 60 steps). Not live: runs go to :run jobs.
+- Probe numbers (30 steps, wheel +1 Nm about y): frame torque 0 -> wheel 9.1 rad/s (= free, I .0033); frame +1 y -> 7.87;
+  frame -1 y -> 0.00; frame +1 about z -> 9.1. So only frame torque about the HINGE AXIS leaks into the wheel, and not
+  linearly. The torque->column map itself is right (sum a_j x (tau x a_j)/(2|a|^2) = tau). Suspect the hinge rows.

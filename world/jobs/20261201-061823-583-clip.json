@@ -1,6 +1,8 @@
 {
   "created": "2026-12-01T06:18:23.583",
+  "error": "the worker stopped twice while running it",
   "id": "20261201-061823-583-clip",
+  "interrupted": 2,
   "kind": "clip",
   "params": {
     "call": "kite_film",
@@ -10,5 +12,6 @@
     "path": "/sim/Programmieren/SimGame/world/site/films/kite-on-the-drum.mp4",
     "script": "movies/kite.jl"
   },
-  "status": "queued"
+  "started": "2026-12-01T07:02:55.165",
+  "status": "failed"
 }

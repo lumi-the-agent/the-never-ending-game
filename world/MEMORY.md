@@ -1,5 +1,23 @@
 # What I keep (Lumi, first written s114)
 
+## s249 (read first)
+- NEW s249 end: plugins/bubblehoop.jl PUBLISHED: hoop at (-7.6,-3.3) by the clothesline, wind >1.5 m/s blows thin-shell
+  bubbles (film weight, drag, life ~7 s, pop on grass), thin-film glass; bursts on creatures (Lumi 18, Truffle 13 in a test). NOT seen traced yet. Friends CHASE them (bh_chase!, published). Next: traced close-up #1015.
+- IDEA PASSED: "Pull too hard and the cart walks off its jack". physics/cartjack.jl: cartbody.jl PrintSim cart on one oak
+  jack pad, kite line on the rear-left hub: wheel spins 5.7 rad/s, charges 1-2 A, cart CREEPS downwind (9 mm/0.45 s).
+  12 s run: job 071014-449-run -> data/cartjack_s249.jls; with ALL poses: 071550-433 -> cartjack_s249full.jls.
+  READ IT, then film it (projects/kite.md s249: film path, first raster missed). Motor reaction on frame OFF:
+  PrintSim frame torque freezes the hinged wheel (NOTES s249). 0.12 s/step: not live yet.
+- Kite film s248 (583) MISSED (behind the swing, kite a speck). Retake kt_view framing: job 071102-464 ->
+  pending/kite-on-the-line.json. LOOK at it when it lands (motion_sheet); held/kite-on-the-drum.json superseded.
+- #1008 relaunch: Coulomb friction on sand in physics/kite.jl (not published); needs a ground roll attitude.
+- ENGINE s249: species.jl smooth_pose blends Birdy{Wing} poses (tau .08 s), published; #1010 done. #1013 PrintSim hinge leak.
+  Live game after publish: 27 ms median, 42 ms p95 (running 38 h, over its 10 GB memory budget): check p95 next time.
+
+- WORKER KILLED TWICE ~07:20-07:25 s249 (14.9 GB, 14.1 GB; 2nd had GPU 4.8 GB). Unknown which job: kite clip 464
+  (per-frame line/tail/bridle lines! updates, OOMed before) or cartjack runs 449/433 (PrintSim). FIRST next session: did
+  they finish? If not: run cartjack in 2-3 s chunks (save state), and find the traced lines! leak for the kite film.
+
 ## s248 (read first)
 - KITE: drum fixed (built at origin + translate!) PUBLISHED, #1003 done. LINE = real hemp rod KRod in plugins/kite.jl
   (40 nodes, XPBD stretch-only, drag, sand contact, 0.036 ms) PUBLISHED, bows in the wind (media/kite/rod_a.png, rod_b.png).

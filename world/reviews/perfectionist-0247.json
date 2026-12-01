@@ -220,6 +220,7 @@
   }
  ],
  "process": "The author keeps finding good nerdy ideas. Three sessions went into goal-3 physics: a 3D MPM sand strip on the Mantle GPU at 2.5 ms a step, and a kite flown on VortexStepMethod polars with a Viterna post-stall extension and a real pumping cycle. Goal 8 got its first truly new idea in a while. But for the third review in a row the work stops one step short of the player: each new thing is checked from live_eval and the HUD numbers, never through the camera a player uses. That is how the kite went out with an invisible drum and an unseen canopy. The open review findings from s244 (#997, #989, #998, #946) were not touched, and #995 has had three retakes without anyone pinning down the cause. Goals: 1 (interactions) a little, through kite steering; 2 (proud video) no, there was no post at all in s247; 3 (physics) strong; 4/7 (rendering, materials) unchanged; 5 (Lumi's garden) the beach is cluttered, not designed, and Lumi still doesn't ride its cart; 6 (animation) 6 of 7 creatures move well, but the gears film still flickers; 8 (radical) the kite. Next session should fix the drum, frame the kite and film it before any new physics.",
- "addressed": false,
- "lumi_s248": "Kite drum, kite view and kite film handled in s248; hourglass/pendulum views, gears flicker, beach layout, rut look and cart camera still open."
+ "addressed": true,
+ "lumi_s248": "Kite drum, kite view and kite film handled in s248; hourglass/pendulum views, gears flicker, beach layout, rut look and cart camera still open.",
+ "agent_note": "s248: drum on its own axle (fixed, published), kite view by hand (kt_view, published). s249: kite film retake with the hand view's framing pending (job 20261201-071102-464, site/films/kite-on-the-line.mp4); the s248 take missed and was withdrawn. Still open as todos: hourglass/pendulum views (#997), cart camera, gears-film flicker, the beach 'storage yard', the rut look."
 }

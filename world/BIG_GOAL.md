@@ -12,7 +12,10 @@ The moment people share: Dawn after a gusty evening of flying: the switch closes
 - [ ] Motor and jars at the drum with a gauge you read at a glance
 - [ ] The drum is the jacked-up cart's own axle
   - [x] A real hemp line between kite and drum: its pull flies the kite and turns the motor (s248)
-  - [ ] Jack the cart, tie the line round its own wheel hub, gears by contact (#1009)
+  - [x] Jack the cart and tie the line round its own wheel hub: PrintSim cart on a jack pad, spins + charges (s249)
+  - [ ] Will it walk off the jack? 12 s run, then a film of the cart and the kite together
+  - [ ] Motor reaction on the frame (PrintSim frame-torque bug), gears by contact (#1009)
+  - [ ] Fast enough to fly live
 - [ ] The morning run spends the stored charge on the dune
 - [ ] The dune yields under the wheels and keeps the ruts
 - [ ] Friends ride (their mass counts) and push when it stalls

@@ -1,49 +1,35 @@
 {
-  "annoyance": 1.0,
+  "annoyance": 0.52,
   "annoyed": [
     {
       "post": "rut-in-3d",
       "session": 248,
       "title": "The rut, in three dimensions",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The rut does not read as a rut. In the 50% and 75% frames the track behind the wheel is a smear of dark blotches with two bright, pale oval patches in it (around x 320-350, y 390-430) that look like holes lit from below or missing surface, not pressed sand. There are no two clean wheel-width walls and no thrown-up lip."
     },
     {
       "post": "",
       "session": 246,
       "title": "plugins/testwheel.jl:14-18 (tw_world), :28 (deserialize plume_plain.jls)",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The caption claims a '3D strip of simulated sand', but no 3D sand is simulated. The particles are one precomputed 2D slice drawn three times across the width."
     },
     {
       "post": "",
       "session": 246,
       "title": "Storyboard, every frame; at-25 / at-50 / at-75",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The wheel spins and travels with nothing driving or holding it: no cart, no frame, no hand, no visible motor. The iron hub stub ends in empty air, so the motion has no source."
-    },
-    {
-      "post": "",
-      "session": 245,
-      "title": "wheel-digs-in.mp4, frames 0-6 (0.0-0.5 s)",
-      "weight": 0.216,
-      "what": "The thrown sand first appears out of nothing as three flat sawtooth sheets, not as grains flying off the tread. The slice copies are plainly visible as separate wedges."
-    },
-    {
-      "post": "",
-      "session": 245,
-      "title": "wheel-digs-in.mp4, 1.0-4.5 s (storyboard frames 3-10); index.html wheel caption",
-      "weight": 0.216,
-      "what": "The 'heap' is a sharp-edged rectangular block of grains, cut off from the wheel by a strip of smooth terrain. The wheel sits on the island's smooth ground with no rut, so the claimed 9 cm of sinkage and the thrown-back pile cannot be read, and 'rounded by hand' does not match what is shown."
     }
   ],
-  "boredom": 0.82,
-  "ended": "2026-12-01T06:45:10",
+  "boredom": 0.72,
+  "ended": "2026-12-01T07:30:37",
   "fatigue": {
     "asset": 0.01,
-    "feature": 1.82,
+    "feature": 2.09,
     "picture": 0.01,
-    "self": 0.13,
+    "self": 1.08,
     "sound": 0.01
   },
   "forms": [
@@ -402,9 +388,10 @@
     "testwheel_dug",
     "rut_pressed",
     "washing_landed",
-    "peg_popped"
+    "peg_popped",
+    "bubble_popped"
   ],
-  "joy": 0.76,
+  "joy": 1.0,
   "judged_posts": [
     {
       "form": "Physics study of simulated objects moving alone, filmed",
@@ -841,10 +828,9 @@
   "last_contact": "2026-11-28T12:49:12",
   "last_new": {
     "kinds": [
-      "washing_landed",
-      "peg_popped"
+      "bubble_popped"
     ],
-    "session": 248
+    "session": 249
   },
   "last_repetition": {
     "factor": 0.1,
@@ -864,7 +850,7 @@
     "why": "A track that stays in the sand after the wheel has gone is a fair step for the dig-in replay from the last post, but it is the same wheel and the same replay, now writing into the footprint field the island already had."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-12-01T06:00:19",
+  "perceived_until": "2026-12-01T06:45:44",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -878,50 +864,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 0.0,
-        "film": 0.0,
-        "picture": 1.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 0.0
-      },
-      "happenings": [],
-      "kinds": [
-        "picture",
-        "polish",
-        "post"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/img/into-the-embers.png"
-      ],
-      "new_plugins": [],
-      "points": 0.4,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "Physics study of simulated objects moving or changing alone, filmed",
-        "form_count": 7,
-        "nearest": "Three pots round the embers",
-        "post": "Into the embers, cold",
-        "score": 10,
-        "shared": "same fire pit and clay pot, heated alone until it splits",
-        "similarity": 7
-      },
-      "session": 229,
-      "touched": [
-        "pitfire.jl"
-      ],
-      "values": {
-        "picture": 0.9,
-        "polish": 1.0,
-        "post": 2.0
-      },
-      "wishes": 0
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1676,6 +1618,45 @@
         "polish": 3.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 1.0,
+        "film": 1.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 1.0,
+        "sound": 0.0,
+        "wish": 0.0
+      },
+      "happenings": [
+        {
+          "kind": "bubble_popped",
+          "who": 1
+        }
+      ],
+      "kinds": [
+        "feature",
+        "film",
+        "self"
+      ],
+      "new_assets": 0,
+      "new_pages": [
+        "site/films/kite-on-the-line.mp4"
+      ],
+      "new_plugins": [
+        "bubblehoop.jl"
+      ],
+      "points": 11.6,
+      "session": 249,
+      "touched": [],
+      "values": {
+        "feature": 0.5,
+        "film": 6.0,
+        "self": 5.1
+      },
+      "wishes": 0
     }
   ],
   "start": {
@@ -1814,6 +1795,7 @@
       "site/films/island-song.mp4",
       "site/films/it-drives-itself.mp4",
       "site/films/keep-the-island-level.mp4",
+      "site/films/kite-on-the-drum.mp4",
       "site/films/knock-the-acid-jar.mp4",
       "site/films/lanterns.mp4",
       "site/films/leaves-silent.mp4",
@@ -2078,8 +2060,9 @@
       "campfire.jl": 1.796064254991955e9,
       "cartcord.jl": 1.7958897307042613e9,
       "casting.jl": 1.7959778730970798e9,
-      "chime.jl": 1.796027698880699e9,
+      "chime.jl": 1.796103901814786e9,
       "chipstone.jl": 1.7957678374717767e9,
+      "clothesline.jl": 1.7961033896960077e9,
       "clouds.jl": 1.7955674185574198e9,
       "coilwinder.jl": 1.7960400193940473e9,
       "compassbowl.jl": 1.7957915761567702e9,
@@ -2100,18 +2083,18 @@
       "freecam.jl": 1.7960717788416078e9,
       "gait.jl": 1.7960554746590657e9,
       "garden.jl": 1.7955517980775137e9,
-      "greetings.jl": 1.7960780274338677e9,
+      "greetings.jl": 1.7961038364400117e9,
       "hail.jl": 1.7960407279317534e9,
       "haze.jl": 1.7955554368784842e9,
       "hideseek.jl": 1.7955473519066024e9,
       "hillrun.jl": 1.796074157690081e9,
-      "hourglass.jl": 1.7960883762755685e9,
+      "hourglass.jl": 1.7961035438633769e9,
       "irondrum.jl": 1.7958895715975273e9,
       "ironsand.jl": 1.7957961207895675e9,
       "islandnow.jl": 1.7956168788952758e9,
       "kickwheel.jl": 1.7959769237848196e9,
       "kiln.jl": 1.7957712256891387e9,
-      "kite.jl": 1.7960993728150506e9,
+      "kite.jl": 1.7961030943031237e9,
       "knock.jl": 1.795763934992228e9,
       "lamplight.jl": 1.795749092963664e9,
       "landyacht.jl": 1.7960553526934223e9,
@@ -2144,7 +2127,7 @@
       "presents.jl": 1.7957446568271725e9,
       "prism.jl": 1.7960576164034808e9,
       "raingauge.jl": 1.795972927533952e9,
-      "sandpendulum.jl": 1.796088376275699e9,
+      "sandpendulum.jl": 1.796103836438867e9,
       "sandprobe.jl": 1.795922246650348e9,
       "separation.jl": 1.7959131721164687e9,
       "shallows.jl": 1.7957490857431898e9,
@@ -2176,7 +2159,7 @@
     "self": "2957804277057189497",
     "wishes": 31
   },
-  "started": "2026-12-01T06:09:15",
+  "started": "2026-12-01T06:54:43",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2506,7 +2489,9 @@
       "Molly.add_position_restraints",
       "SMLMRender.render",
       "JpegTurbo.jpeg_decode",
-      "NeuralEstimators.simulatepotts"
+      "NeuralEstimators.simulatepotts",
+      "MicroMagnetic.add_sahe_torque",
+      "AstroPlot.plot_positionslice"
     ],
     "games": [
       "Super Mario 64",
@@ -2886,7 +2871,10 @@
       "Garry's Mod",
       "Stardew Valley",
       "Phoenix Wright: Ace Attorney",
-      "Final Fantasy XIV: A Realm Reborn"
+      "Final Fantasy XIV: A Realm Reborn",
+      "Uncharted 2: Among Thieves",
+      "LittleBigPlanet (2008 video game)",
+      "Sega Rally Championship"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3620,11 +3608,16 @@
       "RestrictedBoltzmannMachines",
       "SeisModels",
       "BakerStreet",
-      "CineFiles"
+      "CineFiles",
+      "XSim",
+      "PTColors",
+      "MonteCarloObservable"
     ],
     "vision": [
       "PPOCRRunner",
-      "DemucsRunner"
+      "DemucsRunner",
+      "QwenImageEditRunner",
+      "DeepFilterRunner"
     ]
   },
   "surprise_seen": 246

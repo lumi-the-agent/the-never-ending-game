@@ -7422,17 +7422,17 @@
     },
     {
       "created": "2026-11-26T04:00:46.124",
-      "detail": "KeyError: key \"dir\" not found\nStacktrace:\n [1] getindex(h::Dict{String, Any}, key::String)\n   @ Base ./dict.jl:477\n [2] live_command(g::Game, ::Val{:motion}, msg::Dict{String, Any})\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/motionsense.jl:250\n [3] handle_live_commands!(g::Game)\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/live.jl:89\n [4] run_game(; root::String, instance::Symbol, fps::Int64, width::Int64, height::Int64, headless::Bool, window::Bool, web_port::Int64, web_url::String, revise::typeof(revise))\n   @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/game.jl:391\n [5] top-level scope\n   @ none:1\n [6] eval(m::Module, e::Any)\n   @ Core ./boot.jl:489\n [7] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:283\n [8] _start()\n   @ Base ./client.jl:550",
+      "detail": "Failed to resolve part1_pos:\n[ComputeEdge] part1_pos, part1_rot, part1_scale, part2_pos, part2_rot, part2_scale, part3_pos, part3_rot, part3_scale, part4_pos, part4_rot, part4_scale, part5_pos, part5_rot, part5_scale, part6_pos, part6_rot, part6_scale, part7_pos, part7_rot, part7_scale, part8_pos, part8_rot, part8_scale, part9_pos, part9_rot, part9_scale, part9_uv, part10_pos, part10_rot, part10_scale, part11_pos, part11_rot, part11_scale, part12_pos, part12_rot, part12_scale = (::MapFunctionWrapper(#293))((pos, motion, state, time, ), changed, cached)\n  @ /sim/Programmieren/SimGame/dev/NeverendingGame/src/herd.jl:94\n  with edge inputs:\n    pos = GeometryBasics.Point{3, Float32}[[11.2, -16.0, 0.004401475]]\n    motion = GeometryBasics.Vec{3, Float32}[[2.662554, 2.6028288f6, -0.5181611]]\n    state = GeometryBasics.Vec{3, Float32}[[1.0, 0.0, 0.19280809]]\n    time = 2296.8665f0\nTriggered by update of:\n  dim_convert_2, dim_convert_3, arg1, dim_convert_1, state, motion or time\nDue to ERROR: MethodError: no method matching Makie.Quaternionf(::Makie.Quaternionf)\nThe type `Makie.Quaternionf` exists, but no method is defined for this combination of argument types when trying to construct it.\n\nClosest candidates are:\n  Makie.Quaternion{T}(::Any, !Matched::Any, !Matched::Any, !Matched::Any) where T\n   @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/utilities/quaternions.jl:29\n  Makie.Quaternion{T}(!Matched::NTuple{4, T}) where T\n   @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/utilities/quaternions.jl:10\n  Makie.Quaternion{T}(!Matched::NTuple{4, Any}) where T\n   @ Makie /sim/Programmieren/SimGame/dev/Makie/Makie/src/utilities/quaternions.jl:9\n\nStacktrace:\n  [1] pose_parts!(out::Vector{Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{Makie.Quaternionf}, Vector{GeometryBasics.Vec{3, Float32}}, Vector{SMatrix{2, 3, Float32}}}}, sp::NeverendingGame.Species, pos::GeometryBasics.Point{3, Float32}, yaw::Float32, action::Symbol, phase::Float32, mood::Float32, extra::Float32, seed::Float32, t::Float32)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/species.jl:359\n  [2] pose_herd(sp::NeverendingGame.Species, pos::Vector{GeometryBasics.Point{3, Float32}}, motion::Vector{GeometryBasics.Vec{3, Float32}}, state::Vector{GeometryBasics.Vec{3, Float32}}, t::Float32)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/herd.jl:83\n  [3] (::NeverendingGame.var\"#293#294\"{NeverendingGame.Species})(pos::Vector{GeometryBasics.Point{3, Float32}}, motion::Vector{GeometryBasics.Vec{3, Float32}}, state::Vector{GeometryBasics.Vec{3, Float32}}, t::Float32)\n    @ NeverendingGame /sim/Programmieren/SimGame/dev/NeverendingGame/src/herd.jl:94\n  [4] locked_resolve!(edge::ComputePipeline.TypedEdge{@NamedTuple{pos::Base.RefValue{Vector{GeometryBasics.Point{3, Float32}}}, motion::Base.RefValue{Any}, state::Base.RefValue{Any}, time::Base.RefValue{Any}}, @NamedTuple{part1_pos::Base.RefValue{Vector{GeometryBasics.Point{3, Float32}}",
       "est_minutes": 15.0,
       "id": 531,
       "kind": "fix",
       "priority": 1,
-      "result": "motionsense.jl live_command(:motion): a call without \"dir\" now writes to media/motion instead of failing with KeyError. live(\"motion\") with no dir in the sandbox: ok, 10 of 10 moving well (media/motion/motion.png).",
+      "result": "motionsense.jl live_command(:motion): a call without \"dir\" now writes to media/motion instead of failing with KeyError. live(\"motion\") with no dir in the sandbox: ok, 10 of 10 moving well (media/motion/motion.png).\nHappened again at 2026-12-01T07:14:00.291.",
       "source": "system",
       "spent_minutes": 3.0,
-      "status": "done",
+      "status": "open",
       "title": "Live command motion failed",
-      "updated": "2026-11-26T04:52:19.465"
+      "updated": "2026-12-01T07:14:00.291"
     },
     {
       "created": "2026-11-26T04:14:32.999",
@@ -14122,9 +14122,9 @@
       "result": "",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "doing",
       "title": "Jack the cart up and tie the kite line round its own wheel hub: the line's pull turns the cart's gears and motor",
-      "updated": "2026-12-01T06:24:20.234"
+      "updated": "2026-12-01T07:12:47.157"
     },
     {
       "created": "2026-12-01T06:27:26.801",
@@ -14133,12 +14133,12 @@
       "id": 1010,
       "kind": "build",
       "priority": 2,
-      "result": "",
+      "result": "Cause: the wing pose is a pure function of the action, so every action switch (idle->talk->gasp) jumped the wings in one frame. Fix in the engine (species.jl smooth_pose + bird.jl smoothed(::Birdy{Wing})): wings follow their target with tau 0.08 s per creature/part/side, fresh start when time jumps (replays). Feet untouched. Sandbox live_motion after the fix: 'Moving well: 7 of 7' (was 6 of 7, Lumi wing_l/wing_r jump 0.31 m, 9.4 m/s); media/motion/motion-strip.png wings attached. Frame 12.4 ms median, 29 ms p95. Published s249. Not re-measured under the hail umbrella itself.",
       "source": "agent",
       "spent_minutes": 0.0,
-      "status": "open",
+      "status": "done",
       "title": "Lumi's wings snap 0.32 m in one frame under the hail umbrella",
-      "updated": "2026-12-01T06:27:26.801"
+      "updated": "2026-12-01T07:15:21.124"
     },
     {
       "created": "2026-12-01T06:34:01.273",
@@ -14153,6 +14153,62 @@
       "status": "open",
       "title": "The washing is cloth: sheets that billow, not strands",
       "updated": "2026-12-01T06:34:01.273"
+    },
+    {
+      "created": "2026-12-01T06:54:44.949",
+      "detail": "Median cost per part of the frame:\nlive:eyes                                87423.8 ms\nlive:motion                              52601.3 ms\ninterval                                 33.5 ms\npanels                                   5.0 ms\nsystem:testwheel.TestWheel               2.6 ms\nsystem:leadfreeze.LeadFreeze             1.6 ms",
+      "est_minutes": 15.0,
+      "id": 1012,
+      "kind": "perf",
+      "priority": 1,
+      "result": "",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Frames are slow: p95 54 ms (budget 33 ms)",
+      "updated": "2026-12-01T06:54:44.949"
+    },
+    {
+      "created": "2026-12-01T07:12:47.471",
+      "detail": "NOTES.md s249 probe: wheel +1 Nm about y spins 9.1 rad/s free; add frame -1 Nm about y -> 0.00, +1 -> 7.87; about z -> no effect. Suspect the hinge joint rows in dev/PrintSim/src/dynamics. done_when: equal and opposite torques on frame and wheel spin the wheel at I_w*alpha relative to the frame within 2 %, then physics/cartjack.jl runs with reaction = true.",
+      "est_minutes": 15.0,
+      "id": 1013,
+      "kind": "fix",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "PrintSim: a torque on a body leaks into the spin of a wheel hinged to it (the cart's motor reaction freezes its wheel)",
+      "updated": "2026-12-01T07:12:47.471"
+    },
+    {
+      "created": "2026-12-01T07:29:33.119",
+      "detail": "Bubbles already burst on any creature they touch (event :bubble_popped on=name; s249 test: Lumi 18, Truffle 13, Cumulus 7). Next: a friend near the swarm picks the nearest low bubble, runs under it, hops to it; a path traced close-up of the hoop with thin-film colours. done_when: in 60 s of wind, at least one friend bursts a bubble by chasing it (event with on=friend), seen in a screenshot; traced still shows colour on the films.",
+      "est_minutes": 15.0,
+      "id": 1014,
+      "kind": "feature",
+      "priority": 2,
+      "result": "Partly: friends with nothing to do (wander/idle) chase the nearest low bubble within 8 m twice a second, running to where it drifts in 0.8 s and hopping (:jump); bursting is the bubble's own contact (bh_toucher). Sandbox: Truffle goal :bubble, action :run (media/bubblehoop_chase.png); bursts on Cumulus. 0.14 ms/frame. Published s249. Still missing: the traced close-up of the thin-film colours (bubbles nearly invisible in raster).",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "done",
+      "title": "Friends chase the wind's bubbles: run after a drifting bubble and burst it with a hop (bubblehoop.jl)",
+      "updated": "2026-12-01T07:30:26.127"
+    },
+    {
+      "created": "2026-12-01T07:30:26.136",
+      "detail": "plugins/bubblehoop.jl; bubbles are alpha .18 in raster, thin_film_thickness 450 in Hikari. done_when: a 64-sample traced still in site/img shows visible iridescent bubbles beside the hoop.",
+      "est_minutes": 15.0,
+      "id": 1015,
+      "kind": "look",
+      "priority": 2,
+      "result": "",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Traced close-up of the bubble hoop: thin-film colours on the bubbles, a friend leaping at one",
+      "updated": "2026-12-01T07:30:26.136"
     }
   ]
 }

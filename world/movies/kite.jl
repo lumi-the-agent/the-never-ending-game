@@ -3,7 +3,7 @@ using NeverendingGame, Makie, LinearAlgebra
 const NG = NeverendingGame
 
 function kite_film(path; hour = 17.4, seconds = 9.0, samples = 16, rasterize = false, size = (960, 540),
-                   back = 8.0, side = 3.5, up = 1.3, keep_radius = 9.0)   # s248: wide, drum and kite both in frame
+                   back = 13.0, side = 3.0, up = 1.4, tz = 7.5, keep_radius = 9.0)   # s249: kt_view's framing (s248's 8 m sat behind the swing frame)
     rig = NG.CameraRig(); rig.mode = :fixed
     H = Ref{Union{Nothing, Point3f}}(nothing)        # downwind, fixed at the first frame: the camera stays put
     shot = function (g, rig, t)
@@ -16,7 +16,7 @@ function kite_film(path; hour = 17.4, seconds = 9.0, samples = 16, rasterize = f
         h = H[]
         sd = Point3f(-h[2], h[1], 0f0)
         rig.eye = d - back * h + side * sd + Point3f(0, 0, up)
-        rig.target = d + 9f0 * h + Point3f(0, 0, 5)                                # the middle of the wind window
+        rig.target = d + 9f0 * h + Point3f(0, 0, tz)                                # the middle of the wind window
         nothing
     end
     NG.game_clip(path; size, seconds, fps = 24, samples, hour, warmup = 4, rig, rasterize, shot, fade = 0,

@@ -34,6 +34,7 @@ Base.@kwdef struct KiteParams
     njars::Int = 3
     Lmin::Float64 = 8.0            # m of line the drum stops at (a peg)
     Lmax::Float64 = 45.0
+    mu_sand::Float64 = 0.6         # ripstop/Dacron on dry sand (s249)
 end
 
 mutable struct KiteState
@@ -125,8 +126,12 @@ function kite_step!(s::KiteState, P::KiteParams, tab, wind, dt; steer = 0.0, pow
     # ground
     s.v += dt * F / P.mass
     s.p += dt * s.v
-    if s.p[3] < 0.3
-        s.p = KV3(s.p[1], s.p[2], 0.3); s.v = KV3(s.v[1] * 0.5, s.v[2] * 0.5, max(s.v[3], 0.0))
+    if s.p[3] < 0.3                                    # on the sand: Coulomb friction from the real normal force
+        # (s249: it used to halve the sliding speed every step, a glue trap no wind could drag it out of, #1008)
+        N = max(0.0, -F[3]); vh = KV3(s.v[1], s.v[2], 0.0); sp = norm(vh)
+        dv = min(sp, dt * P.mu_sand * N / P.mass)
+        vh = sp > 1e-9 ? vh * (1 - dv / sp) : vh
+        s.p = KV3(s.p[1], s.p[2], 0.3); s.v = KV3(vh[1], vh[2], max(s.v[3], 0.0))
     end
     s.psi = mod(s.psi + dt * P.gk * V * clamp(steer, -1, 1) + pi, 2pi) - pi
     # drum: line torque against the motor wired to the jars

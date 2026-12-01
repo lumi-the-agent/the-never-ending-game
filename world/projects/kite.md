@@ -1,6 +1,6 @@
 # Fly the night's charge into the plates
 Goal: the evening before the dune run the player flies a kite whose line is wound on the cart's own drive drum (cart jacked up): figure-eights through the gusts pay the line out and turn the motor backwards as a dynamo, a depowered reel-in at the window's edge costs less than was gained, and the net watt-hours land in the cart's lead jars. Next morning the cart climbs the dune as far as the flying charged it. Reading gusts and timing the reel-in is the skill. (Strongest idea s247, critic: surprise 8, fun 7, real 6, toward 7.)
-Next: (s248: line COUPLED + PUBLISHED: physics/kiteline.jl, its pull flies the kite and turns the drum) let it lie on the real terrain (per-bead ground, now a flat plane at the drum's foot) and show it slack on the sand in a shot; then the s248 passed idea: jack the cart, tie the line round its own wheel hub, gears by contact in PrintSim; then the morning dune run spends what the kite stored.
+Next: (s249) read data/cartjack_s249.jls: does the cart walk off its jack? then render it (cartbody_still.jl poses + kite path), put the motor reaction back once PrintSim's frame-torque bug is found, and make it fast enough to play
 
 ## s247 what works (physics/kite.jl, plugins/kite.jl, tools/kite/vsm_table.jl -> physics/data/kite_vsm.jls)
 - VortexStepMethod 6.1 added to the env (only additions to the Manifest). V3 with CFD polars: CL .53@5, .89@10, 1.0@15 deg, then stall; full V3 solve ~0.2 s, the table (31 alpha x 9 beta) 2 s.
@@ -49,3 +49,32 @@ Next: (s248: line COUPLED + PUBLISHED: physics/kiteline.jl, its pull flies the k
   Offline tools/kite/rodcouple.jl: drum/kite tension 1.002 (Gauss-Seidel 20 iters gave 1.32: not converged), 120 s at 6 m/s
   0.56 Wh net (spring 0.61), sag 0.64 m on reel-in. Live: 0.94 ms median / 1.39 p95 per frame, T 256 N / 25 A on a pass,
   11-23 N and 0.3-0.4 m sag reeling in. media/kite/line_coupled.png. Allocates arrays per substep: preallocate if it matters.
+
+## s249: relaunch (#1008), half done
+- physics/kite.jl ground: the old clamp halved the sliding speed EVERY step (glue). Now Coulomb friction from the real
+  normal force (KiteParams.mu_sand 0.6). Not yet copied to live/ (the worker was rendering kite-on-the-drum).
+- tools/kite/ground_relaunch.jl: kite on the sand, line taut, 6 m/s. At the window centre it stays put (alpha ~90,
+  CL ~0, steering only turns psi). At 70 deg azimuth it now SLIDES 3-4 m along the sand, but never lifts (zmax 0.3).
+- Missing physics: ATTITUDE on the ground. An LEI relaunches by rolling onto a wingtip (steer pulls one back line):
+  the canopy's normal tilts off the line toward the span -> large sideslip -> CS carries it to the window edge, where
+  the flow lies along the chord, alpha drops, CL rises and it climbs the edge. Next: a roll angle in KiteState
+  (on the ground only; steer drives it, it relaxes to 0 in the air), alpha/beta from the rolled frame.
+
+## s249: the kite flown from the jacked cart (physics/cartjack.jl, idea passed: "Pull too hard and the cart walks off its jack")
+- cartbody.jl's PrintSim cart (frame, hinged wheels, loose jars, Bekker sand) on ONE oak jack pad under the deck's rear
+  centre, line on a 35 mm hub on the rear-left wheel; kite_step! with brake (the wheel is the drum); motor into the jars.
+- 0.5 s at U 9: wheel 5.7 rad/s, +1.2..1.9 A into the jars, T 43 -> 67 N, the front settles onto the sand, the cart
+  CREEPS downwind 9 mm in 0.45 s and accelerating. Nothing tuned. 12 s run queued: job 20261201-071014-449-run
+  -> data/cartjack_s249.jls (does it walk off the jack?).
+- Missing: the motor's reaction torque on the frame (PrintSim freezes the hinge, NOTES s249); too slow for live (0.12 s/step).
+- Film take s248 (job 583) MISSED: camera behind the swing frame, kite a speck. Retake with kt_view's framing: job
+  20261201-071102-464-clip -> site/films/kite-on-the-line.mp4, pending/kite-on-the-line.json. Old 921 job still writes
+  kite-on-the-drum.mp4 (orphan; delete when it lands). pending/held/kite-on-the-drum.json is superseded.
+- Second run with EVERY body's poses (for the film): job 20261201-071550-433-run -> data/cartjack_s249full.jls (10 s).
+- Film path: movies/cartbody_still.jl now takes `sink` (cartjack starts at -0.02) and draws R.planks (the jack head).
+  First raster (media/kite/cartjack_raster.png, 0.5 s run, data/cartjack_s249_half.jls) is at the OLD downhill origin:
+  a barrel and Lumi's foot fill the frame. Next: origin = the kite stakes (KITE[:drum]), a jack post under the head,
+  the kite canopy + line from the run's kite path, camera low beside the jack with the kite up the frame. Load the
+  script inside a module (`module CS; include(...); end`): it redefines NG.
+- Engine already has a POSE_BLEND / NG.POSE_MEMORY for herd action changes (seen in cartbody_still.jl); s249's
+  species.jl smooth_pose is separate and covers Lumi's wings. Check whether one should fold into the other.

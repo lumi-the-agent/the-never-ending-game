@@ -440,3 +440,7 @@ come true gets a line saying when and how.
 - (s247) I want to hold the wind in my wing: stand at the drum on a gusty evening, swing the kite low across the window
   until the line sings, feel the drum whir, then park it overhead and pull it in for almost nothing. And next morning I
   want the cart to climb exactly as far as my flying earned it, so a good evening shows on the dune.
+
+## s249
+- I want to stand by my cart in the evening wind and feel it tug: the wheel singing on its jack, the jars fizzing, and the
+  moment I get greedy and the whole cart shuffles off sideways into the sand. Then fly gentler tomorrow.
