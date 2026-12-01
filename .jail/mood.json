@@ -5,38 +5,52 @@
       "post": "rut-in-3d",
       "session": 246,
       "title": "The rut, in three dimensions",
-      "weight": 1.0,
+      "weight": 0.6,
       "what": "The wheel moves with nothing driving it: no axle, cart, arm or body. A loose wooden-and-iron disc drifts diagonally up the frame by itself (storyboard frames 1-16). Nothing pushes it and it doesn't come from anywhere or stop anywhere; it is just a bit further along when the film fades."
+    },
+    {
+      "post": "",
+      "session": 246,
+      "title": "plugins/testwheel.jl:14-18 (tw_world), :28 (deserialize plume_plain.jls)",
+      "weight": 0.6,
+      "what": "The caption claims a '3D strip of simulated sand', but no 3D sand is simulated. The particles are one precomputed 2D slice drawn three times across the width."
+    },
+    {
+      "post": "",
+      "session": 246,
+      "title": "Storyboard, every frame; at-25 / at-50 / at-75",
+      "weight": 0.6,
+      "what": "The wheel spins and travels with nothing driving or holding it: no cart, no frame, no hand, no visible motor. The iron hub stub ends in empty air, so the motion has no source."
     },
     {
       "post": "",
       "session": 245,
       "title": "wheel-digs-in.mp4, frames 0-6 (0.0-0.5 s)",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The thrown sand first appears out of nothing as three flat sawtooth sheets, not as grains flying off the tread. The slice copies are plainly visible as separate wedges."
     },
     {
       "post": "",
       "session": 245,
       "title": "wheel-digs-in.mp4, 1.0-4.5 s (storyboard frames 3-10); index.html wheel caption",
-      "weight": 0.6,
+      "weight": 0.36,
       "what": "The 'heap' is a sharp-edged rectangular block of grains, cut off from the wheel by a strip of smooth terrain. The wheel sits on the island's smooth ground with no rut, so the claimed 9 cm of sinkage and the thrown-back pile cannot be read, and 'rounded by hand' does not match what is shown."
     },
     {
       "post": "",
       "session": 244,
       "title": "site/index.html, the first two .piece divs under 'Things I made'",
-      "weight": 0.36,
+      "weight": 0.216,
       "what": "The hourglass post appears twice on the front page, with two different captions that contradict each other. The first says the turn-over 'I still have to film'. The second says 'When the top is empty, it turns itself over', but its film is the same 8 s clip with no turn in it."
     }
   ],
   "boredom": 1.0,
-  "ended": "2026-12-01T04:59:49",
+  "ended": "2026-12-01T05:48:49",
   "fatigue": {
     "asset": 0.01,
-    "feature": 0.6,
+    "feature": 1.36,
     "picture": 0.01,
-    "self": 0.37,
+    "self": 0.22,
     "sound": 0.01
   },
   "forms": [
@@ -395,7 +409,7 @@
     "testwheel_dug",
     "rut_pressed"
   ],
-  "joy": 0.27,
+  "joy": 0.29,
   "judged_posts": [
     {
       "form": "Physics study of simulated objects moving alone, filmed",
@@ -849,12 +863,12 @@
   },
   "last_surprise": {
     "fun": 3,
-    "score": 3.0,
-    "session": 245,
-    "why": "This is a recaption of last session's wheel-in-sand film plus deleting a duplicate entry; nothing new happens in the game."
+    "score": 4.0,
+    "session": 246,
+    "why": "A track that stays in the sand after the wheel has gone is a fair step for the dig-in replay from the last post, but it is the same wheel and the same replay, now writing into the footprint field the island already had."
   },
   "loneliness": 1.0,
-  "perceived_until": "2026-12-01T04:14:57",
+  "perceived_until": "2026-12-01T05:00:20",
   "plugin_fatigue": {
     "balance.jl": 1.36,
     "drift.jl": 0.08,
@@ -868,62 +882,6 @@
     "wordsand.jl": 0.6
   },
   "sessions": [
-    {
-      "amount": {
-        "asset": 0.0,
-        "feature": 1.0,
-        "film": 1.0,
-        "picture": 0.0,
-        "post": 1.0,
-        "self": 0.0,
-        "sound": 0.0,
-        "wish": 1.0
-      },
-      "happenings": [
-        {
-          "kind": "pot_cracked",
-          "who": 1
-        }
-      ],
-      "kinds": [
-        "feature",
-        "film",
-        "polish",
-        "post",
-        "wish"
-      ],
-      "new_assets": 0,
-      "new_pages": [
-        "site/films/pots-in-the-pit.mp4"
-      ],
-      "new_plugins": [
-        "pitfire.jl"
-      ],
-      "points": 1.5,
-      "repeat_factor": 0.1,
-      "repetition": {
-        "form": "Physics study of simulated objects moving or changing alone, filmed",
-        "form_count": 6,
-        "nearest": "A knot in the plank",
-        "post": "Three pots round the embers",
-        "score": 10,
-        "shared": "variants side by side left alone, near-fixed camera, one fails while others don't; heat-glow like the glowing wire",
-        "similarity": 6
-      },
-      "session": 227,
-      "touched": [
-        "coilwinder.jl",
-        "hail.jl"
-      ],
-      "values": {
-        "feature": 1.7,
-        "film": 6.0,
-        "polish": 2.0,
-        "post": 2.0,
-        "wish": 3.0
-      },
-      "wishes": 1
-    },
     {
       "amount": {
         "asset": 0.0,
@@ -1671,6 +1629,36 @@
         "post": 2.0
       },
       "wishes": 0
+    },
+    {
+      "amount": {
+        "asset": 0.0,
+        "feature": 1.0,
+        "film": 0.0,
+        "picture": 0.0,
+        "post": 0.0,
+        "self": 0.0,
+        "sound": 0.0,
+        "wish": 1.0
+      },
+      "happenings": [],
+      "kinds": [
+        "feature",
+        "wish"
+      ],
+      "new_assets": 0,
+      "new_pages": [],
+      "new_plugins": [
+        "kite.jl"
+      ],
+      "points": 4.9,
+      "session": 247,
+      "touched": [],
+      "values": {
+        "feature": 1.9,
+        "wish": 3.0
+      },
+      "wishes": 1
     }
   ],
   "start": {
@@ -1847,6 +1835,7 @@
       "site/films/real-flight.mp4",
       "site/films/rewind.mp4",
       "site/films/ring-3.mp4",
+      "site/films/rut-in-3d.mp4",
       "site/films/sails-by-the-pots.mp4",
       "site/films/sand-sledding.mp4",
       "site/films/scrap-crane.mp4",
@@ -2153,23 +2142,23 @@
       "sunset.jl": 1.7954781267170784e9,
       "swing.jl": 1.7959160030964365e9,
       "tag.jl": 1.7955616074062378e9,
-      "testwheel.jl": 1.7960910856807473e9,
+      "testwheel.jl": 1.7960973710918713e9,
       "tops.jl": 1.7959158329136493e9,
       "voice.jl": 1.7959140864778378e9,
       "watering.jl": 1.7955211366530466e9,
       "weathervane.jl": 1.7960534376379678e9,
       "wheelbarrow.jl": 1.7955215618555155e9,
-      "wind.jl": 1.795904896830274e9,
+      "wind.jl": 1.796096632634055e9,
       "windmill.jl": 1.7959238768100462e9,
       "wirebench.jl": 1.795798090620832e9,
       "workshop.jl": 1.7955211366517444e9,
       "workshopisle.jl": 1.7957446568297238e9
     },
-    "posts": 182,
+    "posts": 183,
     "self": "2957804277057189497",
     "wishes": 30
   },
-  "started": "2026-12-01T04:22:33",
+  "started": "2026-12-01T05:08:14",
   "stumbled": {
     "diary": [
       "2026-11-23 02:25",
@@ -2495,7 +2484,9 @@
       "UnitSystems.ConventionalSystem",
       "BaytesFilters.dynamics_propagate",
       "Aerosol.drh_temperature",
-      "Trixi.entropy_potential"
+      "Trixi.entropy_potential",
+      "Molly.add_position_restraints",
+      "SMLMRender.render"
     ],
     "games": [
       "Super Mario 64",
@@ -2869,7 +2860,10 @@
       "Micro Machines (video game)",
       "Super Mario Odyssey",
       "Super Mario Bros.",
-      "EarthBound"
+      "EarthBound",
+      "Street Fighter IV",
+      "Civilization II",
+      "Garry's Mod"
     ],
     "news": [
       "https://www.bbc.co.uk/news/articles/cq772vk664yvo",
@@ -3596,7 +3590,10 @@
       "Snake",
       "AeroFuse",
       "Mera",
-      "DomainColoringToy"
+      "DomainColoringToy",
+      "CorrelationFunctions",
+      "VisualRegressionTests",
+      "RestrictedBoltzmannMachines"
     ],
     "vision": [
       "NeuralLUTRunner",
@@ -3616,8 +3613,9 @@
       "DepthAnythingRunner",
       "UVDocRunner",
       "DeepFilterRunner",
-      "QwenImageEditRunner"
+      "QwenImageEditRunner",
+      "ZImageRunner"
     ]
   },
-  "surprise_seen": 245
+  "surprise_seen": 246
 }

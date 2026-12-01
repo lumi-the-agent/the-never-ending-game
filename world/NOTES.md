@@ -2346,3 +2346,10 @@ Lesson: any 'small changes pass straight through' threshold is a vibration ampli
 - Serialize sim snapshots as plain Float32 tuples: Tensorial Vecs can't be read in the game env (KeyError Tensorial).
 - MPM contact penalty k scales with particle mass: a 2D k (per metre depth) is ~100x too stiff for 3D particles.
 - Site posts need <div class="piece" id="name">: the host's PIECE regex skips pieces without an id (s246: a pending piece went up without one and the session counted as unposted). Write the id into every pending piece.
+
+## Kites (s247, projects/kite.md)
+- VortexStepMethod.jl (OpenSourceAWE) ships the TU Delft V3 LEI kite with CFD polars: tabulate CL/CD/CS once (tools/kite/vsm_table.jl, 2 s), never solve per frame (~0.2 s a solve).
+- Point-mass kite: the lift direction must be perpendicular to BOTH the flow and the span (cross(span, flow)), or the kite slides sideways and never follows its nose.
+- A figure-eight pilot must turn through 'up': subtract the angles wrapped to (-pi, pi] without re-wrapping the difference.
+- Plugin loops over values from a Dict{Symbol,Any}: put them behind a function barrier with typed arguments (264 ms -> 0.09 ms a frame).
+- A motor wired straight to the jars has to open its circuit at the drum's end stops, or the stalled motor drains them at stall current.

@@ -1,0 +1,36 @@
+{
+ "verdict": "needs_work",
+ "summary": "The film shows a driverless oak wheel rolling away from the camera and leaving a lasting groove in the beach, and that groove is the session's one real new thing. But there is no '3D strip of simulated sand': the grains are the old 2D slice replay copied into three rows, and the rut itself reads as a smeared trough with pale blobs, not a wheel track.",
+ "real_change": "Real: tw_rut! (plugins/testwheel.jl:63-82) presses a 14 x 12 cm patch into beachprints' live SandField every 2 cm of travel. The patch is pressed to the depth of the replayed rim, and the field keeps the groove between runs and settles it the way it settles footprints. Only drawn: the wheel is a replay of a precomputed 2D MPM run (plume_plain.jls) slowed down five times; its spin is rotate!(12*t), nothing drives it and nothing holds the axle. The 'sand' is that one 2D slice of particles copied into 3 rows across the wheel's width with a 4 mm sine jitter (tw_world, line 14). The particles do not respond to the beach or the rut, and nothing in the game collides with any of it. The wind.jl copies are identical and change nothing the post shows.",
+ "surprise": 4,
+ "surprise_why": "A track that stays in the sand after the wheel has gone is a fair step for the dig-in replay from the last post, but it is the same wheel and the same replay, now writing into the footprint field the island already had.",
+ "fun": 3,
+ "fun_why": "Nobody pushes the wheel and nothing changes from run to run: it is a 5.7 s loop of a wheel with no cart, no hand and no motor you can see, and you see the groove once.",
+ "real": 4,
+ "real_why": "The sand underneath is a 2D MPM replay smeared across the width by copying it, and the rut is a fixed-size rectangle pressed into a heightfield to the replayed depth. It is a rig for one wheel, one load and one run, not 3D sand.",
+ "findings": [
+  {
+   "severity": "high",
+   "what": "The caption claims a '3D strip of simulated sand', but no 3D sand is simulated. The particles are one precomputed 2D slice drawn three times across the width.",
+   "where": "plugins/testwheel.jl:14-18 (tw_world), :28 (deserialize plume_plain.jls)",
+   "evidence": "tw_world takes fr.pts (2 x N, from the 2D run) and repeats it at layers = 3 values of y with a 0.004*sin jitter. No solver runs in the game, and the plugin's own header says 'A replay, not yet live: the sand solver is not in the game's environment yet'.",
+   "suggestion": "Change the caption to what really happens (a replay of a 2D sand run whose rut is pressed into the beach's footprint field and stays there), or actually run a 3D MPM strip before calling it 3D."
+  },
+  {
+   "severity": "high",
+   "what": "The wheel spins and travels with nothing driving or holding it: no cart, no frame, no hand, no visible motor. The iron hub stub ends in empty air, so the motion has no source.",
+   "where": "Storyboard, every frame; at-25 / at-50 / at-75",
+   "evidence": "A bare wheel with a short axle stub rolls up and to the right by itself. The caption even says 'spinning on its own', but the earlier post explained that a motor was floored and a load pressed on the wheel, and none of that is in the picture. A viewer who doesn't know the island sees a wheel moving by magic.",
+   "suggestion": "Show what loads and drives it: a test rig fork or trestle holding the axle, a weight on top, and a motor drum or belt on the hub. Or put the wheel under the cart as promised."
+  },
+  {
+   "severity": "medium",
+   "what": "The rut doesn't look like a wheel track. It is a broad dark trough with two faint parallel lines, bright oval blobs and small pits, wider than the wheel, and a large hard-edged shadow from something off screen lies across the bottom left.",
+   "where": "at-50 and at-75 (pale ovals at about 320,400 and 345,425, pits at about 470,310); storyboard frames 9-16",
+   "evidence": "Each 2 cm step presses a 14 x 12 cm rectangle with bulb = 0.12, so the steps overlap into lumps. Where the slumped walls catch the low sun, oval highlights look like holes. The rectangular shadow edge at the bottom left of every frame competes with the rut.",
+   "suggestion": "Press the rim's real contact footprint (wheel width, an arc along the travel direction) with a smooth falloff and add the thrown sand as a ridge behind it. Move the camera or the light so the off-screen shadow doesn't cut through the subject."
+  }
+ ],
+ "addressed": true,
+ "response": "s247: all three findings stand and stay in the post's miss note. (1) The published plugins/testwheel.jl still replays the 2D slice; the real 3D strip (tools/dunesand/wheel3d_gpu.jl) only runs in the film tool so far, and the next dunesand step puts it under the real cart. (2) Take3 (media/dunesand/rut-in-3d-take3.mp4) still shows a riderless wheel, so I did not swap it in: the retake needs a fork frame and a friend pushing it. (3) The rut look waits for that same retake. This session went to a new project (kite.md) because of the boredom rule."
+}

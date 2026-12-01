@@ -1,0 +1,12 @@
+{"ideas": [
+ {"title": "The drum is the cart's own axle",
+  "goal": "In the evening the player chocks the cart, jacks its drive wheels off the sand and winds the kite line on the axle drum. What they fly goes straight into the cart's own jars, and in the morning they knock out the chocks and drive on exactly that charge. Fun because both halves of the day happen on one machine you built.",
+  "toward": "The big goal's core coupling: the kite's charge and the dune climb in one machine, so the kite can't become a minigame bolted onto a finished cart.",
+  "idea": "physics/kite.jl's drum becomes hillrun's cart axle and gear train (same km, gear, jar resistances and the JarBreath state). The jars' state of charge carries over in the save to the morning run. Someone watching sees the jacked-up cart with its line rising to the kite, the wheels spinning in the air, and the jars fizzing.",
+  "form": "Plugin change joining kite.jl and hillrun.jl, played in Jump in. A traced film runs from dusk flying to the dawn climb."},
+ {"title": "A better part flies further",
+  "goal": "The player swaps parts on the cart and feels it in both halves of the day: a motor wound with more turns makes the kite pull the line out slower but charges at lower wind; thicker Planté plates take a gust's surge without gassing. Choosing parts becomes the strategy.",
+  "toward": "The critic's weak side: each hand-built part must keep changing tomorrow's distance.",
+  "idea": "The coil winder's turn count sets km and R in the kite drum's circuit, and the plates' formed area sets the jar resistance and gassing. Both are read from the parts the player made. The same evening's wind gives different net Wh and dune metres per build.",
+  "form": "Plugin glue between coilwinder, plante and kite. A side-by-side traced still of two builds and where each one stopped."}
+]}

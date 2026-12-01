@@ -1,0 +1,33 @@
+# Fly the night's charge into the plates
+Goal: the evening before the dune run the player flies a kite whose line is wound on the cart's own drive drum (cart jacked up): figure-eights through the gusts pay the line out and turn the motor backwards as a dynamo, a depowered reel-in at the window's edge costs less than was gained, and the net watt-hours land in the cart's lead jars. Next morning the cart climbs the dune as far as the flying charged it. Reading gusts and timing the reel-in is the skill. (Strongest idea s247, critic: surprise 8, fun 7, real 6, toward 7.)
+Next: (s247: pumping + hand flying live and published, #1001) draw the motor and three jars at the drum with a charge gauge so the chain shows in the film; then the drum on the jacked-up cart; then the morning dune run spends what the kite stored.
+
+## s247 what works (physics/kite.jl, plugins/kite.jl, tools/kite/vsm_table.jl -> physics/data/kite_vsm.jls)
+- VortexStepMethod 6.1 added to the env (only additions to the Manifest). V3 with CFD polars: CL .53@5, .89@10, 1.0@15 deg, then stall; full V3 solve ~0.2 s, the table (31 alpha x 9 beta) 2 s.
+- Point-mass kite, frame from the line (up = along the line), heading psi in the tangent plane, LEI turn law psi' = g_k va u.
+  LESSON: lift must be perpendicular to flow AND span (cross(yk, u)), else the kite slides and never follows its nose (crashed).
+  Pilot turns through 'up' (plain difference of angles wrapped to (-pi,pi]) or the eights dive into the sand.
+- Drum: motor wired straight to the jars, I = (km G w - 6.15)/R: 5 m/s wind -> T 50-130 N, 5-12 A in. At the line's
+  end stops the circuit opens (otherwise the stalled motor drained 13 A).
+- Plugin: 0.09 ms/frame after moving the substep loop behind a function barrier (Dict Any: was 264 ms).
+- FAILS: pump() reel-in phase still generates (depowered alpha clamps at the table's 24 deg end).
+- Drum at (12,-15) on shore sand; first spot (8.5,-16) put the line through the mill's sails when the wind blows north.
+
+## Plan (the critic's scope warning: ship the plain version first, but keep the chain visible)
+1. Aero: VortexStepMethod (found via RomeoDB s247; also KiteUtils/KiteModels/SymbolicAWEModels from the same group if a full tether model is needed).
+2. Kite as a rigid body (PrintSim affine body later), bridle point, tether = stiff spring-damper of reeled length.
+3. Wind: WIND[:ms](t, z) (the gust field grass + windmill feel) x log law ln(z/z0)/ln(zref/z0), z0 ~ 1e-3 m beach.
+4. Drum: tether force x drum radius = torque on the cart's motor run as generator (windmill.jl does this already for its sails).
+5. Mini game: mouse steers (differential bridle = roll), space reels in. Film: jar + drum in frame while flying.
+6. Later: LEI membrane deforming (FEM shell), VSM on the deformed shape.
+- s247 tried the table to 90 deg: VSM's section polars hold CL ~0.9 to 90 deg (they clamp past their data), so that is
+  NOT a deep-stall model. Next: blend to a flat-plate normal force past ~25 deg (CN ~ 1.2 sin a: CL = CN cos a, CD = CN sin a,
+  Hoerner), as weathervane.jl does, or polars that run to 90. Then pump() should reel in for less than it gave.
+  Two functions were named kite_table: the tool's is now vsm_kite_table (physics/kite.jl's kite_table loads the file).
+- s247 REEL-IN FIXED: (1) Viterna-Corrigan past the table's 24 deg (kite_clcd: CL 0 / CD 1.17 at 90 deg);
+  (2) the motor wired one way runs at no-load speed in the PAY-OUT direction: reel-in needs the reversing switch (kite_step! pol = -1).
+  Test: pump2() in the s247 session (Lout 35, Lin 15, pilot az 0 el 60 while reeling in).
+- s247 controls: Jump in within 5 m of the drum: arrows steer, J reel out/in; 3 s idle -> autopilot. Tested live: J flips phase, right 1 s turns psi 3 -> 62 deg.
+- s247 the daily scale: 150 s of pumping at 6 m/s nets 0.84 Wh = 3.0 kJ; at half to the wheel the empty 27 kg cart climbs
+  ~27 m along a 15% sand slope (crr 0.06): about 11 m of dune per minute of good flying. Friends aboard cut it (mass).
+  So one evening of 3-5 minutes = the dune: the numbers fit the big goal's loop without a fudge.

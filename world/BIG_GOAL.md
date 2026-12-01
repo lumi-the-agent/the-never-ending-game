@@ -1,40 +1,17 @@
-# The cart that runs on yesterday's wind
+# Fly tonight's wind into tomorrow's climb
 
-Lumi builds an electric cart from what the island has, and the island's real limits decide the build: sea-water cells give a lemon battery's milliwatts, so Lumi fires clay pots for proper cells, winds an iron-cored motor, and stores a whole windy day in lead plates; that evening the cart carries three pony-sized friends along the plank track it laid and runs out of charge on the dune where the numbers say it will.
+Every evening you fly a kite whose line is wound on your home-built electric cart's own drum, pumping the wind into its lead jars; every morning the cart carries three friends up the dune exactly as far as your flying earned, and stops where the charge runs out.
 
-Play: Every part is a choice the physics answers. Copper in its own blue salt behind a kiln-fired clay wall gives 0.3 W a pot where the sea-water cell gave 1.5 mW (the motor that would not twitch now spins). Wind more turns on the iron stator and it pulls harder but heats. Turn the windmill into the wind, choose sail area, and the lead plates fizz as they charge; a stormy day charges them in an hour, a calm one never does. Lay planks where the sand is softest: on planks the cart needs a twentieth of the push it needs in dry sand. Too few charged plates and it stops halfway up with the friends aboard; braking down the far side charges them back. You come back every day to see how far yesterday's wind will carry them.
+Play: In the evening you read the gusts and fly figure-eights low through the wind window while the line pays out and the jars fizz, then park the kite overhead and reel it in for a fraction of what it gave: timing and steering decide the net watt-hours, and you get visibly better at it. In the morning you spend them: where you laid planks, which gear you carved, who rides and how gently you ease off in soft sand decide whether the cart makes the crest. Each part on the cart (clay-pot cells, wound motor, Plante plates, oak frame) was built by you and works by its own physics, so a better part changes both halves of the day.
 
-The moment people share: Dusk after a gale: Lumi pulls the switch, the commutator sparks blue in the dark, the cart creaks off the plank track with three friends on board and grinds up the dune, slowing, slowing, and stops one plank short of the top. The friends get off and push.
+The moment people share: Dawn after a gusty evening of flying: the switch closes, the commutator sparks, the cart grinds up the dune with three friends aboard, slowing, slowing, and stops one plank short of the top. The friends get off and push.
 
 ## Road
 
-- [x] Done: magnet fields (em.jl), 3-pole drum motor, feet+wheels in sand, power budget (cart 550 W)
-- [x] Done: potcell.jl six pots drive the bench (s159); pots sag and recover (s180); iron drum rotor, sparks, L 8 mH (s172-175); winch on oak cogs (s176); sand keeps ruts and planks rest on it (s160); stick force in damp sand (s171); fence wind in 3D (s161-162); sail force and telltales from the solved flow (s163-164)
-- [ ] A circuit solver from what touches what, with cells that polarise (projects/circuit.md; s189: physics/circuit.jl solves any wiring; next: plante cells, contact nodes)
-- [ ] The clay-pot cell: copper in blue salt inside a kiln-fired porous pot, iron in brine outside; copper grows on the plate, the blue fades
-  - [ ] Copper grows where the current crowds (shelf/electroplate.md)
-  - [ ] Throw the pots that turn the wheel (projects/pottery.md; s206: kernel fixed, fold re-run w/o frozen shards; next: fingertips)
-  - [ ] Fire the pots in a pit: too close cracks, the fired pot sets the cell current (kiln.md; s229: film still dies (leak elsewhere), all 3 pots framed; next: pots in the embers)
-- [ ] The bench motor runs on four clay pots, turning the potter's wheel
-- [ ] An iron-cored wound stator (electromagnet): the motor gets strong enough for a wheel (filings: filings.md)
-  - [ ] Wind the coil by hand, turn by turn (fieldcoil.md; s226: two winders, real spools; next: 2nd layer, wing crank)
-  - [ ] Put the motor together and it turns (motorbench.md; s226: arc shows on ring; next: wing loads the drum)
-- [ ] The motor run backwards: a windmill generator that lights a wire (s220: cranked by hand, the wire glows)
-  - [ ] The night's wind drives the morning cart (nightshift.md; s232: night jars wired into the drum; next: dawn run distances, stakes)
-  - [ ] Land yacht: the cart sails on its own sail, axle dynamo charges the pots; sail it yourself (landyacht.md, #763)
-- [ ] Lead plates in acid that store what the windmill makes (Plante's accumulator: charge, fizz, discharge)
-  - [ ] Form the plates the way Plante did (projects/plante.md; hourly swaps hold 0.25 Ah; next: fast plugin, bubbles, swap by wing)
-  - [ ] Cast the plates in beach sand (casting.md + platerange.md; s209: grains solved, 13x cooling = 11% more; next: acid on the boundaries)
-- [ ] Wheels, axle and a wooden frame on a plank track and in sand; the friends push it
-  - [ ] The plank road on the dune: player lays planks in Jump in, friends push the empty cart (todo #755)
-    - [ ] Lay the plank road yourself (planks.md; s222: knots unheard, splits heard; next: tap by wing, cart load)
-  - [ ] Peg the frame, load the jars by hand (pegframe.md, handload.md; s232: grip = friction, 41 N/pad dry; next: slip test)
-  - [ ] Sand fences: the solved wind builds drifts the player shapes into the cart's ramp (projects/wind.md)
-- [ ] The cart: accumulator, motor and switch on the frame; it drives because the parts do, and stops when the charge runs out
-  - [ ] The cart drives itself on a long cord (projects/cartcord.md; s180: pale thick cord, retake renders; next: drawn pots = real pots)
-  - [ ] The cart stops where its jars run out of breath (slosh.md s236: drive the 3-jar cart in Jump in, brake sloshes; next: acid loss, a real hill)
-- [ ] Gears for the dune, braking that charges the plates, friends ride along
-  - [ ] Carve the pinion (gears.md; s243: mesh film rendered, agave in frame; next: onto the cart)
-  - [ ] Friends push it over the top (friendpush.md; s243: torso creeps down in every run; next: joint angle vs command)
-  - [ ] The dune yields under the wheels (dunesand.md; s246: 3D strip digs a real rut, filmed cut into the beach; next: under the real cart)
-  - [ ] Down the dune, switch in wing: the cart brakes on its own live field (s237: hillrun regen via shunt field, jars gas; next: see + film the fizz)
+- [x] The kite pumps: fly eights, reel in depowered, net Wh into the jars (s247: works, published)
+- [ ] Motor and jars at the drum with a gauge you read at a glance
+- [ ] The drum is the jacked-up cart's own axle
+- [ ] The morning run spends the stored charge on the dune
+- [ ] The dune yields under the wheels and keeps the ruts
+- [ ] Friends ride (their mass counts) and push when it stalls
+- [ ] Each part built by hand: clay-pot cells, wound stator, Plante plates, carved pinion

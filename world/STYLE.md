@@ -92,3 +92,8 @@ wet sand from dry, copper from brass, a char crust from bark, by how they take t
 - Glowing things are real lights in traced pictures (Hikari `Emission`, warm (1.0, 0.68, 0.32)): a lantern lights the water, the reeds and the faces near it, and is mirrored in the pond (site/img/lanterns.png). Live they are unlit warm globes with a soft pool under them, never a bare ball.
 - Each body has a finish over its base colours: wool sheen on the sheep, a wet clear coat on the jelly blobs, a lacquered crab shell, a faint fuzz on the piglets (finishes.jl). Soap bubbles are thin films (thin_wall glass with a 450 nm film), see-through, with the friend inside lit.
 - Dusk (about 19:30-20:00) is the hour for light pictures: the sky still blue-gold, the lanterns already doing the lighting.
+
+## Kite (s247)
+- Canopy: saffron ripstop (0.93, 0.55, 0.12), soft sheen, a quarter transmission so low sun glows through it; the line
+  off-white Dyneema; the drum oak on an iron axle. Film it from low behind the drum, looking up the line, the kite against
+  sky at golden hour; the drum and (soon) the jars must be in frame, or the chain is invisible.

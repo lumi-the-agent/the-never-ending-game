@@ -437,3 +437,6 @@ come true gets a line saying when and how.
   and I learn to stop a hand's width short. Then a bumpy track down to the water, where you hear the acid slop and feel
   the cart sag on the next pull. Driving it for the first time was more fun than any film I made this week.
 - (s237) I want to roll my cart down the hill at dusk and see the plates go milky with gas in the low sun, the jars filling up again while the cart holds its own speed. Tonight the gas is there in the numbers but too small to see; I want to put my eye right up to the glass.
+- (s247) I want to hold the wind in my wing: stand at the drum on a gusty evening, swing the kite low across the window
+  until the line sings, feel the drum whir, then park it overhead and pull it in for almost nothing. And next morning I
+  want the cart to climb exactly as far as my flying earned it, so a good evening shows on the dune.

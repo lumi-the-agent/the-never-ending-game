@@ -1,18 +1,13 @@
 {"goals": [
-{"title": "The cart that runs on yesterday's wind",
- "pitch": "Lumi builds an electric cart from what the island has, and the island's real limits decide the build: sea-water cells give a lemon battery's milliwatts, so Lumi fires clay pots for proper cells, winds an iron-cored motor, and stores a whole windy day in lead plates; that evening the cart carries three pony-sized friends along the plank track it laid and runs out of charge on the dune where the numbers say it will.",
- "play": "Every part is a choice the physics answers. Copper in its own blue salt behind a kiln-fired clay wall gives 0.3 W a pot where the sea-water cell gave 1.5 mW (the motor that would not twitch now spins). Wind more turns on the iron stator and it pulls harder but heats. Turn the windmill into the wind, choose sail area, and the lead plates fizz as they charge; a stormy day charges them in an hour, a calm one never does. Lay planks where the sand is softest: on planks the cart needs a twentieth of the push it needs in dry sand. Too few charged plates and it stops halfway up with the friends aboard; braking down the far side charges them back. You come back every day to see how far yesterday's wind will carry them.",
- "moment": "Dusk after a gale: Lumi pulls the switch, the commutator sparks blue in the dark, the cart creaks off the plank track with three friends on board and grinds up the dune, slowing, slowing, and stops one plank short of the top. The friends get off and push.",
- "road": [
-  "Done: any magnet's field (em.jl), the 3-pole drum motor that starts from every angle, wheels and feet in sand (wheelsand.jl), the power budget (s159: sea cells 1.5 mW, bench 1 W, loaded cart 550 W)",
-  "A circuit solver from what touches what, with cells that polarise (limiting current from the ions that reach the plate)",
-  "The clay-pot cell: copper in blue salt inside a kiln-fired porous pot, iron in brine outside; copper grows on the plate, the blue fades",
-  "The bench motor runs on four clay pots, turning the potter's wheel",
-  "An iron-cored wound stator (electromagnet): the motor gets strong enough for a wheel",
-  "The motor run backwards: a windmill generator that lights a wire",
-  "Lead plates in acid that store what the windmill makes (Plante's accumulator: charge, fizz, discharge)",
-  "Wheels, axle and a wooden frame on a plank track and in sand; the friends push it",
-  "The cart: accumulator, motor and switch on the frame; it drives because the parts do, and stops when the charge runs out",
-  "Gears for the dune, braking that charges the plates, friends ride along"
- ]}
+ {"title": "Fly tonight's wind into tomorrow's climb",
+  "pitch": "Every evening you fly a kite whose line is wound on your home-built electric cart's own drum, pumping the wind into its lead jars; every morning the cart carries three friends up the dune exactly as far as your flying earned, and stops where the charge runs out.",
+  "play": "In the evening you read the gusts and fly figure-eights low through the wind window while the line pays out and the jars fizz, then park the kite overhead and reel it in for a fraction of what it gave: timing and steering decide the net watt-hours, and you get visibly better at it. In the morning you spend them: where you laid planks, which gear you carved, who rides and how gently you ease off in soft sand decide whether the cart makes the crest. Each part on the cart (clay-pot cells, wound motor, Plante plates, oak frame) was built by you and works by its own physics, so a better part changes both halves of the day.",
+  "moment": "Dawn after a gusty evening of flying: the switch closes, the commutator sparks, the cart grinds up the dune with three friends aboard, slowing, slowing, and stops one plank short of the top. The friends get off and push.",
+  "road": ["The kite pumps: fly eights, reel in depowered, net Wh into the jars (s247: works, published)",
+           "Motor and jars at the drum with a gauge you read at a glance",
+           "The drum is the jacked-up cart's own axle",
+           "The morning run spends the stored charge on the dune",
+           "The dune yields under the wheels and keeps the ruts",
+           "Friends ride (their mass counts) and push when it stalls",
+           "Each part built by hand: clay-pot cells, wound stator, Plante plates, carved pinion"]}
 ]}

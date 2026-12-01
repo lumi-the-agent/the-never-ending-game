@@ -13923,12 +13923,12 @@
       "id": 995,
       "kind": "review",
       "priority": 1,
-      "result": "s245: take2 (eye off the agave) is on the site, agave down to the left edge, but STILL flickers: ffmpeg YDIF jumps (8-17 vs median 0.2) every ~3rd frame at 30 fps, and in those frames the camera view AND the sun on the pinion change. The film rig is snapped each frame (render.jl film!), no plugin calls look! on the stage. 12 fps films (wheel) do not flicker. A raster test media/gears-flicker-raster.mp4 is queued (job 20261201-035120-336) to tell the renderer from the game. RESOLVED CAUSE s245 end: the raster test flickers the same way (YDIF jumps 4-14 every 3rd frame), and the difference of frames 11/12 shows ONLY the agave and its shadow move: the plate, gears and camera are still. Something moves foliage (the agave prop) in 10 Hz steps. Next: find what writes plant transforms (grep plugins for prop rotate!/translate! on a timer), make it per frame and smooth; or drop the agave from keep for this film.",
+      "result": "s245: take2 (eye off the agave) is on the site, agave down to the left edge, but STILL flickers: ffmpeg YDIF jumps (8-17 vs median 0.2) every ~3rd frame at 30 fps, and in those frames the camera view AND the sun on the pinion change. The film rig is snapped each frame (render.jl film!), no plugin calls look! on the stage. 12 fps films (wheel) do not flicker. A raster test media/gears-flicker-raster.mp4 is queued (job 20261201-035120-336) to tell the renderer from the game. RESOLVED CAUSE s245 end: the raster test flickers the same way (YDIF jumps 4-14 every 3rd frame), and the difference of frames 11/12 shows ONLY the agave and its shadow move: the plate, gears and camera are still. Something moves foliage (the agave prop) in 10 Hz steps. Next: find what writes plant transforms (grep plugins for prop rotate!/translate! on a timer), make it per frame and smooth; or drop the agave from keep for this film.\ns247: take3 (media/gears-take3.mp4) still 54 jumps. Camera and board are steady; the AGAVE behind the board swaps shape between frames (LOD or two instances), so it isn't the camera. Next: find what swaps it or keep it out of the shot, then retake.\ns247 hypothesis (not checked): wind.jl now updates every film frame, yet the agave still jumps every 3rd frame = 10 Hz. The sway is a function of w.t (flutter sin(5t + 1.3i), gusts), so if the film advances world.t in 0.1 s steps while frames come at 30 fps, the plants move in 10 Hz steps. Check w.t per frame in render.jl game_clip's advance!.",
       "source": "review",
       "spent_minutes": 0.0,
       "status": "doing",
       "title": "Gears film: the camera flips between two positions every other frame",
-      "updated": "2026-12-01T03:25:37.179"
+      "updated": "2026-12-01T05:31:05.397"
     },
     {
       "created": "2026-12-01T02:51:18.891",
@@ -13985,6 +13985,48 @@
       "status": "dropped",
       "title": "Plugin testwheel does not load",
       "updated": "2026-12-01T04:56:11.578"
+    },
+    {
+      "created": "2026-12-01T05:08:18.466",
+      "detail": "Median cost per part of the frame:\nlive:eyes                                73184.3 ms\nlive:motion                              48260.6 ms\ninterval                                 33.2 ms\npanels                                   4.9 ms\nsystem:testwheel.TestWheel               2.6 ms\nsystem:leadfreeze.LeadFreeze             1.6 ms",
+      "est_minutes": 15.0,
+      "id": 1000,
+      "kind": "perf",
+      "priority": 1,
+      "result": "",
+      "source": "system",
+      "spent_minutes": 0.0,
+      "status": "open",
+      "title": "Frames are slow: p95 49 ms (budget 33 ms)",
+      "updated": "2026-12-01T05:08:18.466"
+    },
+    {
+      "created": "2026-12-01T05:24:17.890",
+      "detail": "s247: kite flies figure-eights live (plugins/kite.jl + physics/kite.jl, VortexStepMethod V3 table), 0.09 ms/frame, charges 8-12 A at 5 m/s, published. Done when: in Jump in the player steers with the mouse, a full pumping cycle (reel out powered, reel in depowered) shows a positive net Wh on the cart's own jars, and a traced film shows kite, line, drum and fizzing jars in one frame.",
+      "est_minutes": 15.0,
+      "id": 1001,
+      "kind": "feature",
+      "priority": 1,
+      "result": "s247: plugin published; films queued 20261201-052136-905-clip (site/films/kite-charges-the-jars.mp4, pending post) and 20261201-052313-830-clip (media/kite/take2.mp4, drum moved to (12,-15), line max 24 m). Sandbox: media/kite/second.png.\ns247 later: PUMPING CYCLE live + published: reel out powered to 22 m (15 A at 155 N), park depowered at the zenith, reversing switch reels in to 10 m (-0.7 A). Offline pump2: 2 cycles/150 s at 6 m/s, out 1.06 Wh, in -0.22, net +0.84 Wh. Viterna-Corrigan post-stall in physics/kite.jl kite_clcd. Still to do: player steering + pumping by hand, jars/motor drawn, cart drum.\ns247 hand flying published: Jump in near the drum, arrows steer, J reel out/in (tested live: J flips the phase, right 1 s turns the heading 59 deg, the autopilot resumes after 3 s). Open: motor + jars drawn at the drum, the drum on the cart.",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "doing",
+      "title": "Fly the night's charge into the plates: steer the kite yourself, reel in depowered, the drum on the jacked-up cart with its jars in view (projects/kite.md)",
+      "updated": "2026-12-01T05:30:44.081"
+    },
+    {
+      "created": "2026-12-01T05:30:44.092",
+      "detail": "s247 motion sheet: camera and board steady; the agave changes shape every few frames (LOD swap or two instances?). Find what swaps it (or keep it out of keep_near), retake, motion_sheet 0-2 jumps, then cp over site/films/gears-mesh.mp4 (#995).",
+      "est_minutes": 15.0,
+      "id": 1002,
+      "kind": "fix",
+      "priority": 2,
+      "result": "duplicate of #995",
+      "source": "agent",
+      "spent_minutes": 0.0,
+      "status": "dropped",
+      "title": "Gears film still flickers: the agave behind the board swaps shape between frames (54 jumps in media/gears-take3.mp4)",
+      "updated": "2026-12-01T05:30:50.603"
     }
   ]
 }
